@@ -1,0 +1,45 @@
+name: Publish audio preview folder
+on:
+  push:
+    branches: [audio-redesign]
+    paths: ['.github/workflows/publish-audio-preview.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Copy verified preview without changing stable app
+        run: |
+          set -euo pipefail
+          git fetch origin audio-preview-output
+          mkdir -p docs/audio-preview
+          git archive FETCH_HEAD audio-preview | tar -x -C /tmp
+          cp -a /tmp/audio-preview/. docs/audio-preview/
+          # Isolate browser preferences from the stable app (localStorage is per origin).
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('docs/audio-preview/index.html')
+          s=p.read_text()
+          s=s.replace("localStorage.getItem(k)", "localStorage.getItem('audio-preview:'+k)").replace("localStorage.setItem(k,", "localStorage.setItem('audio-preview:'+k,")
+          p.write_text(s)
+          PY
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('docs/audio-preview/audio')
+          m=json.loads((p/'manifest.json').read_text())
+          assert len(m['tracks'])==100
+          assert all((p/t['file']).is_file() for t in m['tracks'])
+          PY
+          git config user.name "beat-paradise-audio[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs/audio-preview
+          git diff --cached --name-only | awk '!/^docs\/audio-preview\//{exit 1}'
+          git diff --cached --quiet -- docs/index.html
+          git commit -m "Publish isolated audio preview under docs/audio-preview"
+          git push origin HEAD:refs/heads/audio-preview-pages
