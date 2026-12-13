@@ -1,0 +1,1006 @@
+{
+  "version": 1,
+  "soundfont": "TimGM6mb",
+  "tracks": [
+    {
+      "title": "First Steps",
+      "bpm": 96,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-001.mp3",
+      "peak": 0.66685,
+      "rms": 0.09823,
+      "duration": 20.35045
+    },
+    {
+      "title": "Offbeat Avenue",
+      "bpm": 108,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-002.mp3",
+      "peak": 0.66745,
+      "rms": 0.09648,
+      "duration": 18.12778
+    },
+    {
+      "title": "Midnight Groove",
+      "bpm": 116,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-003.mp3",
+      "peak": 0.66783,
+      "rms": 0.0918,
+      "duration": 16.90229
+    },
+    {
+      "title": "Sunshine Station",
+      "bpm": 100,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-004.mp3",
+      "peak": 0.65861,
+      "rms": 0.09162,
+      "duration": 19.55
+    },
+    {
+      "title": "Neon Highway",
+      "bpm": 132,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-005.mp3",
+      "peak": 0.68124,
+      "rms": 0.11148,
+      "duration": 14.89546
+    },
+    {
+      "title": "Pocket Funk",
+      "bpm": 104,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-006.mp3",
+      "peak": 0.6693,
+      "rms": 0.09005,
+      "duration": 18.81154
+    },
+    {
+      "title": "Island Bounce",
+      "bpm": 112,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-007.mp3",
+      "peak": 0.6729,
+      "rms": 0.07958,
+      "duration": 17.49286
+    },
+    {
+      "title": "Clockwork City",
+      "bpm": 120,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-008.mp3",
+      "peak": 0.6587,
+      "rms": 0.10747,
+      "duration": 16.35
+    },
+    {
+      "title": "Brass Boulevard",
+      "bpm": 116,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-009.mp3",
+      "peak": 0.67808,
+      "rms": 0.11597,
+      "duration": 16.90229
+    },
+    {
+      "title": "Moonlight Letters",
+      "bpm": 84,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-010.mp3",
+      "peak": 0.68906,
+      "rms": 0.06532,
+      "duration": 23.20714
+    },
+    {
+      "title": "Pixel Carnival",
+      "bpm": 144,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-011.mp3",
+      "peak": 0.66017,
+      "rms": 0.12582,
+      "duration": 13.68333
+    },
+    {
+      "title": "After Hours",
+      "bpm": 92,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-012.mp3",
+      "peak": 0.66955,
+      "rms": 0.10439,
+      "duration": 21.21957
+    },
+    {
+      "title": "Golden Street",
+      "bpm": 99,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-013.mp3",
+      "peak": 0.67086,
+      "rms": 0.08679,
+      "duration": 19.74395
+    },
+    {
+      "title": "Candy Garden",
+      "bpm": 113,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-014.mp3",
+      "peak": 0.65755,
+      "rms": 0.08944,
+      "duration": 17.34116
+    },
+    {
+      "title": "Morning Radio",
+      "bpm": 99,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-015.mp3",
+      "peak": 0.66518,
+      "rms": 0.1139,
+      "duration": 19.74395
+    },
+    {
+      "title": "Skyline Station",
+      "bpm": 113,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-016.mp3",
+      "peak": 0.66666,
+      "rms": 0.11455,
+      "duration": 17.34116
+    },
+    {
+      "title": "Summer Ride",
+      "bpm": 100,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-017.mp3",
+      "peak": 0.67886,
+      "rms": 0.07948,
+      "duration": 19.55
+    },
+    {
+      "title": "Rainbow Steps",
+      "bpm": 114,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-018.mp3",
+      "peak": 0.67269,
+      "rms": 0.09969,
+      "duration": 17.19211
+    },
+    {
+      "title": "Happy Cafe",
+      "bpm": 100,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-019.mp3",
+      "peak": 0.66778,
+      "rms": 0.11522,
+      "duration": 19.55
+    },
+    {
+      "title": "Dream Road",
+      "bpm": 114,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-020.mp3",
+      "peak": 0.65867,
+      "rms": 0.0895,
+      "duration": 17.19211
+    },
+    {
+      "title": "Lemon Street",
+      "bpm": 101,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-021.mp3",
+      "peak": 0.65948,
+      "rms": 0.08564,
+      "duration": 19.35991
+    },
+    {
+      "title": "Bright Garden",
+      "bpm": 115,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-022.mp3",
+      "peak": 0.67591,
+      "rms": 0.09438,
+      "duration": 17.04565
+    },
+    {
+      "title": "Cloud Radio",
+      "bpm": 101,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-023.mp3",
+      "peak": 0.59831,
+      "rms": 0.11527,
+      "duration": 19.35991
+    },
+    {
+      "title": "Thunder Riff",
+      "bpm": 149,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-024.mp3",
+      "peak": 0.66015,
+      "rms": 0.11363,
+      "duration": 13.2359
+    },
+    {
+      "title": "Electric Run",
+      "bpm": 128,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-025.mp3",
+      "peak": 0.65421,
+      "rms": 0.11117,
+      "duration": 15.35
+    },
+    {
+      "title": "Wild City",
+      "bpm": 150,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-026.mp3",
+      "peak": 0.65765,
+      "rms": 0.1104,
+      "duration": 13.15
+    },
+    {
+      "title": "Crimson Line",
+      "bpm": 129,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-027.mp3",
+      "peak": 0.64835,
+      "rms": 0.10719,
+      "duration": 15.23372
+    },
+    {
+      "title": "Silver Express",
+      "bpm": 108,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-028.mp3",
+      "peak": 0.67613,
+      "rms": 0.10618,
+      "duration": 18.12778
+    },
+    {
+      "title": "Rapid Highway",
+      "bpm": 130,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-029.mp3",
+      "peak": 0.65429,
+      "rms": 0.10264,
+      "duration": 15.11923
+    },
+    {
+      "title": "Fire Rush",
+      "bpm": 109,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-030.mp3",
+      "peak": 0.66719,
+      "rms": 0.10334,
+      "duration": 17.96467
+    },
+    {
+      "title": "Storm Drive",
+      "bpm": 131,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-031.mp3",
+      "peak": 0.67012,
+      "rms": 0.10106,
+      "duration": 15.00649
+    },
+    {
+      "title": "Rocket Riff",
+      "bpm": 110,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-032.mp3",
+      "peak": 0.66417,
+      "rms": 0.10573,
+      "duration": 17.80454
+    },
+    {
+      "title": "Steel Run",
+      "bpm": 131,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-033.mp3",
+      "peak": 0.6582,
+      "rms": 0.11147,
+      "duration": 15.00649
+    },
+    {
+      "title": "Rising City",
+      "bpm": 111,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-034.mp3",
+      "peak": 0.67365,
+      "rms": 0.10073,
+      "duration": 17.6473
+    },
+    {
+      "title": "Velvet Beat",
+      "bpm": 108,
+      "bars": 8,
+      "swing": 0.6666666666666666,
+      "file": "v3-jazz-track-035.mp3",
+      "peak": 0.66094,
+      "rms": 0.13362,
+      "duration": 18.12778
+    },
+    {
+      "title": "Groovy Room",
+      "bpm": 93,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-036.mp3",
+      "peak": 0.66383,
+      "rms": 0.11486,
+      "duration": 20.99517
+    },
+    {
+      "title": "Cosmic Groove",
+      "bpm": 109,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-037.mp3",
+      "peak": 0.65374,
+      "rms": 0.09043,
+      "duration": 17.96467
+    },
+    {
+      "title": "Pocket Shuffle",
+      "bpm": 93,
+      "bars": 8,
+      "swing": 0.6666666666666666,
+      "file": "v3-jazz-track-038.mp3",
+      "peak": 0.66925,
+      "rms": 0.09649,
+      "duration": 20.99517
+    },
+    {
+      "title": "Disco Avenue",
+      "bpm": 109,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-039.mp3",
+      "peak": 0.67259,
+      "rms": 0.11063,
+      "duration": 17.96467
+    },
+    {
+      "title": "Midnight Club",
+      "bpm": 94,
+      "bars": 8,
+      "swing": 0.6666666666666666,
+      "file": "v3-jazz-track-040.mp3",
+      "peak": 0.67231,
+      "rms": 0.1079,
+      "duration": 20.77553
+    },
+    {
+      "title": "Purple Machine",
+      "bpm": 110,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-041.mp3",
+      "peak": 0.65372,
+      "rms": 0.10292,
+      "duration": 17.80454
+    },
+    {
+      "title": "Lucky Walk",
+      "bpm": 94,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-042.mp3",
+      "peak": 0.67766,
+      "rms": 0.10599,
+      "duration": 20.77553
+    },
+    {
+      "title": "Cool Beat",
+      "bpm": 111,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-043.mp3",
+      "peak": 0.63697,
+      "rms": 0.1172,
+      "duration": 17.6473
+    },
+    {
+      "title": "Magic Room",
+      "bpm": 95,
+      "bars": 8,
+      "swing": 0.6666666666666666,
+      "file": "v3-jazz-track-044.mp3",
+      "peak": 0.67042,
+      "rms": 0.11478,
+      "duration": 20.56052
+    },
+    {
+      "title": "Urban Groove",
+      "bpm": 111,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-045.mp3",
+      "peak": 0.66656,
+      "rms": 0.08276,
+      "duration": 17.6473
+    },
+    {
+      "title": "Tropical Beach",
+      "bpm": 102,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-046.mp3",
+      "peak": 0.63512,
+      "rms": 0.11538,
+      "duration": 19.17354
+    },
+    {
+      "title": "Coral Bounce",
+      "bpm": 120,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-047.mp3",
+      "peak": 0.67759,
+      "rms": 0.0773,
+      "duration": 16.35
+    },
+    {
+      "title": "Mango Bay",
+      "bpm": 103,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-048.mp3",
+      "peak": 0.66653,
+      "rms": 0.09815,
+      "duration": 18.99077
+    },
+    {
+      "title": "Sunny Party",
+      "bpm": 121,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-049.mp3",
+      "peak": 0.65417,
+      "rms": 0.10645,
+      "duration": 16.21778
+    },
+    {
+      "title": "Palm Island",
+      "bpm": 103,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-050.mp3",
+      "peak": 0.66491,
+      "rms": 0.08729,
+      "duration": 18.99077
+    },
+    {
+      "title": "Coconut Market",
+      "bpm": 122,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-051.mp3",
+      "peak": 0.62205,
+      "rms": 0.11649,
+      "duration": 16.08771
+    },
+    {
+      "title": "Ocean Coast",
+      "bpm": 104,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-052.mp3",
+      "peak": 0.67366,
+      "rms": 0.08189,
+      "duration": 18.81154
+    },
+    {
+      "title": "Salsa Dance",
+      "bpm": 122,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-053.mp3",
+      "peak": 0.66176,
+      "rms": 0.08097,
+      "duration": 16.08771
+    },
+    {
+      "title": "Breeze Beach",
+      "bpm": 105,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-054.mp3",
+      "peak": 0.65689,
+      "rms": 0.07551,
+      "duration": 18.63571
+    },
+    {
+      "title": "Rio Bounce",
+      "bpm": 123,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-055.mp3",
+      "peak": 0.66642,
+      "rms": 0.09418,
+      "duration": 15.95975
+    },
+    {
+      "title": "Carnival Bay",
+      "bpm": 105,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v4-latin-track-056.mp3",
+      "peak": 0.65818,
+      "rms": 0.08701,
+      "duration": 18.63571
+    },
+    {
+      "title": "Digital Dash",
+      "bpm": 139,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-057.mp3",
+      "peak": 0.69871,
+      "rms": 0.10718,
+      "duration": 14.16295
+    },
+    {
+      "title": "Laser Signal",
+      "bpm": 122,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-058.mp3",
+      "peak": 0.67257,
+      "rms": 0.10438,
+      "duration": 16.08771
+    },
+    {
+      "title": "Future Core",
+      "bpm": 140,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-059.mp3",
+      "peak": 0.66417,
+      "rms": 0.11698,
+      "duration": 14.06429
+    },
+    {
+      "title": "Plasma Space",
+      "bpm": 122,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-060.mp3",
+      "peak": 0.65893,
+      "rms": 0.11204,
+      "duration": 16.08771
+    },
+    {
+      "title": "Cyber Grid",
+      "bpm": 141,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-061.mp3",
+      "peak": 0.65513,
+      "rms": 0.11768,
+      "duration": 13.96703
+    },
+    {
+      "title": "Neon Wave",
+      "bpm": 123,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-062.mp3",
+      "peak": 0.66424,
+      "rms": 0.11063,
+      "duration": 15.95975
+    },
+    {
+      "title": "Quantum Drive",
+      "bpm": 141,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-063.mp3",
+      "peak": 0.63427,
+      "rms": 0.11771,
+      "duration": 13.96703
+    },
+    {
+      "title": "Pulse Loop",
+      "bpm": 124,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-064.mp3",
+      "peak": 0.67614,
+      "rms": 0.1043,
+      "duration": 15.83388
+    },
+    {
+      "title": "Circuit Dash",
+      "bpm": 142,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-065.mp3",
+      "peak": 0.67206,
+      "rms": 0.1082,
+      "duration": 13.87209
+    },
+    {
+      "title": "Electric Signal",
+      "bpm": 124,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-066.mp3",
+      "peak": 0.65811,
+      "rms": 0.11089,
+      "duration": 15.83388
+    },
+    {
+      "title": "Binary Core",
+      "bpm": 143,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-067.mp3",
+      "peak": 0.65945,
+      "rms": 0.11163,
+      "duration": 13.77658
+    },
+    {
+      "title": "Royal Gate",
+      "bpm": 106,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-068.mp3",
+      "peak": 0.63563,
+      "rms": 0.12147,
+      "duration": 18.4632
+    },
+    {
+      "title": "Copper March",
+      "bpm": 127,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-069.mp3",
+      "peak": 0.67179,
+      "rms": 0.10759,
+      "duration": 15.46812
+    },
+    {
+      "title": "Grand Square",
+      "bpm": 107,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-070.mp3",
+      "peak": 0.68758,
+      "rms": 0.10575,
+      "duration": 18.29392
+    },
+    {
+      "title": "Festival Hall",
+      "bpm": 127,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-071.mp3",
+      "peak": 0.58185,
+      "rms": 0.11681,
+      "duration": 15.46812
+    },
+    {
+      "title": "Victory Procession",
+      "bpm": 108,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-072.mp3",
+      "peak": 0.6727,
+      "rms": 0.1005,
+      "duration": 18.12778
+    },
+    {
+      "title": "Parade Road",
+      "bpm": 128,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-073.mp3",
+      "peak": 0.66766,
+      "rms": 0.09603,
+      "duration": 15.35
+    },
+    {
+      "title": "Liberty Cadence",
+      "bpm": 108,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-074.mp3",
+      "peak": 0.57813,
+      "rms": 0.12172,
+      "duration": 18.12778
+    },
+    {
+      "title": "Golden Park",
+      "bpm": 129,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-075.mp3",
+      "peak": 0.66758,
+      "rms": 0.10653,
+      "duration": 15.23372
+    },
+    {
+      "title": "Morning Gate",
+      "bpm": 109,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-076.mp3",
+      "peak": 0.66627,
+      "rms": 0.10339,
+      "duration": 17.96467
+    },
+    {
+      "title": "Banner March",
+      "bpm": 129,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-077.mp3",
+      "peak": 0.68231,
+      "rms": 0.10384,
+      "duration": 15.23372
+    },
+    {
+      "title": "Brass Square",
+      "bpm": 110,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-078.mp3",
+      "peak": 0.59446,
+      "rms": 0.11587,
+      "duration": 17.80454
+    },
+    {
+      "title": "Quiet Rain",
+      "bpm": 95,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-079.mp3",
+      "peak": 0.6622,
+      "rms": 0.07467,
+      "duration": 20.56052
+    },
+    {
+      "title": "Blue River",
+      "bpm": 79,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-080.mp3",
+      "peak": 0.66952,
+      "rms": 0.06383,
+      "duration": 24.65379
+    },
+    {
+      "title": "Evening Lights",
+      "bpm": 95,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-081.mp3",
+      "peak": 0.6622,
+      "rms": 0.07557,
+      "duration": 20.56052
+    },
+    {
+      "title": "Gentle Dream",
+      "bpm": 79,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-082.mp3",
+      "peak": 0.66364,
+      "rms": 0.07365,
+      "duration": 24.65379
+    },
+    {
+      "title": "Starlit Waltz",
+      "bpm": 96,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-083.mp3",
+      "peak": 0.66933,
+      "rms": 0.07866,
+      "duration": 20.35045
+    },
+    {
+      "title": "Paper Window",
+      "bpm": 80,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-084.mp3",
+      "peak": 0.65814,
+      "rms": 0.06279,
+      "duration": 24.35
+    },
+    {
+      "title": "Silver Letters",
+      "bpm": 64,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-085.mp3",
+      "peak": 0.67052,
+      "rms": 0.06476,
+      "duration": 30.35
+    },
+    {
+      "title": "Winter Moon",
+      "bpm": 80,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-086.mp3",
+      "peak": 0.66169,
+      "rms": 0.07828,
+      "duration": 24.35
+    },
+    {
+      "title": "Soft Rain",
+      "bpm": 65,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-087.mp3",
+      "peak": 0.66247,
+      "rms": 0.06065,
+      "duration": 29.88846
+    },
+    {
+      "title": "Distant River",
+      "bpm": 81,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-088.mp3",
+      "peak": 0.66552,
+      "rms": 0.06512,
+      "duration": 24.0537
+    },
+    {
+      "title": "Little Lights",
+      "bpm": 65,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-089.mp3",
+      "peak": 0.66282,
+      "rms": 0.05935,
+      "duration": 29.88846
+    },
+    {
+      "title": "Pixel Zone",
+      "bpm": 133,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-090.mp3",
+      "peak": 0.66006,
+      "rms": 0.11611,
+      "duration": 14.78637
+    },
+    {
+      "title": "Tiny Run",
+      "bpm": 107,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-091.mp3",
+      "peak": 0.66257,
+      "rms": 0.10932,
+      "duration": 18.29392
+    },
+    {
+      "title": "Power Dungeon",
+      "bpm": 134,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-092.mp3",
+      "peak": 0.66361,
+      "rms": 0.11793,
+      "duration": 14.67837
+    },
+    {
+      "title": "Turbo Quest",
+      "bpm": 108,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-093.mp3",
+      "peak": 0.65979,
+      "rms": 0.11654,
+      "duration": 18.12778
+    },
+    {
+      "title": "Retro Castle",
+      "bpm": 134,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-094.mp3",
+      "peak": 0.66441,
+      "rms": 0.11826,
+      "duration": 14.67837
+    },
+    {
+      "title": "Arcade Jump",
+      "bpm": 109,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-095.mp3",
+      "peak": 0.66789,
+      "rms": 0.10934,
+      "duration": 17.96467
+    },
+    {
+      "title": "Level World",
+      "bpm": 135,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-096.mp3",
+      "peak": 0.67153,
+      "rms": 0.12803,
+      "duration": 14.57222
+    },
+    {
+      "title": "Bonus Game",
+      "bpm": 110,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-097.mp3",
+      "peak": 0.65674,
+      "rms": 0.1192,
+      "duration": 17.80454
+    },
+    {
+      "title": "Bit Zone",
+      "bpm": 136,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-098.mp3",
+      "peak": 0.66077,
+      "rms": 0.12193,
+      "duration": 14.46764
+    },
+    {
+      "title": "Rainbow Run",
+      "bpm": 111,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-099.mp3",
+      "peak": 0.67839,
+      "rms": 0.11544,
+      "duration": 17.6473
+    },
+    {
+      "title": "Secret Dungeon",
+      "bpm": 137,
+      "bars": 8,
+      "swing": 0.5,
+      "file": "v2-track-100.mp3",
+      "peak": 0.677,
+      "rms": 0.1203,
+      "duration": 14.3646
+    }
+  ]
+}
