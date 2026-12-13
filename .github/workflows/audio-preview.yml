@@ -1,0 +1,38 @@
+name: Instrument audio preview
+on:
+  push:
+    branches: [audio-redesign]
+    paths:
+      - 'tools/audio-score.json'
+      - 'tools/render_audio.py'
+      - 'docs/index.html'
+      - '.github/workflows/audio-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: instrument-audio-preview
+  cancel-in-progress: true
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install offline synth
+        run: sudo apt-get update && sudo apt-get install -y fluidsynth timgm6mb-soundfont ffmpeg
+      - name: Render and verify entire catalog
+        run: python3 tools/render_audio.py
+      - name: Preview package
+        uses: actions/upload-artifact@v4
+        with:
+          name: Beat-Paradise-audio-preview
+          path: docs/
+          if-no-files-found: error
+          retention-days: 30
+      - name: Reference tracks and measurements
+        uses: actions/upload-artifact@v4
+        with:
+          name: Recorded-music-and-analysis
+          path: docs/audio/
+          if-no-files-found: error
