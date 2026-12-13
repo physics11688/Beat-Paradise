@@ -1,7 +1,7 @@
-name: Instrument audio preview
+name: Develop audio and preview
 on:
   push:
-    branches: [audio-redesign]
+    branches: [develop]
     paths:
       - 'tools/audio-score.json'
       - 'tools/render_audio.py'
@@ -11,41 +11,92 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: instrument-audio-preview
-  cancel-in-progress: true
+  group: develop-audio
+  cancel-in-progress: false
 jobs:
-  render:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - name: Install offline synth
-        run: sudo apt-get update && sudo apt-get install -y fluidsynth timgm6mb-soundfont ffmpeg
-      - name: Render and verify entire catalog
-        run: python3 tools/render_audio.py
-      - name: Preview package
-        uses: actions/upload-artifact@v4
         with:
-          name: Beat-Paradise-audio-preview
+          ref: develop
+          fetch-depth: 0
+      - name: Build or reuse validated audio
+        run: |
+          set -euo pipefail
+          if [ ! -f docs/audio/manifest.json ] && git ls-remote --exit-code --heads origin audio-preview-output >/dev/null; then
+            git fetch origin audio-preview-output
+            mkdir -p /tmp/previous-audio
+            git archive FETCH_HEAD audio-preview/audio | tar -x -C /tmp/previous-audio
+            mkdir -p docs/audio
+            cp -a /tmp/previous-audio/audio-preview/audio/. docs/audio/
+            # Reuse the exact validated catalog from the preceding render.
+            test "$(git rev-parse FETCH_HEAD)" = 59c0925c0c95f015efd7def9b28fd610fd2ee1e9
+          elif [ ! -f docs/audio/manifest.json ] || [ "$(cat docs/audio/.source-hash 2>/dev/null || true)" != "$(sha256sum tools/audio-score.json tools/render_audio.py | sha256sum | cut -d' ' -f1)" ]; then
+            sudo apt-get update
+            sudo apt-get install -y fluidsynth timgm6mb-soundfont ffmpeg
+            rm -rf docs/audio
+            python3 tools/render_audio.py
+          fi
+          sha256sum tools/audio-score.json tools/render_audio.py | sha256sum | cut -d' ' -f1 > docs/audio/.source-hash
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('docs/audio')
+          m=json.loads((p/'manifest.json').read_text())
+          s=json.loads(pathlib.Path('tools/audio-score.json').read_text())
+          assert len(m['tracks'])==len(s['tracks'])==100
+          for t,r in zip(m['tracks'],s['tracks']):
+              assert (t['title'],t['bpm'],t['bars'],t['file'])==(r['title'],r['bpm'],r['bars'],r['file'])
+              assert (p/t['file']).is_file() and 0.002<t['peak']<.9
+          h=pathlib.Path('docs/index.html').read_text()
+          pathlib.Path('/tmp/check.js').write_text(h.split('<script>',1)[1].rsplit('</script>',1)[0])
+          PY
+          node --check /tmp/check.js
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Beat-Paradise-develop
           path: docs/
           if-no-files-found: error
-          retention-days: 30
-      - name: Reference tracks and measurements
-        uses: actions/upload-artifact@v4
-        with:
-          name: Recorded-music-and-analysis
-          path: docs/audio/
-          if-no-files-found: error
-      - name: Publish verified preview files on isolated output branch
+      - name: Save generated recordings on develop
         run: |
+          set -euo pipefail
           git config user.name "beat-paradise-audio[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/beat-preview
-          cp -a docs/. /tmp/beat-preview/
-          git checkout --orphan audio-preview-output
-          git rm -rf . >/dev/null
-          mkdir -p audio-preview
-          cp -a /tmp/beat-preview/. audio-preview/
-          git add -f audio-preview
-          git commit -m "Publish validated instrument audio preview"
-          git push --force origin HEAD:refs/heads/audio-preview-output
+          git add -f docs/audio
+          if ! git diff --cached --quiet; then
+            git commit -m "Update verified development recordings"
+            git push origin HEAD:develop
+          fi
+      - name: Publish only preview directory to main
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/develop-preview
+          cp -a docs/index.html docs/audio docs/audio-isolation-sw.js /tmp/develop-preview/
+          git fetch origin main
+          git switch --detach origin/main
+          rm -rf docs/audio-preview
+          mkdir -p docs/audio-preview
+          cp -a /tmp/develop-preview/. docs/audio-preview/
+          python3 - <<'PY'
+          import pathlib
+          p=pathlib.Path('docs/audio-preview/index.html')
+          h=p.read_text().replace("localStorage.getItem(k)", "localStorage.getItem('audio-preview:'+k)").replace("localStorage.setItem(k,", "localStorage.setItem('audio-preview:'+k,")
+          p.write_text(h)
+          PY
+          git add -f docs/audio-preview
+          git diff --cached --name-only | awk '!/^docs\/audio-preview\//{exit 1}'
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified development preview"
+            git push origin HEAD:main
+          fi
+      - name: Retire obsolete helper branches after successful migration
+        run: |
+          set -euo pipefail
+          for pair in audio-redesign:7aed57c0fd1ca61f155ab872fea940ef06a4b30a audio-preview-output:59c0925c0c95f015efd7def9b28fd610fd2ee1e9 audio-preview-pages:80a6a5148d079ca1b3d34867abb33bd37f06210f audio-stable-release:76afeddac5089c778ec7bc5a1192af4dd0095749; do
+            branch=${pair%%:*}
+            expected=${pair#*:}
+            actual=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
+            if [ "$actual" = "$expected" ]; then
+              git push --force-with-lease="refs/heads/$branch:$expected" origin ":refs/heads/$branch"
+            fi
+          done
