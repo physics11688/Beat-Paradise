@@ -1,0 +1,52 @@
+name: Release verified development to stable
+on:
+  push:
+    branches: [develop]
+    paths: ['.github/workflows/release-stable.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+          fetch-depth: 0
+      - name: Verify and promote
+        run: |
+          set -euo pipefail
+          test "$(cat docs/audio/.source-hash)" = "$(sha256sum tools/audio-score.json tools/render_audio.py | sha256sum | cut -d' ' -f1)"
+          mkdir -p /tmp/stable-release
+          cp -a docs/index.html docs/audio /tmp/stable-release/
+          python3 - <<'PY'
+          import pathlib,json
+          p=pathlib.Path('/tmp/stable-release')
+          h=p/'index.html'
+          s=h.read_text()
+          assert "APP_VERSION='0.48-latin.3'" in s
+          assert 'data-mode="ready"' in s and "setPadMode('tap')" in s
+          assert 'id="start"' not in s and 'masterVolume' not in s
+          assert "+(j+1)+'</text>'" not in s and 'aria-label="Swing：' in s
+          m=json.loads((p/'audio/manifest.json').read_text())
+          assert len(m['tracks'])==100
+          assert sum(t['file'].startswith('v3-jazz-') for t in m['tracks'])==4
+          assert sum(t['file'].startswith('v4-latin-') for t in m['tracks'])==14
+          assert all((p/'audio'/t['file']).is_file() and .002<t['peak']<.9 for t in m['tracks'])
+          s=s.replace("APP_VERSION='0.48-latin.3'","APP_VERSION='0.49'").replace("v0.48-latin.3</small>","v0.49</small>").replace("BeatParadiseAudioPreviewPCM","BeatParadisePCM")
+          h.write_text(s)
+          pathlib.Path('/tmp/stable-check.js').write_text(s.split('<script>',1)[1].rsplit('</script>',1)[0])
+          PY
+          node --check /tmp/stable-check.js
+          git fetch origin main
+          git switch --detach origin/main
+          cp /tmp/stable-release/index.html docs/index.html
+          rm -rf docs/audio
+          cp -a /tmp/stable-release/audio docs/audio
+          git config user.name "beat-paradise-audio[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs/index.html docs/audio
+          git diff --cached --name-only | awk '!/^docs\/audio\// && $0!="docs/index.html"{exit 1}'
+          git commit -m "Release v0.49: synchronized music charts and unified START/TAP pad"
+          git push origin HEAD:main
