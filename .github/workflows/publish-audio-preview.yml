@@ -18,10 +18,12 @@ jobs:
         run: |
           set -euo pipefail
           git fetch origin audio-preview-output
+          git fetch origin audio-redesign
           rm -rf docs/audio-preview
           mkdir -p docs/audio-preview
-          git archive FETCH_HEAD audio-preview | tar -x -C /tmp
+          git archive origin/audio-preview-output audio-preview | tar -x -C /tmp
           cp -a /tmp/audio-preview/. docs/audio-preview/
+          git show origin/audio-redesign:docs/index.html > docs/audio-preview/index.html
           # Isolate browser preferences from the stable app (localStorage is per origin).
           python3 - <<'PY'
           import pathlib
@@ -35,6 +37,12 @@ jobs:
           p=pathlib.Path('docs/audio-preview/audio')
           m=json.loads((p/'manifest.json').read_text())
           assert len(m['tracks'])==100
+          assert sum(t['file'].startswith('v3-jazz-') for t in m['tracks'])==4
+          h=pathlib.Path('docs/audio-preview/index.html').read_text()
+          assert "APP_VERSION='0.48-jazz.1'" in h
+          assert 'aria-label="Swing：' in h
+          assert "+(j+1)+'</text>'" not in h
+          assert 'masterVolume' not in h
           assert all((p/t['file']).is_file() for t in m['tracks'])
           PY
           git config user.name "beat-paradise-audio[bot]"
