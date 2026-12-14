@@ -344,13 +344,13 @@
     },
     {
       "title": "Velvet Beat",
-      "bpm": 156,
-      "bars": 36,
-      "swing": 0.6037,
-      "file": "v14-phrases-track-035.mp3",
-      "peak": 0.67092,
-      "rms": 0.11157,
-      "duration": 55.73463
+      "bpm": 116,
+      "bars": 32,
+      "swing": 0.59,
+      "file": "v15-melodic-track-035.mp3",
+      "peak": 0.61852,
+      "rms": 0.11823,
+      "duration": 66.55689
     },
     {
       "title": "Groovy Room",
@@ -374,13 +374,13 @@
     },
     {
       "title": "Pocket Shuffle",
-      "bpm": 112,
-      "bars": 24,
-      "swing": 0.6114,
-      "file": "v14-phrases-track-038.mp3",
-      "peak": 0.66422,
-      "rms": 0.08801,
-      "duration": 51.77857
+      "bpm": 102,
+      "bars": 32,
+      "swing": 0.57,
+      "file": "v15-melodic-track-038.mp3",
+      "peak": 0.66901,
+      "rms": 0.10173,
+      "duration": 75.64413
     },
     {
       "title": "Disco Avenue",
