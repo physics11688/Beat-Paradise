@@ -47,9 +47,9 @@
       "bpm": 132,
       "bars": 16,
       "swing": 0.5,
-      "file": "v8-hook-track-005.mp3",
-      "peak": 0.66328,
-      "rms": 0.10707,
+      "file": "v9-polish-track-005.mp3",
+      "peak": 0.66227,
+      "rms": 0.10561,
       "duration": 29.44107
     },
     {
@@ -57,9 +57,9 @@
       "bpm": 104,
       "bars": 16,
       "swing": 0.5,
-      "file": "v8-hook-track-006.mp3",
-      "peak": 0.69558,
-      "rms": 0.07942,
+      "file": "v9-polish-track-006.mp3",
+      "peak": 0.65957,
+      "rms": 0.07564,
       "duration": 37.27308
     },
     {
@@ -147,9 +147,9 @@
       "bpm": 106,
       "bars": 16,
       "swing": 0.5,
-      "file": "v8-hook-track-015.mp3",
-      "peak": 0.66749,
-      "rms": 0.07958,
+      "file": "v9-polish-track-015.mp3",
+      "peak": 0.6641,
+      "rms": 0.07353,
       "duration": 36.57642
     },
     {
@@ -344,13 +344,13 @@
     },
     {
       "title": "Velvet Beat",
-      "bpm": 120,
-      "bars": 12,
+      "bpm": 156,
+      "bars": 24,
       "swing": 0.6666666666666666,
-      "file": "v8-hook-track-035.mp3",
-      "peak": 0.67178,
-      "rms": 0.13077,
-      "duration": 24.35
+      "file": "v9-bebop-track-035.mp3",
+      "peak": 0.68283,
+      "rms": 0.10534,
+      "duration": 37.27308
     },
     {
       "title": "Groovy Room",
@@ -374,13 +374,13 @@
     },
     {
       "title": "Pocket Shuffle",
-      "bpm": 93,
-      "bars": 8,
+      "bpm": 112,
+      "bars": 16,
       "swing": 0.6666666666666666,
-      "file": "v3-jazz-track-038.mp3",
-      "peak": 0.66925,
-      "rms": 0.09649,
-      "duration": 20.99517
+      "file": "v9-hardbop-track-038.mp3",
+      "peak": 0.66907,
+      "rms": 0.09321,
+      "duration": 34.63571
     },
     {
       "title": "Disco Avenue",
@@ -477,9 +477,9 @@
       "bpm": 108,
       "bars": 16,
       "swing": 0.5,
-      "file": "v8-hook-track-048.mp3",
-      "peak": 0.66972,
-      "rms": 0.07169,
+      "file": "v9-polish-track-048.mp3",
+      "peak": 0.67277,
+      "rms": 0.07122,
       "duration": 35.90556
     },
     {
