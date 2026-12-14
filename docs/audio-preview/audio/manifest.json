@@ -347,9 +347,9 @@
       "bpm": 156,
       "bars": 24,
       "swing": 0.6037,
-      "file": "v10-corpus-track-035.mp3",
-      "peak": 0.67465,
-      "rms": 0.10429,
+      "file": "v11-harmony-track-035.mp3",
+      "peak": 0.66793,
+      "rms": 0.11687,
       "duration": 37.27308
     },
     {
@@ -377,9 +377,9 @@
       "bpm": 112,
       "bars": 16,
       "swing": 0.6114,
-      "file": "v10-corpus-track-038.mp3",
-      "peak": 0.66128,
-      "rms": 0.09233,
+      "file": "v11-harmony-track-038.mp3",
+      "peak": 0.66784,
+      "rms": 0.1102,
       "duration": 34.63571
     },
     {
