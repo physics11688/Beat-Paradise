@@ -5,11 +5,13 @@ on:
     paths:
       - 'tools/audio-score.json'
       - 'tools/render_audio.py'
+      - 'tools/generate_jazz.py'
       - 'docs/index.html'
       - '.github/workflows/audio-preview.yml'
   workflow_dispatch:
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: develop-audio
   cancel-in-progress: false
@@ -21,6 +23,20 @@ jobs:
         with:
           ref: develop
           fetch-depth: 0
+      - name: Fetch verified WJazzD aggregate statistics
+        if: ${{ hashFiles('tools/generate_jazz.py') != '' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: jazz-statistics
+          run-id: 49296332881
+          github-token: ${{ github.token }}
+          path: /tmp/jazz-corpus
+      - name: Generate original jazz solos and matching charts
+        run: |
+          set -euo pipefail
+          if ! grep -q "APP_VERSION='0.55-dev.5'" docs/index.html && grep -q "APP_VERSION='0.55-dev.4'" docs/index.html; then
+            python3 tools/generate_jazz.py /tmp/jazz-corpus/jazz-statistics.json
+          fi
       - name: Build or reuse validated audio
         run: |
           set -euo pipefail
@@ -63,6 +79,7 @@ jobs:
           git config user.name "beat-paradise-audio[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -f docs/audio
+          git add docs/index.html tools/audio-score.json
           if ! git diff --cached --quiet; then
             git commit -m "Update verified development recordings"
             git push origin HEAD:develop
