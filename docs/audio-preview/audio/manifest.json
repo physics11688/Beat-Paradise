@@ -37,9 +37,9 @@
       "bpm": 100,
       "bars": 8,
       "swing": 0.5,
-      "file": "v2-track-004.mp3",
-      "peak": 0.65861,
-      "rms": 0.09162,
+      "file": "v6-composed-track-004.mp3",
+      "peak": 0.66615,
+      "rms": 0.08521,
       "duration": 19.55
     },
     {
@@ -47,9 +47,9 @@
       "bpm": 132,
       "bars": 8,
       "swing": 0.5,
-      "file": "v2-track-005.mp3",
-      "peak": 0.68124,
-      "rms": 0.11148,
+      "file": "v6-composed-track-005.mp3",
+      "peak": 0.68298,
+      "rms": 0.11863,
       "duration": 14.89546
     },
     {
@@ -57,9 +57,9 @@
       "bpm": 104,
       "bars": 8,
       "swing": 0.5,
-      "file": "v2-track-006.mp3",
-      "peak": 0.6693,
-      "rms": 0.09005,
+      "file": "v6-composed-track-006.mp3",
+      "peak": 0.67096,
+      "rms": 0.08583,
       "duration": 18.81154
     },
     {
@@ -87,9 +87,9 @@
       "bpm": 116,
       "bars": 8,
       "swing": 0.5,
-      "file": "v2-track-009.mp3",
-      "peak": 0.67808,
-      "rms": 0.11597,
+      "file": "v6-composed-track-009.mp3",
+      "peak": 0.66928,
+      "rms": 0.10939,
       "duration": 16.90229
     },
     {
@@ -97,9 +97,9 @@
       "bpm": 84,
       "bars": 8,
       "swing": 0.5,
-      "file": "v2-track-010.mp3",
-      "peak": 0.68906,
-      "rms": 0.06532,
+      "file": "v6-composed-track-010.mp3",
+      "peak": 0.53937,
+      "rms": 0.11535,
       "duration": 23.20714
     },
     {
@@ -147,9 +147,9 @@
       "bpm": 99,
       "bars": 8,
       "swing": 0.5,
-      "file": "v2-track-015.mp3",
-      "peak": 0.66518,
-      "rms": 0.1139,
+      "file": "v6-composed-track-015.mp3",
+      "peak": 0.66237,
+      "rms": 0.10737,
       "duration": 19.74395
     },
     {
@@ -187,9 +187,9 @@
       "bpm": 100,
       "bars": 8,
       "swing": 0.5,
-      "file": "v4-latin-track-019.mp3",
-      "peak": 0.66778,
-      "rms": 0.11522,
+      "file": "v6-composed-track-019.mp3",
+      "peak": 0.66458,
+      "rms": 0.11476,
       "duration": 19.55
     },
     {
@@ -347,9 +347,9 @@
       "bpm": 108,
       "bars": 8,
       "swing": 0.6666666666666666,
-      "file": "v3-jazz-track-035.mp3",
-      "peak": 0.66094,
-      "rms": 0.13362,
+      "file": "v6-composed-track-035.mp3",
+      "peak": 0.66871,
+      "rms": 0.12729,
       "duration": 18.12778
     },
     {
@@ -397,9 +397,9 @@
       "bpm": 94,
       "bars": 8,
       "swing": 0.6666666666666666,
-      "file": "v3-jazz-track-040.mp3",
-      "peak": 0.67231,
-      "rms": 0.1079,
+      "file": "v6-composed-track-040.mp3",
+      "peak": 0.67579,
+      "rms": 0.09253,
       "duration": 20.77553
     },
     {
@@ -477,9 +477,9 @@
       "bpm": 103,
       "bars": 8,
       "swing": 0.5,
-      "file": "v5-samba-track-048.mp3",
-      "peak": 0.67725,
-      "rms": 0.08013,
+      "file": "v6-composed-track-048.mp3",
+      "peak": 0.67457,
+      "rms": 0.08819,
       "duration": 18.99077
     },
     {
