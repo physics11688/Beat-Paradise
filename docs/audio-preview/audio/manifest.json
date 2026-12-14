@@ -477,9 +477,9 @@
       "bpm": 103,
       "bars": 8,
       "swing": 0.5,
-      "file": "v4-latin-track-048.mp3",
-      "peak": 0.645,
-      "rms": 0.08556,
+      "file": "v5-samba-track-048.mp3",
+      "peak": 0.67725,
+      "rms": 0.08013,
       "duration": 18.99077
     },
     {
@@ -487,9 +487,9 @@
       "bpm": 121,
       "bars": 8,
       "swing": 0.5,
-      "file": "v4-latin-track-049.mp3",
-      "peak": 0.67394,
-      "rms": 0.10104,
+      "file": "v5-samba-track-049.mp3",
+      "peak": 0.66675,
+      "rms": 0.08024,
       "duration": 16.21778
     },
     {
@@ -547,9 +547,9 @@
       "bpm": 123,
       "bars": 8,
       "swing": 0.5,
-      "file": "v4-latin-track-055.mp3",
-      "peak": 0.66472,
-      "rms": 0.08964,
+      "file": "v5-samba-track-055.mp3",
+      "peak": 0.66552,
+      "rms": 0.07955,
       "duration": 15.95975
     },
     {
@@ -557,9 +557,9 @@
       "bpm": 105,
       "bars": 8,
       "swing": 0.5,
-      "file": "v4-latin-track-056.mp3",
-      "peak": 0.66688,
-      "rms": 0.09923,
+      "file": "v5-samba-track-056.mp3",
+      "peak": 0.6634,
+      "rms": 0.08047,
       "duration": 18.63571
     },
     {
