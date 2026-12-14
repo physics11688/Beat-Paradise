@@ -47,9 +47,9 @@
       "bpm": 132,
       "bars": 16,
       "swing": 0.5,
-      "file": "v7-structure-track-005.mp3",
-      "peak": 0.66856,
-      "rms": 0.10575,
+      "file": "v8-hook-track-005.mp3",
+      "peak": 0.66328,
+      "rms": 0.10707,
       "duration": 29.44107
     },
     {
@@ -57,9 +57,9 @@
       "bpm": 104,
       "bars": 16,
       "swing": 0.5,
-      "file": "v7-structure-track-006.mp3",
-      "peak": 0.6654,
-      "rms": 0.08165,
+      "file": "v8-hook-track-006.mp3",
+      "peak": 0.69558,
+      "rms": 0.07942,
       "duration": 37.27308
     },
     {
@@ -147,9 +147,9 @@
       "bpm": 106,
       "bars": 16,
       "swing": 0.5,
-      "file": "v7-structure-track-015.mp3",
-      "peak": 0.6901,
-      "rms": 0.08353,
+      "file": "v8-hook-track-015.mp3",
+      "peak": 0.66749,
+      "rms": 0.07958,
       "duration": 36.57642
     },
     {
@@ -347,9 +347,9 @@
       "bpm": 120,
       "bars": 12,
       "swing": 0.6666666666666666,
-      "file": "v7-structure-track-035.mp3",
-      "peak": 0.64372,
-      "rms": 0.13245,
+      "file": "v8-hook-track-035.mp3",
+      "peak": 0.67178,
+      "rms": 0.13077,
       "duration": 24.35
     },
     {
@@ -477,9 +477,9 @@
       "bpm": 108,
       "bars": 16,
       "swing": 0.5,
-      "file": "v7-structure-track-048.mp3",
-      "peak": 0.6495,
-      "rms": 0.06617,
+      "file": "v8-hook-track-048.mp3",
+      "peak": 0.66972,
+      "rms": 0.07169,
       "duration": 35.90556
     },
     {
