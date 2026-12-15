@@ -127,9 +127,9 @@
       "bpm": 99,
       "bars": 8,
       "swing": 0.5,
-      "file": "v20-bass-track-013.mp3",
+      "file": "v21-texture-track-013.mp3",
       "peak": 0.67684,
-      "rms": 0.08748,
+      "rms": 0.08753,
       "duration": 19.74395
     },
     {
@@ -157,9 +157,9 @@
       "bpm": 113,
       "bars": 8,
       "swing": 0.5,
-      "file": "v20-bass-track-016.mp3",
-      "peak": 0.66434,
-      "rms": 0.0735,
+      "file": "v21-texture-track-016.mp3",
+      "peak": 0.66384,
+      "rms": 0.07323,
       "duration": 17.34116
     },
     {
@@ -237,9 +237,9 @@
       "bpm": 149,
       "bars": 8,
       "swing": 0.5,
-      "file": "v20-bass-track-024.mp3",
-      "peak": 0.65809,
-      "rms": 0.12187,
+      "file": "v21-texture-track-024.mp3",
+      "peak": 0.67032,
+      "rms": 0.11344,
       "duration": 13.2359
     },
     {
