@@ -127,9 +127,9 @@
       "bpm": 99,
       "bars": 8,
       "swing": 0.5,
-      "file": "v16-catalog-track-013.mp3",
-      "peak": 0.65466,
-      "rms": 0.08867,
+      "file": "v17-hook-track-013.mp3",
+      "peak": 0.66365,
+      "rms": 0.09603,
       "duration": 19.74395
     },
     {
@@ -157,9 +157,9 @@
       "bpm": 113,
       "bars": 8,
       "swing": 0.5,
-      "file": "v16-catalog-track-016.mp3",
-      "peak": 0.66541,
-      "rms": 0.08147,
+      "file": "v17-hook-track-016.mp3",
+      "peak": 0.68665,
+      "rms": 0.08414,
       "duration": 17.34116
     },
     {
@@ -237,9 +237,9 @@
       "bpm": 149,
       "bars": 8,
       "swing": 0.5,
-      "file": "v16-catalog-track-024.mp3",
-      "peak": 0.65966,
-      "rms": 0.12416,
+      "file": "v17-hook-track-024.mp3",
+      "peak": 0.66725,
+      "rms": 0.11992,
       "duration": 13.2359
     },
     {
