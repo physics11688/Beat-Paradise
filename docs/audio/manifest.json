@@ -367,9 +367,9 @@
       "bpm": 109,
       "bars": 8,
       "swing": 0.5,
-      "file": "v16-catalog-track-037.mp3",
-      "peak": 0.67206,
-      "rms": 0.1067,
+      "file": "v23-expression-track-037.mp3",
+      "peak": 0.66411,
+      "rms": 0.10082,
       "duration": 17.96467
     },
     {
@@ -407,9 +407,9 @@
       "bpm": 110,
       "bars": 8,
       "swing": 0.5,
-      "file": "v16-catalog-track-041.mp3",
-      "peak": 0.66997,
-      "rms": 0.10145,
+      "file": "v23-expression-track-041.mp3",
+      "peak": 0.66445,
+      "rms": 0.09381,
       "duration": 17.80454
     },
     {
@@ -817,9 +817,9 @@
       "bpm": 79,
       "bars": 8,
       "swing": 0.5,
-      "file": "v16-catalog-track-082.mp3",
-      "peak": 0.66363,
-      "rms": 0.11221,
+      "file": "v23-expression-track-082.mp3",
+      "peak": 0.6691,
+      "rms": 0.11406,
       "duration": 24.65379
     },
     {
