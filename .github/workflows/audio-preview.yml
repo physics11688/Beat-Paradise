@@ -57,7 +57,24 @@ jobs:
           python3 - <<'PY'
           import json,re,pathlib
           h=pathlib.Path('docs/index.html').read_text()
-          stages=json.loads(re.search(r'^const stages=(.*);
+          stages=json.loads(re.search(r'^const stages=(.*);$',h,re.M)[1])
+          tracks=json.loads(pathlib.Path('tools/audio-score.json').read_text())['tracks']
+          assert len(stages)==len(tracks)==100
+          for s,r in zip(stages,tracks):
+              assert (s['title'],s['bpm'],len(s['bars']))==(r['title'],r['bpm'],r['bars'])
+              assert all(abs(sum(n[0] for n in bar)-4)<1e-8 for bar in s['bars'])
+              assert all(0<=t<t+d<=r['bars']*4+1e-6 and 0<=n<=127 and 1<=v<=127 for c,t,n,d,v in r['events'])
+              if 'target' in r:
+                  times=[]
+                  for i,bar in enumerate(s['bars']):
+                      t=i*4
+                      for d,hit,a,tie in bar:
+                          if hit and not tie: times.append(t)
+                          t+=d
+                  target=r['target']
+                  assert times==[t for c,t,n,d,v in r['events'] if c==target['channel'] and ('pitch' not in target or n==target['pitch'])],r['title']
+          print('Validated 100 tracks and all explicit rhythm targets')
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: Beat-Paradise-develop
@@ -74,7 +91,7 @@ jobs:
             git commit -m "Update verified development recordings"
             git push origin HEAD:develop
           fi
-      - name: Publish only preview directory to main
+      - name: Publish verified preview and requested stable release
         run: |
           set -euo pipefail
           mkdir -p /tmp/develop-preview
@@ -114,81 +131,3 @@ jobs:
             fi
             git push origin HEAD:main
           fi
-      - name: Retire obsolete helper branches after successful migration
-        run: |
-          set -euo pipefail
-          for pair in audio-redesign:7aed57c0fd1ca61f155ab872fea940ef06a4b30a audio-preview-output:59c0925c0c95f015efd7def9b28fd610fd2ee1e9 audio-preview-pages:80a6a5148d079ca1b3d34867abb33bd37f06210f audio-stable-release:76afeddac5089c778ec7bc5a1192af4dd0095749; do
-            branch=${pair%%:*}
-            expected=${pair#*:}
-            actual=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
-            if [ "$actual" = "$expected" ]; then
-              git push --force-with-lease="refs/heads/$branch:$expected" origin ":refs/heads/$branch"
-            fi
-          done
-,h,re.M)[1])
-          tracks=json.loads(pathlib.Path('tools/audio-score.json').read_text())['tracks']
-          assert len(stages)==len(tracks)==100
-          for s,r in zip(stages,tracks):
-              assert (s['title'],s['bpm'],len(s['bars']))==(r['title'],r['bpm'],r['bars'])
-              assert all(abs(sum(n[0] for n in bar)-4)<1e-8 for bar in s['bars'])
-              assert all(0<=t<t+d<=r['bars']*4+1e-6 and 0<=n<=127 and 1<=v<=127 for c,t,n,d,v in r['events'])
-              if 'target' in r:
-                  times=[]
-                  for i,bar in enumerate(s['bars']):
-                      t=i*4
-                      for d,hit,a,tie in bar:
-                          if hit and not tie: times.append(t)
-                          t+=d
-                  target=r['target']
-                  assert times==[t for c,t,n,d,v in r['events'] if c==target['channel'] and ('pitch' not in target or n==target['pitch'])],r['title']
-          print('Validated 100 tracks and all explicit rhythm targets')
-          PY
-      - uses: actions/upload-artifact@v4
-        with:
-          name: Beat-Paradise-develop
-          path: docs/
-          if-no-files-found: error
-      - name: Save generated recordings on develop
-        run: |
-          set -euo pipefail
-          git config user.name "beat-paradise-audio[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f docs/audio
-          git add docs/index.html tools/audio-score.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Update verified development recordings"
-            git push origin HEAD:develop
-          fi
-      - name: Publish only preview directory to main
-        run: |
-          set -euo pipefail
-          mkdir -p /tmp/develop-preview
-          cp -a docs/index.html docs/audio docs/audio-isolation-sw.js /tmp/develop-preview/
-          git fetch origin main
-          git switch --detach origin/main
-          rm -rf docs/audio-preview
-          mkdir -p docs/audio-preview
-          cp -a /tmp/develop-preview/. docs/audio-preview/
-          python3 - <<'PY'
-          import pathlib
-          p=pathlib.Path('docs/audio-preview/index.html')
-          h=p.read_text().replace("localStorage.getItem(k)", "localStorage.getItem('audio-preview:'+k)").replace("localStorage.setItem(k,", "localStorage.setItem('audio-preview:'+k,")
-          p.write_text(h)
-          PY
-          git add -f docs/audio-preview
-          git diff --cached --name-only | awk '!/^docs\/audio-preview\//{exit 1}'
-          if ! git diff --cached --quiet; then
-            git commit -m "Publish verified development preview"
-            git push origin HEAD:main
-          fi
-      - name: Retire obsolete helper branches after successful migration
-        run: |
-          set -euo pipefail
-          for pair in audio-redesign:7aed57c0fd1ca61f155ab872fea940ef06a4b30a audio-preview-output:59c0925c0c95f015efd7def9b28fd610fd2ee1e9 audio-preview-pages:80a6a5148d079ca1b3d34867abb33bd37f06210f audio-stable-release:76afeddac5089c778ec7bc5a1192af4dd0095749; do
-            branch=${pair%%:*}
-            expected=${pair#*:}
-            actual=$(git ls-remote origin "refs/heads/$branch" | cut -f1)
-            if [ "$actual" = "$expected" ]; then
-              git push --force-with-lease="refs/heads/$branch:$expected" origin ":refs/heads/$branch"
-            fi
-          done
