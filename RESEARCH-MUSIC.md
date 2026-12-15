@@ -1,6 +1,6 @@
 # Music research — 2026-12-16
 
-Cumulative trials: 18/30. Stable main v0.55 protected; develop v0.56-dev.6. Existing workflow promotes only exact 0.55, so preview only.
+Cumulative trials: 21/30. Stable main v0.55 protected; develop v0.56-dev.7. Existing workflow promotes only exact 0.55, so preview only.
 
 Sources: Dai et al. (2024), https://doi.org/10.1177/20592043241234758 — evidence of hierarchical repetition interactions with melody, rhythm and harmony; de Clercq & Temperley (2011), https://doi.org/10.1017/S026114301000067X — rock harmony corpus; https://rockcorpus.midside.com/ — original research portal. These do not establish that our specific melodies sound better.
 
@@ -43,3 +43,6 @@ Score commit aa466adf8e8f00fecd2ecd70b29d64edc8ae2503; version commit 511760b40b
 
 ## Trials 19–21: groove and ballad contrast
 2026-12-16. Sources: Witek et al. 2014-04-16 https://doi.org/10.1371/journal.pone.0094446; Sioros et al. 2014-09-16 https://doi.org/10.3389/fpsyg.2014.01036; prior phrase dynamics source https://doi.org/10.3389/fpsyg.2023.1269715. Moderate syncopation associated with groove ratings in tested stimuli; our patterns are independent candidates, not measured optimal syncopation. Cosmic Groove and Purple Machine: distinct two-bar comp and kick patterns, steady backbeat, preserve target bass. Gentle Dream: sparse piano and percussion, later chord support, preserve melody. All 100 catalog/bar/bounds/target checks passed; other 97 tracks unchanged. [{"title":"Cosmic Groove","oldEvents":359,"newEvents":226,"target":44,"file":"v23-expression-track-037.mp3"},{"title":"Purple Machine","oldEvents":357,"newEvents":224,"target":42,"file":"v23-expression-track-041.mp3"},{"title":"Gentle Dream","oldEvents":215,"newEvents":99,"target":31,"file":"v23-expression-track-082.mp3"}]. Previous v22 preview manifest verified peaks .63296/.67131/.66784 and RMS .11385/.07524/.10011. New render and listening pending. Candidates retained for comparison.
+
+## Final audit — 2026-12-16 morning
+No new experiments after morning cutoff. Final cumulative trials 21/30 (20 retained candidates, one rejected). Repository preview HTML v0.56-dev.7 and manifest verified against develop score; stable HTML v0.55. Audit: {"count":100,"targets":88,"errors":[],"changed":9,"identicalManifestEntries":91,"maxPeak":0.68357,"minPeak":0.53937,"changedTitles":["Golden Street","Skyline Station","Thunder Riff","Cosmic Groove","Purple Machine","Tropical Beach","Sunny Party","Salsa Dance","Gentle Dream"]}. Manifest peak is renderer-reported, not independent decoded MP3 or true peak. Listening and live Pages HTTP verification not performed. No stable promotion. Remaining nine trials unused.
