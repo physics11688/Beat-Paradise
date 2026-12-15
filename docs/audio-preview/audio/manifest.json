@@ -457,9 +457,9 @@
       "bpm": 102,
       "bars": 8,
       "swing": 0.5,
-      "file": "v16-catalog-track-046.mp3",
-      "peak": 0.66223,
-      "rms": 0.09484,
+      "file": "v22-latin-track-046.mp3",
+      "peak": 0.63296,
+      "rms": 0.11385,
       "duration": 19.17354
     },
     {
@@ -487,9 +487,9 @@
       "bpm": 121,
       "bars": 8,
       "swing": 0.5,
-      "file": "v16-catalog-track-049.mp3",
-      "peak": 0.66224,
-      "rms": 0.06306,
+      "file": "v22-latin-track-049.mp3",
+      "peak": 0.67131,
+      "rms": 0.07524,
       "duration": 16.21778
     },
     {
@@ -527,9 +527,9 @@
       "bpm": 122,
       "bars": 8,
       "swing": 0.5,
-      "file": "v16-catalog-track-053.mp3",
-      "peak": 0.66461,
-      "rms": 0.10363,
+      "file": "v22-latin-track-053.mp3",
+      "peak": 0.66784,
+      "rms": 0.10011,
       "duration": 16.08771
     },
     {
