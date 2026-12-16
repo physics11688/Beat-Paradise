@@ -1,0 +1,44 @@
+name: Symphonic conditional counterline listening experiment
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['research/symphony/audition.py','.github/workflows/counterline-audition.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: counterline-audition-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  audition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: symphony-lines-research
+          run-id: 49746282687
+          github-token: ${{ github.token }}
+          path: symphony-research
+      - uses: actions/download-artifact@v4
+        with:
+          name: historical-audition-noncommercial
+          run-id: 49744330721
+          github-token: ${{ github.token }}
+          path: historical-audition
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y fluidsynth ffmpeg timgm6mb-soundfont
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy<2' pretty_midi
+      - run: python research/symphony/audition.py --lines symphony-research --historical historical-audition
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: counterline-audition-research
+          path: counterline-audition/
+          retention-days: 14
