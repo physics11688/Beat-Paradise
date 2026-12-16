@@ -191,10 +191,15 @@ class DirectedDevelopmentMusic(rt.RecursiveTimeMusic):
         plan,cp=self.grammar.plan(self.train,self.model.states,arc,seed)
         hp=self.planners[request["source"]].plan(plan,0,cp,seed+17)
         intent=self.grammar.targets(arc,plan,hp,self.model.states)
-        r=dict(old,plan=plan,cadence=cp,history=hp,mid=0,mode=0)
+        planned_attacks=np.concatenate([p["o"] for p in plan]).copy()
+        planned_attacks[0]=True
+        # The inherited validator checks r["o"], so bind it to the newly
+        # generated plan, not the previous audition\'s rhythm mask.
+        r=dict(old,plan=plan,cadence=cp,history=hp,mid=0,mode=0,o=planned_attacks)
         self.intent=intent;pool=[];calls=[]
         for i in range(5):
             x,o,n=self.grammar.guide(self.model,self.harm,plan,cp,hp,intent,seed+i*173)
+            assert np.array_equal(o,planned_attacks), "decoder departed from new rhythm plan"
             q=self.proposal(r,x,o,request["line_seed"]+i*137)
             rec.assert_parent_contract(r,q.x,q.o)
             pool.append(q);calls.append(n)
