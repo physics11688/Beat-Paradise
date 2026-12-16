@@ -12,8 +12,7 @@ import torch.nn.functional as F
 STAGES=("baroque","classical","beethoven","romantic","tchaikovsky")
 FIELDS=("chord","localkey","mode","duration","meter","beat_position","cadence","phrase_marker","note_density","lead_pc","lead_register","bass_pc","span")
 EPOCHS=(5,6,12,6,12)
-ROOT=Path(__file__).resolve().parent.parent
-MANIFEST=ROOT/"research/history/sources.json"
+MANIFEST=Path(__file__).resolve().with_name("sources.json")
 def read_tsv(path):
     with path.open(encoding="utf-8-sig",newline="") as f:
         return list(csv.DictReader(f,delimiter="\t"))
@@ -164,6 +163,8 @@ def balanced(items,rng,limit):
         out+=rng.sample(g,min(n,len(g)))
     return out
 def self_test():
+    assert MANIFEST.is_file(), f"Missing corpus manifest: {MANIFEST}"
+    assert len(json.loads(MANIFEST.read_text(encoding="utf-8"))["sources"]) >= len(STAGES)
     assert tonic_pc("f#")==6 and tonic_pc("Bb")==10
     assert work_group("ABC","n01op18-1_01")=="n01op18-1"
     assert work_group("beethoven_piano_sonatas","01-2")=="01"
@@ -179,7 +180,7 @@ def main():
     ap=argparse.ArgumentParser();ap.add_argument("--data",type=Path,default=Path("history-corpora"));ap.add_argument("--out",type=Path,default=Path("history-research"));ap.add_argument("--seed",type=int,default=20261216);a=ap.parse_args()
     torch.set_num_threads(4);torch.manual_seed(a.seed);rng=random.Random(a.seed)
     self_test()
-    manifest=json.loads(MANIFEST.read_text());tr,va,stats=dataset(a.data,manifest)
+    manifest=json.loads(MANIFEST.read_text(encoding="utf-8"));tr,va,stats=dataset(a.data,manifest)
     voc=vocab(tr);train=encode(tr,voc);valid=encode(va,voc)
     if any(not train[i] or not valid[i] for i in range(len(STAGES))):raise ValueError("stage has no usable data")
     a.out.mkdir(parents=True,exist_ok=False)
