@@ -208,7 +208,7 @@ def cadence_stats(x,o,plan,cp):
         else:counts["unclassified"]+=1
     return dict(anchors=anchors,all_chords=all(a["chord_ok"] for a in anchors),
                 all_targets=all(a["target_ok"] for a in anchors),ornaments=dict(counts),
-                seventh_to_third=(s[ts[1],3]%12==5 and s[ts[2],3]%12==cp["third"] and
+                seventh_to_third=bool(s[ts[1],3]%12==5 and s[ts[2],3]%12==cp["third"] and
                                   s[ts[2],3]-s[ts[1],3]==cp["third"]-5))
 
 @torch.inference_mode()
@@ -369,7 +369,19 @@ def self_test():
     assert note_class(60,62,64)=="passing"
     assert note_class(60,61,60)=="neighbor"
     assert note_class(60,65,64)=="step_approach"
-    print("PASS: chord features, parallel-motion cost and local ornament classification",flush=True)
+    # Regression: serialize actual NumPy-based cadence diagnostics (both branches).
+    x=np.repeat(np.array([[50,53,57,65],[43,59,62,65],[48,55,60,64]],dtype=np.int64),4,axis=0)
+    o=np.zeros_like(x,dtype=bool);o[::4]=True
+    cp=dict(ticks=[0,4,8],targets=[5,5,4],third=4,tones=[[2,5,9],[7,11,2,5],[0,4,7]])
+    plan=[dict(o=o)]
+    result=cadence_stats(x,o,plan,cp)
+    assert result["all_chords"] and result["all_targets"] and result["seventh_to_third"] is True
+    assert json.loads(json.dumps(result))==result
+    x[-4:,3]=67
+    result=cadence_stats(x,o,plan,cp)
+    assert result["seventh_to_third"] is False
+    assert json.loads(json.dumps(result))==result
+    print("PASS: chord features, parallel-motion cost, local ornaments and JSON regression",flush=True)
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--previous",type=Path,required=True)
