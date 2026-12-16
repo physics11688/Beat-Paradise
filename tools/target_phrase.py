@@ -153,6 +153,7 @@ def cadence_plan(plan,mode,states):
     All harmonic anchors are full attacks on quarter-note beats.
     """
     p=plan[-1];arrival=p["arrival"];o=p["o"]
+    if arrival%4:raise ValueError("cadence arrival not on beat")
     points=[t for t in range(0,arrival,4) if o[t].all() and arrival-t>=4]
     if len(points)<2:raise ValueError("not enough coordinated cadence attacks")
     v=points[-1]
@@ -303,7 +304,7 @@ def guided(model,harm,plan,mid,mode,seed,counterpoint=False,functional=None):
                             target=functional["targets"][ts.index(nxt)]
                             dist=(pc-target).remainder(12)
                             dist=torch.minimum(dist,12-dist).float()
-                            if not o[local+1:nxt,3].any():
+                            if not p["o"][local+1:nxt,3].any():
                                 logits-=.8*torch.relu(dist-2)
                                 if old[3]>=0:
                                     step=(model.states[:,3]-int(old[3])).abs()
