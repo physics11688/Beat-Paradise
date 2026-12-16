@@ -1,0 +1,12 @@
+# Trial 8 — counterpoint and register-aware closure
+
+Listener: trial 7 improved clashes but still some; phrase ending lacks range awareness, rising too much weakens closure. Investigate counterpoint.
+Primary and academic sources:
+- Hutchinson & Poon, *Cadential Melodies*, Music Theory Online (2022): https://mtosmt.org/issues/mto.22.28.2/mto.22.28.2.hutchinsonpoon.html .
+- *The Impact of Voice Leading and Harmony on Musical Expectancy*, Scientific Reports (2020), https://doi.org/10.1038/s41598-020-61645-4 .
+- *Machine learning of symbolic compositional rules with genetic programming: dissonance treatment in Palestrina*, https://pmc.ncbi.nlm.nih.gov/articles/PMC10319261/ .
+- Huron, *Voice Leading: The Science Behind a Musical Art*, MIT Press (2016), https://doi.org/10.7551/mitpress/9780262034852.001.0001 .
+- Open Music Theory, first species, https://open-musictheory.github.io/vi/docs/voice-leading-and-model-composition/strict-two-voice-composition-species-counterpoint/first-species/ .
+- Harrison, Cadence, Oxford Handbook (2016), https://doi.org/10.1093/oxfordhb/9780190454746.013.1 .
+
+Trial 8 compares exact Trial 7 guided generation vs new guided counterpoint version with identical human-derived rhythm plan, cadence chord destination, seed, mode and frozen Trial 5 model. New soft costs for consecutive perfect fifths/octaves moving in same direction, crossing, large leaps, repeated same-direction upper-voice leaps, non-step movement away from dissonant pairs; soft outer-voice contrary preference. These are engineering approximations, not a complete species-counterpoint system or universal genre rules. No actual dissonance category recognition yet (passing/neighbor/suspension would require context-aware analysis). Track prior distinct pitch in each voice. Corpus-derived 10th/90th register percentiles and endpoint register guide all voices; gradually prefer ending in intended range and below earlier peaks, allow ascending leading-tone resolution. No global mandatory descending melody or rigid hard register cutoffs. No expressive dynamics. Still greedy autoregressive decoding; no guaranteed functional cadential progression or full phrase lookahead. Same time signatures and eight bars; record parallel perfect intervals, outer contrary/similar motion, crossing frames, final register and peak-to-end. Compare listening rather than claiming proxy scores equal musical quality. Note: baseline is Trial 7 guided (not unguided). No changes to production. No training in this run; previous artifact required. 
