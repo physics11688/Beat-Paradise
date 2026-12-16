@@ -194,7 +194,7 @@ def main():
     model=JointLM(states);opt=torch.optim.AdamW(model.parameters(),lr=.001)
     hist=[];best=float("inf");best_state=None
     for i in range(a.epochs):
-        nll=train_epoch(model,tr);v=train_epoch(model,va)
+        nll=train_epoch(model,tr,opt);v=train_epoch(model,va)
         hist.append([i+1,nll,v]);print("epoch",i+1,nll,v,flush=True)
         if v<best:best=v;best_state={k:t.detach().clone() for k,t in model.state_dict().items()}
     model.load_state_dict(best_state)
