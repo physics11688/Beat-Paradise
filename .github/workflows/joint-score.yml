@@ -1,0 +1,67 @@
+name: Joint polyphonic score transformer
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['research/joint_score/**','.github/workflows/joint-score.yml']
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner for training
+        type: choice
+        options: [ubuntu-latest, self-hosted]
+        default: ubuntu-latest
+      budget:
+        description: Training budget
+        type: choice
+        options: [pilot, extended]
+        default: pilot
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: joint-score-${{ github.ref }}-${{ inputs.runner || 'ubuntu-latest' }}
+  cancel-in-progress: false
+jobs:
+  train:
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: counterline-audition-research
+          run-id: 49747318160
+          github-token: ${{ github.token }}
+          path: accepted-audition
+      - name: Dependencies
+        run: |
+          python -m venv .joint-venv
+          .joint-venv/bin/python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          .joint-venv/bin/python -m pip install 'numpy<2' pretty_midi
+          if ! command -v fluidsynth >/dev/null || ! command -v ffmpeg >/dev/null || ! test -f /usr/share/sounds/sf2/TimGM6mb.sf2; then
+            sudo apt-get update
+            sudo apt-get install -y fluidsynth ffmpeg timgm6mb-soundfont
+          fi
+      - name: Train and render
+        env:
+          BUDGET: ${{ inputs.budget || 'pilot' }}
+        run: |
+          if [ "$BUDGET" = extended ]; then
+            .joint-venv/bin/python research/joint_score/study.py --previous accepted-audition --epochs 12 --samples 600 --val-samples 100 --width 192 --layers 6
+          else
+            .joint-venv/bin/python research/joint_score/study.py --previous accepted-audition
+          fi
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: joint-score-audition-research
+          path: joint-score-audition/
+          retention-days: 14
