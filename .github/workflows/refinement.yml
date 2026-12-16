@@ -1,0 +1,123 @@
+name: Learned polyphonic phrase refinement
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['research/refinement/**','.github/workflows/refinement.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: refinement-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phrase-audition
+          run-id: 49732578998
+          github-token: ${{ github.token }}
+          path: previous-phrase
+      - uses: actions/download-artifact@v4
+        with:
+          name: history-research-noncommercial
+          run-id: 49744330721
+          github-token: ${{ github.token }}
+          path: history-research
+      - uses: actions/download-artifact@v4
+        with:
+          name: historical-audition-noncommercial
+          run-id: 49744330721
+          github-token: ${{ github.token }}
+          path: historical-audition
+      - uses: actions/download-artifact@v4
+        with:
+          name: symphony-lines-research
+          run-id: 49746282687
+          github-token: ${{ github.token }}
+          path: symphony-research
+      - uses: actions/download-artifact@v4
+        with:
+          name: counterline-audition-research
+          run-id: 49747318160
+          github-token: ${{ github.token }}
+          path: accepted-audition
+      - uses: actions/download-artifact@v4
+        with:
+          name: recursive-harmony-audition-research
+          run-id: 49770027141
+          github-token: ${{ github.token }}
+          path: previous-recursive
+      - uses: actions/download-artifact@v4
+        with:
+          name: continuous-voice-audition-research
+          run-id: 49768851967
+          github-token: ${{ github.token }}
+          path: previous-continuous
+      - uses: actions/download-artifact@v4
+        with:
+          name: metrical-phrase-audition-research
+          run-id: 49776788146
+          github-token: ${{ github.token }}
+          path: previous-metrical
+      - uses: actions/download-artifact@v4
+        with:
+          name: recursive-time-audition-research
+          run-id: 49777408862
+          github-token: ${{ github.token }}
+          path: previous-recursive-time
+      - uses: actions/download-artifact@v4
+        with:
+          name: directed-development-audition-research
+          run-id: 49782717647
+          github-token: ${{ github.token }}
+          path: previous-directed
+      - uses: actions/download-artifact@v4
+        with:
+          name: symphonic-development-audition-research
+          run-id: 49784532505
+          github-token: ${{ github.token }}
+          path: previous-symphonic
+      - uses: actions/download-artifact@v4
+        with:
+          name: narrative-audition-research
+          run-id: 49786418579
+          github-token: ${{ github.token }}
+          path: previous-narrative
+      - uses: actions/download-artifact@v4
+        with:
+          name: contrast-audition-research
+          run-id: 49789287288
+          github-token: ${{ github.token }}
+          path: previous-contrast
+      - name: Confirm tonal predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run watch 49801142527 --repo "${{ github.repository }}" --exit-status --interval 15
+      - uses: actions/download-artifact@v4
+        with:
+          name: tonal-motivic-audition-research
+          run-id: 49801142527
+          github-token: ${{ github.token }}
+          path: previous-tonal
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y fluidsynth ffmpeg timgm6mb-soundfont
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy<2' 'music21==9.7.1' pretty_midi
+      - run: python research/refinement/study.py --phrase previous-phrase --history history-research --historical historical-audition --lines symphony-research --accepted accepted-audition --recursive previous-recursive --continuous previous-continuous --metrical previous-metrical --recursive-time previous-recursive-time --directed previous-directed --symphonic previous-symphonic --narrative previous-narrative --contrast previous-contrast --tonal previous-tonal
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: refinement-audition-research
+          path: refinement-audition/
+          retention-days: 14
