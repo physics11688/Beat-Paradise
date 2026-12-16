@@ -2,7 +2,7 @@
 """Historical curriculum: train a separate high-level musical grammar model.
 Research-only NC corpus. Does not modify the Trial 10 note decoder.
 """
-import argparse, collections, csv, hashlib, json, math, random, re, subprocess
+import argparse, collections, copy, csv, hashlib, json, math, random, re, subprocess
 from fractions import Fraction
 from pathlib import Path
 import numpy as np
@@ -190,6 +190,7 @@ def main():
         opt=torch.optim.AdamW(model.parameters(),lr=.001,weight_decay=.01)
         before={STAGES[i]:epoch(model,valid[i],rng) for i in range(stage+1)}
         print("STAGE BEFORE",name,json.dumps(before),flush=True)
+        best=float("inf");best_state=None;best_epoch=0
         for e in range(EPOCHS[stage]):
             current=balanced(train[stage],rng,1800)
             # Replay earlier styles equally. Current stage remains majority.
@@ -199,9 +200,17 @@ def main():
             train_report=epoch(model,current+replay,rng,opt)
             report={STAGES[i]:epoch(model,valid[i],rng) for i in range(stage+1)}
             item=dict(stage=name,epoch=e+1,current_chunks=len(current),replay_chunks=len(replay),train=train_report,validation=report)
+            # Select using validation only, with a penalty for forgetting earlier styles.
+            penalty=sum(max(0.,report[k]["nll"]["chord"]-before[k]["nll"]["chord"]) for k in STAGES[:stage])/max(1,stage)
+            score=report[name]["nll"]["chord"]+.5*penalty
+            item["selection_score"]=score
+            if score<best:
+                best=score;best_epoch=e+1;best_state=copy.deepcopy(model.state_dict())
             history.append(item)
             print("EPOCH",name,e+1,"chord_nll",{k:round(v["nll"]["chord"],4) for k,v in report.items()},flush=True)
-        torch.save(dict(stage=name,fields=FIELDS,vocab=voc,sources=manifest,state=model.state_dict()),
+        model.load_state_dict(best_state)
+        print("BEST",name,best_epoch,best,flush=True)
+        torch.save(dict(stage=name,fields=FIELDS,vocab=voc,sources=manifest,state=model.state_dict(),best_epoch=best_epoch,selection_score=best),
                    a.out/(name+".pt"))
         (a.out/"history.json").write_text(json.dumps(dict(corpus=stats,history=history,sources=manifest),indent=2),encoding="utf-8")
     (a.out/"NOTICE.txt").write_text("Research only. DCML annotated scores and harmony data are CC BY-NC-SA 4.0. See sources and citations in history.json and repository research/history/README.md. Checkpoint rights require review before any independent product distribution. No raw scores included.\n")
