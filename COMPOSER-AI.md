@@ -22,4 +22,12 @@ For hosted weights, independently accept the provider terms and authenticate wit
 
 Use --checkpoint PATH for an authorized local compatible Prism checkpoint. --mode full generates all four roles; default melody regenerates lead while keeping the existing backing. Genre aliases are broad conditioning labels, NOT evidence of accurate subgenre generation. The 18 game genres map onto the model's broader groups; separate subgenre learning needs curated data. Only 4/4 and sixteenth grid supported currently; full mode uses straight time. Melody mode retains template swing. Existing backing is not a learned composition in melody mode.
 
-Candidate JSON contains paired renderer score and game stage, metrics, seeds and rejection reasons. The renderer accepts the score format (programs, events, target); the stage uses the game notation format. No automatic publication. Tests use synthetic note fixtures, not model output. Model execution and listening are not verified yet. Need next: test upstream API against authorized weights, audition and compare full vs conditional, implement A/A'/B/A phrase planning, add triplets and expressive timing, add audition/render/export command and held-out human evaluation. Preserve catalog and existing audio until an explicitly validated import.
+Candidate JSON contains paired renderer score and game stage, metrics, seeds and rejection reasons. The renderer accepts the score format (programs, events, target); the stage uses the game notation format. No automatic publication. Tests use synthetic note fixtures, not model output. Model execution and listening are not verified yet. Need next: test upstream API against authorized weights, audition and compare full vs conditional, implement A/A'/B/A phrase planning, add triplets and expressive timing, add held-out human evaluation. Preserve catalog and existing audio until an explicitly validated import.
+
+## Private game preview
+Install FluidSynth, FFmpeg and TimGM6mb (or set SOUNDFONT to a compatible licensed SoundFont). After generating authorized candidates, run:
+
+    python tools/preview_composer.py composer-output/candidates.json --per-genre 1
+    python -m http.server 8765 --bind 127.0.0.1 --directory composer-output/preview
+
+Open http://127.0.0.1:8765/. The preview contains only selected AI candidates and their rendered recordings. It does not modify the existing game, scores, or manifest. This preview path is not yet exercised with real model output. Do not publish it without rights review.
