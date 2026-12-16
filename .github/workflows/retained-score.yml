@@ -1,0 +1,65 @@
+name: Retained composer and whole-score compatibility
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['research/retained_score/**','.github/workflows/retained-score.yml']
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Linux runner (preinstalled bash and Python)
+        type: choice
+        options: [ubuntu-latest, self-hosted]
+        default: ubuntu-latest
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: retained-score-${{ github.ref }}-${{ inputs.runner || 'ubuntu-latest' }}
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: symphony-lines-research
+          run-id: 49746282687
+          github-token: ${{ github.token }}
+          path: symphony-research
+      - uses: actions/download-artifact@v4
+        with:
+          name: historical-audition-noncommercial
+          run-id: 49744330721
+          github-token: ${{ github.token }}
+          path: historical-audition
+      - uses: actions/download-artifact@v4
+        with:
+          name: counterline-audition-research
+          run-id: 49747318160
+          github-token: ${{ github.token }}
+          path: accepted-audition
+      - run: |
+          python -m venv .retained-venv
+          .retained-venv/bin/python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          .retained-venv/bin/python -m pip install 'numpy<2' pretty_midi
+          if ! command -v fluidsynth >/dev/null || ! command -v ffmpeg >/dev/null || ! test -f /usr/share/sounds/sf2/TimGM6mb.sf2; then
+            sudo apt-get update
+            sudo apt-get install -y fluidsynth ffmpeg timgm6mb-soundfont
+          fi
+      - run: .retained-venv/bin/python research/retained_score/study.py --lines symphony-research --historical historical-audition --accepted accepted-audition
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: retained-score-audition-research
+          path: retained-audition/
+          retention-days: 14
