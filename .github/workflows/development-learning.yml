@@ -1,0 +1,52 @@
+name: Empirical development and listener tension study
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['research/development_learning/**','.github/workflows/development-learning.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: development-learning-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: cumulative-audition-research
+          run-id: 49806018559
+          github-token: ${{ github.token }}
+          path: previous-cumulative
+      - uses: actions/download-artifact@v4
+        with:
+          name: intensified-audition-research
+          run-id: 49926644442
+          github-token: ${{ github.token }}
+          path: rejected-intensified
+      - uses: actions/download-artifact@v4
+        with:
+          name: contextual-audition-research
+          run-id: 49931966279
+          github-token: ${{ github.token }}
+          path: previous-contextual
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install 'numpy<2' scipy scikit-learn joblib
+      - run: python research/development_learning/study.py --audition previous-cumulative rejected-intensified previous-contextual
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: empirical-development-learning
+          path: development-study/
+          retention-days: 14
