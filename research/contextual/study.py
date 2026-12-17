@@ -51,8 +51,34 @@ class Continuation(nn.Module):
         self.enc=nn.GRU(64+33,96,batch_first=True)
         self.pitch=nn.Linear(96,4*129)
         self.motion=nn.Linear(96,4*49)
+        # A separate recurrent trace tracks relative motion across voices.
+        # Index 49 marks silence or re-entry, distinct from a held pitch.
+        self.interval=nn.Embedding(50,8)
+        self.trace=nn.GRU(4*8+4,48,batch_first=True)
+        self.recall=nn.Linear(48,96)
+        self.gate=nn.Linear(96+4,96)
+
     def forward(self,x,f,h=None):
-        h,next_h=self.enc(torch.cat([self.emb(x).flatten(-2),f],-1),h)
+        # x[t] is the preceding sonority. Pair its completed movement
+        # with its own attack mask, including across streaming calls.
+        if h is None:
+            enc_h=trace_h=None
+            last=torch.zeros_like(x[:,:1])
+            attacks=torch.zeros_like(f[:,:1,:4])
+        else:
+            enc_h,trace_h,last,attacks=h
+        before=torch.cat([last,x[:,:-1]],1)
+        onset=torch.cat([attacks,f[:,:-1,:4]],1)
+        delta=(x-before).clamp(-24,24)+24
+        delta=delta.masked_fill((before==0)|(x==0),49)
+        motion=torch.cat([self.interval(delta).flatten(-2),onset],-1)
+        trace,trace_h=self.trace(motion,trace_h)
+        h,enc_h=self.enc(torch.cat([self.emb(x).flatten(-2),f],-1),enc_h)
+        # Learn when to reuse the joint contour as the phrase unfolds
+        # and approaches its close. Both prediction heads see the result.
+        gate=torch.sigmoid(self.gate(torch.cat([h,f[...,29:33]],-1)))
+        h=h+gate*torch.tanh(self.recall(trace))
+        next_h=(enc_h,trace_h,x[:,-1:],f[:,-1:,:4])
         return self.pitch(h).reshape(*h.shape[:2],4,129),self.motion(h).reshape(*h.shape[:2],4,49),next_h
 
 def batches(rows,seed,train):
