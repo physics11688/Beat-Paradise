@@ -251,7 +251,7 @@ def fit_form(root,out):
         if len(set(y[tr]))<3:continue
         nets=[make_pipeline(StandardScaler(),LogisticRegression(max_iter=1000,class_weight="balanced",C=.3)).fit(x[tr,:k],y[tr]) for k in (12,24)]
         results.append(dict(heldout_composer=g,n=int(te.sum()),instantaneous=float(balanced_accuracy_score(y[te],nets[0].predict(x[te,:12]))),
-                            contextual=float(balanced_accuracy_score(y[te],nets[1].predict(x[te])),
+                            contextual=float(balanced_accuracy_score(y[te],nets[1].predict(x[te]))),
                             confusion=confusion_matrix(y[te],nets[1].predict(x[te]),labels=[0,1,2]).tolist()))
     assert results
     net=make_pipeline(StandardScaler(),LogisticRegression(max_iter=1000,class_weight="balanced",C=.3)).fit(x,y)
