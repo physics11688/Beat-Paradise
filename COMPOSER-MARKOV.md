@@ -1,4 +1,14 @@
-# Variable-order Markov backend (experimental)
+# Variable-order Markov backend — rejected for music generation
+
+**Listening rejection (2026-12-19):** the user reported that the audio was unintelligible and machine-like. Do not promote this generation backend or present prediction-loss improvement as musical improvement. Keep previous accepted composers and stable game intact.
+
+In run 50326082390, Beethoven group01 variable-order lead has 10 consecutive octave reversals in 43 notes; the theme-memory arm has 11 in 40. These counts are diagnostics of the rejected examples, not universal rules against octave figures. The source's upper-staff maximum was a melody proxy, rhythm and interval sampling were independent, and meters were normalized to 4/4. These design choices may contribute to the failure. Teacher-forced heldout prediction cannot measure free-generation or listener quality.
+
+Next, validate on actual S3 expert-annotated melodic instrument roles and phrase boundaries (pin f845a46314fc603259bbe9bdf773a7bb2d235295). Preserve original timing and local harmony; select strictly monophonic single parts with predominantly pure melodic role. Compare original phrases against matched pitch shuffling, octave displacement, onset permutation, key shift with accompaniment annotations unchanged, and fragment swapping. Hold out an entire composer. Compare interval Markov, joint event Markov, and a separate pairwise phrase ranker. These are synthetic integrity probes, not definitive musical judgments; even perfect discrimination cannot certify generation. No new audio in this experiment. No promotion without listener approval.
+
+Sources: Lin et al., S3, ISMIR 2024 late-breaking demo, https://ismir2024program.ismir.net/lbd_463.html ; Pachet & Roy, Markov constraints, 2011, https://doi.org/10.1007/s10601-010-9101-4 .
+
+## Rejected backend details retained for reproducibility
 A new opt-in melody backend for the composer-ai branch. The main game,
 published score assets, and default Prism backend are unchanged.
 

@@ -1,0 +1,31 @@
+name: Markov phrase integrity validation (research only)
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['research/markov/phrase_validation.py','.github/workflows/markov-phrase-validation.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: markov-phrase-validation-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy<2' 'scikit-learn>=1.4,<1.7'
+      - run: python -m py_compile research/markov/phrase_validation.py
+      - run: python research/markov/phrase_validation.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: markov-phrase-integrity-research
+          path: markov-phrase-study/
+          retention-days: 14
