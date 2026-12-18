@@ -1,8 +1,5 @@
 name: Variable-order Markov composer
 on:
-  push:
-    branches: [composer-ai]
-    paths: ['tools/markov_composer.py','tools/composer_ai.py','tools/test_markov_composer.py','research/markov/**','.github/workflows/markov-study.yml']
   workflow_dispatch:
 permissions:
   contents: read
