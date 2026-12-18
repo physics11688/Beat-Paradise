@@ -178,6 +178,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--genres",nargs="+",choices=sorted(GENRES),default=list(GENRES))
     p.add_argument("--mode",choices=("melody","full"),default="melody")
+    p.add_argument("--backend",choices=("prism","markov"),default="prism")
     p.add_argument("--model",default="prism_medium")
     p.add_argument("--checkpoint",type=Path,help="authorized local checkpoint")
     p.add_argument("--accept-research-license",action="store_true")
@@ -188,10 +189,22 @@ def main():
     args=p.parse_args()
     if args.list_genres:
         print(json.dumps(GENRES,indent=2));return
-    if not args.checkpoint and not args.accept_research_license:
-        p.error("Hosted weights require approved research/education access; use an authorized local checkpoint or explicitly accept the research-use restriction.")
     if args.candidates<1:
         p.error("candidates must be positive")
+    if args.backend=="markov":
+        if args.mode!="melody":
+            p.error("markov currently supports melody mode with fixed accompaniment")
+        from markov_composer import catalog_candidates
+        rows,stages=load_catalog()
+        output,failures=catalog_candidates(rows,stages,args.genres,args.candidates,args.seed)
+        args.output.parent.mkdir(parents=True,exist_ok=True)
+        args.output.write_text(json.dumps({"version":1,"candidates":output,"failures":failures},ensure_ascii=False,indent=2),encoding="utf-8")
+        print(f"Markov candidates: {len(output)}, rejected: {len(failures)}")
+        if not output:
+            raise SystemExit("No valid Markov candidates")
+        return
+    if not args.checkpoint and not args.accept_research_license:
+        p.error("Hosted weights require approved research/education access; use an authorized local checkpoint or explicitly accept the research-use restriction.")
     from midigpt import Score,Track,Bar,Note
     from midigpt.inference import InferenceEngine,GenerationRequest,InferenceConfig,TrackPrompt
     engine=(InferenceEngine.from_checkpoint(str(args.checkpoint)) if args.checkpoint
@@ -230,3 +243,4 @@ def main():
 
 if __name__=="__main__":
     main()
+

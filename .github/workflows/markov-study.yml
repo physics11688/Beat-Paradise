@@ -1,0 +1,43 @@
+name: Variable-order Markov composer
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['tools/markov_composer.py','tools/composer_ai.py','tools/test_markov_composer.py','research/markov/**','.github/workflows/markov-study.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: markov-study-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate candidate and probability invariants
+        run: |
+          python -m unittest discover -s tools -p 'test_*composer*.py'
+          python tools/composer_ai.py --backend markov --candidates 2 --output markov-catalog/candidates.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: markov-game-candidates
+          path: markov-catalog/
+          retention-days: 14
+      - name: Install audition renderer
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fluidsynth ffmpeg timgm6mb-soundfont
+      - name: Train and evaluate by historical stage; render identical backing comparisons
+        run: python research/markov/study.py --render
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: markov-historical-audition-research
+          path: markov-study/
+          retention-days: 14
