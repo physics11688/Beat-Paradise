@@ -73,6 +73,7 @@ def extract(root,movement):
     down=sorted({float(r["onset"]) for r in read(p/"temporal_attributes/downbeat.csv")})
     parts={}
     for note in sorted((p/"note").glob("*.csv")):
+        if re.search(r"timp|drum|cymbal|triangle|tam.?tam|percussion",note.stem,re.I):continue
         role=p/"orchestral_texture"/note.name
         if not role.exists():continue
         mel=[(float(r["onset"]),float(r["offset"])) for r in read(role) if r["role"].strip().lower()=="mel"]
@@ -102,7 +103,7 @@ def extract(root,movement):
         hs=tuple((x-a,y-a,pc,mi,ro) for x,y,pc,mi,ro in harmony if y>a and x<b)
         db=tuple(t-a for t in down if a-16<=t<b)
         if len(hs)==0 or len(db)==0:continue
-        out.append(Phrase(movement,inst,a,b,r["theme"],r["section"],events,hs,db))
+        out.append(Phrase(movement,inst,a,b,r.get("theme",r.get("part","unknown")),r.get("section","unknown"),events,hs,db))
     return out
 
 def corrupt(q,kind,seed):

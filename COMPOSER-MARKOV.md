@@ -58,3 +58,17 @@ python research/markov/study.py --render
   each from Bach, Beethoven, Tchaikovsky), with one heldout piece per source;
   used to debug smoothing and rhythmic feasibility, NOT independent evidence
   of quality. Run full manifest and listen to outputs before promoting anything.
+
+
+## Theme-first isolated audition
+The new audition deliberately separates a human-designed original seed, a
+four-phrase sixteen-bar harmonic/metric plan, and learned phrase ranking.
+A constrained candidate beam retains the motif, anchors and compatible chord
+tones; a pairwise ranker fitted to pure single-part S3 phrases chooses a feasible
+variation. The accompaniment is explicit sparse piano/cello, not learned.
+This is not a fully autonomous composer and has not passed human listening.
+The initial local MP3 used 62 annotated phrases in a limited three-composer
+fixture subset; the complete corpus run previously stopped at Dvorak II
+because that CSV uses the part column instead of theme. The parser now accepts
+that schema and excludes percussion. Full-corpus validation and rendering
+run separately, with the old Markov audio generator remaining manual-only.
