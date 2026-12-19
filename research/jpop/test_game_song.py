@@ -28,6 +28,17 @@ class GameSong(unittest.TestCase):
         first_hit = lambda bar: next(x for x in bar if x[1])
         self.assertEqual([first_hit(bars[i])[2] for i in (0, 16, 17, 20, 24, 28)], [0, 1, 0, 1, 1, 1])
 
+    def test_levels_tap_subsets_on_the_beat(self):
+        full = sum(len(b) for b in MELODY)
+        easy, normal = g.level_melody(MELODY, "easy"), g.level_melody(MELODY, "normal")
+        self.assertTrue(all(n[1] % 2 == 0 for b in easy for n in b))
+        self.assertLess(sum(map(len, easy)), sum(map(len, normal)))
+        self.assertLess(sum(map(len, normal)), full)
+        for part in (easy, normal):
+            g.check(part, dict(bars=g.stage_bars(part)))
+        with self.assertRaises(ValueError):
+            g.level_melody([[(60, .5, .5)]], "normal")
+
     def test_held_note_is_cut_at_next_onset(self):
         self.assertEqual(g.stage_bars([[(60, 0, 1), (62, .5, .5)]])[0][:2], [[.5, 1, 0, 0], [.5, 1, 0, 0]])
 

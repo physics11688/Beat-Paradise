@@ -112,17 +112,42 @@ def slug(title):
     return "ai-jpop-" + s
 
 
-def install(docs, stage, track, mp3):
+# Chart levels: which melody onsets are tapped. All levels share one recording.
+LEVELS = {
+    "easy": ("Easy", "1・3拍目だけ", lambda t: t % 2 == 0),
+    "normal": ("Normal", "拍の頭の音", lambda t: t % 1 == 0),
+    "hard": ("", "メロディの全音", lambda t: True),
+}
+
+
+def level_melody(melody, level):
+    """Keep only the notes a level taps; untapped notes become rests in the chart."""
+    keep = LEVELS[level][2]
+    out = [[n for n in bar if keep(n[1])] for bar in melody]
+    if not all(out):
+        raise ValueError(f"{level}: a bar would have no taps")
+    return out
+
+
+def install(docs, stages_new, tracks_new, mp3, replace=False):
+    """Append stages (and their tracks) to the game. With replace, earlier
+    stages/tracks of the same file are removed first (re-composing a song)."""
     html_path, man_path = docs / "index.html", docs / "audio" / "manifest.json"
     html = html_path.read_text(encoding="utf-8")
     m = re.search(r"^const stages=(.*);$", html, re.M)
     stages = json.loads(m.group(1))
     man = json.loads(man_path.read_text(encoding="utf-8"))
-    if any(s["title"] == stage["title"] for s in stages) or any(t["file"] == track["file"] for t in man["tracks"]):
-        raise ValueError("a stage or track with this title already exists")
-    stages.append(stage); man["tracks"].append(track)
+    file = tracks_new[0]["file"]
+    if replace:
+        old = {t["title"] for t in man["tracks"] if t["file"] == file}
+        stages = [s for s in stages if not (s.get("source") == SOURCE and s["title"] in old)]
+        man["tracks"] = [t for t in man["tracks"] if t["file"] != file]
+    titles = {s["title"] for s in stages}
+    if any(s["title"] in titles for s in stages_new) or any(t["file"] == file for t in man["tracks"]):
+        raise ValueError("a stage or track with this title already exists (use --replace)")
+    stages += stages_new; man["tracks"] += tracks_new
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
-    shutil.copyfile(mp3, docs / "audio" / track["file"])
+    shutil.copyfile(mp3, docs / "audio" / file)
     html_path.write_text(html, encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -136,20 +161,30 @@ def main():
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--soundfont", type=Path, required=True)
     ap.add_argument("--install", type=Path, metavar="DOCS", help="add to this game directory (index.html + audio/)")
+    ap.add_argument("--levels", default="easy,normal,hard", help="comma-separated chart levels: " + ",".join(LEVELS))
+    ap.add_argument("--replace", action="store_true", help="replace this song's earlier stages in the game")
     a = ap.parse_args()
     melody = json.loads(a.melody.read_text(encoding="utf-8"))
-    # source marks it as outside the hand-scored catalog (tools/audio-score.json).
-    stage = dict(title=a.title, genre="pop", icon=a.icon, desc=a.desc, bpm=BPM, source=SOURCE, bars=stage_bars(melody))
-    check(melody, stage)
+    stages = []
+    for level in a.levels.split(","):
+        suffix, note, _ = LEVELS[level]
+        part = level_melody(melody, level)
+        # source marks it as outside the hand-scored catalog (tools/audio-score.json).
+        stage = dict(title=f"{a.title} {suffix}".strip(), genre="pop", icon=a.icon, desc=f"{a.desc} · {note}",
+                     bpm=BPM, source=SOURCE, bars=stage_bars(part))
+        check(part, stage)
+        stages.append(stage)
     a.out.mkdir(parents=True, exist_ok=True)
     name = slug(a.title) + ".mp3"
-    dur, peak = render(melody, a.out / name, a.soundfont)
-    track = dict(title=a.title, bpm=BPM, bars=len(stage["bars"]), swing=.5, file=name, peak=peak, duration=dur)
-    (a.out / "stage.json").write_text(json.dumps(stage, ensure_ascii=False), encoding="utf-8")
-    (a.out / "track.json").write_text(json.dumps(track, ensure_ascii=False, indent=2), encoding="utf-8")
+    dur, peak = render(melody, a.out / name, a.soundfont)  # the full melody is always heard
+    tracks = [dict(title=s["title"], bpm=BPM, bars=len(s["bars"]), swing=.5, file=name, peak=peak, duration=dur)
+              for s in stages]
+    (a.out / "stages.json").write_text(json.dumps(stages, ensure_ascii=False), encoding="utf-8")
+    (a.out / "tracks.json").write_text(json.dumps(tracks, ensure_ascii=False, indent=2), encoding="utf-8")
     if a.install:
-        install(a.install, stage, track, a.out / name)
-    print(json.dumps(dict(track, taps=len(onsets(stage)), installed=bool(a.install)), ensure_ascii=False))
+        install(a.install, stages, tracks, a.out / name, a.replace)
+    print(json.dumps(dict(file=name, duration=dur, peak=peak, installed=bool(a.install),
+                          charts={s["title"]: len(onsets(s)) for s in stages}), ensure_ascii=False))
 
 
 if __name__ == "__main__":
