@@ -109,8 +109,9 @@ def connect(base,w):
     insertions=0
     for left in range(0,128,16):
         right=left+16
-        for _ in range(2):
+        for slot in range(2):
             base_s=score(out,w);best=None;selected=None
+            melodic_best=None;melodic_selected=None
             recent={e['at'] for e in edits}
             for z,edit,penalty in candidates(out,left,right,max_insert=6-insertions):
                 if any(abs(edit['at']-t)<.51 for t in recent):continue
@@ -119,6 +120,12 @@ def connect(base,w):
                 delta=(score(z,w)-base_s)*len(out)-penalty
                 if delta>.12 and (best is None or delta>best):
                     best=delta;selected=(z,edit)
+                if edit['kind'] in ('joint','passing') and delta>.12 and (melodic_best is None or delta>melodic_best):
+                    melodic_best=delta;melodic_selected=(z,edit)
+            # Do not let the easiest rhythmic edits dominate both slots.
+            # First prefer a valid, model-improving melodic/rhythmic connection.
+            if slot==0 and melodic_selected is not None:
+                best,selected=melodic_best,melodic_selected
             if selected is None:break
             out,edit=selected;edit['score_delta']=best;edits.append(edit)
             if edit['kind']=='passing':insertions+=1
