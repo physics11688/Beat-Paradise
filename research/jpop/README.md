@@ -130,3 +130,30 @@ No commercial/production use without rights and listening review.
 OPENBLAS_NUM_THREADS=1 python research/jpop/detail_refine.py --models models --out detail
 # optional: --soundfont /usr/share/sounds/sf2/TimGM6mb.sf2
 ```
+
+## Joint melodic / rhythmic connection
+
+`connection_learning.py` fits a local three-note contextual ranker combining
+harmonic/melodic features with rhythm features: inter-onset intervals,
+duration, gaps, metric position, crossing a beat, and correlations of pitch
+movement with note length. Both the real and altered notes use the same
+sixteenth-note grid. Nearby rhythm-only, joint, and same-harmony pitch
+alterations are tested separately on artist-held-out songs, against a
+pitch-context-only baseline. This is symbolic note editing, not performance
+microtiming or proof of listening quality.
+
+`connection_study.py` refines the previous expressive/detail composition.
+It preserves anchors and harmonic/section plan, selects constrained
+rhythm/pitch edits and connecting notes jointly within four-bar spans,
+checks note overlap, range and cross-bar harmonic compatibility, and uses
+one authored pre-chorus anticipation as a separate design choice. Phrase
+identity is protected: only two selected automatic edits per four-bar span;
+hook pitches and other structural anchors remain intact except that the
+entrance's repeated D is joined to an identical pitch. Note rhythm is
+quantized consistently for model scoring; rendering retains actual gates.
+Outputs are research auditions, not source melody reuse or production changes.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python research/jpop/connection_study.py --models models --out connection
+# optional: --soundfont /usr/share/sounds/sf2/TimGM6mb.sf2
+```

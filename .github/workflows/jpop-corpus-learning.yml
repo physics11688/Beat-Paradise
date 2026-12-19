@@ -55,6 +55,8 @@ jobs:
       - run: OPENBLAS_NUM_THREADS=1 python research/jpop/expressive_study.py --models result --out result/expressive
       - run: OPENBLAS_NUM_THREADS=1 python research/jpop/detail_learning.py --rwc data/rwc --chorus corpus-rwc-archive/AIST_RWC-MDB-P-2001_CHORUS --out result/detail.json
       - run: OPENBLAS_NUM_THREADS=1 python research/jpop/detail_refine.py --models result --out result/detail-audition
+      - run: OPENBLAS_NUM_THREADS=1 python research/jpop/connection_learning.py --rwc data/rwc --chorus corpus-rwc-archive/AIST_RWC-MDB-P-2001_CHORUS --out result/connection.json
+      - run: OPENBLAS_NUM_THREADS=1 python research/jpop/connection_study.py --models result --out result/connection-audition
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -70,6 +72,9 @@ jobs:
             result/detail.json
             result/detail-audition/detail-report.json
             result/detail-audition/detail-melody.json
+            result/connection.json
+            result/connection-audition/connection-report.json
+            result/connection-audition/connection-melody.json
           retention-days: 14
   jsmel:
     runs-on: ubuntu-latest
