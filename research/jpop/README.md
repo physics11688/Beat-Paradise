@@ -157,3 +157,41 @@ Outputs are research auditions, not source melody reuse or production changes.
 OPENBLAS_NUM_THREADS=1 python research/jpop/connection_study.py --models models --out connection
 # optional: --soundfont /usr/share/sounds/sf2/TimGM6mb.sf2
 ```
+
+## Listening loop (pairwise A/B → listener preference → generation)
+
+All earlier rankers learn from synthetic corruptions, which cannot tell a good
+melody from a plain one. This loop learns from the listener's own choices.
+
+1. **Batch.** The `jpop-corpus-learning` workflow builds `jpop-listening-batch`
+   with `listening_batch.py`: the seed theme and every pipeline output
+   (`audition`, extra seeds, `expressive`, `detail`, `connection`, and
+   `listener` once a usable model exists) are rendered with the *same*
+   arrangement and phrase shaping. The page is blind: it shows only A/B,
+   randomizes sides, and requires 10 s of listening to each side before answering.
+   When a preference model exists, the pairs it is least sure about are asked first.
+2. **Listen.** Download and unzip the artifact, open `index.html` (or serve it with
+   `python -m http.server`), answer on a 5-point A/B scale with optional reasons
+   and notes, then press 「評価JSONを保存」.
+3. **Commit feedback.** Put the export and that batch's `batch.json` in
+   `research/jpop/feedback/<batch-id>/` and push. The export alone is enough to
+   train (it carries the candidate features); `batch.json` adds pipeline names
+   to the report.
+4. **Learn.** `preference.py` fits a regularized Bradley–Terry model on the
+   17 window features (song mean), reports leave-one-judgment-out and
+   leave-one-batch-out accuracy, per-candidate strength (which pipeline won),
+   reason tags, A/B side bias and repeat consistency. It is marked
+   `usable: false` below 8 strict judgments or when it does not beat chance.
+5. **Steer.** `pop_generate.py --preference result/preference.json` adds a
+   clipped listener term (default weight 0.5) to its candidate score and
+   refuses unusable models unless `--force-preference` is given.
+
+```sh
+python research/jpop/preference.py --dir research/jpop/feedback --out result/preference.json
+OPENBLAS_NUM_THREADS=1 python research/jpop/pop_generate.py --models models --out audition --preference result/preference.json
+python -m unittest discover -s research/jpop -p 'test_listening.py'
+```
+
+Limits: 17 hand-designed features can only capture part of what a listener
+hears, and a single listener's taste is not a general quality measure. The tests
+use simulated listeners and check data flow, not musical quality.

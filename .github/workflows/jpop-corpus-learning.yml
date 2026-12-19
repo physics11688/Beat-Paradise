@@ -12,7 +12,7 @@ concurrency:
 jobs:
   rwc:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -57,6 +57,47 @@ jobs:
       - run: OPENBLAS_NUM_THREADS=1 python research/jpop/detail_refine.py --models result --out result/detail-audition
       - run: OPENBLAS_NUM_THREADS=1 python research/jpop/connection_learning.py --rwc data/rwc --chorus corpus-rwc-archive/AIST_RWC-MDB-P-2001_CHORUS --out result/connection.json
       - run: OPENBLAS_NUM_THREADS=1 python research/jpop/connection_study.py --models result --out result/connection-audition
+      - name: Listening loop tests (synthetic listeners)
+        run: OPENBLAS_NUM_THREADS=1 python -m unittest discover -s research/jpop -p 'test_listening.py'
+      - name: Fit listener preference from committed feedback
+        run: |
+          if ls research/jpop/feedback/*/feedback-*.json >/dev/null 2>&1; then
+            OPENBLAS_NUM_THREADS=1 python research/jpop/preference.py --dir research/jpop/feedback --out result/preference.json
+          else
+            echo "No listening feedback committed yet."
+          fi
+      - name: Extra candidates (other seeds, and listener-steered when the model is usable)
+        run: |
+          for s in 246 247; do OPENBLAS_NUM_THREADS=1 python research/jpop/pop_generate.py --models result --out result/audition-$s --seed $s; done
+          if test -f result/preference.json; then
+            OPENBLAS_NUM_THREADS=1 python research/jpop/pop_generate.py --models result --out result/audition-listener --preference result/preference.json \
+              || echo "Preference model not usable yet; skipping listener-steered candidate."
+          fi
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y fluidsynth ffmpeg timgm6mb-soundfont
+      - name: Build blind A/B listening batch
+        run: |
+          pref=""; test -f result/preference.json && pref="--preference result/preference.json"
+          OPENBLAS_NUM_THREADS=1 python research/jpop/listening_batch.py --out result/listening --include-seed --pairs 12 $pref \
+            --soundfont /usr/share/sounds/sf2/TimGM6mb.sf2 \
+            --candidate audition=result/audition/melody.json \
+            --candidate audition-246=result/audition-246/melody.json \
+            --candidate audition-247=result/audition-247/melody.json \
+            --candidate listener=result/audition-listener/melody.json \
+            --candidate expressive=result/expressive/expressive-melody.json \
+            --candidate detail=result/detail-audition/detail-melody.json \
+            --candidate connection=result/connection-audition/connection-melody.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jpop-listening-batch
+          path: |
+            result/listening/index.html
+            result/listening/batch.json
+            result/listening/audio/*.mp3
+            result/preference.json
+          if-no-files-found: warn
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         if: always()
         with:

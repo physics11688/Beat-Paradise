@@ -77,7 +77,16 @@ def load_model(path,field,expected):
     if not np.all(np.isfinite(w)) or not np.all(s>0):raise ValueError('invalid model')
     return m,w/s
 
-def generate(model_dir,seed=245,population=256):
+def load_preference(path,force=False):
+    """Listener model from preference.py (trained on real A/B choices)."""
+    data=json.loads(Path(path).read_text(encoding='utf-8'))
+    if data.get('kind')!='listener-preference':raise ValueError('not a preference.py model')
+    if not data.get('usable') and not force:
+        raise ValueError('preference model is not usable: '+'; '.join(data.get('warnings',[]))+' (use --force-preference to override)')
+    _,pw=load_model(Path(path),'model',train.FEATURES)
+    return pw
+
+def generate(model_dir,seed=245,population=256,preference=None,preference_weight=.5):
     model,w=load_model(model_dir/'rwc.json','ranker',train.FEATURES)
     mm,mw=load_model(model_dir/'motifs.json','model',motif.FEATURES)
     rng=random.Random(seed)
@@ -114,16 +123,19 @@ def generate(model_dir,seed=245,population=256):
                 recur=float(np.clip((motif.features(ref,q)-motif.features(ref,original_arr))@mw,-1,1))
             boundary=abs(out[-1][-1][0]-c[0][0][0]) if out else 0
             if boundary>9:continue
-            score=.70*integrity+.15*profile_delta+preservation+.40*recur
-            ranked.append((score,repr(c),c,delta,recur,float(similarity[0]),float(similarity[2])))
+            # Listener term: the only score component learned from real listening choices.
+            listener=float(np.clip((v-base)@preference,-1,1)) if preference is not None else 0.
+            score=.70*integrity+.15*profile_delta+preservation+.40*recur+preference_weight*listener
+            ranked.append((score,repr(c),c,delta,recur,float(similarity[0]),float(similarity[2]),listener))
         if not ranked:raise ValueError(f'no valid phrase {i}')
         ranked.sort(key=lambda x:(-x[0],x[1]))
         sel=ranked[0];out.extend(sel[2])
-        reports.append(dict(bars=[start+1,start+4],unique_candidates=len(candidates),selected_score=sel[0],integrity_delta=sel[3],recurrence_delta_clipped=sel[4],interval_similarity=sel[5],rhythm_similarity=sel[6],changed=sel[2]!=original))
+        reports.append(dict(bars=[start+1,start+4],unique_candidates=len(candidates),selected_score=sel[0],integrity_delta=sel[3],recurrence_delta_clipped=sel[4],interval_similarity=sel[5],rhythm_similarity=sel[6],changed=sel[2]!=original,listener_delta_clipped=sel[7]))
     if not validate(out,0):raise ValueError('invalid full result')
     return out,dict(seed=seed,population_per_phrase=population,training_songs=model['train_songs'],
                     heldout_songs=model['heldout_songs'],motif_training_songs=mm['train_songs'],
                     changed_bars=sum(a!=b for a,b in zip(out,MELODY)),phrases=reports,
+                    listener_preference_weight=preference_weight if preference is not None else 0,
                     status='Original manually designed theme & harmony; mutations automatically ranked; no listening-quality claim.')
 
 def main():
@@ -132,8 +144,12 @@ def main():
     p.add_argument('--out',type=Path,required=True)
     p.add_argument('--seed',type=int,default=245)
     p.add_argument('--soundfont',type=Path)
+    p.add_argument('--preference',type=Path,help='listener model from preference.py')
+    p.add_argument('--preference-weight',type=float,default=.5)
+    p.add_argument('--force-preference',action='store_true')
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
-    melody,report=generate(a.models,a.seed)
+    pref=load_preference(a.preference,a.force_preference) if a.preference else None
+    melody,report=generate(a.models,a.seed,preference=pref,preference_weight=a.preference_weight)
     if report['changed_bars']==0:raise ValueError('no selected variations')
     (a.out/'report.json').write_text(json.dumps(report,indent=2))
     (a.out/'melody.json').write_text(json.dumps(melody,indent=2))

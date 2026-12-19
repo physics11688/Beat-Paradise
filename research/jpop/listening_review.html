@@ -1,0 +1,92 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beat-Paradise | 聴き比べ</title>
+<style>
+*{box-sizing:border-box}body{background:#f3effa;color:#2b2140;font:16px system-ui,sans-serif;margin:0}
+main{max-width:760px;margin:auto;padding:24px 16px}h1{font-size:24px;margin:0 0 6px}p{line-height:1.65;margin:6px 0}
+section{background:#fff;border:1px solid #ded1ed;border-radius:16px;padding:18px;margin:14px 0}
+.players{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:560px){.players{grid-template-columns:1fr}}
+.side{border:2px solid #e4dbef;border-radius:12px;padding:12px}.side.heard{border-color:#7aa98d}.side strong{font-size:22px}
+.side small{display:block;color:#5f5472;margin-top:4px}audio{width:100%;margin-top:8px}
+.choice{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:14px 0}
+.choice button{padding:12px 4px;font-size:14px}
+button{font:inherit;border:1px solid #bcaed0;border-radius:10px;background:#fff;color:inherit;cursor:pointer;padding:10px 14px}
+button.on{background:#6341a0;color:#fff;border-color:#6341a0}button.primary{background:#6341a0;color:#fff;border-color:#6341a0}
+button:disabled{opacity:.4;cursor:default}.tags{display:flex;flex-wrap:wrap;gap:6px}.tags label{border:1px solid #d6cce5;border-radius:99px;padding:6px 10px;font-size:14px;cursor:pointer}
+.tags input{margin-right:4px}textarea{width:100%;min-height:64px;font:inherit;padding:8px;border:1px solid #bcaed0;border-radius:8px;margin-top:8px}
+.row{display:flex;gap:8px;justify-content:space-between;align-items:center;flex-wrap:wrap}.muted{color:#5f5472;font-size:14px}
+progress{width:100%;accent-color:#6341a0}#warn{color:#9a3412}
+</style></head><body><main>
+<h1>メロディ聴き比べ</h1>
+<p>A と B を両方聴いて、良いと思う方を選んでください。伴奏は同じで、メロディだけが違います。どちらがどの方式で作られたかは表示されません。</p>
+<p id="warn" hidden></p>
+<div class="row"><span id="status"></span><button id="export" class="primary">評価JSONを保存</button></div>
+<progress id="progress" value="0" max="1"></progress>
+<section id="panel">
+ <div class="row"><strong id="pairTitle"></strong><span class="muted" id="pairNote"></span></div>
+ <div class="players">
+  <div class="side" id="sideA"><strong>A</strong><small id="heardA">未再生</small><audio id="audioA" controls preload="none"></audio></div>
+  <div class="side" id="sideB"><strong>B</strong><small id="heardB">未再生</small><audio id="audioB" controls preload="none"></audio></div>
+ </div>
+ <p class="muted" id="gate">両方を10秒以上聴くと回答できます。</p>
+ <div class="choice" id="choice">
+  <button data-v="2">A が<br>はっきり良い</button><button data-v="1">A が<br>少し良い</button><button data-v="0">同じくらい</button><button data-v="-1">B が<br>少し良い</button><button data-v="-2">B が<br>はっきり良い</button>
+ </div>
+ <p class="muted">決め手（任意・複数可）</p>
+ <div class="tags" id="tags"></div>
+ <textarea id="memo" placeholder="気になったところ（任意）：サビが印象に残る、音がぶつかる、機械的に聞こえる、など"></textarea>
+ <div class="row" style="margin-top:10px"><button id="prev">← 前へ</button><button id="next" class="primary">保存して次へ →</button></div>
+</section>
+<p class="muted">評価はこの端末に保存されます。最後に「評価JSONを保存」で書き出して、リポジトリの research/jpop/feedback/ に置いてください。</p>
+</main>
+<script id="batch" type="application/json">__BATCH__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("batch").textContent);
+const byId=Object.fromEntries(data.candidates.map(c=>[c.id,c]));
+const TAGS=[["memorable","覚えやすい・フック"],["natural","流れが自然"],["development","展開・盛り上がり"],["rhythm","リズムが心地よい"],["harmony","伴奏と合っている"],["less_mechanical","機械的でない"],["unsure","違いがよくわからない"]];
+const MIN_LISTEN=10;
+const key="bp-listening-v1:"+data.batch;
+let saved={};try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch(e){}
+let index=0,choice=null,heard={a:0,b:0},last={a:null,b:null};
+for(const [k,label] of TAGS){const l=document.createElement("label");l.innerHTML='<input type="checkbox" value="'+k+'">'+label;$("tags").append(l)}
+if(!data.rendered){$("warn").hidden=false;$("warn").textContent="このバッチは音源なしで作られています（--soundfont 未指定）。聴き比べはできません。"}
+function persist(){try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}}
+function canAnswer(){return heard.a>=MIN_LISTEN&&heard.b>=MIN_LISTEN}
+function updateGate(){
+ for(const s of ["a","b"]){const S=s.toUpperCase();$("heard"+S).textContent=heard[s]>=MIN_LISTEN?"聴いた ✓（"+Math.round(heard[s])+"秒）":heard[s]>0?Math.round(heard[s])+"秒 再生":"未再生";$("side"+S).classList.toggle("heard",heard[s]>=MIN_LISTEN)}
+ const ok=canAnswer();for(const b of $("choice").children)b.disabled=!ok;$("gate").hidden=ok;$("next").disabled=!(ok&&choice!==null)&&!saved[pairKey()];
+}
+function pairKey(){const p=data.pairs[index];return p.a+"|"+p.b}
+function render(){
+ const done=data.pairs.filter(p=>saved[p.a+"|"+p.b]).length;
+ $("status").textContent=done+" / "+data.pairs.length+" 組 回答済み";$("progress").max=data.pairs.length;$("progress").value=done;
+ const p=data.pairs[index],old=saved[pairKey()];
+ $("pairTitle").textContent="第 "+(index+1)+" 組 / "+data.pairs.length;$("pairNote").textContent=old?"回答済み（変更できます）":"";
+ for(const [s,id] of [["A",p.a],["B",p.b]]){const a=$("audio"+s);a.pause();a.src=byId[id].audio}
+ heard=old?{...old.listened}:{a:0,b:0};last={a:null,b:null};choice=old?old.preference:null;
+ for(const b of $("choice").children)b.classList.toggle("on",choice!==null&&Number(b.dataset.v)===choice);
+ for(const c of $("tags").querySelectorAll("input"))c.checked=!!old&&old.tags.includes(c.value);
+ $("memo").value=old?old.memo:"";$("prev").disabled=index===0;$("next").textContent=index===data.pairs.length-1?"保存":"保存して次へ →";
+ updateGate();
+}
+for(const s of ["a","b"]){
+ const el=$("audio"+s.toUpperCase()),other=$("audio"+(s==="a"?"B":"A"));
+ el.addEventListener("play",()=>{other.pause();last[s]=el.currentTime});
+ el.addEventListener("timeupdate",()=>{if(el.paused||last[s]===null)return;const dt=el.currentTime-last[s];if(dt>0&&dt<1.5)heard[s]+=dt;last[s]=el.currentTime;updateGate()});
+ el.addEventListener("seeked",()=>{last[s]=el.currentTime});
+}
+$("choice").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;choice=Number(b.dataset.v);for(const x of $("choice").children)x.classList.toggle("on",x===b);updateGate()});
+$("next").onclick=()=>{
+ if(choice!==null&&canAnswer()){const p=data.pairs[index];saved[pairKey()]={a:p.a,b:p.b,preference:choice,tags:[...$("tags").querySelectorAll("input:checked")].map(c=>c.value),memo:$("memo").value.trim(),listened:{a:Math.round(heard.a*10)/10,b:Math.round(heard.b*10)/10},order:index,at:new Date().toISOString()};persist()}
+ if(index<data.pairs.length-1)index++;render()};
+$("prev").onclick=()=>{if(index>0){index--;render()}};
+$("export").onclick=()=>{
+ const judgments=data.pairs.map(p=>saved[p.a+"|"+p.b]).filter(Boolean);
+ if(!judgments.length){alert("まだ回答がありません");return}
+ const body={version:1,kind:"pairwise-listening",batch:data.batch,feature_names:data.feature_names,
+  scale:"preference: +2 = A clearly better, -2 = B clearly better",
+  candidates:data.candidates.map(c=>({id:c.id,features:c.features})),judgments};
+ const url=URL.createObjectURL(new Blob([JSON.stringify(body,null,1)],{type:"application/json"}));
+ const a=document.createElement("a");a.href=url;a.download="feedback-"+data.batch+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+render();
+</script></body></html>
