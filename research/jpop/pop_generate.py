@@ -7,6 +7,7 @@ from pathlib import Path
 import numpy as np
 import train
 import motif_learning as motif
+import jsmel_score
 from pop_seed import CHORDS, MELODY
 
 SCALE={7,9,11,0,2,4,6}     # G major
@@ -86,7 +87,7 @@ def load_preference(path,force=False):
     _,pw=load_model(Path(path),'model',train.FEATURES)
     return pw
 
-def generate(model_dir,seed=245,population=256,preference=None,preference_weight=.5):
+def generate(model_dir,seed=245,population=256,preference=None,preference_weight=.5,jsmel=None,jsmel_weight=.5,jsmel_rhythm=False):
     model,w=load_model(model_dir/'rwc.json','ranker',train.FEATURES)
     mm,mw=load_model(model_dir/'motifs.json','model',motif.FEATURES)
     rng=random.Random(seed)
@@ -103,6 +104,9 @@ def generate(model_dir,seed=245,population=256,preference=None,preference_weight
             return sum(max(0,abs(v[train.FEATURES.index(key)]-template[key])/tol-1)**2
                        for key,tol in [('pitch_span',5),('note_density',.6),('rest_fraction',.16),
                                        ('duration_median',.6),('chord_tone_rate',.30)] if key in template)
+        if jsmel is not None:
+            lead=[(lp,(start-1)*4+lt,ld) for lp,lt,ld in out[-1][-1:]] if out else []
+            base_bits=jsmel.mean_bits(lead+jsmel_score.flatten(original,i*4),jsmel_rhythm)
         candidates={repr(original):copy.deepcopy(original)}
         for _ in range(population):
             c=mutate(rng,start)
@@ -125,17 +129,28 @@ def generate(model_dir,seed=245,population=256,preference=None,preference_weight
             if boundary>9:continue
             # Listener term: the only score component learned from real listening choices.
             listener=float(np.clip((v-base)@preference,-1,1)) if preference is not None else 0.
-            score=.70*integrity+.15*profile_delta+preservation+.40*recur+preference_weight*listener
-            ranked.append((score,repr(c),c,delta,recur,float(similarity[0]),float(similarity[2]),listener))
+            # JSMel term: is the pitch contour (interval given the previous one), including
+            # the step in from the previous phrase, typical of 544 songs familiar in Japan?
+            # Rhythm is off by default: JSMel's older songs rarely use pop syncopation.
+            familiar=0.;bits=None
+            if jsmel is not None:
+                lead=[(lp,(start-1)*4+lt,ld) for lp,lt,ld in out[-1][-1:]] if out else []
+                bits=jsmel.mean_bits(lead+jsmel_score.flatten(c,i*4),jsmel_rhythm)
+                familiar=float(np.clip(base_bits-bits,-1,1))
+            score=.70*integrity+.15*profile_delta+preservation+.40*recur+preference_weight*listener+jsmel_weight*familiar
+            ranked.append((score,repr(c),c,delta,recur,float(similarity[0]),float(similarity[2]),listener,familiar,bits))
         if not ranked:raise ValueError(f'no valid phrase {i}')
         ranked.sort(key=lambda x:(-x[0],x[1]))
         sel=ranked[0];out.extend(sel[2])
-        reports.append(dict(bars=[start+1,start+4],unique_candidates=len(candidates),selected_score=sel[0],integrity_delta=sel[3],recurrence_delta_clipped=sel[4],interval_similarity=sel[5],rhythm_similarity=sel[6],changed=sel[2]!=original,listener_delta_clipped=sel[7]))
+        reports.append(dict(bars=[start+1,start+4],unique_candidates=len(candidates),selected_score=sel[0],integrity_delta=sel[3],recurrence_delta_clipped=sel[4],interval_similarity=sel[5],rhythm_similarity=sel[6],changed=sel[2]!=original,listener_delta_clipped=sel[7],jsmel_delta_clipped=sel[8],jsmel_bits_per_event=sel[9],jsmel_seed_bits_per_event=base_bits if jsmel is not None else None))
     if not validate(out,0):raise ValueError('invalid full result')
     return out,dict(seed=seed,population_per_phrase=population,training_songs=model['train_songs'],
                     heldout_songs=model['heldout_songs'],motif_training_songs=mm['train_songs'],
                     changed_bars=sum(a!=b for a,b in zip(out,MELODY)),phrases=reports,
                     listener_preference_weight=preference_weight if preference is not None else 0,
+                    jsmel_weight=jsmel_weight if jsmel is not None else 0,
+                    jsmel_melodies=jsmel.melodies if jsmel is not None else 0,
+                    jsmel_mode=('interval+length+rest' if jsmel_rhythm else 'pitch contour') if jsmel is not None else None,
                     status='Original manually designed theme & harmony; mutations automatically ranked; no listening-quality claim.')
 
 def main():
@@ -147,9 +162,13 @@ def main():
     p.add_argument('--preference',type=Path,help='listener model from preference.py')
     p.add_argument('--preference-weight',type=float,default=.5)
     p.add_argument('--force-preference',action='store_true')
+    p.add_argument('--jsmel',type=Path,help='jsmel.json from jsmel.py: prefer note motion typical of JSMel songs')
+    p.add_argument('--jsmel-weight',type=float,default=.5)
+    p.add_argument('--jsmel-rhythm',action='store_true',help='also score note length/rest (favors older, plainer rhythms)')
     a=p.parse_args();a.out.mkdir(parents=True,exist_ok=True)
     pref=load_preference(a.preference,a.force_preference) if a.preference else None
-    melody,report=generate(a.models,a.seed,preference=pref,preference_weight=a.preference_weight)
+    js=jsmel_score.Scorer.load(a.jsmel) if a.jsmel else None
+    melody,report=generate(a.models,a.seed,preference=pref,preference_weight=a.preference_weight,jsmel=js,jsmel_weight=a.jsmel_weight,jsmel_rhythm=a.jsmel_rhythm)
     if report['changed_bars']==0:raise ValueError('no selected variations')
     (a.out/'report.json').write_text(json.dumps(report,indent=2))
     (a.out/'melody.json').write_text(json.dumps(melody,indent=2))

@@ -158,6 +158,34 @@ OPENBLAS_NUM_THREADS=1 python research/jpop/connection_study.py --models models 
 # optional: --soundfont /usr/share/sounds/sf2/TimGM6mb.sf2
 ```
 
+## JSMel in composition (547 melodies familiar in Japan)
+
+`jsmel.py` now also writes a `scorer` (counts only, refit on every usable
+melody after the held-out comparison) to `jsmel.json`, and reports a pitch
+contour model: P(interval | previous interval), with a rest of a beat or more
+starting a new phrase. On held-out JSMel melodies it needs 2.79 bits per note
+against 3.11 for intervals alone (2026-12-19 run, 544 melodies), so it does
+learn which motion tends to follow which. The seed theme scores 3.16.
+
+`pop_generate.py --jsmel result/jsmel.json` adds a clipped term (default weight
+0.5) preferring variations whose contour, including the step in from the
+previous phrase, is more typical of those songs than the seed's. Rhythm is
+**off** by default: the full interval-length-rest model (`--jsmel-rhythm`)
+penalizes pop syncopation such as 1.25-beat notes, which occur 6 times in
+JSMel's 32,679 notes, and would push the melody toward plainer, older rhythms.
+JSMel durations are quarter-note units (most common: 0.5, 1, 0.25); the unit is
+inferred from the median and printed in the job log.
+
+The workflow renders this as the `jsmel` candidate in the listening batch, so
+the listener decides whether it helped. It is melody-only (no harmony or form),
+and the songs are mostly older or foreign-origin melodies, not modern J-pop.
+
+```sh
+python research/jpop/jsmel.py --out result/jsmel.json
+OPENBLAS_NUM_THREADS=1 python research/jpop/pop_generate.py --models models --out audition-jsmel --jsmel result/jsmel.json
+python -m unittest discover -s research/jpop -p 'test_*.py'
+```
+
 ## Listening loop (pairwise A/B → listener preference → generation)
 
 All earlier rankers learn from synthetic corruptions, which cannot tell a good
