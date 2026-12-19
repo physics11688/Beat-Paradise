@@ -1,0 +1,47 @@
+# J-pop corpus learning (research only)
+
+Do not replace the accepted composer or stable Beat-Paradise engine with this experiment.
+The rejected Markov generation backend remains off. The theme-first audition is the
+reference for artistic direction: recurrent motif, contrasting sections, a melodic chorus,
+explicit harmony and meter. This experiment learns candidate-evaluation features; it does
+not generate a song, train a fully autonomous composer, or claim musical quality from
+synthetic probes.
+
+## Separate datasets, provenance, and limitations
+
+- RWC 2.0: RWC-P 001–080 are labeled J-pop. Use the published aligned MIDI vocal-track
+  mapping, human chord/beat annotations, and AIST section annotations (not the highest
+  pitch across tracks). Filter mapped voice overlaps, uncertain harmony, known backing
+  vocal contamination and empty/small excerpts. Use 4-bar analysis windows within sections
+  and 2-bar windows for shorter sections, not manually labeled musical phrases.
+  Pin the curated annotations and archive commits in the workflow. RWC CC BY-NC 4.0
+  and AIST archive research-only terms apply; no corpus files or fitted weights are committed.
+  RWC is a 2001 corpus, not a representative sample of every modern J-pop decade.
+- JSMel public-domain subset: 547 melodies from songs widely familiar in Japan.
+  The separate licensed data collection is CC BY-NC 4.0, and many melodies are foreign-origin
+  or historic. The 413 restricted contemporary works are not fetched. No chord, section,
+  accompaniment or genre inference is made from melody-only data. The joint event model
+  is a descriptive candidate-evaluation likelihood, not an autonomous generator. Pin
+  Zenodo 20078158, verify archive checksums, and never redistribute source data.
+
+## Evaluations
+
+- RWC: feature-based regularized pairwise ranker distinguishes real voice windows from
+  matched synthetic pitch shuffle, octave displacement, pitch shift and duration shuffle
+  probes. Split by artist and remove exact relative melody/rhythm overlaps across sets.
+  Report all probes separately, valid and excluded songs, section profiles, and actual
+  sample counts. These negatives are integrity checks and do NOT measure listener quality.
+- JSMel: compare independent vs joint interval-duration-rest models on held-out complete
+  melodies grouped by exact transposition-invariant duplicate signature; these scores
+  are prediction metrics only.
+
+The next experiment should use this evaluator to select feasible variations around
+an independently composed theme, preserve pitch/rhythm/harmony jointly, check for source
+copying, render multi-genre auditions, and require user listening approval before promotion.
+
+References:
+- Goto et al., *RWC Music Database*, ISMIR 2002.
+- Goto, *AIST Annotation for the RWC Music Database*, ISMIR 2006.
+- Balke et al., *RWC Revisited: Towards a Community-Driven MIR Corpus*, TISMIR 2026, https://doi.org/10.5334/tismir.326
+- Matsunaga et al., *JSMel: A dataset of 960 song melodies widely shared in contemporary Japan*, Data in Brief 2026, https://doi.org/10.1016/j.dib.2026.112869
+- JSMel public subset: https://zenodo.org/records/20078158

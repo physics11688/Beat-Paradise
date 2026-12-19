@@ -1,0 +1,74 @@
+name: J-pop corpus learning (research only)
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['research/jpop/**', '.github/workflows/jpop-corpus-learning.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jpop-corpus-learning-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  rwc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rwc-music/rwc-annotations
+          ref: 0a1a6c31dbe73a7f5d44f7caef8cd0999402a4c2
+          path: corpus-rwc
+          persist-credentials: false
+          sparse-checkout: |
+            metadata.csv
+            01_annotations_preprocessed/MIDI_aligned/RWC-P
+            01_annotations_preprocessed/MIDI_aligned/metadata_mapping_vocals.csv
+            01_annotations_preprocessed/chords/RWC-P
+            01_annotations_preprocessed/beats/RWC-P
+      - uses: actions/checkout@v4
+        with:
+          repository: rwc-music/rwc-annotations-archive
+          ref: 994499597853664890b517711f97df9f47c0358a
+          path: corpus-rwc-archive
+          persist-credentials: false
+          sparse-checkout: AIST_RWC-MDB-P-2001_CHORUS
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install 'numpy>=1.26,<3'
+      - name: Assemble research corpus (not uploaded)
+        run: |
+          mkdir -p data/rwc
+          cp corpus-rwc/metadata.csv corpus-rwc/01_annotations_preprocessed/MIDI_aligned/metadata_mapping_vocals.csv data/rwc/
+          for d in MIDI_aligned chords beats; do
+            cp -r corpus-rwc/01_annotations_preprocessed/$d/RWC-P data/rwc/$d
+          done
+          test "$(find data/rwc/MIDI_aligned -name '*.mid' | wc -l)" -eq 100
+      - run: OPENBLAS_NUM_THREADS=1 python research/jpop/train.py --rwc data/rwc --chorus corpus-rwc-archive/AIST_RWC-MDB-P-2001_CHORUS --output result/rwc.json --minimum-songs 60
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rwc-jpop-phrase-research
+          path: result/rwc.json
+          retention-days: 14
+  jsmel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python research/jpop/jsmel.py --out result/jsmel.json --minimum 500
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jsmel-japanese-melody-research
+          path: result/jsmel.json
+          retention-days: 14
