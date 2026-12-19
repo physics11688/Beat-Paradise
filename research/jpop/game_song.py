@@ -68,8 +68,8 @@ def onsets(stage):
 
 
 def check(melody, stage):
-    if len(melody) != len(CHORDS):
-        raise ValueError(f"expected {len(CHORDS)} bars")
+    if len(melody) != len(stage["bars"]):
+        raise ValueError("chart and melody differ in length")
     for i, bar in enumerate(stage["bars"]):
         if any(d not in NOTATION for d, *_ in bar) or abs(sum(d for d, *_ in bar) - 4) > 1e-9:
             raise ValueError(f"bad notation in bar {i + 1}")
@@ -165,6 +165,8 @@ def main():
     ap.add_argument("--replace", action="store_true", help="replace this song's earlier stages in the game")
     a = ap.parse_args()
     melody = json.loads(a.melody.read_text(encoding="utf-8"))
+    if len(melody) != len(CHORDS):  # the study arrangement is 32 bars
+        raise SystemExit(f"expected {len(CHORDS)} bars")
     stages = []
     for level in a.levels.split(","):
         suffix, note, _ = LEVELS[level]
