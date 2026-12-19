@@ -73,6 +73,16 @@ class ListeningLoop(unittest.TestCase):
         self.assertEqual(len(meta["pairs"]), 1)
         self.assertIn(["a", "b"], [c["labels"] for c in meta["candidates"]])
 
+    def test_tied_over_barline_accepted(self):
+        mel = [list(map(list, b)) for b in MELODY]
+        mel[15] = mel[15][:-1] + [[74, 3.0, 1.75]]          # tied into bar 17
+        mel[16] = [[n[0], n[1], n[2]] for n in mel[16] if n[1] >= .75]
+        lb.check_melody(mel)
+        with self.assertRaises(ValueError):
+            lb.check_melody(mel[:31] + [[[67, 0, 4.5]]])     # runs past the end of the song
+        with self.assertRaises(ValueError):
+            lb.check_melody(mel[:31] + [[[67, 4.0, .5]]])    # onset outside its bar
+
     def test_song_vector_is_window_mean(self):
         mel = variants(1)[0]
         windows = [lb.window_vector(mel[s:s + 4], s) for s in range(0, 32, 4)]

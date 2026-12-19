@@ -38,7 +38,9 @@ def check_melody(mel, name="melody"):
         notes = []
         for note in bar:
             p, t, d = note
-            if not (0 <= p <= 127 and t >= 0 and d > 0 and t + d <= 4.01):
+            # Onsets stay inside their bar; a note may be tied over the barline
+            # (connection_study does this) but must end before the song does.
+            if not (0 <= p <= 127 and 0 <= t < 4 and d > 0 and i * 4 + t + d <= BARS * 4 + .01):
                 raise ValueError(f"{name}: invalid note {note} in bar {i+1}")
             notes.append([int(p), float(t), float(d)])
         out.append(notes)
