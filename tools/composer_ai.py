@@ -26,7 +26,8 @@ def load_catalog(root=ROOT):
     match = re.search(r"^const stages=(.*);$", html, re.M)
     if not match:
         raise ValueError("stage array not found")
-    stages = json.loads(match[1])
+    # AI-composed stages (research/jpop/game_song.py) carry their own recording, not a catalog score.
+    stages = [s for s in json.loads(match[1]) if s.get("source") != "ai-jpop"]
     if len(rows) != len(stages):
         raise ValueError("catalog size mismatch")
     for row, stage in zip(rows, stages):

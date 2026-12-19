@@ -1001,6 +1001,15 @@
       "peak": 0.66616,
       "rms": 0.1262,
       "duration": 14.3646
+    },
+    {
+      "title": "Morning Platform",
+      "bpm": 112,
+      "bars": 32,
+      "swing": 0.5,
+      "file": "ai-jpop-morning-platform.mp3",
+      "peak": 0.80353,
+      "duration": 69.79918
     }
   ]
 }
