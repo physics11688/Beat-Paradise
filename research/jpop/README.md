@@ -195,3 +195,16 @@ python -m unittest discover -s research/jpop -p 'test_listening.py'
 Limits: 17 hand-designed features can only capture part of what a listener
 hears, and a single listener's taste is not a general quality measure. The tests
 use simulated listeners and check data flow, not musical quality.
+
+### Listening in the cloud
+
+The same page also runs as a private Claude artifact (index.html plus
+`audio/*.mp3`, with the `db` capability). There each answer is saved as one
+document in the `judgments` collection, so listening can continue on any
+device. Claude reads that collection, and `feedback_from_db.py` turns it into
+the feedback file:
+
+```sh
+python research/jpop/feedback_from_db.py --batch listening/batch.json --docs judgments.jsonl \
+    --out research/jpop/feedback/<batch>/feedback-<batch>.json
+```

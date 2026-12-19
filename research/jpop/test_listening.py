@@ -11,6 +11,7 @@ import numpy as np
 import train
 import listening_batch as lb
 import preference
+import feedback_from_db
 import pop_generate
 import motif_learning
 from pop_seed import MELODY
@@ -82,6 +83,24 @@ class ListeningLoop(unittest.TestCase):
             lb.check_melody(mel[:31] + [[[67, 0, 4.5]]])     # runs past the end of the song
         with self.assertRaises(ValueError):
             lb.check_melody(mel[:31] + [[[67, 4.0, .5]]])    # onset outside its bar
+
+    def test_cloud_answers_convert(self):
+        meta = self.batch(5, pairs=4, name="c")
+        fb = simulated_feedback(meta, lambda v: v[DENSITY])
+        for k, j in enumerate(fb["judgments"]):
+            j["preference"] = 2 if k % 2 == 0 else -1
+        docs = [dict(data=dict(j, batch=meta["batch"], at="2026-12-19T00:00:00Z")) for j in fb["judgments"]]
+        old = dict(docs[0]["data"], preference=-docs[0]["data"]["preference"], at="2000-01-01")
+        docs.append(dict(data=old))                                   # an older answer to the same pair
+        docs.append(dict(data=dict(docs[1]["data"], batch="other")))  # another batch is ignored
+        path = self.tmp / "docs.jsonl"
+        path.write_text("\n".join(json.dumps(d) for d in docs))
+        out = feedback_from_db.convert(json.loads((self.tmp / "c" / "batch.json").read_text(encoding="utf-8")),
+                                       feedback_from_db.read_docs(path))
+        self.assertEqual(len(out["judgments"]), 4)
+        self.assertEqual(out["judgments"][0]["preference"], fb["judgments"][0]["preference"])
+        p = self.tmp / "feedback-c.json"; p.write_text(json.dumps(out))
+        preference.fit([p])
 
     def test_song_vector_is_window_mean(self):
         mel = variants(1)[0]

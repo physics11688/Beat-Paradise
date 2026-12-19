@@ -1,4 +1,5 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beat-Paradise | 聴き比べ</title>
+<meta name="claude:search" content="A blind A/B listening page for comparing computer-composed melodies over the same accompaniment. The listener plays version A and version B, then rates which is better on a five-step scale with optional reasons and notes. Answers feed a preference model for a melody generator.">
 <style>
 *{box-sizing:border-box}body{background:#f3effa;color:#2b2140;font:16px system-ui,sans-serif;margin:0}
 main{max-width:760px;margin:auto;padding:24px 16px}h1{font-size:24px;margin:0 0 6px}p{line-height:1.65;margin:6px 0}
@@ -35,7 +36,8 @@ progress{width:100%;accent-color:#6341a0}#warn{color:#9a3412}
  <textarea id="memo" placeholder="気になったところ（任意）：サビが印象に残る、音がぶつかる、機械的に聞こえる、など"></textarea>
  <div class="row" style="margin-top:10px"><button id="prev">← 前へ</button><button id="next" class="primary">保存して次へ →</button></div>
 </section>
-<p class="muted">評価はこの端末に保存されます。最後に「評価JSONを保存」で書き出して、リポジトリの research/jpop/feedback/ に置いてください。</p>
+<p class="muted" id="where">評価はこの端末に保存されます。最後に「評価JSONを保存」で書き出して、リポジトリの research/jpop/feedback/ に置いてください。</p>
+<section id="copyBox" hidden><p class="muted">この画面ではファイルを保存できません。下のJSONをコピーしてください。</p><textarea id="copyText" readonly style="min-height:160px"></textarea><div class="row"><button id="copyBtn">コピー</button><button id="copyClose">閉じる</button></div></section>
 </main>
 <script id="batch" type="application/json">__BATCH__</script>
 <script>
@@ -51,6 +53,11 @@ let index=0,choice=null,heard={a:0,b:0},last={a:null,b:null};
 for(const [k,label] of TAGS){const l=document.createElement("label");l.innerHTML='<input type="checkbox" value="'+k+'">'+label;$("tags").append(l)}
 if(!data.rendered){$("warn").hidden=false;$("warn").textContent="このバッチは音源なしで作られています（--soundfont 未指定）。聴き比べはできません。"}
 function persist(){try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){}}
+// Cloud storage when served as a Claude artifact: each answer is one db document.
+let db=null;const docId=k=>(data.batch+"-"+k.replace("|","-"));
+const cloudNote=()=>{$("where").textContent="回答はクラウドに保存されています（"+Object.keys(saved).length+" 件）。どの端末からでも続きができます。"};
+function cloudSave(k){if(!db)return;const v=saved[k];db.doc("judgments/"+docId(k)).set({batch:data.batch,...v}).then(cloudNote).catch(()=>{$("where").textContent="クラウドへの保存に失敗しました。この端末には保存されています。"})}
+if(window.claude&&window.claude.use){window.claude.use("db").then(async d=>{if(!d)return;db=d;try{const snap=await db.collection("judgments").where("batch","==",data.batch).get();for(const doc of snap.docs){const v={...doc.data()};delete v.batch;const k=v.a+"|"+v.b;if(!saved[k]||(v.at||"")>(saved[k].at||""))saved[k]=v}for(const k of Object.keys(saved))if(!snap.docs.some(x=>x.id===docId(k)))cloudSave(k);persist();cloudNote();render()}catch(e){$("where").textContent="クラウドから読み込めませんでした。この端末には保存されます。"}}).catch(()=>{})}
 function canAnswer(){return heard.a>=MIN_LISTEN&&heard.b>=MIN_LISTEN}
 function updateGate(){
  for(const s of ["a","b"]){const S=s.toUpperCase();$("heard"+S).textContent=heard[s]>=MIN_LISTEN?"聴いた ✓（"+Math.round(heard[s])+"秒）":heard[s]>0?Math.round(heard[s])+"秒 再生":"未再生";$("side"+S).classList.toggle("heard",heard[s]>=MIN_LISTEN)}
@@ -77,16 +84,20 @@ for(const s of ["a","b"]){
 }
 $("choice").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.disabled)return;choice=Number(b.dataset.v);for(const x of $("choice").children)x.classList.toggle("on",x===b);updateGate()});
 $("next").onclick=()=>{
- if(choice!==null&&canAnswer()){const p=data.pairs[index];saved[pairKey()]={a:p.a,b:p.b,preference:choice,tags:[...$("tags").querySelectorAll("input:checked")].map(c=>c.value),memo:$("memo").value.trim(),listened:{a:Math.round(heard.a*10)/10,b:Math.round(heard.b*10)/10},order:index,at:new Date().toISOString()};persist()}
+ if(choice!==null&&canAnswer()){const p=data.pairs[index];saved[pairKey()]={a:p.a,b:p.b,preference:choice,tags:[...$("tags").querySelectorAll("input:checked")].map(c=>c.value),memo:$("memo").value.trim(),listened:{a:Math.round(heard.a*10)/10,b:Math.round(heard.b*10)/10},order:index,at:new Date().toISOString()};persist();cloudSave(pairKey())}
  if(index<data.pairs.length-1)index++;render()};
 $("prev").onclick=()=>{if(index>0){index--;render()}};
 $("export").onclick=()=>{
  const judgments=data.pairs.map(p=>saved[p.a+"|"+p.b]).filter(Boolean);
- if(!judgments.length){alert("まだ回答がありません");return}
+ if(!judgments.length){$("status").textContent="まだ回答がありません";return}
  const body={version:1,kind:"pairwise-listening",batch:data.batch,feature_names:data.feature_names,
   scale:"preference: +2 = A clearly better, -2 = B clearly better",
   candidates:data.candidates.map(c=>({id:c.id,features:c.features})),judgments};
- const url=URL.createObjectURL(new Blob([JSON.stringify(body,null,1)],{type:"application/json"}));
+ const text=JSON.stringify(body,null,1);
+ if(window.claude){$("copyText").value=text;$("copyBox").hidden=false;$("copyBox").scrollIntoView();return}
+ const url=URL.createObjectURL(new Blob([text],{type:"application/json"}));
  const a=document.createElement("a");a.href=url;a.download="feedback-"+data.batch+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+$("copyBtn").onclick=()=>{navigator.clipboard.writeText($("copyText").value).then(()=>{$("copyBtn").textContent="コピーしました"},()=>{$("copyText").select()})};
+$("copyClose").onclick=()=>{$("copyBox").hidden=true};
 render();
 </script></body></html>
