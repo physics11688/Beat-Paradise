@@ -88,3 +88,22 @@ OPENBLAS_NUM_THREADS=1 python research/jpop/pop_generate.py --models models --ou
 
 The existing research workflow generates and validates the candidate melody
 and reports per-window metrics; model data and audio do not enter production.
+
+## Expressive phrase study
+
+`expressive_study.py` is a separate original candidate generation prototype.
+It uses an authored 32-bar form, two variable motif cells, a planned climactic
+register, cadence targets and rhythm slots. It explores compatible pitch
+alternatives, reuses motif identity across harmonies, checks duration,
+nonoverlap and unwanted leaps, and ranks viable *whole songs*. The expressive
+score explicitly rewards controlled leap recovery and stepwise dissonance
+resolution, with learned integrity/recurrence terms clipped and weighted
+lightly. The preference weights and contour grammar are authored hypotheses,
+not a previously learned aesthetic model. The same accompaniment is retained
+for comparison with the earlier study. Run:
+```sh
+OPENBLAS_NUM_THREADS=1 python research/jpop/expressive_study.py --models models --out expressive
+# optional: --soundfont /usr/share/sounds/sf2/TimGM6mb.sf2
+```
+Output is research-only until listening review and rights verification. The
+workflow uploads the original melody and summary, without production changes.
