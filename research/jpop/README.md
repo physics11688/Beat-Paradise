@@ -61,3 +61,30 @@ References:
   paper reproduction/inspection and forbids code reuse and redistribution. No training on
   these 1,399-song statistics was conducted because of this conflict. The inventory script
   is not run automatically; resolve the terms with the authors before any composer training.
+
+## Controlled original-pop audition
+
+`pop_generate.py` selects variations of an original 32-bar theme and chord
+plan in `pop_seed.py`. It reads the trained integrity and recurrence model
+outputs from the RWC job. Each four-bar window receives 256 constrained
+mutation attempts; fixed hook bars, phrase-ending notes, pitch range, beat
+length, non-overlap and leaps are checked. The score combines clipped learned
+integrity/recurrence preferences, broad section feature ranges (only for
+well-sampled roles), and musical identity preservation. The accompaniment and
+harmony are deliberately fixed. This is a small controlled prototype, not
+autonomous composition or evidence of listening-quality improvement. In
+particular, synthetic corruption ranking may prefer overly simple melodies
+and remove legitimate passing tones. The recurrence term may trade off against
+other criteria; it is not guaranteed to increase.
+
+Run with the downloaded RWC research-model artifact (extract to `models/`):
+
+```sh
+OPENBLAS_NUM_THREADS=1 python research/jpop/pop_generate.py --models models --out audition
+# Optional local Debian/Ubuntu audio audition; requires numpy, libfluidsynth.so.3,
+# a GM SoundFont and ffmpeg. Original and generated versions use the same arrangement.
+OPENBLAS_NUM_THREADS=1 python research/jpop/pop_generate.py --models models --out audition --soundfont /usr/share/sounds/sf2/TimGM6mb.sf2
+```
+
+The existing research workflow generates and validates the candidate melody
+and reports per-window metrics; model data and audio do not enter production.

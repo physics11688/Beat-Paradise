@@ -51,6 +51,7 @@ jobs:
       - run: OPENBLAS_NUM_THREADS=1 python research/jpop/train.py --rwc data/rwc --chorus corpus-rwc-archive/AIST_RWC-MDB-P-2001_CHORUS --output result/rwc.json --minimum-songs 60
       - run: OPENBLAS_NUM_THREADS=1 python research/jpop/sections_learning.py --rwc data/rwc --chorus corpus-rwc-archive/AIST_RWC-MDB-P-2001_CHORUS --out result/sections.json --minimum 60
       - run: OPENBLAS_NUM_THREADS=1 python research/jpop/motif_learning.py --rwc data/rwc --chorus corpus-rwc-archive/AIST_RWC-MDB-P-2001_CHORUS --out result/motifs.json --minimum 40
+      - run: OPENBLAS_NUM_THREADS=1 python research/jpop/pop_generate.py --models result --out result/audition
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -59,6 +60,8 @@ jobs:
             result/rwc.json
             result/sections.json
             result/motifs.json
+            result/audition/report.json
+            result/audition/melody.json
           retention-days: 14
   jsmel:
     runs-on: ubuntu-latest
