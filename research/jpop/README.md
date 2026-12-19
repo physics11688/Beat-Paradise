@@ -45,3 +45,19 @@ References:
 - Balke et al., *RWC Revisited: Towards a Community-Driven MIR Corpus*, TISMIR 2026, https://doi.org/10.5334/tismir.326
 - Matsunaga et al., *JSMel: A dataset of 960 song melodies widely shared in contemporary Japan*, Data in Brief 2026, https://doi.org/10.1016/j.dib.2026.112869
 - JSMel public subset: https://zenodo.org/records/20078158
+
+## Further learning: structure and recurrence
+
+- `sections_learning.py`: learn transposition-invariant chord-root movement conditioned on
+  preceding quality and structural role, harmonic rhythm and section-duration summaries.
+  Compare global, preceding-quality-only, and section-conditioned held-out likelihood.
+- `motif_learning.py`: fit a recurrent-section pair evaluator from AIST section labels.
+  Compare relative pitch contour and rhythmic similarity with matched contrasting sections;
+  exclude exact transposed repetitions from training and report held-out nonexact/hard pairs.
+  Section labels are proxies, not human judgments of melodic motif similarity.
+- Historical hit statistics: Singh & Nakamura, 2022, DOI 10.1098/rsos.220516,
+  Figshare 10.6084/m9.figshare.21378112.v1, file 37935493, MD5 aace241daf0972e243cd651a2095980e.
+  The repository advertises CC BY 4.0; the accompanying README explicitly limits use to
+  paper reproduction/inspection and forbids code reuse and redistribution. No training on
+  these 1,399-song statistics was conducted because of this conflict. The inventory script
+  is not run automatically; resolve the terms with the authors before any composer training.
