@@ -4,7 +4,7 @@ import numpy as np
 import wave, random, subprocess, pathlib, struct
 from pop_seed import CHORDS
 
-def render_song(mel, output, soundfont, bpm=112):
+def render_song(mel, output, soundfont, bpm=112, phrase_shape=False):
     rng=random.Random(245)
     sr=44100
     spb=60/bpm
@@ -32,8 +32,19 @@ def render_song(mel, output, soundfont, bpm=112):
         for k,(p,b,d) in enumerate(mel[i]):
             v=(86 if i<8 else 90 if pre else 100)- (3 if k>0 else 0)+melrng.randint(-3,3)
             if i==31:v=80
+            gate=.97
+            if phrase_shape:
+                # Shaped accent and articulation are authored performance choices.
+                # Phrase apex and direction matter, not per-bar identical stress.
+                phase=(i%4*4+b)/16
+                curve=1-abs(phase-.6)/.6
+                v+=round(6*curve)+(3 if d>=1.25 else 0)
+                if k and p>mel[i][k-1][0]:v+=2
+                if k==len(mel[i])-1 and i%4==3:v-=7;gate=.91
+                elif d<.55:gate=.91;v-=3
+                else:gate=.985
             # Felt-like piano melody; phrases leave real breathing spaces.
-            note(0,p,t+b,d*.97,v,.008)
+            note(0,p,t+b,d*gate,v,.008)
             if chorus and (d>=.75 or k==0):
                 note(5,p,t+b+.013,max(.08,d*.89),v-42,.006)
         # Compact voice-leading via harmonic inversion; bass carries root motion.

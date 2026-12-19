@@ -107,3 +107,26 @@ OPENBLAS_NUM_THREADS=1 python research/jpop/expressive_study.py --models models 
 ```
 Output is research-only until listening review and rights verification. The
 workflow uploads the original melody and summary, without production changes.
+
+## Local voice-leading refinement
+
+`detail_learning.py` fits a separate local note-context ranker with paired
+nearby pitch substitutions (+/-1–4 semitones), balanced across probes with
+same vs changed chord membership when available. Context features describe
+incoming/outgoing intervals, metrical downbeat, duration, harmony at three
+adjacent notes, passing/neighbor shape and resolution. Artist-held-out
+evaluation compares with chord-membership-only ranking; alternate pitches
+can be valid, so accuracy is not artistic quality.
+
+`detail_refine.py` starts with the expressive study and changes only eligible
+interior pitches. Hook bars, structural ends, planned leaps, peak anchors and
+rhythm are protected. The score checks the whole context including affected
+neighbor notes; passing motions cannot be flattened and a sustained chord
+tone cannot become a tension without stepwise resolution. Optional rendering
+uses authored phrase-level dynamics/articulation with unchanged accompaniment.
+No commercial/production use without rights and listening review.
+
+```sh
+OPENBLAS_NUM_THREADS=1 python research/jpop/detail_refine.py --models models --out detail
+# optional: --soundfont /usr/share/sounds/sf2/TimGM6mb.sf2
+```
