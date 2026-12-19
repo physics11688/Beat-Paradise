@@ -5,7 +5,7 @@
 
 For each song in tools/audio-score.json the lead line (channel 2) is the seed.
 Key and chord tones come from the song's own backing, so any genre works.
-Each 4-bar window is rewritten by 3-8 coherent edits (re-pitch, diatonic
+Each 4-bar window is rewritten by 8-18 coherent edits (re-pitch, diatonic
 sequence, inversion, split, merge, passing note, anticipation); candidates
 must change at least 40% of the notes and are ranked by the RWC integrity
 ranker and the JSMel contour model plus a reward for change. Windows that
@@ -202,8 +202,36 @@ def change(a, b):
     return 1 - len(sa & sb) / max(len(sa), len(sb))
 
 
-def recompose(row, w, jsmel, seed=1, population=4000, min_change=.4, change_weight=1.5):
+# ---------- the song's own character ----------
+
+def style(win, song):
+    """Distributions that make a melody sound like its genre: interval size
+    (repeat / step / skip / leap / large), onset position in the beat, time to
+    the next note, and how often it sits on a chord tone."""
+    ps = [p for _, p, _ in win]; ts = [t for t, _, _ in win]
+    iv = np.abs(np.diff(ps)) if len(ps) > 1 else np.zeros(0)
+    bins = lambda x, edges, n: np.bincount(np.digitize(x, edges), minlength=n)[:n] / max(1, len(x))
+    ioi = np.diff(ts) if len(ts) > 1 else np.zeros(0)
+    return dict(interval=bins(iv, [.5, 2.5, 4.5, 7.5], 5),
+                onset=bins(np.array(ts) % 1, [.125, .375, .625], 4),  # onsets sit on the sixteenth grid
+                ioi=bins(ioi, [.375, .625, .875, 1.25], 5),
+                chord=np.mean([p % 12 in song.tone_set(t) for t, p, _ in win]) if win else 0.)
+
+
+def style_distance(a, b):
+    # Leaps and chord tones weigh double: they drifted most in testing.
+    lw = np.array([1, 1, 1, 2, 2])
+    return ((lw * np.abs(a["interval"] - b["interval"])).sum() + np.abs(a["onset"] - b["onset"]).sum()
+            + .5 * np.abs(a["ioi"] - b["ioi"]).sum() + 2 * abs(a["chord"] - b["chord"]))
+
+
+def recompose(row, w=None, jsmel=None, seed=1, population=4000, min_change=.4, change_weight=1.5,
+              style_weight=3., learned_weight=0.):
+    """learned_weight scales the RWC ranker and JSMel terms; they are off by
+    default because both pulled every genre toward repeated notes and steps
+    (a nursery-rhyme sound). The song's own style is the main criterion."""
     song = Song(row)
+    whole = style([(t, p, d) for t, p, d, _ in song.lead], song)
     rng = random.Random(seed)
     out, report, done = [], [], {}
     last = song.lead[-1]
@@ -221,16 +249,21 @@ def recompose(row, w, jsmel, seed=1, population=4000, min_change=.4, change_weig
             continue
         prev_pitch = out[-1][1] if out else None
         last_note = (last[1], last[0]) if s <= last[0] < s + WINDOW else None
-        base_v = train.vector(arrays(orig, song, s))
-        lead_in = [(prev_pitch, out[-1][0], out[-1][2])] if out else []
-        base_bits = jsmel.mean_bits(lead_in + [(p, t, d) for t, p, d in orig])
+        local = style(orig, song)
+        use_learned = learned_weight > 0 and w is not None and jsmel is not None
+        if use_learned:
+            base_v = train.vector(arrays(orig, song, s))
+            lead_in = [(prev_pitch, out[-1][0], out[-1][2])] if out else []
+            base_bits = jsmel.mean_bits(lead_in + [(p, t, d) for t, p, d in orig])
         # Best candidate per minimum-change tier: use the highest tier reached.
         tiers = (min_change, .3, .2)
         best = {m: None for m in tiers}; tried = 0
         kept = frozenset((t, p) for t, p, _ in orig)
         for _ in range(population):
             notes = [list(x) for x in orig]
-            for _ in range(rng.randint(3, 8)):
+            # Many edits per candidate so that plenty change 40% or more and the
+            # style score, not the change threshold, picks the winner.
+            for _ in range(rng.randint(8, 18)):
                 edit(rng, notes, song, s)
             win = tidy(notes, song, end)
             if win is None or not valid(win, song, prev_pitch, last_note, len(orig), kept):
@@ -239,14 +272,20 @@ def recompose(row, w, jsmel, seed=1, population=4000, min_change=.4, change_weig
             if ch < tiers[-1]:
                 continue
             tried += 1
-            integrity = float(np.clip((train.vector(arrays(win, song, s)) - base_v) @ w, -1.25, 1.25))
-            bits = jsmel.mean_bits(lead_in + [(p, t, d) for t, p, d in win])
-            familiar = float(np.clip(base_bits - bits, -1, 1))
-            score = .7 * integrity + .5 * familiar + change_weight * min(ch, .55)
+            sw = style(win, song)
+            # Half against this section of the original, half against the whole song.
+            dist = .5 * style_distance(sw, local) + .5 * style_distance(sw, whole)
+            integrity = familiar = 0.
+            if use_learned:
+                integrity = float(np.clip((train.vector(arrays(win, song, s)) - base_v) @ w, -1.25, 1.25))
+                bits = jsmel.mean_bits(lead_in + [(p, t, d) for t, p, d in win])
+                familiar = float(np.clip(base_bits - bits, -1, 1))
+            score = (learned_weight * (.7 * integrity + .5 * familiar) - style_weight * dist
+                     + change_weight * min(ch, .55))
             key = (score, repr(win))
             for m in tiers:
                 if ch >= m and (best[m] is None or key > best[m][0]):
-                    best[m] = (key, win, dict(integrity=integrity, jsmel=familiar, change=ch))
+                    best[m] = (key, win, dict(style_distance=dist, integrity=integrity, jsmel=familiar, change=ch))
         found = next((best[m] for m in tiers if best[m] is not None), None)
         if found is None:  # nothing passed: keep the original window
             new, info = orig, dict(change=0., kept_original=True)

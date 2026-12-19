@@ -7,9 +7,9 @@
       "bpm": 96,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-001.mp3",
-      "peak": 0.65554,
-      "rms": 0.10979,
+      "file": "v16-catalog-track-001.mp3",
+      "peak": 0.67004,
+      "rms": 0.1123,
       "duration": 20.35045
     },
     {
@@ -17,9 +17,9 @@
       "bpm": 108,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-002.mp3",
-      "peak": 0.66408,
-      "rms": 0.10228,
+      "file": "v16-catalog-track-002.mp3",
+      "peak": 0.66223,
+      "rms": 0.10025,
       "duration": 18.12778
     },
     {
@@ -27,9 +27,9 @@
       "bpm": 116,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-003.mp3",
-      "peak": 0.65289,
-      "rms": 0.10823,
+      "file": "v16-catalog-track-003.mp3",
+      "peak": 0.6656,
+      "rms": 0.10431,
       "duration": 16.90229
     },
     {
@@ -37,9 +37,9 @@
       "bpm": 100,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-004.mp3",
-      "peak": 0.66789,
-      "rms": 0.0855,
+      "file": "v6-composed-track-004.mp3",
+      "peak": 0.66615,
+      "rms": 0.08521,
       "duration": 19.55
     },
     {
@@ -47,9 +47,9 @@
       "bpm": 132,
       "bars": 16,
       "swing": 0.5,
-      "file": "v24-recomposed-track-005.mp3",
-      "peak": 0.68017,
-      "rms": 0.09735,
+      "file": "v9-polish-track-005.mp3",
+      "peak": 0.66227,
+      "rms": 0.10561,
       "duration": 29.44107
     },
     {
@@ -57,9 +57,9 @@
       "bpm": 104,
       "bars": 16,
       "swing": 0.5,
-      "file": "v24-recomposed-track-006.mp3",
-      "peak": 0.66412,
-      "rms": 0.07433,
+      "file": "v9-polish-track-006.mp3",
+      "peak": 0.65957,
+      "rms": 0.07564,
       "duration": 37.27308
     },
     {
@@ -67,9 +67,9 @@
       "bpm": 112,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-007.mp3",
-      "peak": 0.66516,
-      "rms": 0.10373,
+      "file": "v16-catalog-track-007.mp3",
+      "peak": 0.65972,
+      "rms": 0.10134,
       "duration": 17.49286
     },
     {
@@ -77,9 +77,9 @@
       "bpm": 120,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-008.mp3",
-      "peak": 0.66023,
-      "rms": 0.09978,
+      "file": "v16-catalog-track-008.mp3",
+      "peak": 0.6644,
+      "rms": 0.0978,
       "duration": 16.35
     },
     {
@@ -87,9 +87,9 @@
       "bpm": 116,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-009.mp3",
-      "peak": 0.67007,
-      "rms": 0.11452,
+      "file": "v6-composed-track-009.mp3",
+      "peak": 0.66928,
+      "rms": 0.10939,
       "duration": 16.90229
     },
     {
@@ -97,9 +97,9 @@
       "bpm": 84,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-010.mp3",
-      "peak": 0.4946,
-      "rms": 0.11537,
+      "file": "v6-composed-track-010.mp3",
+      "peak": 0.53937,
+      "rms": 0.11535,
       "duration": 23.20714
     },
     {
@@ -107,9 +107,9 @@
       "bpm": 144,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-011.mp3",
-      "peak": 0.67992,
-      "rms": 0.12533,
+      "file": "v16-catalog-track-011.mp3",
+      "peak": 0.66548,
+      "rms": 0.11659,
       "duration": 13.68333
     },
     {
@@ -117,9 +117,9 @@
       "bpm": 92,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-012.mp3",
-      "peak": 0.66284,
-      "rms": 0.11636,
+      "file": "v16-catalog-track-012.mp3",
+      "peak": 0.67304,
+      "rms": 0.10852,
       "duration": 21.21957
     },
     {
@@ -127,9 +127,9 @@
       "bpm": 99,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-013.mp3",
-      "peak": 0.66483,
-      "rms": 0.09345,
+      "file": "v21-texture-track-013.mp3",
+      "peak": 0.67684,
+      "rms": 0.08753,
       "duration": 19.74395
     },
     {
@@ -137,9 +137,9 @@
       "bpm": 113,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-014.mp3",
-      "peak": 0.6604,
-      "rms": 0.09368,
+      "file": "v16-catalog-track-014.mp3",
+      "peak": 0.66838,
+      "rms": 0.09087,
       "duration": 17.34116
     },
     {
@@ -147,9 +147,9 @@
       "bpm": 106,
       "bars": 16,
       "swing": 0.5,
-      "file": "v24-recomposed-track-015.mp3",
-      "peak": 0.67793,
-      "rms": 0.07514,
+      "file": "v9-polish-track-015.mp3",
+      "peak": 0.6641,
+      "rms": 0.07353,
       "duration": 36.57642
     },
     {
@@ -157,9 +157,9 @@
       "bpm": 113,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-016.mp3",
-      "peak": 0.65676,
-      "rms": 0.07419,
+      "file": "v21-texture-track-016.mp3",
+      "peak": 0.66384,
+      "rms": 0.07323,
       "duration": 17.34116
     },
     {
@@ -167,9 +167,9 @@
       "bpm": 100,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-017.mp3",
-      "peak": 0.65595,
-      "rms": 0.0948,
+      "file": "v16-catalog-track-017.mp3",
+      "peak": 0.67456,
+      "rms": 0.0952,
       "duration": 19.55
     },
     {
@@ -177,9 +177,9 @@
       "bpm": 114,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-018.mp3",
-      "peak": 0.6713,
-      "rms": 0.09046,
+      "file": "v16-catalog-track-018.mp3",
+      "peak": 0.67075,
+      "rms": 0.0885,
       "duration": 17.19211
     },
     {
@@ -187,9 +187,9 @@
       "bpm": 100,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-019.mp3",
-      "peak": 0.57195,
-      "rms": 0.11512,
+      "file": "v6-composed-track-019.mp3",
+      "peak": 0.66458,
+      "rms": 0.11476,
       "duration": 19.55
     },
     {
@@ -197,9 +197,9 @@
       "bpm": 114,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-020.mp3",
-      "peak": 0.66786,
-      "rms": 0.09681,
+      "file": "v16-catalog-track-020.mp3",
+      "peak": 0.66314,
+      "rms": 0.08567,
       "duration": 17.19211
     },
     {
@@ -207,9 +207,9 @@
       "bpm": 101,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-021.mp3",
-      "peak": 0.64628,
-      "rms": 0.08816,
+      "file": "v16-catalog-track-021.mp3",
+      "peak": 0.6747,
+      "rms": 0.08482,
       "duration": 19.35991
     },
     {
@@ -217,9 +217,9 @@
       "bpm": 115,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-022.mp3",
-      "peak": 0.67309,
-      "rms": 0.08826,
+      "file": "v16-catalog-track-022.mp3",
+      "peak": 0.67983,
+      "rms": 0.09543,
       "duration": 17.04565
     },
     {
@@ -227,9 +227,9 @@
       "bpm": 101,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-023.mp3",
-      "peak": 0.6439,
-      "rms": 0.11543,
+      "file": "v16-catalog-track-023.mp3",
+      "peak": 0.65913,
+      "rms": 0.11545,
       "duration": 19.35991
     },
     {
@@ -237,9 +237,9 @@
       "bpm": 149,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-024.mp3",
-      "peak": 0.66537,
-      "rms": 0.11987,
+      "file": "v21-texture-track-024.mp3",
+      "peak": 0.67032,
+      "rms": 0.11344,
       "duration": 13.2359
     },
     {
@@ -247,9 +247,9 @@
       "bpm": 128,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-025.mp3",
-      "peak": 0.66379,
-      "rms": 0.11963,
+      "file": "v16-catalog-track-025.mp3",
+      "peak": 0.66863,
+      "rms": 0.1198,
       "duration": 15.35
     },
     {
@@ -257,9 +257,9 @@
       "bpm": 150,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-026.mp3",
-      "peak": 0.67817,
-      "rms": 0.11499,
+      "file": "v16-catalog-track-026.mp3",
+      "peak": 0.66963,
+      "rms": 0.11187,
       "duration": 13.15
     },
     {
@@ -267,9 +267,9 @@
       "bpm": 129,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-027.mp3",
-      "peak": 0.64479,
-      "rms": 0.10897,
+      "file": "v16-catalog-track-027.mp3",
+      "peak": 0.67833,
+      "rms": 0.1088,
       "duration": 15.23372
     },
     {
@@ -277,9 +277,9 @@
       "bpm": 108,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-028.mp3",
-      "peak": 0.67846,
-      "rms": 0.10694,
+      "file": "v16-catalog-track-028.mp3",
+      "peak": 0.67582,
+      "rms": 0.10849,
       "duration": 18.12778
     },
     {
@@ -287,9 +287,9 @@
       "bpm": 130,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-029.mp3",
-      "peak": 0.64762,
-      "rms": 0.11218,
+      "file": "v16-catalog-track-029.mp3",
+      "peak": 0.67889,
+      "rms": 0.11354,
       "duration": 15.11923
     },
     {
@@ -297,9 +297,9 @@
       "bpm": 109,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-030.mp3",
-      "peak": 0.66539,
-      "rms": 0.11637,
+      "file": "v16-catalog-track-030.mp3",
+      "peak": 0.66361,
+      "rms": 0.1098,
       "duration": 17.96467
     },
     {
@@ -307,9 +307,9 @@
       "bpm": 131,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-031.mp3",
-      "peak": 0.65694,
-      "rms": 0.11748,
+      "file": "v16-catalog-track-031.mp3",
+      "peak": 0.6632,
+      "rms": 0.11381,
       "duration": 15.00649
     },
     {
@@ -317,9 +317,9 @@
       "bpm": 110,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-032.mp3",
-      "peak": 0.68451,
-      "rms": 0.11123,
+      "file": "v16-catalog-track-032.mp3",
+      "peak": 0.66769,
+      "rms": 0.10938,
       "duration": 17.80454
     },
     {
@@ -327,9 +327,9 @@
       "bpm": 131,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-033.mp3",
-      "peak": 0.68723,
-      "rms": 0.11781,
+      "file": "v16-catalog-track-033.mp3",
+      "peak": 0.66886,
+      "rms": 0.11252,
       "duration": 15.00649
     },
     {
@@ -337,9 +337,9 @@
       "bpm": 111,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-034.mp3",
-      "peak": 0.66806,
-      "rms": 0.11158,
+      "file": "v16-catalog-track-034.mp3",
+      "peak": 0.66996,
+      "rms": 0.11174,
       "duration": 17.6473
     },
     {
@@ -347,8 +347,8 @@
       "bpm": 116,
       "bars": 32,
       "swing": 0.59,
-      "file": "v24-recomposed-track-035.mp3",
-      "peak": 0.5968,
+      "file": "v15-melodic-track-035.mp3",
+      "peak": 0.61852,
       "rms": 0.11823,
       "duration": 66.55689
     },
@@ -357,9 +357,9 @@
       "bpm": 93,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-036.mp3",
-      "peak": 0.64007,
-      "rms": 0.12024,
+      "file": "v16-catalog-track-036.mp3",
+      "peak": 0.62668,
+      "rms": 0.12026,
       "duration": 20.99517
     },
     {
@@ -367,9 +367,9 @@
       "bpm": 109,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-037.mp3",
-      "peak": 0.66561,
-      "rms": 0.10094,
+      "file": "v23-expression-track-037.mp3",
+      "peak": 0.66411,
+      "rms": 0.10082,
       "duration": 17.96467
     },
     {
@@ -377,9 +377,9 @@
       "bpm": 102,
       "bars": 32,
       "swing": 0.57,
-      "file": "v24-recomposed-track-038.mp3",
-      "peak": 0.66465,
-      "rms": 0.10576,
+      "file": "v15-melodic-track-038.mp3",
+      "peak": 0.66901,
+      "rms": 0.10173,
       "duration": 75.64413
     },
     {
@@ -387,9 +387,9 @@
       "bpm": 109,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-039.mp3",
-      "peak": 0.63521,
-      "rms": 0.0847,
+      "file": "v16-catalog-track-039.mp3",
+      "peak": 0.66345,
+      "rms": 0.08523,
       "duration": 17.96467
     },
     {
@@ -397,9 +397,9 @@
       "bpm": 94,
       "bars": 8,
       "swing": 0.6666666666666666,
-      "file": "v24-recomposed-track-040.mp3",
-      "peak": 0.66751,
-      "rms": 0.09492,
+      "file": "v6-composed-track-040.mp3",
+      "peak": 0.67579,
+      "rms": 0.09253,
       "duration": 20.77553
     },
     {
@@ -407,9 +407,9 @@
       "bpm": 110,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-041.mp3",
-      "peak": 0.67006,
-      "rms": 0.09401,
+      "file": "v23-expression-track-041.mp3",
+      "peak": 0.66445,
+      "rms": 0.09381,
       "duration": 17.80454
     },
     {
@@ -417,9 +417,9 @@
       "bpm": 94,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-042.mp3",
-      "peak": 0.64807,
-      "rms": 0.10463,
+      "file": "v16-catalog-track-042.mp3",
+      "peak": 0.68357,
+      "rms": 0.10142,
       "duration": 20.77553
     },
     {
@@ -427,9 +427,9 @@
       "bpm": 111,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-043.mp3",
-      "peak": 0.64286,
-      "rms": 0.12225,
+      "file": "v16-catalog-track-043.mp3",
+      "peak": 0.644,
+      "rms": 0.12233,
       "duration": 17.6473
     },
     {
@@ -437,9 +437,9 @@
       "bpm": 95,
       "bars": 8,
       "swing": 0.6666666666666666,
-      "file": "v24-recomposed-track-044.mp3",
-      "peak": 0.67122,
-      "rms": 0.111,
+      "file": "v3-jazz-track-044.mp3",
+      "peak": 0.67042,
+      "rms": 0.11478,
       "duration": 20.56052
     },
     {
@@ -447,9 +447,9 @@
       "bpm": 111,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-045.mp3",
-      "peak": 0.68135,
-      "rms": 0.10725,
+      "file": "v16-catalog-track-045.mp3",
+      "peak": 0.66858,
+      "rms": 0.10701,
       "duration": 17.6473
     },
     {
@@ -457,9 +457,9 @@
       "bpm": 102,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-046.mp3",
-      "peak": 0.65961,
-      "rms": 0.09633,
+      "file": "v22-latin-track-046.mp3",
+      "peak": 0.63296,
+      "rms": 0.11385,
       "duration": 19.17354
     },
     {
@@ -467,9 +467,9 @@
       "bpm": 120,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-047.mp3",
-      "peak": 0.65809,
-      "rms": 0.1084,
+      "file": "v16-catalog-track-047.mp3",
+      "peak": 0.66536,
+      "rms": 0.10425,
       "duration": 16.35
     },
     {
@@ -477,9 +477,9 @@
       "bpm": 108,
       "bars": 16,
       "swing": 0.5,
-      "file": "v24-recomposed-track-048.mp3",
-      "peak": 0.66559,
-      "rms": 0.06975,
+      "file": "v9-polish-track-048.mp3",
+      "peak": 0.67277,
+      "rms": 0.07122,
       "duration": 35.90556
     },
     {
@@ -487,9 +487,9 @@
       "bpm": 121,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-049.mp3",
-      "peak": 0.67091,
-      "rms": 0.08371,
+      "file": "v22-latin-track-049.mp3",
+      "peak": 0.67131,
+      "rms": 0.07524,
       "duration": 16.21778
     },
     {
@@ -497,9 +497,9 @@
       "bpm": 103,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-050.mp3",
-      "peak": 0.66797,
-      "rms": 0.0992,
+      "file": "v16-catalog-track-050.mp3",
+      "peak": 0.66711,
+      "rms": 0.09274,
       "duration": 18.99077
     },
     {
@@ -507,9 +507,9 @@
       "bpm": 122,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-051.mp3",
-      "peak": 0.65881,
-      "rms": 0.1135,
+      "file": "v16-catalog-track-051.mp3",
+      "peak": 0.65935,
+      "rms": 0.10946,
       "duration": 16.08771
     },
     {
@@ -517,9 +517,9 @@
       "bpm": 104,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-052.mp3",
-      "peak": 0.67805,
-      "rms": 0.09451,
+      "file": "v16-catalog-track-052.mp3",
+      "peak": 0.65011,
+      "rms": 0.09056,
       "duration": 18.81154
     },
     {
@@ -527,9 +527,9 @@
       "bpm": 122,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-053.mp3",
-      "peak": 0.67625,
-      "rms": 0.10176,
+      "file": "v22-latin-track-053.mp3",
+      "peak": 0.66784,
+      "rms": 0.10011,
       "duration": 16.08771
     },
     {
@@ -537,9 +537,9 @@
       "bpm": 105,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-054.mp3",
-      "peak": 0.66689,
-      "rms": 0.1,
+      "file": "v16-catalog-track-054.mp3",
+      "peak": 0.6719,
+      "rms": 0.09629,
       "duration": 18.63571
     },
     {
@@ -547,9 +547,9 @@
       "bpm": 123,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-055.mp3",
-      "peak": 0.67274,
-      "rms": 0.06406,
+      "file": "v16-catalog-track-055.mp3",
+      "peak": 0.66899,
+      "rms": 0.06366,
       "duration": 15.95975
     },
     {
@@ -557,9 +557,9 @@
       "bpm": 105,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-056.mp3",
-      "peak": 0.65354,
-      "rms": 0.05508,
+      "file": "v16-catalog-track-056.mp3",
+      "peak": 0.66155,
+      "rms": 0.05482,
       "duration": 18.63571
     },
     {
@@ -567,9 +567,9 @@
       "bpm": 139,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-057.mp3",
-      "peak": 0.66898,
-      "rms": 0.0983,
+      "file": "v16-catalog-track-057.mp3",
+      "peak": 0.65688,
+      "rms": 0.09901,
       "duration": 14.16295
     },
     {
@@ -577,9 +577,9 @@
       "bpm": 122,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-058.mp3",
-      "peak": 0.65602,
-      "rms": 0.09436,
+      "file": "v16-catalog-track-058.mp3",
+      "peak": 0.67292,
+      "rms": 0.1014,
       "duration": 16.08771
     },
     {
@@ -587,9 +587,9 @@
       "bpm": 140,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-059.mp3",
-      "peak": 0.66876,
-      "rms": 0.09863,
+      "file": "v16-catalog-track-059.mp3",
+      "peak": 0.66723,
+      "rms": 0.09756,
       "duration": 14.06429
     },
     {
@@ -597,9 +597,9 @@
       "bpm": 122,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-060.mp3",
-      "peak": 0.65588,
-      "rms": 0.09677,
+      "file": "v16-catalog-track-060.mp3",
+      "peak": 0.66115,
+      "rms": 0.09819,
       "duration": 16.08771
     },
     {
@@ -607,9 +607,9 @@
       "bpm": 141,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-061.mp3",
-      "peak": 0.65887,
-      "rms": 0.10445,
+      "file": "v16-catalog-track-061.mp3",
+      "peak": 0.6663,
+      "rms": 0.10309,
       "duration": 13.96703
     },
     {
@@ -617,9 +617,9 @@
       "bpm": 123,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-062.mp3",
-      "peak": 0.66408,
-      "rms": 0.0967,
+      "file": "v16-catalog-track-062.mp3",
+      "peak": 0.66814,
+      "rms": 0.09544,
       "duration": 15.95975
     },
     {
@@ -627,9 +627,9 @@
       "bpm": 141,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-063.mp3",
-      "peak": 0.66671,
-      "rms": 0.09559,
+      "file": "v16-catalog-track-063.mp3",
+      "peak": 0.66114,
+      "rms": 0.0945,
       "duration": 13.96703
     },
     {
@@ -637,9 +637,9 @@
       "bpm": 124,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-064.mp3",
-      "peak": 0.6582,
-      "rms": 0.09641,
+      "file": "v16-catalog-track-064.mp3",
+      "peak": 0.67305,
+      "rms": 0.09457,
       "duration": 15.83388
     },
     {
@@ -647,9 +647,9 @@
       "bpm": 142,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-065.mp3",
-      "peak": 0.6719,
-      "rms": 0.09983,
+      "file": "v16-catalog-track-065.mp3",
+      "peak": 0.66732,
+      "rms": 0.09857,
       "duration": 13.87209
     },
     {
@@ -657,9 +657,9 @@
       "bpm": 124,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-066.mp3",
-      "peak": 0.67066,
-      "rms": 0.10264,
+      "file": "v16-catalog-track-066.mp3",
+      "peak": 0.66656,
+      "rms": 0.10091,
       "duration": 15.83388
     },
     {
@@ -667,9 +667,9 @@
       "bpm": 143,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-067.mp3",
-      "peak": 0.66443,
-      "rms": 0.09341,
+      "file": "v16-catalog-track-067.mp3",
+      "peak": 0.67533,
+      "rms": 0.09325,
       "duration": 13.77658
     },
     {
@@ -677,8 +677,8 @@
       "bpm": 106,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-068.mp3",
-      "peak": 0.53842,
+      "file": "v16-catalog-track-068.mp3",
+      "peak": 0.55531,
       "rms": 0.13203,
       "duration": 18.4632
     },
@@ -687,9 +687,9 @@
       "bpm": 127,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-069.mp3",
-      "peak": 0.65719,
-      "rms": 0.10469,
+      "file": "v16-catalog-track-069.mp3",
+      "peak": 0.66231,
+      "rms": 0.10207,
       "duration": 15.46812
     },
     {
@@ -697,9 +697,9 @@
       "bpm": 107,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-070.mp3",
-      "peak": 0.68702,
-      "rms": 0.10961,
+      "file": "v16-catalog-track-070.mp3",
+      "peak": 0.65828,
+      "rms": 0.09773,
       "duration": 18.29392
     },
     {
@@ -707,9 +707,9 @@
       "bpm": 127,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-071.mp3",
-      "peak": 0.60981,
-      "rms": 0.12407,
+      "file": "v16-catalog-track-071.mp3",
+      "peak": 0.60945,
+      "rms": 0.12401,
       "duration": 15.46812
     },
     {
@@ -717,9 +717,9 @@
       "bpm": 108,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-072.mp3",
-      "peak": 0.66711,
-      "rms": 0.10582,
+      "file": "v16-catalog-track-072.mp3",
+      "peak": 0.66262,
+      "rms": 0.10739,
       "duration": 18.12778
     },
     {
@@ -727,9 +727,9 @@
       "bpm": 128,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-073.mp3",
-      "peak": 0.66865,
-      "rms": 0.10383,
+      "file": "v16-catalog-track-073.mp3",
+      "peak": 0.658,
+      "rms": 0.11456,
       "duration": 15.35
     },
     {
@@ -737,9 +737,9 @@
       "bpm": 108,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-074.mp3",
-      "peak": 0.58573,
-      "rms": 0.13244,
+      "file": "v16-catalog-track-074.mp3",
+      "peak": 0.58932,
+      "rms": 0.13243,
       "duration": 18.12778
     },
     {
@@ -747,9 +747,9 @@
       "bpm": 129,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-075.mp3",
-      "peak": 0.66616,
-      "rms": 0.1114,
+      "file": "v16-catalog-track-075.mp3",
+      "peak": 0.67326,
+      "rms": 0.11422,
       "duration": 15.23372
     },
     {
@@ -757,9 +757,9 @@
       "bpm": 109,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-076.mp3",
-      "peak": 0.66981,
-      "rms": 0.10208,
+      "file": "v16-catalog-track-076.mp3",
+      "peak": 0.66176,
+      "rms": 0.09502,
       "duration": 17.96467
     },
     {
@@ -767,9 +767,9 @@
       "bpm": 129,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-077.mp3",
-      "peak": 0.66007,
-      "rms": 0.11587,
+      "file": "v16-catalog-track-077.mp3",
+      "peak": 0.65997,
+      "rms": 0.11757,
       "duration": 15.23372
     },
     {
@@ -777,9 +777,9 @@
       "bpm": 110,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-078.mp3",
-      "peak": 0.62616,
-      "rms": 0.12217,
+      "file": "v16-catalog-track-078.mp3",
+      "peak": 0.65956,
+      "rms": 0.11991,
       "duration": 17.80454
     },
     {
@@ -787,9 +787,9 @@
       "bpm": 95,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-079.mp3",
-      "peak": 0.62185,
-      "rms": 0.11613,
+      "file": "v16-catalog-track-079.mp3",
+      "peak": 0.65083,
+      "rms": 0.11611,
       "duration": 20.56052
     },
     {
@@ -797,9 +797,9 @@
       "bpm": 79,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-080.mp3",
-      "peak": 0.6135,
-      "rms": 0.115,
+      "file": "v16-catalog-track-080.mp3",
+      "peak": 0.6559,
+      "rms": 0.11502,
       "duration": 24.65379
     },
     {
@@ -807,9 +807,9 @@
       "bpm": 95,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-081.mp3",
-      "peak": 0.63924,
-      "rms": 0.11611,
+      "file": "v16-catalog-track-081.mp3",
+      "peak": 0.65677,
+      "rms": 0.11368,
       "duration": 20.56052
     },
     {
@@ -817,9 +817,9 @@
       "bpm": 79,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-082.mp3",
-      "peak": 0.60605,
-      "rms": 0.11483,
+      "file": "v23-expression-track-082.mp3",
+      "peak": 0.6691,
+      "rms": 0.11406,
       "duration": 24.65379
     },
     {
@@ -827,9 +827,9 @@
       "bpm": 96,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-083.mp3",
-      "peak": 0.62503,
-      "rms": 0.11618,
+      "file": "v16-catalog-track-083.mp3",
+      "peak": 0.65967,
+      "rms": 0.1144,
       "duration": 20.35045
     },
     {
@@ -837,9 +837,9 @@
       "bpm": 80,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-084.mp3",
-      "peak": 0.53854,
-      "rms": 0.11505,
+      "file": "v16-catalog-track-084.mp3",
+      "peak": 0.64638,
+      "rms": 0.11507,
       "duration": 24.35
     },
     {
@@ -847,9 +847,9 @@
       "bpm": 64,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-085.mp3",
-      "peak": 0.56825,
-      "rms": 0.11392,
+      "file": "v16-catalog-track-085.mp3",
+      "peak": 0.66623,
+      "rms": 0.11395,
       "duration": 30.35
     },
     {
@@ -857,9 +857,9 @@
       "bpm": 80,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-086.mp3",
-      "peak": 0.66091,
-      "rms": 0.11507,
+      "file": "v16-catalog-track-086.mp3",
+      "peak": 0.66871,
+      "rms": 0.11508,
       "duration": 24.35
     },
     {
@@ -867,9 +867,9 @@
       "bpm": 65,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-087.mp3",
-      "peak": 0.60882,
-      "rms": 0.114,
+      "file": "v16-catalog-track-087.mp3",
+      "peak": 0.66079,
+      "rms": 0.11142,
       "duration": 29.88846
     },
     {
@@ -877,9 +877,9 @@
       "bpm": 81,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-088.mp3",
-      "peak": 0.5714,
-      "rms": 0.11513,
+      "file": "v16-catalog-track-088.mp3",
+      "peak": 0.60972,
+      "rms": 0.11515,
       "duration": 24.0537
     },
     {
@@ -887,8 +887,8 @@
       "bpm": 65,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-089.mp3",
-      "peak": 0.6182,
+      "file": "v16-catalog-track-089.mp3",
+      "peak": 0.62679,
       "rms": 0.11402,
       "duration": 29.88846
     },
@@ -897,9 +897,9 @@
       "bpm": 133,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-090.mp3",
-      "peak": 0.68386,
-      "rms": 0.13337,
+      "file": "v16-catalog-track-090.mp3",
+      "peak": 0.6622,
+      "rms": 0.12926,
       "duration": 14.78637
     },
     {
@@ -907,9 +907,9 @@
       "bpm": 107,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-091.mp3",
-      "peak": 0.68268,
-      "rms": 0.11687,
+      "file": "v16-catalog-track-091.mp3",
+      "peak": 0.67022,
+      "rms": 0.11676,
       "duration": 18.29392
     },
     {
@@ -917,9 +917,9 @@
       "bpm": 134,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-092.mp3",
-      "peak": 0.682,
-      "rms": 0.11912,
+      "file": "v16-catalog-track-092.mp3",
+      "peak": 0.66676,
+      "rms": 0.11846,
       "duration": 14.67837
     },
     {
@@ -927,9 +927,9 @@
       "bpm": 108,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-093.mp3",
-      "peak": 0.67043,
-      "rms": 0.12134,
+      "file": "v16-catalog-track-093.mp3",
+      "peak": 0.66062,
+      "rms": 0.11893,
       "duration": 18.12778
     },
     {
@@ -937,9 +937,9 @@
       "bpm": 134,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-094.mp3",
-      "peak": 0.67535,
-      "rms": 0.1265,
+      "file": "v16-catalog-track-094.mp3",
+      "peak": 0.65334,
+      "rms": 0.12192,
       "duration": 14.67837
     },
     {
@@ -947,9 +947,9 @@
       "bpm": 109,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-095.mp3",
-      "peak": 0.66772,
-      "rms": 0.11524,
+      "file": "v16-catalog-track-095.mp3",
+      "peak": 0.66204,
+      "rms": 0.10822,
       "duration": 17.96467
     },
     {
@@ -957,9 +957,9 @@
       "bpm": 135,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-096.mp3",
-      "peak": 0.67386,
-      "rms": 0.13439,
+      "file": "v16-catalog-track-096.mp3",
+      "peak": 0.65766,
+      "rms": 0.13386,
       "duration": 14.57222
     },
     {
@@ -967,9 +967,9 @@
       "bpm": 110,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-097.mp3",
-      "peak": 0.66705,
-      "rms": 0.12449,
+      "file": "v16-catalog-track-097.mp3",
+      "peak": 0.66174,
+      "rms": 0.12231,
       "duration": 17.80454
     },
     {
@@ -977,9 +977,9 @@
       "bpm": 136,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-098.mp3",
-      "peak": 0.65743,
-      "rms": 0.11654,
+      "file": "v16-catalog-track-098.mp3",
+      "peak": 0.66356,
+      "rms": 0.11408,
       "duration": 14.46764
     },
     {
@@ -987,9 +987,9 @@
       "bpm": 111,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-099.mp3",
-      "peak": 0.65814,
-      "rms": 0.11271,
+      "file": "v16-catalog-track-099.mp3",
+      "peak": 0.66209,
+      "rms": 0.11156,
       "duration": 17.6473
     },
     {
@@ -997,9 +997,9 @@
       "bpm": 137,
       "bars": 8,
       "swing": 0.5,
-      "file": "v24-recomposed-track-100.mp3",
-      "peak": 0.67062,
-      "rms": 0.13473,
+      "file": "v16-catalog-track-100.mp3",
+      "peak": 0.66616,
+      "rms": 0.1262,
       "duration": 14.3646
     },
     {

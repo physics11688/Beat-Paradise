@@ -38,6 +38,20 @@ class CatalogRecompose(unittest.TestCase):
                     self.assertIn(p % 12, song.tone_set(t))
             self.assertLessEqual(abs(len(lead) - len(song.lead)), .3 * len(song.lead) + 2)
 
+    def test_keeps_the_songs_own_character(self):
+        # The learned scores made every genre repeat notes like a nursery rhyme;
+        # the default style score must keep repeats and steps near the original.
+        def rates(ps):
+            iv = np.diff(ps)
+            return np.mean(iv == 0), np.mean(np.abs(iv) <= 2)
+        before, after = [], []
+        for i in (0, 3, 6, 34, 55, 80):
+            before.append(rates([n for _, n, _, _ in c.Song(ROWS[i]).lead]))
+            after.append(rates([p for _, p, _ in c.recompose(ROWS[i], seed=i + 1, population=2000)[0]]))
+        (rb, sb), (ra, sa) = np.mean(before, axis=0), np.mean(after, axis=0)
+        self.assertLess(abs(ra - rb), .04)
+        self.assertLess(abs(sa - sb), .06)
+
     def test_returning_section_reuses_new_melody(self):
         lead, rep = run(34)
         reused = [w for w in rep["windows"] if "reused_from" in w]
