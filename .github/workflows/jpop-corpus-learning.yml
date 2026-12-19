@@ -49,11 +49,14 @@ jobs:
           done
           test "$(find data/rwc/MIDI_aligned -name '*.mid' | wc -l)" -eq 100
       - run: OPENBLAS_NUM_THREADS=1 python research/jpop/train.py --rwc data/rwc --chorus corpus-rwc-archive/AIST_RWC-MDB-P-2001_CHORUS --output result/rwc.json --minimum-songs 60
+      - run: OPENBLAS_NUM_THREADS=1 python research/jpop/sections_learning.py --rwc data/rwc --chorus corpus-rwc-archive/AIST_RWC-MDB-P-2001_CHORUS --out result/sections.json --minimum 60
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: rwc-jpop-phrase-research
-          path: result/rwc.json
+          path: |
+            result/rwc.json
+            result/sections.json
           retention-days: 14
   jsmel:
     runs-on: ubuntu-latest
@@ -72,3 +75,14 @@ jobs:
           name: jsmel-japanese-melody-research
           path: result/jsmel.json
           retention-days: 14
+  era-inventory:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python research/jpop/era_inventory.py
