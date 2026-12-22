@@ -31,7 +31,9 @@ PLANS = {
   ("chorus", 2, "GM7 A7 F#m7 Bm GM7 A7 D D"),
  ],
 }
-PLAN = PLANS[__import__("os").environ.get("PLAN", "full60")]
+_os = __import__("os")
+SONG = json.load(open(_os.environ["PLANFILE"])) if _os.environ.get("PLANFILE") else None
+PLAN = [tuple(x) for x in SONG["sections"]] if SONG else PLANS[_os.environ.get("PLAN", "full60")]
 BARS = []
 for sec, key, s in PLAN:
     for sym in s.split():
@@ -60,6 +62,31 @@ def root_fifth(bar, pos16):
     chs = BARS[bar][2]; r, q = chs[min(len(chs) - 1, pos16 * len(chs) // 64)]
     return {r % 12, (r + 7) % 12}
 
+HOOK_RHYTHMS = [  # (onset, length) in eighths within a bar
+    [(0, 2), (2, 1), (3, 3), (6, 2)],
+    [(0, 3), (3, 3), (6, 2)],
+    [(1, 1), (2, 2), (4, 1), (5, 3)],
+    [(0, 1), (1, 1), (2, 2), (4, 2), (6, 2)],
+    [(0, 4), (5, 1), (6, 2)],
+]
+
+def song_hook(seed):
+    """4-bar intro hook: a two-bar rhythm repeated, chord tones moving by small steps."""
+    rng = np.random.RandomState(seed)
+    r1, r2 = rng.choice(len(HOOK_RHYTHMS), 2, replace=False)
+    out, prev = [], 72 + rng.randint(0, 6)
+    for b in range(4):
+        _, _, chs = BARS[b]; r, q = chs[0]
+        pcs = {(r + i) % 12 for i in q}
+        cands = [p for p in range(67, 85) if p % 12 in pcs]
+        for k, (on, du) in enumerate(HOOK_RHYTHMS[r1 if b % 2 == 0 else r2]):
+            last = b == 3 and k == len(HOOK_RHYTHMS[r2]) - 1
+            near = sorted(cands, key=lambda p: (abs(p - prev), rng.rand()))
+            p = near[0] if last else near[rng.randint(0, min(3, len(near)))]
+            if p == prev and len(near) > 1 and not last: p = near[1]
+            out.append((b * 8 + on, du, p)); prev = p
+    return out
+
 def intro_score(tpq=480, bpm=128, lead=80):
     pno, bass, drm, mel = [], [], [], []
     e = tpq // 2; bar = 4 * tpq
@@ -73,15 +100,17 @@ def intro_score(tpq=480, bpm=128, lead=80):
             drm.append(["note", t0 + j*e, e, 9, 42, 70])
             if j in (0, 3, 5): drm.append(["note", t0 + j*e, e, 9, 36, 100])
             if j in (2, 6): drm.append(["note", t0 + j*e, e, 9, 38, 95])
-    # a short syncopated hook over the intro, so the lead channel is clearly melodic
+    # a short hook over the intro, so the lead channel is clearly melodic
     hook = [(0, 2, 76), (2, 1, 77), (3, 3, 79), (6, 2, 76),            # FM7
             (8, 2, 74), (10, 1, 76), (11, 3, 77), (14, 2, 74),         # G7
             (16, 2, 71), (18, 1, 74), (19, 3, 76), (22, 2, 79),        # Em7
             (24, 3, 81), (27, 1, 79), (28, 4, 76)]                     # Am7
+    if SONG:
+        hook = song_hook(SONG.get("hook_seed", 0))
     for on, du, p in hook:
         mel.append(["note", on * e, du * e - 30, 3, p, 96])
     drm.append(["note", 0, e, 9, 49, 110])
-    hdr = [["set_tempo", 0, int(6e7 / bpm)], ["time_signature", 0, 4, 2, 24, 8], ["key_signature", 0, 0, 0]]
+    hdr = [["set_tempo", 0, int(6e7 / bpm)], ["time_signature", 0, 4, 2, 24, 8], ["key_signature", 0, SONG.get("sf", 0) if SONG else 0, SONG.get("minor", 0) if SONG else 0]]
     return [tpq, hdr + [["patch_change", 0, 0, 0]] + pno, [["patch_change", 0, 1, 33]] + bass,
             [["patch_change", 0, 2, 48]], [["patch_change", 0, 3, lead]] + mel, [["patch_change", 0, 9, 0]] + drm]
 
@@ -198,6 +227,8 @@ so = rt.SessionOptions(); so.intra_op_num_threads = 4
 model = [rt.InferenceSession(f"{a.model}/onnx/model_base.onnx", so, providers=["CPUExecutionProvider"]),
          rt.InferenceSession(f"{a.model}/onnx/model_token.onnx", so, providers=["CPUExecutionProvider"])]
 tok = A.get_tokenizer(f"{a.model}/config.json")
+if SONG:
+    a.bpm, a.lead = SONG["bpm"], SONG["lead"]
 score = intro_score(bpm=a.bpm, lead=a.lead)
 seq = [s for s in tok.tokenize(score, remove_empty_channels=False) if s[0] != tok.eos_id]
 prompt = np.asarray([seq] * a.batch, dtype=np.int64)

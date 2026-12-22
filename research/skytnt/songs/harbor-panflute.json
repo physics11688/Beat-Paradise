@@ -1,0 +1,34 @@
+{
+ "title": "Harbor Pan Flute",
+ "bpm": 92,
+ "lead": 75,
+ "sf": -3,
+ "hook_seed": 55,
+ "sections": [
+  [
+   "intro",
+   3,
+   "AbM7 Bb7 Gm7 Cm7"
+  ],
+  [
+   "A",
+   3,
+   "Eb Bb Cm Gm Ab Eb Fm7 Bb"
+  ],
+  [
+   "B",
+   3,
+   "Ab Bb Gm Cm"
+  ],
+  [
+   "chorus",
+   3,
+   "AbM7 Bb7 Gm7 Cm7 AbM7 Bb7 Eb C7"
+  ],
+  [
+   "chorus",
+   5,
+   "BbM7 C7 Am7 Dm7 BbM7 C7 F F"
+  ]
+ ]
+}

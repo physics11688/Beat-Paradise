@@ -1,0 +1,34 @@
+{
+ "title": "Morning Oboe",
+ "bpm": 136,
+ "lead": 68,
+ "sf": -1,
+ "hook_seed": 33,
+ "sections": [
+  [
+   "intro",
+   5,
+   "Bb C Am Dm"
+  ],
+  [
+   "A",
+   5,
+   "F C Dm Am Bb F Bb C"
+  ],
+  [
+   "B",
+   5,
+   "Gm7 Am7 Bb C7"
+  ],
+  [
+   "chorus",
+   5,
+   "Bb C Am Dm Gm7 C F D7"
+  ],
+  [
+   "chorus",
+   7,
+   "C D Bm Em Am7 D G G"
+  ]
+ ]
+}
