@@ -19,3 +19,17 @@ Needs `onnxruntime`, `numpy`, `tqdm`. On 4 CPU cores it makes about 11 events pe
   The model picks which track plays next almost deterministically, so a probability boost did nothing
   and forcing was needed.
 - `chords.py`, `stats.py`: per-bar chord estimate and lead-line statistics for the generated MIDI.
+
+Round 4, after listening feedback that notes clashed or sounded muddy and that the melody sounded wrong:
+
+- The lead is always a flute (GM 73).
+- No non-drum note may sustain past the next chord change: duration is capped at the sixteenths left in
+  the current chord.
+- The accompaniment uses chord tones only, with just the root and fifth below G3.
+- The lead uses chord tones on every beat. Off the beat it uses scale tones that are not a half step
+  above a chord tone. Leaps are at most 7 semitones and a note repeats at most twice.
+- The last two beats of every two-bar phrase are left free, so the lead is not forced to play there.
+- `clash.py` measures how much of the overlapping note time forms a minor second, major seventh or
+  minor ninth. It was 1.5-2.4% before these rules and 0.4-1.0% after.
+- `mix.py` brings the lead forward, pulls strings and piano back, raises strings below C4 by an octave
+  and adds reverb.

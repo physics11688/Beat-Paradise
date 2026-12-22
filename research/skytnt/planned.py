@@ -36,9 +36,19 @@ def allowed(bar, pos16, ch):
     if ch == 1:
         return tones, (28, 55)
     if ch == 3:
-        strong = pos16 % 16 == 0 and (pos16 % 64) in (0, 32)
-        return (tones if strong else tones | (scale - {(r + 1) % 12})), (62, 86)
-    return tones | ({(r + 2) % 12} & scale), (45, 79)
+        # chord tones on every beat; off the beat, scale tones that are not a half step above a chord tone
+        avoid = {(t + 1) % 12 for t in tones}
+        return (tones if pos16 % 16 == 0 else tones | (scale - avoid)), (64, 86)
+    return tones, (48, 79)
+
+def chord_room(bar, pos16):
+    """sixteenths left until the bar's chord changes"""
+    n = len(BARS[bar][2]); span = 64 // n
+    return (pos16 // span + 1) * span - pos16
+
+def root_fifth(bar, pos16):
+    chs = BARS[bar][2]; r, q = chs[min(len(chs) - 1, pos16 * len(chs) // 64)]
+    return {r % 12, (r + 7) % 12}
 
 def intro_score(tpq=480, bpm=128, lead=80):
     pno, bass, drm, mel = [], [], [], []
@@ -80,7 +90,7 @@ def run(model, tok, prompt, batch, gen, temp=1.0, top_p=0.94, top_k=20, max_even
             ev = tok.tokens2event(list(tokens))
             if ev and ev[0] == "note" and ev[4] == 3: lead_track = ev[3]
     print("lead track", lead_track, file=sys.stderr)
-    T1 = [t1] * batch; LAST = [t1] * batch; GAP = int(__import__('os').environ.get('GAP', 0)); end = [False] * batch; total_beats = 4 * len(BARS)
+    T1 = [t1] * batch; LAST = [t1] * batch; LP = [None] * batch; RC = [0] * batch; GAP = int(__import__('os').environ.get('GAP', 0)); end = [False] * batch; total_beats = 4 * len(BARS)
     m0i, m0o, past_len = {}, {}, 0
     emb = 1024; count = 0
     while not all(end) and count < max_events:
@@ -107,8 +117,19 @@ def run(model, tok, prompt, batch, gen, temp=1.0, top_p=0.94, top_k=20, max_even
                 elif name == "pitch" and vals[b]["channel"] != 9:
                     beat = T1[b] + vals[b]["time1"]; pos16 = (beat % 4) * 16 + vals[b]["time2"]
                     bar = min(beat // 4, len(BARS) - 1)
-                    pcs, (lo, hi) = allowed(bar, pos16, vals[b]["channel"])
-                    ids = [ids[p] for p in range(lo, hi + 1) if p % 12 in pcs]
+                    ch = vals[b]["channel"]
+                    pcs, (lo, hi) = allowed(bar, pos16, ch)
+                    ok = [p for p in range(lo, hi + 1) if p % 12 in pcs]
+                    if ch in (0, 2):  # keep the low register open: only root and fifth below G3
+                        rf = root_fifth(bar, pos16); ok = [p for p in ok if p >= 55 or p % 12 in rf]
+                    if ch == 3 and LP[b] is not None:
+                        near = [p for p in ok if abs(p - LP[b]) <= 7 and not (RC[b] >= 2 and p == LP[b])]
+                        ok = near or ok
+                    ids = [ids[p] for p in ok]
+                elif name == "duration" and vals[b]["channel"] != 9:
+                    beat = T1[b] + vals[b]["time1"]; pos16 = (beat % 4) * 16 + vals[b]["time2"]
+                    bar = min(beat // 4, len(BARS) - 1)
+                    ids = ids[1:max(1, chord_room(bar, pos16)) + 1]
                 elif name == "time1":
                     ids = ids[:5]
                 mask[b, ids] = 1
@@ -125,7 +146,9 @@ def run(model, tok, prompt, batch, gen, temp=1.0, top_p=0.94, top_k=20, max_even
             sc = A.softmax(logits / temp, -1) * mask
             for b in range(batch):
                 if not end[b] and i > 0 and i <= len(tok.events[names[b]]) and tok.events[names[b]][i - 1] == "track" and names[b] == "note":
-                    if GAP and T1[b] + vals[b].get("time1", 0) - LAST[b] >= GAP:
+                    nb = T1[b] + vals[b].get("time1", 0)
+                    breath = (nb // 4) % 2 == 1 and nb % 4 >= 2  # leave the end of every 2-bar phrase free
+                    if GAP and nb - LAST[b] >= GAP and not breath:
                         keep = sc[b, 0, P["track"][lead_track]]
                         sc[b] = 0; sc[b, 0, P["track"][lead_track]] = max(keep, 1e-6)
             s = A.sample_top_p_k(sc, top_p, top_k, gen)
@@ -144,7 +167,9 @@ def run(model, tok, prompt, batch, gen, temp=1.0, top_p=0.94, top_k=20, max_even
         for b in range(batch):
             if not end[b]:
                 T1[b] += vals[b].get("time1", 0)
-                if names[b] == "note" and vals[b].get("channel") == 3: LAST[b] = T1[b]
+                if names[b] == "note" and vals[b].get("channel") == 3:
+                    LAST[b] = T1[b]; p = vals[b]["pitch"]
+                    RC[b] = RC[b] + 1 if p == LP[b] else 1; LP[b] = p
                 if T1[b] >= total_beats: end[b] = True
         if seq.shape[1] < mts:
             seq = np.pad(seq, ((0, 0), (0, mts - seq.shape[1])), constant_values=tok.pad_id)
