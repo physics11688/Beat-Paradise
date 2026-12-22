@@ -12,16 +12,26 @@ A.device = "cpu"
 from prompted_lib import chord, NOTE
 
 MAJOR = [0, 2, 4, 5, 7, 9, 11]
-PLAN = [  # (section, key root, chords one per bar; "X:Y" = two per bar)
- ("intro", 0, "FM7 G7 Em7 Am7"),
- ("A", 0, "C G Am Em F C Dm7 G"),
- ("A", 0, "C G Am Em F C Dm7:G7 C"),
- ("B", 0, "F G Em Am Dm7 Em7 F G7"),
- ("chorus", 0, "FM7 G7 Em7 Am7 FM7 G7 Am7 C7"),
- ("chorus", 0, "FM7 G7 Em7 Am Dm7 G7 C A7"),
- ("chorus", 2, "GM7 A7 F#m7 Bm7 GM7 A7 Bm7 D7"),
- ("chorus", 2, "GM7 A7 F#m7 Bm Em7 A7 D D"),
-]
+PLANS = {
+ "full60": [  # (section, key root, chords one per bar; "X:Y" = two per bar)
+  ("intro", 0, "FM7 G7 Em7 Am7"),
+  ("A", 0, "C G Am Em F C Dm7 G"),
+  ("A", 0, "C G Am Em F C Dm7:G7 C"),
+  ("B", 0, "F G Em Am Dm7 Em7 F G7"),
+  ("chorus", 0, "FM7 G7 Em7 Am7 FM7 G7 Am7 C7"),
+  ("chorus", 0, "FM7 G7 Em7 Am Dm7 G7 C A7"),
+  ("chorus", 2, "GM7 A7 F#m7 Bm7 GM7 A7 Bm7 D7"),
+  ("chorus", 2, "GM7 A7 F#m7 Bm Em7 A7 D D"),
+ ],
+ "game32": [  # the game's 32-bar chart length
+  ("intro", 0, "FM7 G7 Em7 Am7"),
+  ("A", 0, "C G Am Em F C Dm7 G"),
+  ("B", 0, "Dm7 Em7 F G7"),
+  ("chorus", 0, "FM7 G7 Em7 Am FM7 G7 C A7"),
+  ("chorus", 2, "GM7 A7 F#m7 Bm GM7 A7 D D"),
+ ],
+}
+PLAN = PLANS[__import__("os").environ.get("PLAN", "full60")]
 BARS = []
 for sec, key, s in PLAN:
     for sym in s.split():

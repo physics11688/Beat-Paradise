@@ -33,3 +33,12 @@ Round 4, after listening feedback that notes clashed or sounded muddy and that t
   minor ninth. It was 1.5-2.4% before these rules and 0.4-1.0% after.
 - `mix.py` brings the lead forward, pulls strings and piano back, raises strings below C4 by an octave
   and adds reverb.
+
+Game trial (preview only, not in `docs/`):
+
+- `PLAN=game32` selects a 32-bar form: intro 4 bars, A 8, B 4, chorus 8, and a chorus a whole step up 8.
+- `game_ai.py` turns a planned MIDI into Easy / Normal / Hard stages. Charts tap the lead's onsets,
+  and the recording is rendered after `mix.py`. It reuses `research/jpop/game_song.py` for the
+  notation and install checks.
+- Stages are marked `source: "ai-skytnt"`. `tools/composer_ai.load_catalog` only skips `ai-jpop`, so
+  this mark must be handled there before any such stage goes into the repo's `docs/`.
