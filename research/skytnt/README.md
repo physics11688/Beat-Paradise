@@ -49,7 +49,7 @@ Round 5, after feedback that the songs were playable but unnatural and not cool:
   9 semitones and a note may repeat 3 times. Run it with `GAP=0`, so the lead is never forced.
 - Each song gets 8 candidates (two seeds, batch 4). `pick.py` scores them on melody density, steps,
   leaps, repeats, lead-against-backing clashes and backing that drops out, and keeps the best one.
-  The lead now moves by step 39-41% of the time in four of the six picks; the strict versions were
+  The lead now moves by step 38-41% of the time in four of the six picks (22% and 29% in the other two); the strict versions were
   9-29%.
 - `polish.py` (`game_ai.py --plan PLAN.json`) adds expression and arrangement:
   - section dynamics, a phrase arch every two bars, beat accents, and a near-legato lead;
