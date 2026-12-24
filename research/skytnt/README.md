@@ -42,3 +42,17 @@ Game trial (preview only, not in `docs/`):
   notation and install checks.
 - Stages are marked `source: "ai-skytnt"`. `tools/composer_ai.load_catalog` only skips `ai-jpop`, so
   this mark must be handled there before any such stage goes into the repo's `docs/`.
+
+Round 5, after feedback that the songs were playable but unnatural and not cool:
+
+- `LOOSE=1` relaxes the lead rules: chord tones are required only on beats 1 and 3, leaps may reach
+  9 semitones and a note may repeat 3 times. Run it with `GAP=0`, so the lead is never forced.
+- Each song gets 8 candidates (two seeds, batch 4). `pick.py` scores them on melody density, steps,
+  leaps, repeats, lead-against-backing clashes and backing that drops out, and keeps the best one.
+  The lead now moves by step 39-41% of the time in four of the six picks; the strict versions were
+  9-29%.
+- `polish.py` (`game_ai.py --plan PLAN.json`) adds expression and arrangement:
+  - section dynamics, a phrase arch every two bars, beat accents, and a near-legato lead;
+  - a hi-hat accent pattern, plus a crash and a fill at each section start;
+  - pan, reverb and chorus per part.
+- Renders use MuseScore General (Debian `musescore-general-soundfont-lossless`, MIT).

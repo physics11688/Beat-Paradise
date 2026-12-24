@@ -1,0 +1,34 @@
+{
+ "title": "Skyline Flute",
+ "bpm": 128,
+ "lead": 73,
+ "sf": 0,
+ "hook_seed": 66,
+ "sections": [
+  [
+   "intro",
+   0,
+   "FM7 G7 Em7 Am7"
+  ],
+  [
+   "A",
+   0,
+   "C G Am Em F C Dm7 G"
+  ],
+  [
+   "B",
+   0,
+   "Dm7 Em7 F G7"
+  ],
+  [
+   "chorus",
+   0,
+   "FM7 G7 Em7 Am FM7 G7 C A7"
+  ],
+  [
+   "chorus",
+   2,
+   "GM7 A7 F#m7 Bm GM7 A7 D D"
+  ]
+ ]
+}

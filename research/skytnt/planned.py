@@ -12,6 +12,7 @@ A.device = "cpu"
 from prompted_lib import chord, NOTE
 
 MAJOR = [0, 2, 4, 5, 7, 9, 11]
+LOOSE = __import__("os").environ.get("LOOSE") == "1"  # fewer rules; pick the best of many candidates instead
 PLANS = {
  "full60": [  # (section, key root, chords one per bar; "X:Y" = two per bar)
   ("intro", 0, "FM7 G7 Em7 Am7"),
@@ -48,8 +49,13 @@ def allowed(bar, pos16, ch):
     if ch == 1:
         return tones, (28, 55)
     if ch == 3:
-        # chord tones on every beat; off the beat, scale tones that are not a half step above a chord tone
         avoid = {(t + 1) % 12 for t in tones}
+        if LOOSE:
+            # chord tones only on beats 1 and 3; elsewhere any scale tone, but no half step over a chord tone on a beat
+            if pos16 in (0, 32):
+                return tones, (62, 86)
+            return (tones | (scale - avoid) if pos16 % 16 == 0 else tones | scale), (62, 86)
+        # chord tones on every beat; off the beat, scale tones that are not a half step above a chord tone
         return (tones if pos16 % 16 == 0 else tones | (scale - avoid)), (64, 86)
     return tones, (48, 79)
 
@@ -162,7 +168,7 @@ def run(model, tok, prompt, batch, gen, temp=1.0, top_p=0.94, top_k=20, max_even
                     if ch in (0, 2):  # keep the low register open: only root and fifth below G3
                         rf = root_fifth(bar, pos16); ok = [p for p in ok if p >= 55 or p % 12 in rf]
                     if ch == 3 and LP[b] is not None:
-                        near = [p for p in ok if abs(p - LP[b]) <= 7 and not (RC[b] >= 2 and p == LP[b])]
+                        near = [p for p in ok if abs(p - LP[b]) <= (9 if LOOSE else 7) and not (RC[b] >= (3 if LOOSE else 2) and p == LP[b])]
                         ok = near or ok
                     ids = [ids[p] for p in ok]
                 elif name == "duration" and vals[b]["channel"] != 9:

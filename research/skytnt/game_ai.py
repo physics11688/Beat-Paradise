@@ -6,7 +6,8 @@
 The chart taps the lead's note onsets, quantized to sixteenths, one tap per onset (the
 highest note wins). Easy taps beats 1 and 3, Normal every beat; a bar where that leaves
 nothing keeps its first note. The recording is the whole MIDI after mix.py's
-rebalance, rendered with the given SoundFont, trimmed to the chart plus a short fade.
+rebalance (or polish.py's expressive pass with --plan), rendered with the given
+SoundFont, trimmed to the chart plus a short fade.
 
 Research only: SkyTNT code and weights are Apache-2.0, but the rights to its
 training data (Los Angeles / Monster MIDI datasets) have not been reviewed.
@@ -60,10 +61,13 @@ def tempo_bpm(score):
     return 120
 
 
-def render(mid, mp3, soundfont, seconds):
+def render(mid, mp3, soundfont, seconds, plan=None):
     with tempfile.TemporaryDirectory() as tmp:
         mixed, wav = Path(tmp) / "mix.mid", Path(tmp) / "song.wav"
-        subprocess.run([sys.executable, str(HERE / "mix.py"), str(mid), str(mixed)], check=True)
+        if plan:  # expressive pass (polish.py) driven by the song plan
+            subprocess.run([sys.executable, str(HERE / "polish.py"), str(mid), str(mixed), str(plan)], check=True)
+        else:
+            subprocess.run([sys.executable, str(HERE / "mix.py"), str(mid), str(mixed)], check=True)
         subprocess.run(["fluidsynth", "-ni", "-g", "0.7", "-r", "44100", "-F", str(wav), str(soundfont), str(mixed)],
                        check=True, capture_output=True)
         _, peak = probe(wav)
@@ -88,6 +92,7 @@ def main():
     ap.add_argument("--soundfont", type=Path, required=True)
     ap.add_argument("--install", type=Path, metavar="DOCS")
     ap.add_argument("--replace", action="store_true")
+    ap.add_argument("--plan", type=Path, help="song plan JSON: render through polish.py instead of mix.py")
     a = ap.parse_args()
     score = MIDI.midi2score(a.mid.read_bytes())
     bpm = tempo_bpm(score)
@@ -102,7 +107,7 @@ def main():
         stages.append(stage)
     a.out.mkdir(parents=True, exist_ok=True)
     name = slug(a.title).replace("ai-jpop-", "ai-skytnt-") + ".mp3"
-    dur, peak = render(a.mid, a.out / name, a.soundfont, a.bars * 4 * 60 / bpm)
+    dur, peak = render(a.mid, a.out / name, a.soundfont, a.bars * 4 * 60 / bpm, a.plan)
     tracks = [dict(title=s["title"], bpm=bpm, bars=len(s["bars"]), swing=.5, file=name, peak=peak, duration=dur)
               for s in stages]
     (a.out / "stages.json").write_text(json.dumps(stages, ensure_ascii=False), encoding="utf-8")
