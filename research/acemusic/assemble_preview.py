@@ -6,7 +6,8 @@ OUTPUT is a checkout of the ace-remake-output branch (songs/NNN-title/). BASE_DO
 directory (index.html + audio/); it is copied to DEST and left as it was. Each remade song keeps
 its catalog title, place, genre and icon, and takes the remake's tempo, bars and audio. Its three
 charts are rebuilt from the melody onsets (the remake's full chart) with game_ace.level_charts:
-quarter and eighth notes only. They are kept in the stage's `levels`, and a menu beside the genre
+quarter and eighth notes only, and no taps where the audio is quiet
+(before the music starts or in a break). They are kept in the stage's `levels`, and a menu beside the genre
 menu (おすすめ / やさしい / ふつう / むずかしい) switches them. おすすめ follows the catalog order:
 Easy for the first third of the songs, Normal for the middle third, Hard for the last third.
 Songs that were not remade stay as they were. Preview only: never point DEST at the repository's docs/.
@@ -18,7 +19,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "jpop"))
 from game_song import onsets  # noqa: E402
 sys.path.insert(0, str(HERE))
-from game_ace import level_charts  # noqa: E402
+from game_ace import level_charts, audible_beats  # noqa: E402
 
 
 def density(stage):
@@ -85,7 +86,9 @@ def main():
             continue
         old = stages[by_title[title]]
         new = json.loads((folder / "stages.json").read_text(encoding="utf-8"))
-        charts = level_charts(onsets(new[2]), len(new[2]["bars"]), new[2]["bpm"])  # new[2]: every melody onset
+        tr = json.loads((folder / "tracks.json").read_text(encoding="utf-8"))[0]
+        charts = level_charts(onsets(new[2]), len(new[2]["bars"]), new[2]["bpm"],  # new[2]: the melody onsets
+                              audible_beats(folder / tr["file"], new[2]["bpm"]))
         place = by_title[title] / len(stages)
         level = "easy" if place < 1 / 3 else "normal" if place < 2 / 3 else "hard"
         pick = dict(new[0], bars=charts[level])
@@ -93,7 +96,6 @@ def main():
                      desc=pick["desc"].rsplit(" · ", 1)[0], bpm=pick["bpm"], bars=pick["bars"],
                      levels=dict(auto=charts[level], **charts))
         stages[by_title[title]] = stage
-        tr = json.loads((folder / "tracks.json").read_text(encoding="utf-8"))[0]
         old_file = man["tracks"][tracks[title]]["file"]
         man["tracks"][tracks[title]] = dict(title=title, bpm=tr["bpm"], bars=tr["bars"], swing=.5, file=tr["file"],
                                             peak=tr["peak"], duration=tr["duration"])

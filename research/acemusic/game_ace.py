@@ -130,27 +130,44 @@ def tap_bars(taps, n):
     return bars
 
 
-def level_taps(melody_taps, n, bpm):
-    """Tap times for each level, all on melody notes (beats from the start):
-    easy: melody notes that start on a beat, kept at least 2 beats apart (4 above
-    160 BPM), beats 1 and 3 first; beat 1 in a bar that would have none;
-    normal: melody notes that start on a beat, or beat 1 in a bar with none;
-    hard: melody notes that start on an eighth-note grid line (sixteenths are left out)."""
-    def fill(taps):
-        return taps + [4 * i for i in range(n) if not any(4 * i <= t < 4 * i + 4 for t in taps)]
-    normal = fill([t for t in melody_taps if t % 1 == 0])
-    gap = 4 if bpm > 160 else 2
-    easy = []
-    for t in sorted(normal, key=lambda t: (t % 2 != 0, t % 4 != 0, t)):  # strong beats first
-        if all(abs(t - e) >= gap for e in easy):
-            easy.append(t)
-    easy = fill(sorted(easy))
-    hard = fill([t for t in melody_taps if t % .5 == 0])
+def loudness(audio, rate=11025, hop=256):
+    """Level of an audio file in dB below its loudest moment, one value per `hop` samples."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    y = np.frombuffer(raw, np.int16).astype(np.float32)
+    frames = y[:len(y) // hop * hop].reshape(-1, hop)
+    rms = np.sqrt((frames ** 2).mean(axis=1) + 1e-9)
+    return 20 * np.log10(rms / rms.max()), hop / rate
+
+
+def audible_beats(audio, bpm, floor=-30., window=.1):
+    """A test for chart times (in beats): is the music sounding there? True when the audio
+    gets within `floor` dB of its loudest moment in the `window` seconds after the beat.
+    Keeps taps out of the silence before the music starts and out of quiet breaks."""
+    db, step = loudness(audio)
+    def ok(beat):
+        i = int(beat * 60 / bpm / step)
+        return i < len(db) and db[i:i + max(1, int(window / step))].max() >= floor
+    return ok
+
+
+def level_taps(melody_taps, bpm, audible=None):
+    """Tap times for each level, all on melody notes the listener can hear (beats from
+    the start). Bars without such notes are left as rests.
+    easy: melody notes that start on a beat (the first note of a bar that has none);
+    normal: easy plus the off-beat eighths that do not continue a run of eighths;
+    hard: every melody note on the eighth-note grid (sixteenths are left out)."""
+    hard = [t for t in melody_taps if t % .5 == 0 and (audible is None or audible(t))]
+    on = set(hard)
+    easy = [t for t in hard if t % 1 == 0]
+    beats = {int(t // 4) for t in easy}
+    easy = sorted(easy + [min(t for t in hard if t // 4 == b) for b in {int(t // 4) for t in hard} - beats])
+    normal = sorted(set(easy) | {t for t in hard if t % 1 and not (t - .5 in on and t - 1 in on)})
     return dict(easy=easy, normal=normal, hard=hard)
 
 
-def level_charts(melody_taps, n, bpm):
-    return {k: tap_bars(v, n) for k, v in level_taps(melody_taps, n, bpm).items()}
+def level_charts(melody_taps, n, bpm, audible=None):
+    return {k: tap_bars(v, n) for k, v in level_taps(melody_taps, bpm, audible).items()}
 
 
 def render(wav, mp3, offset, seconds):
@@ -201,16 +218,16 @@ def convert(run, title, out, bars=32, min_bars=24, genre="pop", desc="AI作曲�
         raise ValueError("too many bars without melody")
     full = dict(bars=stage_bars(melody))
     check(melody, full)
-    charts = level_charts(onsets(full), fit, bpm)
-    notes = dict(easy="ゆったりメロディ", normal="拍の頭のメロディ", hard="8分音符までのメロディ")
+    out.mkdir(parents=True, exist_ok=True)
+    name = slug(title).replace("ai-jpop-", "ai-ace-") + ".mp3"
+    dur, peak = render(run / "music.wav", out / name, offset, fit * bar_s)
+    charts = level_charts(onsets(full), fit, bpm, audible_beats(out / name, bpm))
+    notes = dict(easy="拍の頭のメロディ", normal="8分音符を少し", hard="8分音符までのメロディ")
     stages = []
     for level in ("easy", "normal", "hard"):
         suffix = LEVELS[level][0]
         stages.append(dict(title=f"{title} {suffix}".strip(), genre=genre, icon=icon, desc=f"{desc} · {notes[level]}",
                            bpm=bpm, source=SOURCE, bars=charts[level]))
-    out.mkdir(parents=True, exist_ok=True)
-    name = slug(title).replace("ai-jpop-", "ai-ace-") + ".mp3"
-    dur, peak = render(run / "music.wav", out / name, offset, fit * bar_s)
     tracks = [dict(title=st["title"], bpm=bpm, bars=fit, swing=.5, file=name, peak=peak, duration=dur)
               for st in stages]
     report = dict(file=name, bpm=bpm, bars=fit, offset=round(float(offset), 3), salience=round(float(sal), 2),
