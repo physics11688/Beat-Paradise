@@ -1,0 +1,55 @@
+[
+ {
+  "id": 16,
+  "seed": 1600,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 1.38 vs 0.79)"
+ },
+ {
+  "id": 16,
+  "seed": 1601,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 2.32 vs 1.21)"
+ },
+ {
+  "id": 16,
+  "seed": 1602,
+  "result": "made",
+  "minutes": 38.8
+ },
+ {
+  "id": 65,
+  "seed": 6500,
+  "result": "made",
+  "minutes": 29.9
+ },
+ {
+  "id": 66,
+  "seed": 6600,
+  "result": "made",
+  "minutes": 36.4
+ },
+ {
+  "id": 70,
+  "seed": 7000,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 1.58 vs 0.91)"
+ },
+ {
+  "id": 70,
+  "seed": 7001,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 2.02 vs 1.03)"
+ },
+ {
+  "id": 70,
+  "seed": 7002,
+  "result": "made",
+  "minutes": 41.0
+ },
+ {
+  "id": 82,
+  "result": "no time",
+  "left_min": 14
+ }
+]
