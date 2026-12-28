@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 33,
+  "title": "Steel Run",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 131,
+  "key": "C major",
+  "lead": "electric guitar",
+  "seconds": 64,
+  "caption": "Driving instrumental J-rock with crunchy rhythm guitars, electric bass and powerful drums, at 131 BPM in C major, 4/4. A clear, memorable electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 3301,
+ "try_": 2,
+ "generate_seconds": 2381,
+ "report": {
+  "file": "ai-ace-steel-run.mp3",
+  "bpm": 131,
+  "bars": 32,
+  "offset": -1.478,
+  "salience": 3.86,
+  "salience_median": 1.61,
+  "duration": 59.826,
+  "peak": 0.82224,
+  "empty_bars": 4,
+  "charts": {
+   "Steel Run Easy": 28,
+   "Steel Run Normal": 54,
+   "Steel Run": 113
+  }
+ }
+}

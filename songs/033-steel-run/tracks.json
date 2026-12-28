@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Steel Run Easy",
+  "bpm": 131,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-steel-run.mp3",
+  "peak": 0.82224,
+  "duration": 59.826
+ },
+ {
+  "title": "Steel Run Normal",
+  "bpm": 131,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-steel-run.mp3",
+  "peak": 0.82224,
+  "duration": 59.826
+ },
+ {
+  "title": "Steel Run",
+  "bpm": 131,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-steel-run.mp3",
+  "peak": 0.82224,
+  "duration": 59.826
+ }
+]
