@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Retro Castle Easy",
+  "bpm": 135,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-retro-castle.mp3",
+  "peak": 0.8414,
+  "duration": 58.0889
+ },
+ {
+  "title": "Retro Castle Normal",
+  "bpm": 135,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-retro-castle.mp3",
+  "peak": 0.8414,
+  "duration": 58.0889
+ },
+ {
+  "title": "Retro Castle",
+  "bpm": 135,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-retro-castle.mp3",
+  "peak": 0.8414,
+  "duration": 58.0889
+ }
+]

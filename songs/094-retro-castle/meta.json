@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 94,
+  "title": "Retro Castle",
+  "genre": "chiptune",
+  "label": "チップチューン",
+  "icon": "👾",
+  "bpm": 134,
+  "key": "E-flat major",
+  "lead": "triangle and square lead",
+  "seconds": 63,
+  "caption": "Upbeat 8-bit chiptune video game music with arpeggios and noise drums, at 134 BPM in E-flat major, 4/4. A clear, memorable triangle and square lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 9409,
+ "try_": 1,
+ "generate_seconds": 1992,
+ "report": {
+  "file": "ai-ace-retro-castle.mp3",
+  "bpm": 135,
+  "bars": 32,
+  "offset": -0.88,
+  "salience": 3.09,
+  "salience_median": 1.4,
+  "duration": 58.0889,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Retro Castle Easy": 50,
+   "Retro Castle Normal": 90,
+   "Retro Castle": 222
+  }
+ }
+}
