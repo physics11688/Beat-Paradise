@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Golden Park Easy",
+  "bpm": 173,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-golden-park.mp3",
+  "peak": 0.80353,
+  "duration": 45.5931
+ },
+ {
+  "title": "Golden Park Normal",
+  "bpm": 173,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-golden-park.mp3",
+  "peak": 0.80353,
+  "duration": 45.5931
+ },
+ {
+  "title": "Golden Park",
+  "bpm": 173,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-golden-park.mp3",
+  "peak": 0.80353,
+  "duration": 45.5931
+ }
+]
