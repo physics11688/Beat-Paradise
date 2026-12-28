@@ -1,0 +1,100 @@
+/* POP: candy stage. Pink field, lemon and mint, grape ink, sticker cards with a hard bottom shadow. */
+:root{color-scheme:light;--pink:#ff5f9e;--pink2:#ff86b6;--lemon:#ffe347;--mint:#3fe0bd;--sky:#58c8ff;--grape:#2b1248;--paper:#fff8ee;--soft:#ffe9f2}
+body{background:var(--pink);background-image:radial-gradient(#ffffff38 2.5px,transparent 3px);background-size:26px 26px;color:var(--grape);font:16px/1.55 "Zen Maru Gothic","M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
+h1,h2,#homePlay,#quickPlay,#start,#pad,#countBig,#resultRank,#resultScore,#title,.stats strong,#judgment,#calBeat{font-family:"Mochiy Pop One","Zen Maru Gothic",system-ui,sans-serif;font-weight:400}
+a{color:var(--grape);font-weight:700}
+header{padding:6px 2px 14px}
+header h1{font-size:clamp(34px,8vw,56px);line-height:1;color:var(--lemon);-webkit-text-stroke:2px var(--grape);paint-order:stroke fill;text-shadow:0 5px 0 var(--grape)}
+header small{font-weight:700;color:var(--grape)}
+header>div>small{display:inline-block;background:var(--grape);color:var(--lemon);padding:3px 12px;border-radius:99px;font-size:12px;letter-spacing:.08em;margin-bottom:8px}
+header>small{background:#fff;border:2.5px solid var(--grape);border-radius:99px;padding:4px 12px}
+.panel,#settingsScreen{background:var(--paper);border:3px solid var(--grape);border-radius:28px;box-shadow:0 8px 0 var(--grape);padding:20px;margin:16px 0}
+.panel h2{font-size:clamp(22px,5vw,30px);line-height:1.15}
+button,select{background:#fff;border:3px solid var(--grape);border-radius:18px;padding:10px 16px;font-weight:700;box-shadow:0 4px 0 var(--grape);color:var(--grape);min-height:44px}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--grape)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+button:disabled{opacity:.45}
+button.primary{background:var(--lemon);font-size:18px}
+input[type=search],input[type=number],input[type=file]{background:#fff;border:3px solid var(--grape);border-radius:16px;padding:10px 14px;font-size:16px;color:var(--grape)}
+/* home: a poster */
+#homeScreen{text-align:center;background:var(--lemon);padding:28px 22px 22px;position:relative;overflow:hidden}
+#homeScreen:before{content:"";position:absolute;inset:-40%;background:repeating-conic-gradient(#ffffff55 0 10deg,transparent 10deg 20deg);pointer-events:none}
+#homeScreen>*{position:relative}
+.homeArt{font-size:0;height:150px;margin:-6px auto 10px;width:min(100%,320px);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 320 150'%3E%3Cellipse cx='160' cy='138' rx='130' ry='10' fill='%232b1248' opacity='.18'/%3E%3Cg stroke='%232b1248' stroke-width='4'%3E%3Ccircle cx='80' cy='92' r='42' fill='%2358c8ff'/%3E%3Ccircle cx='240' cy='92' r='42' fill='%233fe0bd'/%3E%3Ccircle cx='160' cy='78' r='56' fill='%23ff5f9e'/%3E%3C/g%3E%3Cg fill='%23fff' stroke='%232b1248' stroke-width='3'%3E%3Ccircle cx='142' cy='70' r='13'/%3E%3Ccircle cx='178' cy='70' r='13'/%3E%3Ccircle cx='68' cy='88' r='10'/%3E%3Ccircle cx='94' cy='88' r='10'/%3E%3Ccircle cx='228' cy='88' r='10'/%3E%3Ccircle cx='254' cy='88' r='10'/%3E%3C/g%3E%3Cg fill='%232b1248'%3E%3Ccircle cx='145' cy='72' r='6'/%3E%3Ccircle cx='181' cy='72' r='6'/%3E%3Ccircle cx='70' cy='90' r='4.5'/%3E%3Ccircle cx='96' cy='90' r='4.5'/%3E%3Ccircle cx='230' cy='90' r='4.5'/%3E%3Ccircle cx='256' cy='90' r='4.5'/%3E%3C/g%3E%3Cpath d='M146 96q14 16 28 0' fill='%232b1248'/%3E%3Cpath d='M72 108q9 8 18 0M232 108q9 8 18 0' stroke='%232b1248' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Cpath d='M30 30l8 -16 4 18z M290 34l10 -14 2 18z M120 14l14 -6 -4 14z' fill='%23fff' stroke='%232b1248' stroke-width='3'/%3E%3C/svg%3E") center/contain no-repeat}
+#homeScreen h2{font-size:clamp(24px,6vw,36px);line-height:1.25}
+#homeScreen p{margin:10px 0 18px;font-weight:700}
+#homePlay{background:var(--pink);color:#fff;font-size:clamp(22px,5.5vw,30px);min-height:80px;border-radius:24px;-webkit-text-stroke:1px var(--grape);paint-order:stroke fill;text-shadow:0 3px 0 var(--grape)}
+.homeLinks{margin:14px 0}.homeLinks button:first-child{background:var(--mint)}.homeLinks button:last-child{background:var(--sky)}
+#helpScreen .helpStep{padding:12px 0;border-bottom:3px dotted var(--pink2)}
+#helpScreen button{width:100%;margin-top:12px}
+/* song select */
+#stages>.row:first-child h2{flex:2}
+#selectHome{flex:none;font-size:14px}
+#quickPlay{width:100%;margin:14px 0;background:var(--pink);color:#fff;-webkit-text-stroke:.8px var(--grape);paint-order:stroke fill;text-shadow:0 2px 0 var(--grape)}
+#songCount{font-weight:700;margin:10px 0 0}
+#songList .stage{background:#fff;border:3px solid var(--grape);border-radius:20px;padding:12px 14px;box-shadow:0 5px 0 var(--grape);min-height:92px}
+#songList .stage:nth-child(5n+1){background:#ffe0ee}#songList .stage:nth-child(5n+2){background:#d8f3ff}#songList .stage:nth-child(5n+3){background:#d6fbef}#songList .stage:nth-child(5n+4){background:#fff6c4}#songList .stage:nth-child(5n){background:#efe3ff}
+#songList .stage strong{font-family:"Mochiy Pop One",system-ui,sans-serif;font-weight:400;font-size:16px;line-height:1.3}
+#songList .stage small{font-size:12px;font-weight:700;opacity:.85}
+#songList .stage .songIcon{font-size:28px}
+#songList .stage .songStatus{color:#d6156a}
+#songList .stage.selected{background:var(--lemon);transform:translateY(-3px);box-shadow:0 8px 0 var(--grape)}
+#best{margin:12px 0}
+#myMusic h2{font-size:22px}
+/* play */
+body.onPlay{background-color:var(--sky);background-image:radial-gradient(#ffffff4d 2.5px,transparent 3px)}
+.gameHeader{background:#fff;border:3px solid var(--grape);border-radius:22px;padding:8px 10px;box-shadow:0 5px 0 var(--grape)}
+.stageEmblem{width:44px;height:44px;flex:none;border-radius:50%;background:var(--pink);border:3px solid var(--grape);overflow:hidden}
+.stageEmblem svg{width:100%;height:100%}.stageEmblem i{display:none}
+#chapter{font-size:11px;font-weight:700;letter-spacing:.08em;color:#c2186b}
+#title{font-size:clamp(18px,4.6vw,26px);line-height:1.15}
+#tempo{background:var(--lemon);border:2.5px solid var(--grape);border-radius:99px;padding:3px 12px;font-weight:700;white-space:nowrap}
+#playBack,#stop{flex:none;font-size:13px;padding:6px 12px}
+#scene{border:3px solid var(--grape);border-radius:26px;box-shadow:0 6px 0 var(--grape);background:#ffd9ea}
+#scene.fever{background:var(--lemon)}
+#judgment{font-size:clamp(26px,6vw,44px);color:#fff;-webkit-text-stroke:2px var(--grape);paint-order:stroke fill;text-shadow:0 4px 0 var(--grape)}
+#judgment[data-grade=perfect]{color:var(--lemon)}#judgment[data-grade=great]{color:var(--mint)}#judgment[data-grade=miss]{color:#cfc6dc}
+#timingDelta{color:var(--grape);font-weight:700}
+#comboBanner,#feverLabel{background:var(--grape);color:var(--lemon);border-radius:99px;padding:4px 12px;font-weight:700;font-size:14px}
+#countOverlay{background:#2b1248b3}
+#countBig{color:var(--lemon);-webkit-text-stroke:3px var(--grape);paint-order:stroke fill;text-shadow:0 6px 0 var(--grape)}
+#countCaption{color:#fff;font-weight:700;letter-spacing:.2em}
+#score{background:#fff;border:3px solid var(--grape);border-radius:20px;box-shadow:0 5px 0 var(--grape)}
+#score .clef,#score .hint{background:#fff}
+#score #playhead{background:var(--pink);width:5px;border-radius:3px}
+.gameHud{background:#fff;border:3px solid var(--grape);border-radius:22px;padding:10px 14px;box-shadow:0 5px 0 var(--grape);display:grid;gap:6px}
+.stats small{font-size:11px;font-weight:700;color:#7b5a96}
+.stats strong{font-size:24px;line-height:1.1}
+.stats strong.hot{color:#e0146c}
+#hype{font-size:12px;font-weight:700}
+#hypeTrack{height:14px;background:var(--soft);border:2.5px solid var(--grape);border-radius:99px}
+#hypeFill{background:repeating-linear-gradient(-45deg,var(--pink) 0 8px,var(--pink2) 8px 16px)}
+#progress{height:10px;accent-color:var(--pink)}
+#status{font-size:12px;font-weight:700}
+.gameActions{background:var(--lemon);border:3px solid var(--grape);border-radius:22px;padding:14px;box-shadow:0 5px 0 var(--grape)}
+.readyCopy strong{font-size:18px;font-family:"Mochiy Pop One",system-ui,sans-serif;font-weight:400}
+.readyCopy span{font-size:13px}
+#playOptions{background:#fff;border:3px solid var(--grape);border-radius:22px;padding:6px 14px}
+#playOptions label{border-bottom:2px dotted var(--pink2)}
+body.onPlay #padScreen{background:var(--grape)}
+#pad{background:var(--lemon);color:var(--grape);border:4px solid #fff;border-radius:34px;box-shadow:0 8px 0 #000a;font-size:clamp(32px,7vw,58px)}
+#pad[data-mode="ready"]{background:var(--mint)}
+#pad[data-mode="loading"]{background:#d9d2e3}
+#pad.strike,#pad.perfectPad{background:var(--pink);color:#fff;transform:translateY(6px);box-shadow:0 2px 0 #000a}
+#pad .tapSymbol{font-size:.8em}
+/* results */
+#results{background:var(--lemon)}
+#results>small{display:inline-block;background:var(--grape);color:var(--lemon);border-radius:99px;padding:3px 14px;font-weight:700}
+#resultRank{font-size:clamp(90px,22vw,150px);line-height:1;color:var(--pink);-webkit-text-stroke:4px var(--grape);paint-order:stroke fill;text-shadow:0 8px 0 var(--grape);margin:10px 0}
+#resultTitle{font-size:24px;font-weight:700}
+#resultScore{font-size:34px}
+#resultMedals{font-size:28px}
+#resultStats>div{background:#fff;border:3px solid var(--grape);border-radius:16px;padding:8px}
+#results button{margin:6px 4px}
+#calibration{background:var(--paper)}
+#calBeat{color:var(--pink);font-family:"Mochiy Pop One",system-ui,sans-serif}
+#calTap{background:var(--mint);font-size:24px}
+.calGuide div{background:var(--soft);border-radius:14px;padding:8px 4px;font-size:28px}.calGuide .target{background:var(--lemon)}
+main>p:last-child{margin-top:18px;text-align:center;color:var(--grape)}
+main>p:last-child small{opacity:.8}
+.themePick{display:flex;gap:6px;flex-wrap:wrap}.themePick a{background:#fff;border:2.5px solid var(--grape);border-radius:99px;padding:3px 12px;text-decoration:none;font-size:13px}.themePick a[aria-current]{background:var(--grape);color:var(--lemon)}

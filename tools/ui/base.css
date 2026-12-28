@@ -1,0 +1,87 @@
+/* Mechanics only: what the game's script needs to show, hide and place things. Looks live in the theme. */
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}.hide{display:none!important}
+html,body{margin:0}
+h1,h2,p{margin:0}
+button,select,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+main{max-width:1100px;margin:0 auto;padding:16px max(16px,env(safe-area-inset-left)) 24px max(16px,env(safe-area-inset-right))}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+#songList{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;max-height:min(56vh,520px);overflow:auto;padding:6px}
+#songList .stage{text-align:left;display:block;width:100%}
+#songList .stage strong,#songList .stage small{display:block}
+#songList .stage .songIcon{float:right}
+#songSearch{min-width:0}
+#stages .row:has(#songSearch){flex-wrap:wrap}#stages #songSearch{flex:1 1 100%}#stages #songGenre,#stages #songLevel{flex:1 1 40%}
+.stageEmblem{display:none!important}
+body.calibrating #stages,body.calibrating #controller,body.calibrating #pad,body.calibrating #myMusic{display:none}
+body.playing header,body.playing #stages,body.playing #myMusic,body.playing #controller,body.playing #playBack,body.playing .gameActions,body.playing #playOptions,body.playing #playGuide{display:none!important}
+body:not(.playing) #stop{display:none!important}
+body.onPlay header,body.onPlay main>p:last-child{display:none}
+/* play board */
+body.onPlay{--pad:clamp(76px,22dvh,280px);--dock:calc(var(--pad) + 24px + env(safe-area-inset-bottom,0px))}
+@media(max-width:600px){body.onPlay{--pad:clamp(72px,15dvh,140px)}}
+body.onPlay main{padding-bottom:calc(var(--dock) + 14px)}
+.gameBoard{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.gameHeader{display:flex;align-items:center;gap:10px}
+.gameSong{flex:1;min-width:0}
+#title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scene{position:relative;overflow:hidden;height:clamp(84px,22dvh,240px);contain:layout paint}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.dancer{transform-box:fill-box;transform-origin:center bottom}
+#stageLights,#particles,#perfectRing,#resultParticles{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.spark,.perfectRipple{display:none}
+#judgment{position:absolute;left:0;right:0;top:10px;text-align:center;z-index:5;pointer-events:none}
+#timingDelta{position:absolute;left:0;right:0;top:46px;text-align:center;z-index:5;pointer-events:none;font-size:12px}
+#comboBanner{position:absolute;right:10px;bottom:10px;z-index:6;pointer-events:none}
+#feverLabel{position:absolute;left:10px;bottom:10px;z-index:6;pointer-events:none}
+#countOverlay{position:absolute;inset:0;z-index:8;display:grid;place-content:center;text-align:center;pointer-events:none}
+#countOverlay.go{background:transparent!important}
+#countCancel{display:none}
+#countBig{display:block;line-height:.9;font-size:clamp(52px,13dvh,120px)}
+#countOverlay.go #countBig{font-size:clamp(40px,9dvh,90px)}
+#score{position:relative;overflow:hidden;height:110px}
+#score #scoreStrip{display:block;height:106px;width:auto;max-width:none;will-change:transform;transform-origin:0 0}
+#score .clef{position:absolute;left:0;top:0;width:49px;height:106px;z-index:2;pointer-events:none}
+#score .clef svg{width:49px;height:106px;display:block}
+#score #playhead{position:absolute;top:8px;bottom:12px;width:3px;z-index:3;pointer-events:none}
+#score .hint{position:absolute;bottom:2px;right:8px;font-size:10px;z-index:4}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.stats strong{display:block;font-variant-numeric:tabular-nums}
+#hype{display:flex;align-items:center;gap:8px}
+#hypeTrack{flex:1;overflow:hidden}#hypeFill{display:block;height:100%;width:0;transition:width .16s}
+.gameProgress{display:flex;gap:8px;align-items:center}#progress{flex:1;min-width:0}
+.gameActions{display:grid;gap:8px}.secondaryActions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.readyCopy{display:flex;flex-direction:column;gap:2px}
+#playOptions label{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:42px}
+.offsetControls,.tapVolumeControl,.offsetHeading{display:flex;gap:6px;align-items:center;justify-content:space-between}
+#offset{flex:1}
+#padScreen{display:none}
+body.onPlay #padScreen{display:block;position:fixed;z-index:1100;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left))}
+body.onPlay #padScreen[hidden]{display:none!important}
+body.onPlay #padScreen p{display:none}
+#pad{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;max-width:1068px;margin:0 auto;height:var(--pad,96px);touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#pad span{pointer-events:none}
+#results{text-align:center;position:relative;overflow:hidden}
+#resultStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#resultStats strong{display:block}
+#timingPlot{display:block;width:100%;height:82px}
+#results details{text-align:left}
+#calibration{max-width:620px;margin:20px auto;text-align:center}
+#calBeat{font-variant-numeric:tabular-nums;font-size:clamp(52px,13vw,100px);height:1.2em}
+#calTap{width:100%;min-height:96px;touch-action:none}
+#calInfo{white-space:pre-line;min-height:3.5em}
+.calGuide{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#calibration label{display:block;margin:14px 0 4px}
+#homeScreen,#helpScreen{max-width:640px;margin:24px auto}
+#homePlay{display:block;width:100%}
+.homeLinks{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#result{white-space:pre-line}
+#controller{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media(max-height:520px) and (orientation:landscape){
+ body.onPlay{--pad:52px}.scene{height:80px}
+ .gameBoard{grid-template-columns:minmax(120px,1fr) minmax(0,2.4fr)}
+ .gameHeader,.gameHud,.gameActions,#playOptions,#playGuide{grid-column:1/-1}
+ .readyCopy{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
