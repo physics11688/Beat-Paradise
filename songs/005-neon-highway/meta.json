@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 5,
+  "title": "Neon Highway",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 132,
+  "key": "A major",
+  "lead": "lead electric guitar",
+  "seconds": 64,
+  "caption": "Driving instrumental J-rock with crunchy rhythm guitars, electric bass and powerful drums, at 132 BPM in A major, 4/4. A clear, memorable lead electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 501,
+ "try_": 2,
+ "generate_seconds": 1476,
+ "report": {
+  "file": "ai-ace-neon-highway.mp3",
+  "bpm": 133,
+  "bars": 32,
+  "offset": -0.203,
+  "salience": 2.41,
+  "salience_median": 1.05,
+  "duration": 58.94498,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Neon Highway Easy": 37,
+   "Neon Highway Normal": 63,
+   "Neon Highway": 165
+  }
+ }
+}

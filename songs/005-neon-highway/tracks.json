@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Neon Highway Easy",
+  "bpm": 133,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-neon-highway.mp3",
+  "peak": 0.81283,
+  "duration": 58.94498
+ },
+ {
+  "title": "Neon Highway Normal",
+  "bpm": 133,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-neon-highway.mp3",
+  "peak": 0.81283,
+  "duration": 58.94498
+ },
+ {
+  "title": "Neon Highway",
+  "bpm": 133,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-neon-highway.mp3",
+  "peak": 0.81283,
+  "duration": 58.94498
+ }
+]
