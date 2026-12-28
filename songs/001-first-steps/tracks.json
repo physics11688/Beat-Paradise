@@ -1,0 +1,29 @@
+[
+ {
+  "title": "First Steps Easy",
+  "bpm": 96,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-first-steps.mp3",
+  "peak": 0.83176,
+  "duration": 81.2
+ },
+ {
+  "title": "First Steps Normal",
+  "bpm": 96,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-first-steps.mp3",
+  "peak": 0.83176,
+  "duration": 81.2
+ },
+ {
+  "title": "First Steps",
+  "bpm": 96,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-first-steps.mp3",
+  "peak": 0.83176,
+  "duration": 81.2
+ }
+]
