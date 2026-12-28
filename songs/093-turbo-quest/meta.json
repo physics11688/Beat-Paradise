@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 93,
+  "title": "Turbo Quest",
+  "genre": "chiptune",
+  "label": "チップチューン",
+  "icon": "👾",
+  "bpm": 108,
+  "key": "A major",
+  "lead": "pulse-wave lead",
+  "seconds": 78,
+  "caption": "Upbeat 8-bit chiptune video game music with arpeggios and noise drums, at 108 BPM in A major, 4/4. A clear, memorable pulse-wave lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 9300,
+ "try_": 1,
+ "generate_seconds": 2909,
+ "report": {
+  "file": "ai-ace-turbo-quest.mp3",
+  "bpm": 225,
+  "bars": 32,
+  "offset": -0.017,
+  "salience": 4.2,
+  "salience_median": 1.37,
+  "duration": 35.33329,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Turbo Quest Easy": 64,
+   "Turbo Quest Normal": 128,
+   "Turbo Quest": 169
+  }
+ }
+}

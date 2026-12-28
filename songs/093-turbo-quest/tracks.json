@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Turbo Quest Easy",
+  "bpm": 225,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-turbo-quest.mp3",
+  "peak": 0.81283,
+  "duration": 35.33329
+ },
+ {
+  "title": "Turbo Quest Normal",
+  "bpm": 225,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-turbo-quest.mp3",
+  "peak": 0.81283,
+  "duration": 35.33329
+ },
+ {
+  "title": "Turbo Quest",
+  "bpm": 225,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-turbo-quest.mp3",
+  "peak": 0.81283,
+  "duration": 35.33329
+ }
+]
