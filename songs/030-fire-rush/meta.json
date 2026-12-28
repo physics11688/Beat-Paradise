@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 30,
+  "title": "Fire Rush",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 109,
+  "key": "B minor",
+  "lead": "electric guitar",
+  "seconds": 77,
+  "caption": "Driving instrumental J-rock with crunchy rhythm guitars, electric bass and powerful drums, at 109 BPM in B minor, 4/4. A clear, memorable electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 3000,
+ "try_": 1,
+ "generate_seconds": 1836,
+ "report": {
+  "file": "ai-ace-fire-rush.mp3",
+  "bpm": 109,
+  "bars": 32,
+  "offset": -0.608,
+  "salience": 4.0,
+  "salience_median": 1.3,
+  "duration": 71.65871,
+  "peak": 0.83176,
+  "empty_bars": 0,
+  "charts": {
+   "Fire Rush Easy": 63,
+   "Fire Rush Normal": 126,
+   "Fire Rush": 252
+  }
+ }
+}
