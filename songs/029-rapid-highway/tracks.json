@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Rapid Highway Easy",
+  "bpm": 130,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-rapid-highway.mp3",
+  "peak": 0.83176,
+  "duration": 60.2769
+ },
+ {
+  "title": "Rapid Highway Normal",
+  "bpm": 130,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-rapid-highway.mp3",
+  "peak": 0.83176,
+  "duration": 60.2769
+ },
+ {
+  "title": "Rapid Highway",
+  "bpm": 130,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-rapid-highway.mp3",
+  "peak": 0.83176,
+  "duration": 60.2769
+ }
+]
