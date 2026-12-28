@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 57,
+  "title": "Digital Dash",
+  "genre": "electro",
+  "label": "エレクトロ",
+  "icon": "🤖",
+  "bpm": 139,
+  "key": "A minor",
+  "lead": "pluck synth",
+  "seconds": 61,
+  "caption": "Energetic electro-pop instrumental with sidechained pads, arpeggios and four-on-the-floor drums, at 139 BPM in A minor, 4/4. A clear, memorable pluck synth plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 5700,
+ "try_": 1,
+ "generate_seconds": 2660,
+ "report": {
+  "file": "ai-ace-digital-dash.mp3",
+  "bpm": 140,
+  "bars": 32,
+  "offset": -0.002,
+  "salience": 3.66,
+  "salience_median": 1.37,
+  "duration": 56.0571,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Digital Dash Easy": 63,
+   "Digital Dash Normal": 74,
+   "Digital Dash": 219
+  }
+ }
+}
