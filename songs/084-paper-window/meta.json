@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 84,
+  "title": "Paper Window",
+  "genre": "ballad",
+  "label": "バラード",
+  "icon": "🌙",
+  "bpm": 80,
+  "key": "G major",
+  "lead": "violin",
+  "seconds": 104,
+  "caption": "Gentle, emotional instrumental ballad with piano, warm strings and soft drums, at 80 BPM in G major, 4/4. A clear, memorable violin plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 8400,
+ "try_": 1,
+ "generate_seconds": 4435,
+ "report": {
+  "file": "ai-ace-paper-window.mp3",
+  "bpm": 74,
+  "bars": 32,
+  "offset": -2.48,
+  "salience": 2.54,
+  "salience_median": 0.72,
+  "duration": 104.98379,
+  "peak": 0.85114,
+  "empty_bars": 2,
+  "charts": {
+   "Paper Window Easy": 44,
+   "Paper Window Normal": 73,
+   "Paper Window": 121
+  }
+ }
+}
