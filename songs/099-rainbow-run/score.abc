@@ -1,0 +1,86 @@
+X:1
+T:
+M:4/4
+L:1/16
+Q:1/4=210
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:E
+% intro
+V: Vocal
+z8"E"z8|"E"z16|"E"z16|"E"z16|
+V: Ins
+z8eBFEeBFE|eBFEeBFEeBFEeBFE|eBFEeBFEeBFEeBFE|eBFEeBFEeBFEeBFE|
+V: Vocal
+"E"z16|"E"z16|"E"z16|"E"z16|
+V: Ins
+eBFEeBFEeBFEeBFE|eBFEeBF2E2F2G2A2|G4F2E2z2F2z2F2-|F2G2G4E2F2G2A2|
+V: Vocal
+"E"z16|"E"z16|"C#m"z16|"C#m"z16|
+V: Ins
+G4F2E2z2B,4B,2-|B,6z2E2F2G2A2|G4F2E2z2F2z2F2-|F2G2G4E2F2G2A2|
+V: Vocal
+"C#m"z16|"C#m"z16|"Amaj7"z16|"Amaj7"z16|
+V: Ins
+G4F2E2z2B,4B,2-|B,6z2E2F2G2A2|G4F2E2z2F2z2F2-|F2G2G4E2F2G2A2|
+V: Vocal
+"Amaj7"z16|"Amaj7"z16|"B"z16|"B"z16|
+V: Ins
+G4F2E4B,4B,2-|B,6z2E2F2G2A2|G4F2E4F2z2F2-|F2G2G4E2F2G2A2|
+V: Vocal
+"B"z16|"B"z16|
+V: Ins
+G4F2E4B,4B,2-|B,6z2e2f2g2a2|
+% verse
+V: Vocal
+"E"z16|"E"z16|"E"z16|"E"z16|
+V: Ins
+g4f2e4f4f2-|f2g2g4e2f2g2a2|g4f2e4B4B2-|B6z2e2f2g2a2|
+V: Vocal
+"C#m"z16|"C#m"z16|"C#m"z16|"C#m"z16|
+V: Ins
+g4f2e4f4f2-|f2g2g4e2f2g2a2|g4f2e4B4B2-|B6z2e2f2g2a2|
+V: Vocal
+"A"z16|"A"z16|"A"z16|"A"z16|
+V: Ins
+g4f2e4f4f2-|f2g2g4e2f2g2a2|g4f2e4B4B2-|B6z2e2f2g2a2|
+V: Vocal
+"B"z16|"B"z16|"B"z16|"B"z16|
+V: Ins
+g4f2e4f4f2-|f2g2g4e2f2g2a2|g4f2e4B4B2-|B6z2E2F2G2A2|
+% chorus
+V: Vocal
+"E"z16|"E"z16|"E"z16|"E"z16|
+V: Ins
+G4F2E4F4F2-|F2G2G4E2F2G2A2|G4F2E4B,4B,2-|B,6z2E2F2G2A2|
+V: Vocal
+"C#m"z16|"C#m"z16|"C#m"z16|"C#m"z16|
+V: Ins
+G4F2E4F4F2-|F2G2G4E2F2G2A2|G4F2E4B,4B,2-|B,6z2E2F2G2A2|
+V: Vocal
+"A"z16|"A"z16|"A"z16|"A"z16|
+V: Ins
+G4F2E4F4F2-|F2G2G4E2F2G2A2|G4F2E4B,4B,2-|B,6z2E2F2G2A2|
+V: Vocal
+"B"z16|"B"z16|"B"z16|"B"z16|
+V: Ins
+G4F2E4F4F2-|F2G2G4E2F2G2A2|G4F2E4B,4B,2-|B,6z2e2f2g2a2|
+% outro
+V: Vocal
+"E"z16|"E"z16|"E"z16|"E"z16|
+V: Ins
+g4f2e4f4f2-|f2g2g4e2f2g2a2|g4f2e4B4B2-|B6z2e2f2g2a2|
+V: Vocal
+"C#m"z16|"C#m"z16|"C#m"z16|"C#m"z16|
+V: Ins
+g4f2e4f4f2-|f2g2g4e2f2g2a2|g4f2e4B4B2-|B6z2e2f2g2a2|
+V: Vocal
+"A"z16|"A"z16|"A"z16|"A"z16|
+V: Ins
+g4f2e4f4f2-|f2g2g4e2f2g2a2|g4f2e4B4B2-|B6z2e2f2g2a2|
+V: Vocal
+"B"z16|"B"z16|"B"z16|
+V: Ins
+g4f2e4f4f2-|f2g2g4e2f2g2a2|g4f2e2z8|
+
+</abc

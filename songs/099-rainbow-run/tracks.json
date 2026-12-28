@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Rainbow Run Easy",
+  "bpm": 210,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-rainbow-run.mp3",
+  "peak": 0.82224,
+  "duration": 37.7714
+ },
+ {
+  "title": "Rainbow Run Normal",
+  "bpm": 210,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-rainbow-run.mp3",
+  "peak": 0.82224,
+  "duration": 37.7714
+ },
+ {
+  "title": "Rainbow Run",
+  "bpm": 210,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-rainbow-run.mp3",
+  "peak": 0.82224,
+  "duration": 37.7714
+ }
+]
