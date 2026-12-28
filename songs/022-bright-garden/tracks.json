@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Bright Garden Easy",
+  "bpm": 114,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-bright-garden.mp3",
+  "peak": 0.83176,
+  "duration": 68.56898
+ },
+ {
+  "title": "Bright Garden Normal",
+  "bpm": 114,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-bright-garden.mp3",
+  "peak": 0.83176,
+  "duration": 68.56898
+ },
+ {
+  "title": "Bright Garden",
+  "bpm": 114,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-bright-garden.mp3",
+  "peak": 0.83176,
+  "duration": 68.56898
+ }
+]

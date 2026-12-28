@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 22,
+  "title": "Bright Garden",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 115,
+  "key": "E-flat major",
+  "lead": "violin",
+  "seconds": 73,
+  "caption": "Bright, catchy instrumental J-pop with piano, electric bass and pop drums, at 115 BPM in E-flat major, 4/4. A clear, memorable violin plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 2200,
+ "try_": 1,
+ "generate_seconds": 2533,
+ "report": {
+  "file": "ai-ace-bright-garden.mp3",
+  "bpm": 114,
+  "bars": 32,
+  "offset": -1.372,
+  "salience": 3.6,
+  "salience_median": 0.93,
+  "duration": 68.56898,
+  "peak": 0.83176,
+  "empty_bars": 0,
+  "charts": {
+   "Bright Garden Easy": 46,
+   "Bright Garden Normal": 81,
+   "Bright Garden": 230
+  }
+ }
+}
