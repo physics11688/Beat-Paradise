@@ -6,7 +6,8 @@ OUTPUT is a checkout of the ace-remake-output branch (songs/NNN-title/). BASE_DO
 directory (index.html + audio/); it is copied to DEST and left as it was. Each remade song keeps
 its catalog title, place, genre and icon. It takes the remake's tempo, bars and audio, and the
 remake's chart (Easy, Normal or Hard) whose notes per bar are closest to the old chart, so the
-difficulty curve of the catalog stays about the same. Songs that were not remade stay as they
+difficulty curve of the catalog stays about the same. All three charts are kept in the stage's
+`levels`, and a menu beside the genre menu (おすすめ / やさしい / ふつう / むずかしい) switches them. Songs that were not remade stay as they
 were. Preview only: never point DEST at the repository's docs/.
 """
 import json, re, shutil, sys
@@ -19,6 +20,27 @@ from game_song import onsets  # noqa: E402
 
 def density(stage):
     return len(onsets(stage)) / max(1, len(stage["bars"]))
+
+
+GENRE_SELECT = '<select id="songGenre" aria-label="ジャンル"><option value="">全ジャンル</option></select>'
+GENRE_HOOK = "$('songGenre').onchange=renderSongs;renderSongs();"
+LEVEL_JS = (
+    "const levelNames={auto:'譜面: おすすめ',easy:'譜面: やさしい',normal:'譜面: ふつう',hard:'譜面: むずかしい'};"
+    "for(const k in levelNames)$('songLevel').add(new Option(levelNames[k],k));"
+    "function applyLevel(l){for(const s of stages)if(s.levels)s.bars=s.levels[l]||s.levels.auto}"
+    "$('songLevel').value=levelNames[safeGet('bp-level')]?safeGet('bp-level'):'auto';applyLevel($('songLevel').value);"
+    "$('songLevel').onchange=()=>{safeSet('bp-level',$('songLevel').value);applyLevel($('songLevel').value);setStage(stage)};")
+
+
+def add_level_picker(html):
+    """A chart-level menu beside the genre menu. Songs with `levels` switch their chart;
+    おすすめ is the chart closest to the old one in notes per bar. Other songs keep theirs."""
+    if 'id="songLevel"' in html:
+        return html
+    if html.count(GENRE_SELECT) != 1 or html.count(GENRE_HOOK) != 1:
+        raise SystemExit("the game's song menu changed; update add_level_picker")
+    html = html.replace(GENRE_SELECT, GENRE_SELECT + ' <select id="songLevel" aria-label="譜面の難しさ"></select>')
+    return html.replace(GENRE_HOOK, GENRE_HOOK + LEVEL_JS)
 
 
 def main():
@@ -48,7 +70,8 @@ def main():
         pick = min(new, key=lambda s: abs(density(s) - density(old)))
         level = ("Easy" if pick is new[0] else "Normal" if pick is new[1] else "Hard")
         stage = dict(title=title, genre=old.get("genre", pick["genre"]), icon=old.get("icon", pick["icon"]),
-                     desc=f"{pick['desc'].rsplit(' · ', 1)[0]} · {level}", bpm=pick["bpm"], bars=pick["bars"])
+                     desc=pick["desc"].rsplit(" · ", 1)[0], bpm=pick["bpm"], bars=pick["bars"],
+                     levels=dict(auto=pick["bars"], easy=new[0]["bars"], normal=new[1]["bars"], hard=new[2]["bars"]))
         stages[by_title[title]] = stage
         tr = json.loads((folder / "tracks.json").read_text(encoding="utf-8"))[0]
         old_file = man["tracks"][tracks[title]]["file"]
@@ -60,6 +83,7 @@ def main():
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
+    html = add_level_picker(html)
     html_path.write_text(html, encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, songs=done), ensure_ascii=False, indent=1))
