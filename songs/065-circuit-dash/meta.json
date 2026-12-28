@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 65,
+  "title": "Circuit Dash",
+  "genre": "electro",
+  "label": "エレクトロ",
+  "icon": "🤖",
+  "bpm": 142,
+  "key": "B minor",
+  "lead": "bright synth lead",
+  "seconds": 59,
+  "caption": "Energetic electro-pop instrumental with sidechained pads, arpeggios and four-on-the-floor drums, at 142 BPM in B minor, 4/4. A clear, memorable bright synth lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 6500,
+ "try_": 1,
+ "generate_seconds": 1794,
+ "report": {
+  "file": "ai-ace-circuit-dash.mp3",
+  "bpm": 132,
+  "bars": 31,
+  "offset": 0.486,
+  "salience": 4.74,
+  "salience_median": 1.42,
+  "duration": 57.5636,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Circuit Dash Easy": 41,
+   "Circuit Dash Normal": 75,
+   "Circuit Dash": 163
+  }
+ }
+}

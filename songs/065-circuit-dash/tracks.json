@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Circuit Dash Easy",
+  "bpm": 132,
+  "bars": 31,
+  "swing": 0.5,
+  "file": "ai-ace-circuit-dash.mp3",
+  "peak": 0.82224,
+  "duration": 57.5636
+ },
+ {
+  "title": "Circuit Dash Normal",
+  "bpm": 132,
+  "bars": 31,
+  "swing": 0.5,
+  "file": "ai-ace-circuit-dash.mp3",
+  "peak": 0.82224,
+  "duration": 57.5636
+ },
+ {
+  "title": "Circuit Dash",
+  "bpm": 132,
+  "bars": 31,
+  "swing": 0.5,
+  "file": "ai-ace-circuit-dash.mp3",
+  "peak": 0.82224,
+  "duration": 57.5636
+ }
+]
