@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 6,
+  "title": "Pocket Funk",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🪩",
+  "bpm": 104,
+  "key": "E-flat major",
+  "lead": "alto saxophone",
+  "seconds": 80,
+  "caption": "Tight funk instrumental with slap bass, clavinet, wah guitar and a punchy groove, at 104 BPM in E-flat major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 600,
+ "try_": 1,
+ "generate_seconds": 2763,
+ "report": {
+  "file": "ai-ace-pocket-funk.mp3",
+  "bpm": 103,
+  "bars": 32,
+  "offset": -0.453,
+  "salience": 2.17,
+  "salience_median": 1.07,
+  "duration": 75.7631,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Pocket Funk Easy": 43,
+   "Pocket Funk Normal": 77,
+   "Pocket Funk": 256
+  }
+ }
+}

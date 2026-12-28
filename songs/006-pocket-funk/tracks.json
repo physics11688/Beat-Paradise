@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Pocket Funk Easy",
+  "bpm": 103,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-pocket-funk.mp3",
+  "peak": 0.8414,
+  "duration": 75.7631
+ },
+ {
+  "title": "Pocket Funk Normal",
+  "bpm": 103,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-pocket-funk.mp3",
+  "peak": 0.8414,
+  "duration": 75.7631
+ },
+ {
+  "title": "Pocket Funk",
+  "bpm": 103,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-pocket-funk.mp3",
+  "peak": 0.8414,
+  "duration": 75.7631
+ }
+]
