@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 18,
+  "title": "Rainbow Steps",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 114,
+  "key": "F major",
+  "lead": "glockenspiel",
+  "seconds": 74,
+  "caption": "Bright, catchy instrumental J-pop with piano, electric bass and pop drums, at 114 BPM in F major, 4/4. A clear, memorable glockenspiel plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 1801,
+ "try_": 2,
+ "generate_seconds": 3169,
+ "report": {
+  "file": "ai-ace-rainbow-steps.mp3",
+  "bpm": 114,
+  "bars": 32,
+  "offset": -1.521,
+  "salience": 2.84,
+  "salience_median": 1.3,
+  "duration": 68.56898,
+  "peak": 0.82224,
+  "empty_bars": 1,
+  "charts": {
+   "Rainbow Steps Easy": 55,
+   "Rainbow Steps Normal": 97,
+   "Rainbow Steps": 179
+  }
+ }
+}
