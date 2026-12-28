@@ -1,0 +1,51 @@
+name: Promote verified audio to stable
+on:
+  push:
+    branches: [audio-redesign]
+    paths: ['.github/workflows/promote-audio-stable.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Assemble stable release from tested preview recordings
+        run: |
+          set -euo pipefail
+          git fetch origin audio-redesign
+          git show FETCH_HEAD:docs/index.html > docs/index.html
+          mkdir -p docs/audio
+          cp -a docs/audio-preview/audio/. docs/audio/
+          python3 - <<'PY'
+          import pathlib,json,re
+          h=pathlib.Path('docs/index.html').read_text()
+          p=pathlib.Path('docs/audio')
+          m=json.loads((p/'manifest.json').read_text())
+          assert "APP_VERSION='0.45'" in h
+          assert 'const v=1;' in h
+          assert 'masterVolume' not in h
+          assert len(m['tracks'])==100
+          assert all(t['file'].startswith('v2-track-') and (p/t['file']).is_file() and 0.002<t['peak']<.90 for t in m['tracks'])
+          # Keep the stable page's existing settings namespace; merge preview scores if present.
+          h=h.replace("bp-audio-engine-preview","bp-audio-engine-v44").replace("bp-tap-volume-preview","bp-tap-volume-v44").replace("BeatParadiseAudioPreviewPCM","BeatParadisePCM")
+          needle="function setupScene(){"
+          migration="""// Keep both stable and preview high scores without deleting either history.
+          for(let i=0;i<100;i++){for(const kind of ['best','clear']){const k='bp-'+kind+'-'+i;try{const v=JSON.parse(localStorage.getItem('audio-preview:'+k)||'null');const old=safeGet(k);if(kind==='best'&&Number.isFinite(v)&&v>Number(old||0))safeSet(k,v);if(kind==='clear'&&v===true&&!old)safeSet(k,true)}catch{}}}
+          """
+          assert needle in h
+          h=h.replace(needle,migration+needle,1)
+          pathlib.Path('docs/index.html').write_text(h)
+          pathlib.Path('/tmp/beat-paradise-check.js').write_text(h.split('<script>',1)[1].rsplit('</script>',1)[0])
+          PY
+          node --check /tmp/beat-paradise-check.js
+          git config user.name "beat-paradise-audio[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f docs/index.html docs/audio
+          git diff --cached --name-only | awk '!/^docs\/audio\// && $0!="docs/index.html"{exit 1}'
+          git commit -m "Release v0.45: recorded instruments, diverse charts and full device-controlled volume"
+          git push origin HEAD:refs/heads/audio-stable-release

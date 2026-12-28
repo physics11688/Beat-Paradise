@@ -1,0 +1,53 @@
+name: Learned hierarchical counterpoint framework
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['research/framework/**','.github/workflows/framework.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: framework-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: symphony-lines-research
+          run-id: 49746282687
+          github-token: ${{ github.token }}
+          path: symphony-research
+      - uses: actions/download-artifact@v4
+        with:
+          name: historical-audition-noncommercial
+          run-id: 49744330721
+          github-token: ${{ github.token }}
+          path: historical-audition
+      - uses: actions/download-artifact@v4
+        with:
+          name: counterline-audition-research
+          run-id: 49747318160
+          github-token: ${{ github.token }}
+          path: accepted-audition
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y fluidsynth ffmpeg timgm6mb-soundfont
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy<2' pretty_midi 'music21==9.7.1'
+      - run: python research/framework/study.py --lines symphony-research --historical historical-audition --accepted accepted-audition
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: framework-audition-research
+          path: framework-audition/
+          retention-days: 14

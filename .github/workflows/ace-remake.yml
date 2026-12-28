@@ -1,0 +1,93 @@
+name: ACE Music remake (research only)
+# Remakes the 100 catalog songs with ACE Music V1 Flash on CPU runners, for preview only.
+# Results go to the ace-remake-output branch (songs/NNN-title/: mp3, charts, score, report);
+# nothing here touches docs/ or main. See research/acemusic/README.md.
+# To redo some songs, put their ids (comma-separated) in research/acemusic/remake_only.txt.
+on:
+  push:
+    branches: [composer-ai-listening-loop]
+    paths:
+      - '.github/workflows/ace-remake.yml'
+      - 'research/acemusic/remake_only.txt'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: ace-remake
+  cancel-in-progress: false
+env:
+  ACE_REV: 1a47292463b82d1329c7da219e3c8da0ecd96541
+  ACE_HF_REV: 24af681c6be59f85cca8213a898de2e0b854ea04
+jobs:
+  models:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h / | tail -1
+      - name: Create the output branch if missing
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: |
+          # Built with plumbing so the checked-out tree is left alone.
+          if ! git ls-remote --exit-code --heads origin ace-remake-output >/dev/null; then
+            blob=$(printf '# ACE Music remake output (preview only)\n\nWritten by .github/workflows/ace-remake.yml on composer-ai-listening-loop.\n' | git hash-object -w --stdin)
+            tree=$(printf '100644 blob %s\tREADME.md\n' "$blob" | git mktree)
+            git push -q origin "$(git commit-tree "$tree" -m 'Start ACE remake output')":refs/heads/ace-remake-output
+          fi
+      - run: pipx install uv
+      - name: Build ACE Music
+        run: bash research/acemusic/ci_setup.sh build
+      - name: Download and convert the weights
+        run: bash research/acemusic/ci_setup.sh models
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ace-models
+          path: ace-models
+          compression-level: 0
+          retention-days: 2
+  make:
+    needs: models
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: ace-remake-output
+          path: output
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
+          df -h / | tail -1; nproc; free -g | head -2
+      - uses: actions/download-artifact@v4
+        with:
+          name: ace-models
+          path: ace-models
+      - name: Install tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg
+          pipx install uv
+          uv venv -q -p 3.12 /tmp/tools && VIRTUAL_ENV=/tmp/tools uv pip install -q numpy librosa
+      - name: Build ACE Music
+        run: |
+          bash research/acemusic/ci_setup.sh build
+          bash research/acemusic/ci_setup.sh link
+      - name: Make songs
+        run: |
+          git -C output config user.name github-actions[bot]
+          git -C output config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          /tmp/tools/bin/python research/acemusic/ci_batch.py --shard ${{ matrix.shard }} --of 20 \
+            --only "$(tr -d ' \n' < research/acemusic/remake_only.txt)" --output output --budget-min 315 \
+            --seed-offset $(( ${{ github.run_number }} % 30 * 3 ))

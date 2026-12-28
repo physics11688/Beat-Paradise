@@ -1,0 +1,61 @@
+{
+  "license": "CC BY-NC-SA 4.0 — research-only track; not a production model",
+  "sources": [
+    {
+      "stage": "baroque",
+      "name": "bach_en_fr_suites",
+      "revision": "9cd6d362ed8246ed8edfc425944862ed88ddf1a5",
+      "url": "https://github.com/DCMLab/bach_en_fr_suites",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "stage": "classical",
+      "name": "jc_bach_sonatas",
+      "revision": "ac9fd07905eb62c3d8cfbd96811491170a216232",
+      "url": "https://github.com/DCMLab/jc_bach_sonatas",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "stage": "classical",
+      "name": "mozart_piano_sonatas",
+      "revision": "5337257a5318711e6302cfe85c3f1a6ade3c6271",
+      "url": "https://github.com/DCMLab/mozart_piano_sonatas",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "stage": "beethoven",
+      "name": "beethoven_piano_sonatas",
+      "revision": "ea7181bff88abc8713257234f7ec4033178c57a9",
+      "url": "https://github.com/DCMLab/beethoven_piano_sonatas",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "stage": "beethoven",
+      "name": "ABC",
+      "revision": "b6b7d38500bacb30c81db7e09d8790df1a2edd46",
+      "url": "https://github.com/DCMLab/ABC",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "stage": "romantic",
+      "name": "chopin_mazurkas",
+      "revision": "5931135e614985023b96de2a291c74b7ef90b287",
+      "url": "https://github.com/DCMLab/chopin_mazurkas",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "stage": "romantic",
+      "name": "schumann_kinderszenen",
+      "revision": "ee929c1556bc937fe1ea7303cac4476e37caa4d1",
+      "url": "https://github.com/DCMLab/schumann_kinderszenen",
+      "license": "CC BY-NC-SA 4.0"
+    },
+    {
+      "stage": "tchaikovsky",
+      "name": "tchaikovsky_seasons",
+      "revision": "5af15033c5f9c282f38fcf71234b86349e61e8c3",
+      "url": "https://github.com/DCMLab/tchaikovsky_seasons",
+      "license": "CC BY-NC-SA 4.0"
+    }
+  ]
+}

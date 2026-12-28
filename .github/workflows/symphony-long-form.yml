@@ -1,0 +1,47 @@
+name: Symphonic long-form trajectory and motif experiment
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['research/symphony/long_form.py','.github/workflows/symphony-long-form.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: symphony-long-form-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: symphony-lines-research
+          run-id: 49746282687
+          github-token: ${{ github.token }}
+          path: symphony-research
+      - uses: actions/download-artifact@v4
+        with:
+          name: counterline-audition-research
+          run-id: 49747318160
+          github-token: ${{ github.token }}
+          path: previous-audition
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y fluidsynth ffmpeg timgm6mb-soundfont
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy<2' pretty_midi
+      - run: python research/symphony/long_form.py --lines symphony-research --previous previous-audition
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: long-form-audition-research
+          path: long-form-audition/
+          retention-days: 14

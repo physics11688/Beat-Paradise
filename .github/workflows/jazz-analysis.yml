@@ -1,0 +1,27 @@
+name: Analyze jazz performance corpus
+on:
+  push:
+    branches: [develop]
+    paths: ['tools/analyze_jazz.py', '.github/workflows/jazz-analysis.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download official database and analyze
+        run: |
+          curl --fail --location --retry 3 --max-time 120 https://jazzomat.hfm-weimar.de/download/downloads/wjazzd.db -o /tmp/wjazzd.db
+          python3 tools/analyze_jazz.py /tmp/wjazzd.db /tmp/jazz-statistics.json
+          python3 - <<'PY'
+          import json
+          x=json.load(open('/tmp/jazz-statistics.json'))
+          for k,v in x['styles'].items():
+              print(k,{a:v[a] for a in ('solos','pairs','swing_fraction','downbeat_delay_seconds','gate')})
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: jazz-statistics
+          path: /tmp/jazz-statistics.json

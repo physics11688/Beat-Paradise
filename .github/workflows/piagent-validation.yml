@@ -1,0 +1,190 @@
+name: PiAgent Composer audition
+on:
+  push:
+    branches: ['piagent/music-*']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: piagent-music-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: phrase-audition
+          run-id: 49732578998
+          github-token: ${{ github.token }}
+          path: previous-phrase
+      - uses: actions/download-artifact@v4
+        with:
+          name: history-research-noncommercial
+          run-id: 49744330721
+          github-token: ${{ github.token }}
+          path: history-research
+      - uses: actions/download-artifact@v4
+        with:
+          name: historical-audition-noncommercial
+          run-id: 49744330721
+          github-token: ${{ github.token }}
+          path: historical-audition
+      - uses: actions/download-artifact@v4
+        with:
+          name: symphony-lines-research
+          run-id: 49746282687
+          github-token: ${{ github.token }}
+          path: symphony-research
+      - uses: actions/download-artifact@v4
+        with:
+          name: counterline-audition-research
+          run-id: 49747318160
+          github-token: ${{ github.token }}
+          path: accepted-audition
+      - uses: actions/download-artifact@v4
+        with:
+          name: recursive-harmony-audition-research
+          run-id: 49770027141
+          github-token: ${{ github.token }}
+          path: previous-recursive
+      - uses: actions/download-artifact@v4
+        with:
+          name: continuous-voice-audition-research
+          run-id: 49768851967
+          github-token: ${{ github.token }}
+          path: previous-continuous
+      - uses: actions/download-artifact@v4
+        with:
+          name: metrical-phrase-audition-research
+          run-id: 49776788146
+          github-token: ${{ github.token }}
+          path: previous-metrical
+      - uses: actions/download-artifact@v4
+        with:
+          name: recursive-time-audition-research
+          run-id: 49777408862
+          github-token: ${{ github.token }}
+          path: previous-recursive-time
+      - uses: actions/download-artifact@v4
+        with:
+          name: directed-development-audition-research
+          run-id: 49782717647
+          github-token: ${{ github.token }}
+          path: previous-directed
+      - uses: actions/download-artifact@v4
+        with:
+          name: symphonic-development-audition-research
+          run-id: 49784532505
+          github-token: ${{ github.token }}
+          path: previous-symphonic
+      - uses: actions/download-artifact@v4
+        with:
+          name: narrative-audition-research
+          run-id: 49786418579
+          github-token: ${{ github.token }}
+          path: previous-narrative
+      - uses: actions/download-artifact@v4
+        with:
+          name: contrast-audition-research
+          run-id: 49789287288
+          github-token: ${{ github.token }}
+          path: previous-contrast
+      - name: Confirm tonal predecessor
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh run watch 49801142527 --repo "${{ github.repository }}" --exit-status --interval 15
+      - uses: actions/download-artifact@v4
+        with:
+          name: tonal-motivic-audition-research
+          run-id: 49801142527
+          github-token: ${{ github.token }}
+          path: previous-tonal
+      - uses: actions/download-artifact@v4
+        with:
+          name: refinement-audition-research
+          run-id: 49802576619
+          github-token: ${{ github.token }}
+          path: previous-refinement
+      - uses: actions/download-artifact@v4
+        with:
+          name: cumulative-audition-research
+          run-id: 49806018559
+          github-token: ${{ github.token }}
+          path: previous-cumulative
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y fluidsynth ffmpeg timgm6mb-soundfont
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy<2' 'music21==9.7.1' pretty_midi
+      - run: python research/contextual/study.py --phrase previous-phrase --history history-research --historical historical-audition --lines symphony-research --accepted accepted-audition --recursive previous-recursive --continuous previous-continuous --metrical previous-metrical --recursive-time previous-recursive-time --directed previous-directed --symphonic previous-symphonic --narrative previous-narrative --contrast previous-contrast --tonal previous-tonal --refinement previous-refinement --cumulative previous-cumulative
+      - uses: actions/download-artifact@v4
+        with:
+          name: contextual-audition-research
+          run-id: 49931966279
+          github-token: ${{ github.token }}
+          path: previous-contextual
+      - name: Validate generated scores and prepare paired audition
+        run: |
+          python - <<'PY'
+          import json, math, os, pathlib, shutil
+          import pretty_midi
+          old=pathlib.Path('previous-contextual')
+          new=pathlib.Path('contextual-audition')
+          out=pathlib.Path('piagent-audition');out.mkdir()
+          def notes(path,prefix=False):
+              pm=pretty_midi.PrettyMIDI(str(path))
+              assert len(pm.instruments)>=4 and 0<pm.get_end_time()<600
+              values=[]
+              for i,inst in enumerate(pm.instruments):
+                  assert inst.notes
+                  for n in inst.notes:
+                      a=pm.time_to_tick(n.start)/pm.resolution
+                      b=pm.time_to_tick(n.end)/pm.resolution
+                      assert 0<=n.pitch<=127 and 0<=a<b and math.isfinite(b)
+                      if not prefix or a<32:
+                          values.append((i,inst.program,n.pitch,round(a,5),round(min(b,32) if prefix else b,5)))
+              return sorted(values)
+          report=json.loads((new/'evaluation.json').read_text())
+          assert sorted(r['group'] for r in report)==[1,2,3]
+          scores=[]
+          page=['<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>PiAgent audition</title><style>body{font:16px system-ui;background:#17202a;color:white;max-width:680px;margin:24px auto;padding:12px}audio{width:100%}section{margin:24px 0}</style><h1>作曲AI 比較試聴</h1><p>研究用の比較音源。自動指標は音楽的な価値の証明ではありません。</p>']
+          for g in (1,2,3):
+              key=f'group{g:02d}'
+              control=key+'_previous'
+              cand=key+'_contextual'
+              assert notes(new/'midi'/(control+'.mid'))==notes(old/'midi'/(control+'.mid')), 'accepted control changed'
+              assert notes(new/'midi'/(cand+'.mid'),True)==notes(old/'midi'/(cand+'.mid'),True), 'accepted opening changed'
+              a=notes(old/'midi'/(cand+'.mid'));b=notes(new/'midi'/(cand+'.mid'))
+              scores.append({'group':g,'old_notes':len(a),'new_notes':len(b),'changed':a!=b})
+              page.append(f'<section><h2>Group {g}</h2>')
+              for label,folder,stem in [('継承元',old,control),('前回の生成',old,cand),('今回の候補',new,cand)]:
+                  target=f'{g}-{len(page)}.mp3'
+                  src=folder/'audio'/(stem+'.mp3')
+                  assert src.is_file() and src.stat().st_size>1000
+                  shutil.copyfile(src,out/target)
+                  shutil.copyfile(folder/'midi'/(stem+'.mid'),out/target.replace('.mp3','.mid'))
+                  page.append(f'<p>{label}</p><audio controls preload="none" src="{target}"></audio>')
+              page.append('</section>')
+          assert any(r['changed'] for r in scores),'no generated score change'
+          (out/'index.html').write_text(''.join(page),encoding='utf-8')
+          training=json.loads((new/'continuation-training.json').read_text())
+          final=training['history'][-1]['validation']
+          assert final['events']>0 and all(math.isfinite(float(final[k])) for k in ('loss','pitch_accuracy','interval_accuracy'))
+          m={'head_sha':os.environ['GITHUB_SHA'],'groups':scores,'validation':final,'scope':'technical regression and paired audition, not musical quality'}
+          (out/'evaluation.json').write_text(json.dumps(m,indent=2),encoding='utf-8')
+          print('PIAGENT_MUSIC '+json.dumps(m),flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: piagent-music-audition
+          path: piagent-audition/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,33 @@
+name: Whole-movement historical curriculum
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['research/historical_whole/**','.github/workflows/historical-whole.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: historical-whole-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  learn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m py_compile research/historical_whole/study.py
+      - run: |
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy<2'
+      - run: python research/historical_whole/study.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-whole-research
+          path: historical-whole-study/
+          retention-days: 14

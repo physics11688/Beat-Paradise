@@ -1,0 +1,5 @@
+# First listening experiment
+
+Uses the public Apache-2.0 text2midi model card (https://huggingface.co/amaai-lab/text2midi), AAAI 2025, with a pinned upstream source and logged model revision. Rights of training material and generated output still need independent review before public release. This branch creates private evaluation artifacts, not a deployed catalog. The first workflow attempts one 512-token candidate per six requested genres; this may yield short/incomplete excerpts, and model prompt adherence is not guaranteed. No fallback music is substituted for model failures. The 18 game genres are available as prompts.
+
+Download the composer-audition artifact from a successful workflow run, unzip, open index.html in a browser, listen and rate, export JSON. Audio/MIDI are included. Ratings are local, and do not yet train the model automatically. Browser localStorage may be unavailable for file URLs; JSON export still works within the session. Musical quality, model execution, and game integration are not verified until successful results exist. Existing catalog/main/develop unchanged.

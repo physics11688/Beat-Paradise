@@ -1,0 +1,35 @@
+name: Composer AI listening experiment
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['.github/workflows/composer-listening.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install CPU runtime and rendering tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y fluidsynth ffmpeg timgm6mb-soundfont
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'transformers==4.47.0' 'miditok==3.0.3' 'symusic==0.5.5' 'numpy==2.0.2' 'st-moe-pytorch==0.1.8' 'accelerate==0.34.2' 'sentencepiece==0.2.0' 'jsonlines==4.0.0' 'einops==0.8.0' 'pretty_midi' 'protobuf<6'
+          git clone https://github.com/AMAAI-Lab/text2midi.git /tmp/text2midi
+          git -C /tmp/text2midi checkout f3245ee402b29ba00b86c6eb9813032f3f05954f
+      - name: Generate initial listening batch
+        run: python tools/composer_listening.py --upstream /tmp/text2midi --out composer-audition --genres pop jazz rock latin citypop orchestra --per-genre 1 --tokens 512
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: composer-audition
+          path: composer-audition/
+          retention-days: 14

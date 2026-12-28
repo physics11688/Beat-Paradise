@@ -1,0 +1,21 @@
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Beat-Paradise | 作曲AI試聴室</title>
+<style>*{box-sizing:border-box}body{background:#f3effa;color:#302342;font:16px system-ui;margin:0}main{max-width:720px;margin:auto;padding:24px 16px}h1{font-size:26px}p{line-height:1.65}section{background:white;border:1px solid #ded1ed;border-radius:16px;padding:18px;margin:14px 0}audio,textarea{width:100%}label{display:block;margin:12px 0 4px}select,textarea,button{font:inherit;padding:10px;border:1px solid #bcaed0;border-radius:8px;background:white;color:inherit}button{cursor:pointer;background:#6341a0;color:white;border:0;margin:4px}button:disabled{opacity:.4}small{color:#655a75}textarea{min-height:80px}.row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between}.muted{color:#655a75;font-size:14px}progress{width:100%;accent-color:#6341a0}select{min-width:120px}</style>
+<main><h1>作曲AI 試聴室</h1><p>曲を聴いて評価してください。評価はこの端末に保存されます。最後にJSONを出力して開発者に渡せます。</p><div id="status"></div><progress id="progress" value="0" max="1"></progress><section id="panel" hidden><div class="row"><strong id="track"></strong><small id="genre"></small></div><audio id="audio" controls preload="none"></audio><div id="ratings"></div><label for="memo">気になったところ（自由記述）</label><textarea id="memo" placeholder="旋律が単調、音がぶつかる、伴奏が良い、など"></textarea><div class="row"><button id="prev">前へ</button><button id="save">評価を保存して次へ</button><button id="next">次へ（未評価）</button></div></section><button id="export">評価JSONを保存</button><p class="muted">音源は未公開の研究候補です。ジャンル表示は生成時の指定で、実際のジャンルを保証しません。数値は任意、未回答は未評価として保存します。</p></main>
+<script id="catalog" type="application/json">__CATALOG__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const data=JSON.parse($("catalog").textContent);
+const tracks=data.tracks;
+const fields=[["melody","旋律の魅力"],["naturalness","音楽の自然さ"],["groove","グルーヴ感"],["genre","ジャンルらしさ"],["arrangement","伴奏・編曲"],["replay","また聴きたいか"]];
+const key="bp-composer-review-v1:"+data.batch;
+let saved={};
+try{saved=JSON.parse(localStorage.getItem(key)||"{}")||{}}catch(e){}
+let index=0;
+for(const [k,label] of fields){const l=document.createElement("label");l.htmlFor="r-"+k;l.textContent=label;const sel=document.createElement("select");sel.id="r-"+k;for(const n of ["","1","2","3","4","5"]){const op=document.createElement("option");op.value=n;op.textContent=n===""?"未評価":n==="1"?"1（悪い）":n==="5"?"5（良い）":n;sel.append(op)}const row=document.createElement("div");row.className="row";row.append(l,sel);$("ratings").append(row)}
+function render(){const done=tracks.filter(t=>saved[t.id]).length;$("status").textContent=done+" / "+tracks.length+" 曲を評価済み";$("progress").max=Math.max(1,tracks.length);$("progress").value=done;if(!tracks.length){$("panel").hidden=true;$("status").textContent="有効な候補がありません";return}const t=tracks[index];$("panel").hidden=false;$("track").textContent="Candidate "+String(index+1).padStart(2,"0");$("genre").textContent=t.genre;$("audio").pause();$("audio").src=t.audio;const old=saved[t.id]||{};for(const [k] of fields)$("r-"+k).value=old.ratings?.[k]??"";$("memo").value=old.memo||"";$("prev").disabled=index===0;$("next").disabled=index===tracks.length-1}
+$("save").onclick=()=>{const t=tracks[index],ratings={};for(const [k] of fields){const v=$("r-"+k).value;if(v!=="")ratings[k]=Number(v)}saved[t.id]={id:t.id,ratings,memo:$("memo").value,at:new Date().toISOString()};try{localStorage.setItem(key,JSON.stringify(saved))}catch(e){alert("端末への保存ができません。評価JSONを出力してください。")}if(index<tracks.length-1)index++;render()};
+$("prev").onclick=()=>{if(index>0){index--;render()}};$("next").onclick=()=>{if(index<tracks.length-1){index++;render()}};
+$("export").onclick=()=>{const body={version:1,batch:data.batch,ratings:tracks.filter(t=>saved[t.id]).map(t=>({...saved[t.id],genre:t.genre,model:t.model,seed:t.seed}))};const url=URL.createObjectURL(new Blob([JSON.stringify(body,null,2)],{type:"application/json"}));const a=document.createElement("a");a.href=url;a.download="composer-feedback-"+data.batch+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+render();
+</script></html>

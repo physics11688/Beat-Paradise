@@ -1,0 +1,35 @@
+name: PhraseLM hierarchical rhythm experiment
+on:
+  push:
+    branches: [composer-ai]
+    paths: ['.github/workflows/phrase-lm.yml','tools/phrase_lm.py']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: phrase-lm-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update
+          sudo apt-get install -y fluidsynth ffmpeg timgm6mb-soundfont
+          python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install 'numpy<2' 'music21==9.7.1' pretty_midi
+      - run: python tools/phrase_lm.py --self-test
+      - run: python tools/phrase_lm.py --epochs 24 --out phrase-audition
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: phrase-audition
+          path: phrase-audition/
+          retention-days: 14
