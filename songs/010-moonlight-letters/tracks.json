@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Moonlight Letters Easy",
+  "bpm": 82,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-moonlight-letters.mp3",
+  "peak": 0.83176,
+  "duration": 94.8585
+ },
+ {
+  "title": "Moonlight Letters Normal",
+  "bpm": 82,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-moonlight-letters.mp3",
+  "peak": 0.83176,
+  "duration": 94.8585
+ },
+ {
+  "title": "Moonlight Letters",
+  "bpm": 82,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-moonlight-letters.mp3",
+  "peak": 0.83176,
+  "duration": 94.8585
+ }
+]
