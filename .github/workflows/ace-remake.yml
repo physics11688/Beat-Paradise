@@ -89,4 +89,5 @@ jobs:
           git -C output config user.name github-actions[bot]
           git -C output config user.email 41898282+github-actions[bot]@users.noreply.github.com
           /tmp/tools/bin/python research/acemusic/ci_batch.py --shard ${{ matrix.shard }} --of 20 \
-            --only "$(tr -d ' \n' < research/acemusic/remake_only.txt)" --output output --budget-min 315
+            --only "$(tr -d ' \n' < research/acemusic/remake_only.txt)" --output output --budget-min 315 \
+            --seed-offset $(( ${{ github.run_number }} % 30 * 3 ))

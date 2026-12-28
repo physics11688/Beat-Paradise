@@ -71,6 +71,7 @@ def main():
     ap.add_argument("--work", type=Path, default=Path("/tmp/ace-work"))
     ap.add_argument("--budget-min", type=float, default=320)
     ap.add_argument("--tries", type=int, default=3)
+    ap.add_argument("--seed-offset", type=int, default=0, help="added to every seed, so a rerun tries new ones")
     a = ap.parse_args()
     start = time.time()
     songs = json.loads((HERE / "songs100.json").read_text(encoding="utf-8"))
@@ -94,7 +95,7 @@ def main():
                 log.append(dict(id=song["id"], result="no time", left_min=round(left / 60)))
                 print(f"#{song['id']} skipped: {left / 60:.0f} min left, needs about {need / 60:.0f}", flush=True)
                 break
-            seed = song["id"] * 100 + t
+            seed = song["id"] * 100 + a.seed_offset + t
             t0 = time.time()
             try:
                 run = generate(song, seed, a.ace, a.models, a.work / "runs")

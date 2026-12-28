@@ -121,7 +121,8 @@ def render(wav, mp3, offset, seconds):
     return round(dur, 5), round(peak, 5)
 
 
-def convert(run, title, out, bars=32, min_bars=24, genre="pop", desc="AI作曲（ACE Music・試作）", icon="🎧"):
+def convert(run, title, out, bars=32, min_bars=24, genre="pop", desc="AI作曲（ACE Music・試作）", icon="🎧",
+            min_ratio=1.5):
     """Make the stages and the mp3 for one run. Returns (stages, tracks, mp3 path, report).
 
     Uses up to `bars` bars, fewer (down to `min_bars`) when the score or audio is shorter.
@@ -141,7 +142,7 @@ def convert(run, title, out, bars=32, min_bars=24, genre="pop", desc="AI作曲�
     fit = min(bars, int(s["length"] // 32), int((len(y) / sr + 0.05 - offset) // bar_s))
     if fit < min_bars:
         raise ValueError(f"only {fit} bars of score and audio, fewer than {min_bars}")
-    if sal < 2 * base:
+    if sal < min_ratio * base:
         raise ValueError(f"melody not found in the audio (salience {sal:.2f} vs {base:.2f})")
     melody = bar_melody(mel, fit)
     if sum(not b for b in melody) > fit // 4:
