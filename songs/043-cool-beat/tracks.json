@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Cool Beat Easy",
+  "bpm": 116,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-cool-beat.mp3",
+  "peak": 0.85114,
+  "duration": 67.4069
+ },
+ {
+  "title": "Cool Beat Normal",
+  "bpm": 116,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-cool-beat.mp3",
+  "peak": 0.85114,
+  "duration": 67.4069
+ },
+ {
+  "title": "Cool Beat",
+  "bpm": 116,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-cool-beat.mp3",
+  "peak": 0.85114,
+  "duration": 67.4069
+ }
+]
