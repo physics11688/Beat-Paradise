@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 58,
+  "title": "Laser Signal",
+  "genre": "electro",
+  "label": "エレクトロ",
+  "icon": "🤖",
+  "bpm": 122,
+  "key": "F major",
+  "lead": "vocoder-free saw lead",
+  "seconds": 69,
+  "caption": "Energetic electro-pop instrumental with sidechained pads, arpeggios and four-on-the-floor drums, at 122 BPM in F major, 4/4. A clear, memorable vocoder-free saw lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 5800,
+ "try_": 1,
+ "generate_seconds": 2643,
+ "report": {
+  "file": "ai-ace-laser-signal.mp3",
+  "bpm": 124,
+  "bars": 32,
+  "offset": -0.016,
+  "salience": 4.34,
+  "salience_median": 1.88,
+  "duration": 63.1355,
+  "peak": 0.83176,
+  "empty_bars": 0,
+  "charts": {
+   "Laser Signal Easy": 56,
+   "Laser Signal Normal": 114,
+   "Laser Signal": 330
+  }
+ }
+}
