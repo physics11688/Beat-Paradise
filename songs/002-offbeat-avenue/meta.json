@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 2,
+  "title": "Offbeat Avenue",
+  "genre": "reggae",
+  "label": "レゲエ",
+  "icon": "🎵",
+  "bpm": 108,
+  "key": "F major",
+  "lead": "melodica",
+  "seconds": 78,
+  "caption": "Easy-going reggae with offbeat guitar, organ bubble and one-drop drums, at 108 BPM in F major, 4/4. A clear, memorable melodica plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 200,
+ "try_": 1,
+ "generate_seconds": 3116,
+ "report": {
+  "file": "ai-ace-offbeat-avenue.mp3",
+  "bpm": 106,
+  "bars": 32,
+  "offset": -0.836,
+  "salience": 3.09,
+  "salience_median": 1.09,
+  "duration": 73.65279,
+  "peak": 0.85114,
+  "empty_bars": 2,
+  "charts": {
+   "Offbeat Avenue Easy": 37,
+   "Offbeat Avenue Normal": 63,
+   "Offbeat Avenue": 117
+  }
+ }
+}
