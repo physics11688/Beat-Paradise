@@ -96,20 +96,61 @@ def bar_melody(mel, bars):
     return out
 
 
-def easy_bars(n, bpm):
-    """A steady Easy chart: half notes on beats 1 and 3 of every bar, or a whole note
-    on beat 1 when the song is fast (over 160 BPM). The same pattern all the way
-    through, so a beginner can keep the pulse instead of reading the melody."""
+def _rests(start, end):
+    """Rests from `start` to `end` (beats in a bar): an eighth up to the next beat,
+    then half rests on beats 1 and 3, quarter rests otherwise."""
+    out, t = [], start
+    while t < end - 1e-9:
+        v = .5 if t % 1 or end - t < 1 else 2 if t % 2 == 0 and end - t >= 2 else 1
+        out.append([v, 0, 0, 0]); t += v
+    return out
+
+
+def tap_bars(taps, n):
+    """Chart bars from tap times (beats from the start, on the eighth-note grid).
+    Each tap is written as a quarter note when it is on a beat and the next tap is
+    at least a beat away, otherwise as an eighth; the rest of the time is rests.
+    Only quarters, eighths and plain rests, so the score reads at a glance."""
+    by_bar = [[] for _ in range(n)]
+    for t in sorted(set(taps)):
+        if t % .5 or not 0 <= t < 4 * n:
+            raise ValueError(f"tap {t} is off the eighth-note grid")
+        by_bar[int(t // 4)].append(t % 4)
     bars = []
-    for i in range(n):
-        accent = int(i >= 16 and i % 4 == 0)  # chorus phrase starts, as in stage_bars
-        bars.append([[4, 1, accent, 0]] if bpm > 160 else [[2, 1, accent, 0], [2, 1, 0, 0]])
+    for i, ts in enumerate(by_bar):
+        row, cur = [], 0.
+        for k, t in enumerate(ts):
+            row += _rests(cur, t)
+            nxt = ts[k + 1] if k + 1 < len(ts) else 4.
+            v = 1 if t % 1 == 0 and nxt - t >= 1 else .5
+            accent = int(k == 0 and t == 0 and i >= 16 and i % 4 == 0)  # chorus phrase starts
+            row.append([v, 1, accent, 0]); cur = t + v
+        row += _rests(cur, 4.)
+        bars.append(row)
     return bars
 
 
-def level_melody(melody, level):
-    keep = LEVELS[level][2]
-    return [[n for n in bar if keep(n[1])] or bar[:1] for bar in melody]
+def level_taps(melody_taps, n, bpm):
+    """Tap times for each level, all on melody notes (beats from the start):
+    easy: melody notes that start on a beat, kept at least 2 beats apart (4 above
+    160 BPM), beats 1 and 3 first; beat 1 in a bar that would have none;
+    normal: melody notes that start on a beat, or beat 1 in a bar with none;
+    hard: melody notes that start on an eighth-note grid line (sixteenths are left out)."""
+    def fill(taps):
+        return taps + [4 * i for i in range(n) if not any(4 * i <= t < 4 * i + 4 for t in taps)]
+    normal = fill([t for t in melody_taps if t % 1 == 0])
+    gap = 4 if bpm > 160 else 2
+    easy = []
+    for t in sorted(normal, key=lambda t: (t % 2 != 0, t % 4 != 0, t)):  # strong beats first
+        if all(abs(t - e) >= gap for e in easy):
+            easy.append(t)
+    easy = fill(sorted(easy))
+    hard = fill([t for t in melody_taps if t % .5 == 0])
+    return dict(easy=easy, normal=normal, hard=hard)
+
+
+def level_charts(melody_taps, n, bpm):
+    return {k: tap_bars(v, n) for k, v in level_taps(melody_taps, n, bpm).items()}
 
 
 def render(wav, mp3, offset, seconds):
@@ -158,17 +199,15 @@ def convert(run, title, out, bars=32, min_bars=24, genre="pop", desc="AI作曲�
     melody = bar_melody(mel, fit)
     if sum(not b for b in melody) > fit // 4:
         raise ValueError("too many bars without melody")
+    full = dict(bars=stage_bars(melody))
+    check(melody, full)
+    charts = level_charts(onsets(full), fit, bpm)
+    notes = dict(easy="ゆったりメロディ", normal="拍の頭のメロディ", hard="8分音符までのメロディ")
     stages = []
     for level in ("easy", "normal", "hard"):
-        suffix, note, _ = LEVELS[level]
-        part = level_melody(melody, level)
-        stage = dict(title=f"{title} {suffix}".strip(), genre=genre, icon=icon, desc=f"{desc} · {note}",
-                     bpm=bpm, source=SOURCE, bars=stage_bars(part))
-        if level == "easy":
-            stage.update(bars=easy_bars(fit, bpm), desc=f"{desc} · 一定のリズム")
-        else:
-            check(part, stage)
-        stages.append(stage)
+        suffix = LEVELS[level][0]
+        stages.append(dict(title=f"{title} {suffix}".strip(), genre=genre, icon=icon, desc=f"{desc} · {notes[level]}",
+                           bpm=bpm, source=SOURCE, bars=charts[level]))
     out.mkdir(parents=True, exist_ok=True)
     name = slug(title).replace("ai-jpop-", "ai-ace-") + ".mp3"
     dur, peak = render(run / "music.wav", out / name, offset, fit * bar_s)

@@ -4,11 +4,12 @@
 
 OUTPUT is a checkout of the ace-remake-output branch (songs/NNN-title/). BASE_DOCS is a game
 directory (index.html + audio/); it is copied to DEST and left as it was. Each remade song keeps
-its catalog title, place, genre and icon. It takes the remake's tempo, bars and audio, and the
-remake's chart (Easy, Normal or Hard) whose notes per bar are closest to the old chart, so the
-difficulty curve of the catalog stays about the same. Easy is always the steady\nchart from game_ace.easy_bars, also for songs made before it. All three charts are kept in the stage's
-`levels`, and a menu beside the genre menu (おすすめ / やさしい / ふつう / むずかしい) switches them. Songs that were not remade stay as they
-were. Preview only: never point DEST at the repository's docs/.
+its catalog title, place, genre and icon, and takes the remake's tempo, bars and audio. Its three
+charts are rebuilt from the melody onsets (the remake's full chart) with game_ace.level_charts:
+quarter and eighth notes only. They are kept in the stage's `levels`, and a menu beside the genre
+menu (おすすめ / やさしい / ふつう / むずかしい) switches them. おすすめ follows the catalog order:
+Easy for the first third of the songs, Normal for the middle third, Hard for the last third.
+Songs that were not remade stay as they were. Preview only: never point DEST at the repository's docs/.
 """
 import json, re, shutil, sys
 from pathlib import Path
@@ -17,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "jpop"))
 from game_song import onsets  # noqa: E402
 sys.path.insert(0, str(HERE))
-from game_ace import easy_bars  # noqa: E402
+from game_ace import level_charts  # noqa: E402
 
 
 def density(stage):
@@ -36,13 +37,28 @@ LEVEL_JS = (
 
 def add_level_picker(html):
     """A chart-level menu beside the genre menu. Songs with `levels` switch their chart;
-    おすすめ is the chart closest to the old one in notes per bar. Other songs keep theirs."""
+    おすすめ follows the catalog order (see the module docstring). Other songs keep theirs."""
     if 'id="songLevel"' in html:
         return html
     if html.count(GENRE_SELECT) != 1 or html.count(GENRE_HOOK) != 1:
         raise SystemExit("the game's song menu changed; update add_level_picker")
     html = html.replace(GENRE_SELECT, GENRE_SELECT + ' <select id="songLevel" aria-label="譜面の難しさ"></select>')
     return html.replace(GENRE_HOOK, GENRE_HOOK + LEVEL_JS)
+
+
+SPACING_OLD = "const t=swingBeat(beat,ratio),p=4*weight/total;"
+SPACING_NEW = "const t=swingBeat(beat,ratio),p=t;"
+
+
+def linear_score(html):
+    """Place each note at its time, so the score scrolls at one steady speed. The game
+    spaced notes like engraved music (short notes closer together) while scrolling on
+    a time axis, so notes sped up and slowed down with their lengths."""
+    if SPACING_NEW in html:
+        return html
+    if html.count(SPACING_OLD) != 1:
+        raise SystemExit("the game's score spacing changed; update linear_score")
+    return html.replace(SPACING_OLD, SPACING_NEW)
 
 
 def main():
@@ -69,12 +85,13 @@ def main():
             continue
         old = stages[by_title[title]]
         new = json.loads((folder / "stages.json").read_text(encoding="utf-8"))
-        new[0]["bars"] = easy_bars(len(new[0]["bars"]), new[0]["bpm"])  # songs made before the steady Easy chart
-        pick = min(new, key=lambda s: abs(density(s) - density(old)))
-        level = ("Easy" if pick is new[0] else "Normal" if pick is new[1] else "Hard")
+        charts = level_charts(onsets(new[2]), len(new[2]["bars"]), new[2]["bpm"])  # new[2]: every melody onset
+        place = by_title[title] / len(stages)
+        level = "easy" if place < 1 / 3 else "normal" if place < 2 / 3 else "hard"
+        pick = dict(new[0], bars=charts[level])
         stage = dict(title=title, genre=old.get("genre", pick["genre"]), icon=old.get("icon", pick["icon"]),
                      desc=pick["desc"].rsplit(" · ", 1)[0], bpm=pick["bpm"], bars=pick["bars"],
-                     levels=dict(auto=pick["bars"], easy=new[0]["bars"], normal=new[1]["bars"], hard=new[2]["bars"]))
+                     levels=dict(auto=charts[level], **charts))
         stages[by_title[title]] = stage
         tr = json.loads((folder / "tracks.json").read_text(encoding="utf-8"))[0]
         old_file = man["tracks"][tracks[title]]["file"]
@@ -86,7 +103,7 @@ def main():
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
-    html = add_level_picker(html)
+    html = linear_score(add_level_picker(html))
     html_path.write_text(html, encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, songs=done), ensure_ascii=False, indent=1))
