@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Arcade Jump Easy",
+  "bpm": 214,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-arcade-jump.mp3",
+  "peak": 0.83176,
+  "duration": 37.0879
+ },
+ {
+  "title": "Arcade Jump Normal",
+  "bpm": 214,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-arcade-jump.mp3",
+  "peak": 0.83176,
+  "duration": 37.0879
+ },
+ {
+  "title": "Arcade Jump",
+  "bpm": 214,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-arcade-jump.mp3",
+  "peak": 0.83176,
+  "duration": 37.0879
+ }
+]
