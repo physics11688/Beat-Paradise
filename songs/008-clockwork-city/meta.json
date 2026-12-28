@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 8,
+  "title": "Clockwork City",
+  "genre": "electro",
+  "label": "エレクトロ",
+  "icon": "🤖",
+  "bpm": 120,
+  "key": "B-flat major",
+  "lead": "bright synth lead",
+  "seconds": 70,
+  "caption": "Energetic electro-pop instrumental with sidechained pads, arpeggios and four-on-the-floor drums, at 120 BPM in B-flat major, 4/4. A clear, memorable bright synth lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 800,
+ "try_": 1,
+ "generate_seconds": 2060,
+ "report": {
+  "file": "ai-ace-clockwork-city.mp3",
+  "bpm": 120,
+  "bars": 32,
+  "offset": -0.005,
+  "salience": 3.53,
+  "salience_median": 1.49,
+  "duration": 65.2,
+  "peak": 0.82224,
+  "empty_bars": 2,
+  "charts": {
+   "Clockwork City Easy": 36,
+   "Clockwork City Normal": 42,
+   "Clockwork City": 94
+  }
+ }
+}

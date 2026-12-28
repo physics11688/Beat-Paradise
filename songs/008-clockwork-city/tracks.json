@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Clockwork City Easy",
+  "bpm": 120,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-clockwork-city.mp3",
+  "peak": 0.82224,
+  "duration": 65.2
+ },
+ {
+  "title": "Clockwork City Normal",
+  "bpm": 120,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-clockwork-city.mp3",
+  "peak": 0.82224,
+  "duration": 65.2
+ },
+ {
+  "title": "Clockwork City",
+  "bpm": 120,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-clockwork-city.mp3",
+  "peak": 0.82224,
+  "duration": 65.2
+ }
+]
