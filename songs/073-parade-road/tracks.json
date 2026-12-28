@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Parade Road Easy",
+  "bpm": 129,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-parade-road.mp3",
+  "peak": 0.80353,
+  "duration": 60.7349
+ },
+ {
+  "title": "Parade Road Normal",
+  "bpm": 129,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-parade-road.mp3",
+  "peak": 0.80353,
+  "duration": 60.7349
+ },
+ {
+  "title": "Parade Road",
+  "bpm": 129,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-parade-road.mp3",
+  "peak": 0.80353,
+  "duration": 60.7349
+ }
+]

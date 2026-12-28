@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 73,
+  "title": "Parade Road",
+  "genre": "march",
+  "label": "マーチ",
+  "icon": "🎺",
+  "bpm": 128,
+  "key": "C major",
+  "lead": "piccolo and clarinets",
+  "seconds": 66,
+  "caption": "Festive brass band march with snare drum, bass drum, tuba and cymbals, at 128 BPM in C major, 4/4. A clear, memorable piccolo and clarinets plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 7300,
+ "try_": 1,
+ "generate_seconds": 2886,
+ "report": {
+  "file": "ai-ace-parade-road.mp3",
+  "bpm": 129,
+  "bars": 32,
+  "offset": -1.73,
+  "salience": 4.22,
+  "salience_median": 1.84,
+  "duration": 60.7349,
+  "peak": 0.80353,
+  "empty_bars": 0,
+  "charts": {
+   "Parade Road Easy": 63,
+   "Parade Road Normal": 114,
+   "Parade Road": 181
+  }
+ }
+}
