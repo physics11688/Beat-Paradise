@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 13,
+  "title": "Golden Street",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 99,
+  "key": "A major",
+  "lead": "violin",
+  "seconds": 84,
+  "caption": "Bright, catchy instrumental J-pop with piano, electric bass and pop drums, at 99 BPM in A major, 4/4. A clear, memorable violin plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 1301,
+ "try_": 2,
+ "generate_seconds": 2011,
+ "report": {
+  "file": "ai-ace-golden-street.mp3",
+  "bpm": 200,
+  "bars": 32,
+  "offset": -0.495,
+  "salience": 3.61,
+  "salience_median": 0.99,
+  "duration": 39.6,
+  "peak": 0.80353,
+  "empty_bars": 1,
+  "charts": {
+   "Golden Street Easy": 38,
+   "Golden Street Normal": 62,
+   "Golden Street": 103
+  }
+ }
+}
