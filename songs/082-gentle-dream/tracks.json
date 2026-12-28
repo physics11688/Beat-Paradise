@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Gentle Dream Easy",
+  "bpm": 78,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-gentle-dream.mp3",
+  "peak": 0.83176,
+  "duration": 99.6615
+ },
+ {
+  "title": "Gentle Dream Normal",
+  "bpm": 78,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-gentle-dream.mp3",
+  "peak": 0.83176,
+  "duration": 99.6615
+ },
+ {
+  "title": "Gentle Dream",
+  "bpm": 78,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-gentle-dream.mp3",
+  "peak": 0.83176,
+  "duration": 99.6615
+ }
+]

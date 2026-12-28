@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 82,
+  "title": "Gentle Dream",
+  "genre": "ballad",
+  "label": "バラード",
+  "icon": "🌙",
+  "bpm": 79,
+  "key": "F major",
+  "lead": "oboe",
+  "seconds": 105,
+  "caption": "Gentle, emotional instrumental ballad with piano, warm strings and soft drums, at 79 BPM in F major, 4/4. A clear, memorable oboe plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 8209,
+ "try_": 1,
+ "generate_seconds": 2948,
+ "report": {
+  "file": "ai-ace-gentle-dream.mp3",
+  "bpm": 78,
+  "bars": 32,
+  "offset": -2.817,
+  "salience": 2.53,
+  "salience_median": 0.58,
+  "duration": 99.6615,
+  "peak": 0.83176,
+  "empty_bars": 3,
+  "charts": {
+   "Gentle Dream Easy": 42,
+   "Gentle Dream Normal": 59,
+   "Gentle Dream": 100
+  }
+ }
+}
