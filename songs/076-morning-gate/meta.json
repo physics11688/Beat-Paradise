@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 76,
+  "title": "Morning Gate",
+  "genre": "march",
+  "label": "マーチ",
+  "icon": "🎺",
+  "bpm": 109,
+  "key": "G major",
+  "lead": "trumpets",
+  "seconds": 77,
+  "caption": "Festive brass band march with snare drum, bass drum, tuba and cymbals, at 109 BPM in G major, 4/4. A clear, memorable trumpets plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 7600,
+ "try_": 1,
+ "generate_seconds": 1860,
+ "report": {
+  "file": "ai-ace-morning-gate.mp3",
+  "bpm": 110,
+  "bars": 32,
+  "offset": -2.022,
+  "salience": 3.3,
+  "salience_median": 1.61,
+  "duration": 71.01821,
+  "peak": 0.8414,
+  "empty_bars": 1,
+  "charts": {
+   "Morning Gate Easy": 61,
+   "Morning Gate Normal": 99,
+   "Morning Gate": 224
+  }
+ }
+}

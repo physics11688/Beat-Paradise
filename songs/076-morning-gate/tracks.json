@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Morning Gate Easy",
+  "bpm": 110,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-morning-gate.mp3",
+  "peak": 0.8414,
+  "duration": 71.01821
+ },
+ {
+  "title": "Morning Gate Normal",
+  "bpm": 110,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-morning-gate.mp3",
+  "peak": 0.8414,
+  "duration": 71.01821
+ },
+ {
+  "title": "Morning Gate",
+  "bpm": 110,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-morning-gate.mp3",
+  "peak": 0.8414,
+  "duration": 71.01821
+ }
+]
