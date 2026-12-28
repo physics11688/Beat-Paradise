@@ -1,0 +1,86 @@
+X:1
+T:
+M:2/4
+L:1/32
+Q:1/4=110
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:D
+% intro
+V: Vocal
+z12"D"z4|"D"z8"Em7"z8|"Em7"z8"A7"z8|"A7"z8"F#m7"z8|
+V: Ins
+z12d2d2|f4a4d'4c'4|b6g4b4a2-|a2e4g4b2a4|
+V: Vocal
+"F#m7"z8"Bm7"z8|"Bm7"z16|"Em7"z8"A7"z8|"A7"z16|
+V: Ins
+z6e4e4d2-|d2d4f4a2g4|z6d4f4e2-|e2c4e4g2f4-|
+V: Vocal
+"D"z16|"D"z16|"Em7"z8"A7"z8|"A7"z16|
+V: Ins
+f12z4|z2A4d4f2a4|g4z6b4a2-|a2e4g4b2a4|
+V: Vocal
+"F#m7"z8"Bm7"z8|"Bm7"z16|"Em7"z8"A7"z8|"A7"z16|
+V: Ins
+z6e4e4d2-|d2d4f4a2g4|z2B4d2g2f4e2-|e2c4e4f2d4-|
+V: Vocal
+"D"z16|"D"z8"Em7"z8|
+V: Ins
+d12z4|z2A,4D4F2G4|
+% verse
+V: Vocal
+"Em7"z8"A7"z8|"A7"z8"Dmaj7"z8|"Dmaj7"z16|"Dmaj7"z8"D/E"z8|
+V: Ins
+z8z2B4A2-|A2E4G4B2A4|z6F2E6D2-|D2D4F4A2G4|
+V: Vocal
+"Em7"z8"A7"z8|"A7"z16|"Dmaj7"z16|"Dmaj7"z8"Em7"z8|
+V: Ins
+z2B,4D4F4E2-|E2C4E4G2F4-|F12z4|z2A,4D4F2G4|
+V: Vocal
+"Em7"z8"A7"z8|"A7"z8"F#m7"z8|"F#m7"z8"Bm7"z8|"Bm7"z16|
+V: Ins
+z2G2B2d2g2b4a2-|a2e4g4b2a4|z2A,2C2E2A2c4d2-|d2B4F4A2G4|
+V: Vocal
+"Em7"z8"A7"z8|"A7"z8"Dmaj7"z8|"Dmaj7"z16|"Dmaj7"z8"Em7"z8|
+V: Ins
+z2B,4D4F4E2-|E2C4E4F2D4-|D12z4|z2A,4D4F2G4|
+% interlude
+V: Vocal
+"Em7"z8"A7"z8|"A7"z8"Dmaj7"z8|"Dmaj7"z16|"Dmaj7"z8"D/E"z8|
+V: Ins
+z6B4d4c2-|c2A4e4g2f4|z6A4e4d2-|d2B4d4f2g4|
+V: Vocal
+"Em7"z8"A7"z8|"A7"z8"Dmaj7"z8|"Dmaj7"z16|"Dmaj7"z8"D/E"z8|
+V: Ins
+z2B4d4f4e2-|e2c4e4g2f4-|f12z4|z2A4d4f2g4|
+V: Vocal
+"Em7"z8"A7"z8|"A7"z8"F#m7"z8|"F#m7"z8"Bm7"z8|"Bm7"z8"Em7"z8|
+V: Ins
+z6B4d4c2-|c2A4e4b2a4|z6c4e4d2-|d2B4d4f2g4|
+V: Vocal
+"Em7"z8"A7"z8|"A7"z8"Dmaj7"z8|"Dmaj7"z16|"Dmaj7"z16|
+V: Ins
+z2B4d4f4e2-|e2c4e4f2d4-|d12z4|z2A4d4f2a4|
+V: Vocal
+"Em7"z8"A7"z8|"A7"z16|"F#m7"z8"Bm7"z8|"Bm7"z16|
+V: Ins
+g4b4b6a2-|a2e4g4b2a4|z2c2e2a2c'2e'4d'2-|d'2b4f4a2g4|
+V: Vocal
+"Em7"z8"A7"z8|"A7"z8"Dmaj7"z8|"Dmaj7"z16|"Dmaj7"z16|
+V: Ins
+z2B2d2g2b6a2-|a2c4e4g2f4-|f12z4|z2A4d4f2a4|
+V: Vocal
+"Em7"z8"A7"z8|"A7"z16|"F#m7"z8"Bm7"z8|"Bm7"z16|
+V: Ins
+g4b4b6a2-|a2e4g4b2a4|z2c2e2a2c'2e'4d'2-|d'2b4f4a2g4|
+V: Vocal
+"Em7"z8"A7"z8|"A7"z8"Dmaj7"z8|"Dmaj7"z16|"D"z16|
+V: Ins
+z2B4d4f4e2-|e2c4e4f2d4-|d12z4|Z|
+% silence
+V: Vocal
+"D"z8z8|Z2|
+V: Ins
+d'8z8|Z2|
+
+</abc

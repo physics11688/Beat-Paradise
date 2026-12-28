@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 7,
+  "title": "Island Bounce",
+  "genre": "latin",
+  "label": "ラテン",
+  "icon": "🌴",
+  "bpm": 112,
+  "key": "D major",
+  "lead": "trumpet",
+  "seconds": 75,
+  "caption": "Festive Latin instrumental with congas, timbales, piano montuno and bass in a 3+3+2 feel, at 112 BPM in D major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 700,
+ "try_": 1,
+ "generate_seconds": 2267,
+ "report": {
+  "file": "ai-ace-island-bounce.mp3",
+  "bpm": 110,
+  "bars": 32,
+  "offset": -0.643,
+  "salience": 2.85,
+  "salience_median": 0.97,
+  "duration": 71.01821,
+  "peak": 0.80353,
+  "empty_bars": 0,
+  "charts": {
+   "Island Bounce Easy": 32,
+   "Island Bounce Normal": 35,
+   "Island Bounce": 227
+  }
+ }
+}
