@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 41,
+  "title": "Purple Machine",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🪩",
+  "bpm": 110,
+  "key": "C major",
+  "lead": "alto saxophone",
+  "seconds": 76,
+  "caption": "Tight funk instrumental with slap bass, clavinet, wah guitar and a punchy groove, at 110 BPM in C major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 4102,
+ "try_": 3,
+ "generate_seconds": 1737,
+ "report": {
+  "file": "ai-ace-purple-machine.mp3",
+  "bpm": 108,
+  "bars": 32,
+  "offset": 0.125,
+  "salience": 3.22,
+  "salience_median": 1.1,
+  "duration": 72.3111,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Purple Machine Easy": 39,
+   "Purple Machine Normal": 67,
+   "Purple Machine": 217
+  }
+ }
+}
