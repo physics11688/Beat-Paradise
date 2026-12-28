@@ -6,7 +6,7 @@ OUTPUT is a checkout of the ace-remake-output branch (songs/NNN-title/). BASE_DO
 directory (index.html + audio/); it is copied to DEST and left as it was. Each remade song keeps
 its catalog title, place, genre and icon. It takes the remake's tempo, bars and audio, and the
 remake's chart (Easy, Normal or Hard) whose notes per bar are closest to the old chart, so the
-difficulty curve of the catalog stays about the same. All three charts are kept in the stage's
+difficulty curve of the catalog stays about the same. Easy is always the steady\nchart from game_ace.easy_bars, also for songs made before it. All three charts are kept in the stage's
 `levels`, and a menu beside the genre menu (おすすめ / やさしい / ふつう / むずかしい) switches them. Songs that were not remade stay as they
 were. Preview only: never point DEST at the repository's docs/.
 """
@@ -16,6 +16,8 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "jpop"))
 from game_song import onsets  # noqa: E402
+sys.path.insert(0, str(HERE))
+from game_ace import easy_bars  # noqa: E402
 
 
 def density(stage):
@@ -67,6 +69,7 @@ def main():
             continue
         old = stages[by_title[title]]
         new = json.loads((folder / "stages.json").read_text(encoding="utf-8"))
+        new[0]["bars"] = easy_bars(len(new[0]["bars"]), new[0]["bpm"])  # songs made before the steady Easy chart
         pick = min(new, key=lambda s: abs(density(s) - density(old)))
         level = ("Easy" if pick is new[0] else "Normal" if pick is new[1] else "Hard")
         stage = dict(title=title, genre=old.get("genre", pick["genre"]), icon=old.get("icon", pick["icon"]),

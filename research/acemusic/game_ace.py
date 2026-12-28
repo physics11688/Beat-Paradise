@@ -96,6 +96,17 @@ def bar_melody(mel, bars):
     return out
 
 
+def easy_bars(n, bpm):
+    """A steady Easy chart: half notes on beats 1 and 3 of every bar, or a whole note
+    on beat 1 when the song is fast (over 160 BPM). The same pattern all the way
+    through, so a beginner can keep the pulse instead of reading the melody."""
+    bars = []
+    for i in range(n):
+        accent = int(i >= 16 and i % 4 == 0)  # chorus phrase starts, as in stage_bars
+        bars.append([[4, 1, accent, 0]] if bpm > 160 else [[2, 1, accent, 0], [2, 1, 0, 0]])
+    return bars
+
+
 def level_melody(melody, level):
     keep = LEVELS[level][2]
     return [[n for n in bar if keep(n[1])] or bar[:1] for bar in melody]
@@ -153,7 +164,10 @@ def convert(run, title, out, bars=32, min_bars=24, genre="pop", desc="AI作曲�
         part = level_melody(melody, level)
         stage = dict(title=f"{title} {suffix}".strip(), genre=genre, icon=icon, desc=f"{desc} · {note}",
                      bpm=bpm, source=SOURCE, bars=stage_bars(part))
-        check(part, stage)
+        if level == "easy":
+            stage.update(bars=easy_bars(fit, bpm), desc=f"{desc} · 一定のリズム")
+        else:
+            check(part, stage)
         stages.append(stage)
     out.mkdir(parents=True, exist_ok=True)
     name = slug(title).replace("ai-jpop-", "ai-ace-") + ".mp3"
