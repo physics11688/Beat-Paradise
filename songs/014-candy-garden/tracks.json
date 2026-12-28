@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Candy Garden Easy",
+  "bpm": 110,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-candy-garden.mp3",
+  "peak": 0.82224,
+  "duration": 71.01821
+ },
+ {
+  "title": "Candy Garden Normal",
+  "bpm": 110,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-candy-garden.mp3",
+  "peak": 0.82224,
+  "duration": 71.01821
+ },
+ {
+  "title": "Candy Garden",
+  "bpm": 110,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-candy-garden.mp3",
+  "peak": 0.82224,
+  "duration": 71.01821
+ }
+]

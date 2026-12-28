@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 14,
+  "title": "Candy Garden",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 113,
+  "key": "E-flat major",
+  "lead": "oboe",
+  "seconds": 74,
+  "caption": "Bright, catchy instrumental J-pop with piano, electric bass and pop drums, at 113 BPM in E-flat major, 4/4. A clear, memorable oboe plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 1400,
+ "try_": 1,
+ "generate_seconds": 2549,
+ "report": {
+  "file": "ai-ace-candy-garden.mp3",
+  "bpm": 110,
+  "bars": 32,
+  "offset": -1.779,
+  "salience": 2.22,
+  "salience_median": 0.96,
+  "duration": 71.01821,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Candy Garden Easy": 40,
+   "Candy Garden Normal": 64,
+   "Candy Garden": 159
+  }
+ }
+}
