@@ -1,6 +1,6 @@
 """Turn an ACE Music V1 Flash run (music.wav + the ABC score it wrote) into Beat-Paradise stages.
 
-    python research/acemusic/game_ace.py RUN_DIR --title "Title" --out OUT [--bars 32] [--install DOCS]
+    python research/acemusic/game_ace.py RUN_DIR --title "Title" --out OUT [--bars 32] [--genre pop] [--install DOCS]
 
 ACE writes the score first, then sings/plays it at the score's tempo. This script:
   1. takes the last ABC text from RUN_DIR/events.jsonl (or RUN_DIR/score.abc);
@@ -8,7 +8,8 @@ ACE writes the score first, then sings/plays it at the score's tempo. This scrip
      the offset where the lead's notes are most salient in a constant-Q spectrum
      (coarse sixteenth steps, then 5 ms steps);
   3. shifts the audio so bar 1's downbeat is at 0 s (silence is added when bar 1 starts
-     before the recording), keeps --bars bars plus a short fade, peak 0.85;
+     before the recording), keeps up to --bars bars (fewer, down to --min-bars, when the
+     score or the audio is shorter) plus a short fade, peak 0.85;
   4. charts the lead (the "Ins" voice, else "Vocal") per bar, quantized to sixteenths:
      Easy taps beats 1 and 3, Normal every beat, Hard every note.
 Needs numpy and librosa. Research only; see research/acemusic/README.md for the licence.
@@ -36,7 +37,7 @@ def score_text(run):
         if e.get("event") == "abc" and len(e.get("text", "")) >= len(best):
             best = e["text"]
     if not best:
-        raise SystemExit("no score in this run (generate with --abc)")
+        raise ValueError("no score in this run (generate with --abc)")
     p.write_text(best, encoding="utf-8")
     return best
 
@@ -45,7 +46,7 @@ def lead_voice(s):
     for v in ("Ins", "Vocal"):
         if any(n[2] is not None for n in s["voices"].get(v, [])):
             return [n for n in s["voices"][v] if n[2] is not None]
-    raise SystemExit("score has no melody")
+    raise ValueError("score has no melody")
 
 
 def find_offset(y, sr, mel, bpm):
@@ -120,51 +121,69 @@ def render(wav, mp3, offset, seconds):
     return round(dur, 5), round(peak, 5)
 
 
+def convert(run, title, out, bars=32, min_bars=24, genre="pop", desc="AI作曲（ACE Music・試作）", icon="🎧"):
+    """Make the stages and the mp3 for one run. Returns (stages, tracks, mp3 path, report).
+
+    Uses up to `bars` bars, fewer (down to `min_bars`) when the score or audio is shorter.
+    Raises ValueError when the run is unusable."""
+    import librosa
+    text = score_text(run)
+    s = parse(text)
+    bpm = tempo(text)
+    if not bpm:
+        raise ValueError("score has no tempo")
+    if s["bad_bars"]:
+        raise ValueError(f"score has bars that do not add up: {s['bad_bars'][:4]}")
+    mel = lead_voice(s)
+    y, sr = librosa.load(run / "music.wav", sr=22050, mono=True)
+    offset, sal, base = find_offset(y, sr, mel, bpm)
+    bar_s = 4 * 60 / bpm
+    fit = min(bars, int(s["length"] // 32), int((len(y) / sr + 0.05 - offset) // bar_s))
+    if fit < min_bars:
+        raise ValueError(f"only {fit} bars of score and audio, fewer than {min_bars}")
+    if sal < 2 * base:
+        raise ValueError(f"melody not found in the audio (salience {sal:.2f} vs {base:.2f})")
+    melody = bar_melody(mel, fit)
+    if sum(not b for b in melody) > fit // 4:
+        raise ValueError("too many bars without melody")
+    stages = []
+    for level in ("easy", "normal", "hard"):
+        suffix, note, _ = LEVELS[level]
+        part = level_melody(melody, level)
+        stage = dict(title=f"{title} {suffix}".strip(), genre=genre, icon=icon, desc=f"{desc} · {note}",
+                     bpm=bpm, source=SOURCE, bars=stage_bars(part))
+        check(part, stage)
+        stages.append(stage)
+    out.mkdir(parents=True, exist_ok=True)
+    name = slug(title).replace("ai-jpop-", "ai-ace-") + ".mp3"
+    dur, peak = render(run / "music.wav", out / name, offset, fit * bar_s)
+    tracks = [dict(title=st["title"], bpm=bpm, bars=fit, swing=.5, file=name, peak=peak, duration=dur)
+              for st in stages]
+    report = dict(file=name, bpm=bpm, bars=fit, offset=round(float(offset), 3), salience=round(float(sal), 2),
+                  salience_median=round(float(base), 2), duration=dur, peak=peak,
+                  empty_bars=sum(not b for b in melody), charts={st["title"]: len(onsets(st)) for st in stages})
+    return stages, tracks, out / name, report
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("run", type=Path)
     ap.add_argument("--title", required=True)
     ap.add_argument("--desc", default="AI作曲（ACE Music・試作）")
+    ap.add_argument("--genre", default="pop")
     ap.add_argument("--icon", default="🎧")
     ap.add_argument("--bars", type=int, default=32)
+    ap.add_argument("--min-bars", type=int, default=24)
     ap.add_argument("--out", type=Path, required=True)
     ap.add_argument("--install", type=Path, metavar="DOCS")
     ap.add_argument("--replace", action="store_true")
     a = ap.parse_args()
-    import librosa
-    text = score_text(a.run)
-    s = parse(text)
-    bpm = tempo(text)
-    mel = lead_voice(s)
-    if s["length"] < a.bars * 32:
-        raise SystemExit(f"score has {s['length'] / 32:.1f} bars, fewer than {a.bars}")
-    y, sr = librosa.load(a.run / "music.wav", sr=22050, mono=True)
-    offset, sal, base = find_offset(y, sr, mel, bpm)
-    seconds = a.bars * 4 * 60 / bpm
-    if offset + seconds > len(y) / sr + 0.05:
-        raise SystemExit(f"audio ends at {len(y) / sr:.1f}s, before bar {a.bars} ({offset + seconds:.1f}s)")
-    melody = bar_melody(mel, a.bars)
-    stages = []
-    for level in ("easy", "normal", "hard"):
-        suffix, note, _ = LEVELS[level]
-        part = level_melody(melody, level)
-        stage = dict(title=f"{a.title} {suffix}".strip(), genre="pop", icon=a.icon, desc=f"{a.desc} · {note}",
-                     bpm=bpm, source=SOURCE, bars=stage_bars(part))
-        check(part, stage)
-        stages.append(stage)
-    a.out.mkdir(parents=True, exist_ok=True)
-    name = slug(a.title).replace("ai-jpop-", "ai-ace-") + ".mp3"
-    dur, peak = render(a.run / "music.wav", a.out / name, offset, seconds)
-    tracks = [dict(title=st["title"], bpm=bpm, bars=a.bars, swing=.5, file=name, peak=peak, duration=dur)
-              for st in stages]
+    stages, tracks, mp3, report = convert(a.run, a.title, a.out, a.bars, a.min_bars, a.genre, a.desc, a.icon)
     (a.out / "stages.json").write_text(json.dumps(stages, ensure_ascii=False), encoding="utf-8")
     (a.out / "tracks.json").write_text(json.dumps(tracks, ensure_ascii=False, indent=2), encoding="utf-8")
     if a.install:
-        install(a.install, stages, tracks, a.out / name, a.replace)
-    print(json.dumps(dict(file=name, bpm=bpm, offset=round(float(offset), 3), salience=round(float(sal), 2),
-                          salience_median=round(base, 2), duration=dur, peak=peak, installed=bool(a.install),
-                          empty_bars=sum(not b for b in melody),
-                          charts={st["title"]: len(onsets(st)) for st in stages}), ensure_ascii=False))
+        install(a.install, stages, tracks, mp3, a.replace)
+    print(json.dumps(dict(report, installed=bool(a.install)), ensure_ascii=False))
 
 
 if __name__ == "__main__":
