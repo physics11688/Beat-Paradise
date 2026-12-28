@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Urban Groove Easy",
+  "bpm": 110,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-urban-groove.mp3",
+  "peak": 0.85114,
+  "duration": 71.01821
+ },
+ {
+  "title": "Urban Groove Normal",
+  "bpm": 110,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-urban-groove.mp3",
+  "peak": 0.85114,
+  "duration": 71.01821
+ },
+ {
+  "title": "Urban Groove",
+  "bpm": 110,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-urban-groove.mp3",
+  "peak": 0.85114,
+  "duration": 71.01821
+ }
+]

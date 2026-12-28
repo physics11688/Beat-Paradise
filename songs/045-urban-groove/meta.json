@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 45,
+  "title": "Urban Groove",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🪩",
+  "bpm": 111,
+  "key": "A major",
+  "lead": "brass section",
+  "seconds": 76,
+  "caption": "Tight funk instrumental with slap bass, clavinet, wah guitar and a punchy groove, at 111 BPM in A major, 4/4. A clear, memorable brass section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 4500,
+ "try_": 1,
+ "generate_seconds": 3081,
+ "report": {
+  "file": "ai-ace-urban-groove.mp3",
+  "bpm": 110,
+  "bars": 32,
+  "offset": -1.885,
+  "salience": 1.77,
+  "salience_median": 0.7,
+  "duration": 71.01821,
+  "peak": 0.85114,
+  "empty_bars": 0,
+  "charts": {
+   "Urban Groove Easy": 56,
+   "Urban Groove Normal": 77,
+   "Urban Groove": 226
+  }
+ }
+}
