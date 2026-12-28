@@ -1,0 +1,48 @@
+[
+ {
+  "id": 18,
+  "seed": 1800,
+  "result": "rejected",
+  "reason": "score has bars that do not add up: [('Ins', 2), ('Ins', 4), ('Ins', 6), ('Ins', 8)]"
+ },
+ {
+  "id": 18,
+  "seed": 1801,
+  "result": "made",
+  "minutes": 52.8
+ },
+ {
+  "id": 26,
+  "seed": 2600,
+  "result": "made",
+  "minutes": 42.1
+ },
+ {
+  "id": 72,
+  "seed": 7200,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 1.80 vs 0.92)"
+ },
+ {
+  "id": 72,
+  "seed": 7201,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 2.17 vs 1.55)"
+ },
+ {
+  "id": 72,
+  "result": "no time",
+  "left_min": 55
+ },
+ {
+  "id": 73,
+  "seed": 7300,
+  "result": "made",
+  "minutes": 48.1
+ },
+ {
+  "id": 87,
+  "result": "no time",
+  "left_min": 6
+ }
+]
