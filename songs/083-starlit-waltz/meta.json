@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 83,
+  "title": "Starlit Waltz",
+  "genre": "ballad",
+  "label": "バラード",
+  "icon": "🌙",
+  "bpm": 96,
+  "key": "E minor",
+  "lead": "acoustic guitar",
+  "seconds": 87,
+  "caption": "Gentle, emotional instrumental ballad with piano, warm strings and soft drums, at 96 BPM in E minor, 4/4. A clear, memorable acoustic guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 8300,
+ "try_": 1,
+ "generate_seconds": 2125,
+ "report": {
+  "file": "ai-ace-starlit-waltz.mp3",
+  "bpm": 96,
+  "bars": 32,
+  "offset": -2.31,
+  "salience": 5.13,
+  "salience_median": 1.17,
+  "duration": 81.2,
+  "peak": 0.82224,
+  "empty_bars": 2,
+  "charts": {
+   "Starlit Waltz Easy": 43,
+   "Starlit Waltz Normal": 60,
+   "Starlit Waltz": 104
+  }
+ }
+}
