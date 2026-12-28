@@ -1,0 +1,99 @@
+X:1
+T:
+M:2/4
+L:1/32
+Q:1/4=123
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:C
+% intro
+V: Vocal
+z12"C"z4|"C"z16|"C"z16|"C"z16|
+V: Ins
+z12ggc'e'|e'4G2z2c4z2G2|d2G2G2e2z4c4|z4G4c4G2G2|
+V: Vocal
+"C"z16|"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+d2G2G2e4c6|A8c'8|b6g6e4-|e12z4|
+V: Vocal
+"Fmaj7"z8"G"z8|"C"z16|"C"z16|"C"z16|
+V: Ins
+Z|z4G4c4G2G2|d2G2G2e2z4c4|z4G4c4G2G2|
+V: Vocal
+"C"z16|"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+d2G2G2e4c6|A8c'8|b6g6e4-|e12z4|
+V: Vocal
+"Fmaj7"z16|
+V: Ins
+z4G2c2f2e2c2G2|
+% verse
+V: Vocal
+"C"z16|"C"z16|"C"z16|"C"z16|
+V: Ins
+z4G4c4G2G2|d2G2G2e4z6|z4G4c4G2G2|d2G2G2e4c6|
+V: Vocal
+"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z8"G"z8|
+V: Ins
+A8c'8|b6g6e4-|e12z4|Z|
+V: Vocal
+"C"z16|"C"z16|"C"z16|"C"z16|
+V: Ins
+z4G4c4G2G2|d2G2G2e4G2c4|z4G4c4G2G2|d2G2G2e4c6|
+V: Vocal
+"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+A8c'8|b6g6e4-|e12z4|z4G2c2f2e2c2G2|
+% pre-chorus
+V: Vocal
+"Em7"z16|"Em7"z16|"Am7"z16|"Am7"z16|
+V: Ins
+z8g8-|g8e4g4|b8c'4g4-|g8e8|
+V: Vocal
+"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+c16-|c16|z4G4c4G2G2|d2G2G2e4c6|
+V: Vocal
+"Em7"z16|"Em7"z16|"Am7"z16|"Am7"z16|
+V: Ins
+G8g8-|g8e4g4|b8c'4g4-|g8e8|
+V: Vocal
+"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+c16-|c16|z4G4c4G2G2|d2G2G2e4c6|
+% chorus
+V: Vocal
+"C"z16|"C"z16|"C"z16|"C"z16|
+V: Ins
+z8c'8|b6g6e4-|e12z4|Z|
+V: Vocal
+"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z8"G"z8|
+V: Ins
+z8c'8|b6g6e4-|e12z4|Z|
+V: Vocal
+"C"z16|"C"z16|"C"z16|"C"z16|
+V: Ins
+z8c'8|b6g6e4-|e12z4|Z|
+V: Vocal
+"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+z8c'8|b6g6e4-|e12z4|z4G2c2f2e2c2G2|
+% outro
+V: Vocal
+"C"z16|"C"z16|"C"z16|"C"z16|
+V: Ins
+G4G4c4G2G2|d2G2G2e2z8|z4G4c4G2G2|d2G2G2e4c6|
+V: Vocal
+"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z16|"Fmaj7"z8"G7sus4"z8|
+V: Ins
+A8c'8|b6g6e4-|e12z4|Z|
+V: Vocal
+"C"z16|"C"z16|"C"z16|"C"z16|
+V: Ins
+z4G4c4G2G2|d2G2G2e4z2c4|z4G4c4G2G2|d2G2G2e4c6|
+V: Vocal
+"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+A8z8|Z|
+
+</abc

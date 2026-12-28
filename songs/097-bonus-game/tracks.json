@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Bonus Game Easy",
+  "bpm": 123,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-bonus-game.mp3",
+  "peak": 0.8414,
+  "duration": 63.639
+ },
+ {
+  "title": "Bonus Game Normal",
+  "bpm": 123,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-bonus-game.mp3",
+  "peak": 0.8414,
+  "duration": 63.639
+ },
+ {
+  "title": "Bonus Game",
+  "bpm": 123,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-bonus-game.mp3",
+  "peak": 0.8414,
+  "duration": 63.639
+ }
+]
