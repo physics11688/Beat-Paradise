@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Palm Island Easy",
+  "bpm": 102,
+  "bars": 30,
+  "swing": 0.5,
+  "file": "ai-ace-palm-island.mp3",
+  "peak": 0.8414,
+  "duration": 71.78821
+ },
+ {
+  "title": "Palm Island Normal",
+  "bpm": 102,
+  "bars": 30,
+  "swing": 0.5,
+  "file": "ai-ace-palm-island.mp3",
+  "peak": 0.8414,
+  "duration": 71.78821
+ },
+ {
+  "title": "Palm Island",
+  "bpm": 102,
+  "bars": 30,
+  "swing": 0.5,
+  "file": "ai-ace-palm-island.mp3",
+  "peak": 0.8414,
+  "duration": 71.78821
+ }
+]

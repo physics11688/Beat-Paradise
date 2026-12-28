@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 50,
+  "title": "Palm Island",
+  "genre": "latin",
+  "label": "ラテン",
+  "icon": "🌴",
+  "bpm": 103,
+  "key": "F major",
+  "lead": "marimba",
+  "seconds": 81,
+  "caption": "Festive Latin instrumental with congas, timbales, piano montuno and bass in a 3+3+2 feel, at 103 BPM in F major, 4/4. A clear, memorable marimba plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 5000,
+ "try_": 1,
+ "generate_seconds": 2000,
+ "report": {
+  "file": "ai-ace-palm-island.mp3",
+  "bpm": 102,
+  "bars": 30,
+  "offset": 8.634,
+  "salience": 2.79,
+  "salience_median": 1.25,
+  "duration": 71.78821,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Palm Island Easy": 32,
+   "Palm Island Normal": 59,
+   "Palm Island": 296
+  }
+ }
+}
