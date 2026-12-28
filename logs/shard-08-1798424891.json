@@ -1,0 +1,37 @@
+[
+ {
+  "id": 10,
+  "seed": 1000,
+  "result": "made",
+  "minutes": 70.2
+ },
+ {
+  "id": 15,
+  "seed": 1500,
+  "result": "made",
+  "minutes": 56.6
+ },
+ {
+  "id": 57,
+  "seed": 5700,
+  "result": "made",
+  "minutes": 44.3
+ },
+ {
+  "id": 62,
+  "seed": 6200,
+  "result": "rejected",
+  "reason": "too many bars without melody"
+ },
+ {
+  "id": 62,
+  "seed": 6201,
+  "result": "made",
+  "minutes": 49.5
+ },
+ {
+  "id": 78,
+  "result": "no time",
+  "left_min": 45
+ }
+]
