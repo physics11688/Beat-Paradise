@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Future Core Easy",
+  "bpm": 125,
+  "bars": 30,
+  "swing": 0.5,
+  "file": "ai-ace-future-core.mp3",
+  "peak": 0.82224,
+  "duration": 58.8
+ },
+ {
+  "title": "Future Core Normal",
+  "bpm": 125,
+  "bars": 30,
+  "swing": 0.5,
+  "file": "ai-ace-future-core.mp3",
+  "peak": 0.82224,
+  "duration": 58.8
+ },
+ {
+  "title": "Future Core",
+  "bpm": 125,
+  "bars": 30,
+  "swing": 0.5,
+  "file": "ai-ace-future-core.mp3",
+  "peak": 0.82224,
+  "duration": 58.8
+ }
+]
