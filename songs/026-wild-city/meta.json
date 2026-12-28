@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 26,
+  "title": "Wild City",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 150,
+  "key": "G minor",
+  "lead": "lead electric guitar",
+  "seconds": 56,
+  "caption": "Driving instrumental J-rock with crunchy rhythm guitars, electric bass and powerful drums, at 150 BPM in G minor, 4/4. A clear, memorable lead electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 2600,
+ "try_": 1,
+ "generate_seconds": 2527,
+ "report": {
+  "file": "ai-ace-wild-city.mp3",
+  "bpm": 150,
+  "bars": 32,
+  "offset": -0.99,
+  "salience": 3.15,
+  "salience_median": 0.99,
+  "duration": 52.4,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Wild City Easy": 37,
+   "Wild City Normal": 63,
+   "Wild City": 180
+  }
+ }
+}
