@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 66,
+  "title": "Electric Signal",
+  "genre": "electro",
+  "label": "エレクトロ",
+  "icon": "🤖",
+  "bpm": 124,
+  "key": "F major",
+  "lead": "pluck synth",
+  "seconds": 68,
+  "caption": "Energetic electro-pop instrumental with sidechained pads, arpeggios and four-on-the-floor drums, at 124 BPM in F major, 4/4. A clear, memorable pluck synth plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 6600,
+ "try_": 1,
+ "generate_seconds": 2185,
+ "report": {
+  "file": "ai-ace-electric-signal.mp3",
+  "bpm": 126,
+  "bars": 32,
+  "offset": 0.001,
+  "salience": 3.88,
+  "salience_median": 1.72,
+  "duration": 62.1524,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Electric Signal Easy": 37,
+   "Electric Signal Normal": 62,
+   "Electric Signal": 203
+  }
+ }
+}
