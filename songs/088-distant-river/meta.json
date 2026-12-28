@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 88,
+  "title": "Distant River",
+  "genre": "ballad",
+  "label": "バラード",
+  "icon": "🌙",
+  "bpm": 81,
+  "key": "B-flat major",
+  "lead": "oboe",
+  "seconds": 103,
+  "caption": "Gentle, emotional instrumental ballad with piano, warm strings and soft drums, at 81 BPM in B-flat major, 4/4. A clear, memorable oboe plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 8800,
+ "try_": 1,
+ "generate_seconds": 2802,
+ "report": {
+  "file": "ai-ace-distant-river.mp3",
+  "bpm": 77,
+  "bars": 32,
+  "offset": 0.12,
+  "salience": 4.82,
+  "salience_median": 1.03,
+  "duration": 100.94029,
+  "peak": 0.87096,
+  "empty_bars": 0,
+  "charts": {
+   "Distant River Easy": 49,
+   "Distant River Normal": 85,
+   "Distant River": 144
+  }
+ }
+}

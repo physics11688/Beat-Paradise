@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Distant River Easy",
+  "bpm": 77,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-distant-river.mp3",
+  "peak": 0.87096,
+  "duration": 100.94029
+ },
+ {
+  "title": "Distant River Normal",
+  "bpm": 77,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-distant-river.mp3",
+  "peak": 0.87096,
+  "duration": 100.94029
+ },
+ {
+  "title": "Distant River",
+  "bpm": 77,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-distant-river.mp3",
+  "peak": 0.87096,
+  "duration": 100.94029
+ }
+]
