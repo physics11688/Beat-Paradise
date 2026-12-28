@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 12,
+  "title": "After Hours",
+  "genre": "hiphop",
+  "label": "ヒップホップ",
+  "icon": "🎧",
+  "bpm": 92,
+  "key": "G major",
+  "lead": "flute",
+  "seconds": 91,
+  "caption": "Laid-back instrumental hip-hop with boom-bap drums, Rhodes and deep bass, at 92 BPM in G major, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 1200,
+ "try_": 1,
+ "generate_seconds": 3879,
+ "report": {
+  "file": "ai-ace-after-hours.mp3",
+  "bpm": 91,
+  "bars": 32,
+  "offset": 0.065,
+  "salience": 3.51,
+  "salience_median": 0.68,
+  "duration": 85.5956,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "After Hours Easy": 45,
+   "After Hours Normal": 89,
+   "After Hours": 173
+  }
+ }
+}

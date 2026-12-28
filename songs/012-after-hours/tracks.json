@@ -1,0 +1,29 @@
+[
+ {
+  "title": "After Hours Easy",
+  "bpm": 91,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-after-hours.mp3",
+  "peak": 0.8414,
+  "duration": 85.5956
+ },
+ {
+  "title": "After Hours Normal",
+  "bpm": 91,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-after-hours.mp3",
+  "peak": 0.8414,
+  "duration": 85.5956
+ },
+ {
+  "title": "After Hours",
+  "bpm": 91,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-after-hours.mp3",
+  "peak": 0.8414,
+  "duration": 85.5956
+ }
+]
