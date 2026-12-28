@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 42,
+  "title": "Lucky Walk",
+  "genre": "ska",
+  "label": "スカ",
+  "icon": "🪩",
+  "bpm": 94,
+  "key": "F major",
+  "lead": "trombone",
+  "seconds": 89,
+  "caption": "Upbeat ska with offbeat guitar skank, organ, walking bass and fast drums, at 94 BPM in F major, 4/4. A clear, memorable trombone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 4209,
+ "try_": 1,
+ "generate_seconds": 2908,
+ "report": {
+  "file": "ai-ace-lucky-walk.mp3",
+  "bpm": 190,
+  "bars": 32,
+  "offset": -1.153,
+  "salience": 1.61,
+  "salience_median": 0.9,
+  "duration": 41.6211,
+  "peak": 0.82224,
+  "empty_bars": 2,
+  "charts": {
+   "Lucky Walk Easy": 40,
+   "Lucky Walk Normal": 53,
+   "Lucky Walk": 82
+  }
+ }
+}
