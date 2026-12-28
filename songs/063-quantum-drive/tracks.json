@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Quantum Drive Easy",
+  "bpm": 141,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-quantum-drive.mp3",
+  "peak": 0.82224,
+  "duration": 55.6681
+ },
+ {
+  "title": "Quantum Drive Normal",
+  "bpm": 141,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-quantum-drive.mp3",
+  "peak": 0.82224,
+  "duration": 55.6681
+ },
+ {
+  "title": "Quantum Drive",
+  "bpm": 141,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-quantum-drive.mp3",
+  "peak": 0.82224,
+  "duration": 55.6681
+ }
+]

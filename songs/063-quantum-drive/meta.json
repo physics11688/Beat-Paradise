@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 63,
+  "title": "Quantum Drive",
+  "genre": "electro",
+  "label": "エレクトロ",
+  "icon": "🤖",
+  "bpm": 141,
+  "key": "C minor",
+  "lead": "pluck synth",
+  "seconds": 60,
+  "caption": "Energetic electro-pop instrumental with sidechained pads, arpeggios and four-on-the-floor drums, at 141 BPM in C minor, 4/4. A clear, memorable pluck synth plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 6300,
+ "try_": 1,
+ "generate_seconds": 2011,
+ "report": {
+  "file": "ai-ace-quantum-drive.mp3",
+  "bpm": 141,
+  "bars": 32,
+  "offset": -0.031,
+  "salience": 4.15,
+  "salience_median": 1.11,
+  "duration": 55.6681,
+  "peak": 0.82224,
+  "empty_bars": 2,
+  "charts": {
+   "Quantum Drive Easy": 33,
+   "Quantum Drive Normal": 53,
+   "Quantum Drive": 153
+  }
+ }
+}
