@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Binary Core Easy",
+  "bpm": 143,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-binary-core.mp3",
+  "peak": 0.82224,
+  "duration": 54.90629
+ },
+ {
+  "title": "Binary Core Normal",
+  "bpm": 143,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-binary-core.mp3",
+  "peak": 0.82224,
+  "duration": 54.90629
+ },
+ {
+  "title": "Binary Core",
+  "bpm": 143,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-binary-core.mp3",
+  "peak": 0.82224,
+  "duration": 54.90629
+ }
+]
