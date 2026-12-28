@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 47,
+  "title": "Coral Bounce",
+  "genre": "latin",
+  "label": "ラテン",
+  "icon": "🌴",
+  "bpm": 120,
+  "key": "G minor",
+  "lead": "flute",
+  "seconds": 70,
+  "caption": "Festive Latin instrumental with congas, timbales, piano montuno and bass in a 3+3+2 feel, at 120 BPM in G minor, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 4700,
+ "try_": 1,
+ "generate_seconds": 3105,
+ "report": {
+  "file": "ai-ace-coral-bounce.mp3",
+  "bpm": 120,
+  "bars": 32,
+  "offset": -1.605,
+  "salience": 2.61,
+  "salience_median": 0.86,
+  "duration": 65.2,
+  "peak": 0.8414,
+  "empty_bars": 1,
+  "charts": {
+   "Coral Bounce Easy": 35,
+   "Coral Bounce Normal": 56,
+   "Coral Bounce": 238
+  }
+ }
+}
