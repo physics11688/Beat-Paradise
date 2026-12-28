@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Carnival Bay Easy",
+  "bpm": 105,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-carnival-bay.mp3",
+  "peak": 0.82224,
+  "duration": 74.3429
+ },
+ {
+  "title": "Carnival Bay Normal",
+  "bpm": 105,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-carnival-bay.mp3",
+  "peak": 0.82224,
+  "duration": 74.3429
+ },
+ {
+  "title": "Carnival Bay",
+  "bpm": 105,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-carnival-bay.mp3",
+  "peak": 0.82224,
+  "duration": 74.3429
+ }
+]
