@@ -29,14 +29,17 @@ jobs:
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost
           df -h / | tail -1
       - name: Create the output branch if missing
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
         run: |
+          # Built with plumbing so the checked-out tree is left alone.
           if ! git ls-remote --exit-code --heads origin ace-remake-output >/dev/null; then
-            git config user.name github-actions[bot]
-            git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-            git switch -q --orphan ace-remake-output
-            git rm -rqf . || true
-            printf '# ACE Music remake output (preview only)\n\nWritten by .github/workflows/ace-remake.yml on composer-ai-listening-loop.\n' > README.md
-            git add README.md && git commit -qm "Start ACE remake output" && git push -q origin HEAD:ace-remake-output
+            blob=$(printf '# ACE Music remake output (preview only)\n\nWritten by .github/workflows/ace-remake.yml on composer-ai-listening-loop.\n' | git hash-object -w --stdin)
+            tree=$(printf '100644 blob %s\tREADME.md\n' "$blob" | git mktree)
+            git push -q origin "$(git commit-tree "$tree" -m 'Start ACE remake output')":refs/heads/ace-remake-output
           fi
       - run: pipx install uv
       - name: Build ACE Music
