@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Electric Run Easy",
+  "bpm": 128,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-electric-run.mp3",
+  "peak": 0.8414,
+  "duration": 61.2
+ },
+ {
+  "title": "Electric Run Normal",
+  "bpm": 128,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-electric-run.mp3",
+  "peak": 0.8414,
+  "duration": 61.2
+ },
+ {
+  "title": "Electric Run",
+  "bpm": 128,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-electric-run.mp3",
+  "peak": 0.8414,
+  "duration": 61.2
+ }
+]
