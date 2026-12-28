@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 86,
+  "title": "Winter Moon",
+  "genre": "ballad",
+  "label": "バラード",
+  "icon": "🌙",
+  "bpm": 80,
+  "key": "B minor",
+  "lead": "cello",
+  "seconds": 104,
+  "caption": "Gentle, emotional instrumental ballad with piano, warm strings and soft drums, at 80 BPM in B minor, 4/4. A clear, memorable cello plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 8600,
+ "try_": 1,
+ "generate_seconds": 3344,
+ "report": {
+  "file": "ai-ace-winter-moon.mp3",
+  "bpm": 73,
+  "bars": 32,
+  "offset": -2.296,
+  "salience": 3.74,
+  "salience_median": 1.06,
+  "duration": 106.4055,
+  "peak": 0.86099,
+  "empty_bars": 3,
+  "charts": {
+   "Winter Moon Easy": 40,
+   "Winter Moon Normal": 64,
+   "Winter Moon": 126
+  }
+ }
+}
