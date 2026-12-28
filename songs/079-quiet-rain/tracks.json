@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Quiet Rain Easy",
+  "bpm": 72,
+  "bars": 27,
+  "swing": 0.5,
+  "file": "ai-ace-quiet-rain.mp3",
+  "peak": 0.83176,
+  "duration": 91.2
+ },
+ {
+  "title": "Quiet Rain Normal",
+  "bpm": 72,
+  "bars": 27,
+  "swing": 0.5,
+  "file": "ai-ace-quiet-rain.mp3",
+  "peak": 0.83176,
+  "duration": 91.2
+ },
+ {
+  "title": "Quiet Rain",
+  "bpm": 72,
+  "bars": 27,
+  "swing": 0.5,
+  "file": "ai-ace-quiet-rain.mp3",
+  "peak": 0.83176,
+  "duration": 91.2
+ }
+]
