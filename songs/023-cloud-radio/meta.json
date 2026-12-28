@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 23,
+  "title": "Cloud Radio",
+  "genre": "bossa",
+  "label": "ボサノバ",
+  "icon": "☀️",
+  "bpm": 101,
+  "key": "D major",
+  "lead": "vibraphone",
+  "seconds": 83,
+  "caption": "Relaxed bossa nova with nylon-string guitar, soft percussion and upright bass, at 101 BPM in D major, 4/4. A clear, memorable vibraphone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 2300,
+ "try_": 1,
+ "generate_seconds": 2084,
+ "report": {
+  "file": "ai-ace-cloud-radio.mp3",
+  "bpm": 102,
+  "bars": 32,
+  "offset": -0.687,
+  "salience": 9.82,
+  "salience_median": 2.45,
+  "duration": 76.4941,
+  "peak": 0.83176,
+  "empty_bars": 0,
+  "charts": {
+   "Cloud Radio Easy": 41,
+   "Cloud Radio Normal": 43,
+   "Cloud Radio": 106
+  }
+ }
+}
