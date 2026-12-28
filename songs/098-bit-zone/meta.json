@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 98,
+  "title": "Bit Zone",
+  "genre": "chiptune",
+  "label": "チップチューン",
+  "icon": "👾",
+  "bpm": 136,
+  "key": "F major",
+  "lead": "square-wave lead",
+  "seconds": 62,
+  "caption": "Upbeat 8-bit chiptune video game music with arpeggios and noise drums, at 136 BPM in F major, 4/4. A clear, memorable square-wave lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 9809,
+ "try_": 1,
+ "generate_seconds": 2088,
+ "report": {
+  "file": "ai-ace-bit-zone.mp3",
+  "bpm": 135,
+  "bars": 32,
+  "offset": -1.537,
+  "salience": 3.85,
+  "salience_median": 1.07,
+  "duration": 58.0889,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Bit Zone Easy": 35,
+   "Bit Zone Normal": 58,
+   "Bit Zone": 186
+  }
+ }
+}
