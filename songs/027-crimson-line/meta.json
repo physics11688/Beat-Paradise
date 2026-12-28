@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 27,
+  "title": "Crimson Line",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 129,
+  "key": "E major",
+  "lead": "lead synthesizer",
+  "seconds": 65,
+  "caption": "Driving instrumental J-rock with crunchy rhythm guitars, electric bass and powerful drums, at 129 BPM in E major, 4/4. A clear, memorable lead synthesizer plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 2700,
+ "try_": 1,
+ "generate_seconds": 2882,
+ "report": {
+  "file": "ai-ace-crimson-line.mp3",
+  "bpm": 130,
+  "bars": 32,
+  "offset": -0.447,
+  "salience": 3.71,
+  "salience_median": 0.84,
+  "duration": 60.2769,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Crimson Line Easy": 45,
+   "Crimson Line Normal": 86,
+   "Crimson Line": 192
+  }
+ }
+}

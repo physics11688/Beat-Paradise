@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Crimson Line Easy",
+  "bpm": 130,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-crimson-line.mp3",
+  "peak": 0.81283,
+  "duration": 60.2769
+ },
+ {
+  "title": "Crimson Line Normal",
+  "bpm": 130,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-crimson-line.mp3",
+  "peak": 0.81283,
+  "duration": 60.2769
+ },
+ {
+  "title": "Crimson Line",
+  "bpm": 130,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-crimson-line.mp3",
+  "peak": 0.81283,
+  "duration": 60.2769
+ }
+]
