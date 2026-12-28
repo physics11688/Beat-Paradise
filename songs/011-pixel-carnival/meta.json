@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 11,
+  "title": "Pixel Carnival",
+  "genre": "chiptune",
+  "label": "チップチューン",
+  "icon": "👾",
+  "bpm": 144,
+  "key": "E major",
+  "lead": "square-wave lead",
+  "seconds": 59,
+  "caption": "Upbeat 8-bit chiptune video game music with arpeggios and noise drums, at 144 BPM in E major, 4/4. A clear, memorable square-wave lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 1101,
+ "try_": 2,
+ "generate_seconds": 1970,
+ "report": {
+  "file": "ai-ace-pixel-carnival.mp3",
+  "bpm": 142,
+  "bars": 32,
+  "offset": -0.931,
+  "salience": 4.03,
+  "salience_median": 1.19,
+  "duration": 55.2845,
+  "peak": 0.83176,
+  "empty_bars": 1,
+  "charts": {
+   "Pixel Carnival Easy": 37,
+   "Pixel Carnival Normal": 61,
+   "Pixel Carnival": 179
+  }
+ }
+}
