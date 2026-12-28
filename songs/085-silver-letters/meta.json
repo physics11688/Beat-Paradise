@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 85,
+  "title": "Silver Letters",
+  "genre": "ballad",
+  "label": "バラード",
+  "icon": "🌙",
+  "bpm": 64,
+  "key": "A major",
+  "lead": "flute",
+  "seconds": 130,
+  "caption": "Gentle, emotional instrumental ballad with piano, warm strings and soft drums, at 64 BPM in A major, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 8500,
+ "try_": 1,
+ "generate_seconds": 4241,
+ "report": {
+  "file": "ai-ace-silver-letters.mp3",
+  "bpm": 65,
+  "bars": 32,
+  "offset": -2.916,
+  "salience": 2.29,
+  "salience_median": 1.07,
+  "duration": 119.35379,
+  "peak": 0.86099,
+  "empty_bars": 0,
+  "charts": {
+   "Silver Letters Easy": 52,
+   "Silver Letters Normal": 71,
+   "Silver Letters": 135
+  }
+ }
+}
