@@ -1,0 +1,98 @@
+X:1
+T:
+M:2/4
+L:1/32
+Q:1/4=120
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Am
+% intro
+V: Vocal
+z12"Am"z4|"Am"z16|"Am"z16|"Fmaj7"z16|
+V: Ins
+z12e'g'b'c''|e4d4c4A4|c4B2c4A2c2d2|e4d4c4A4|
+V: Vocal
+"Fmaj7"z16|"Dm7"z16|"Dm7"z16|"E7"z16|
+V: Ins
+c4B2c4A2c2d2|e4d4c4A4|c4B2c4A2c2d2|e16|
+V: Vocal
+"E7"z16|
+V: Ins
+e'2d'2e'2d'2e'2b2^g2b2|
+% verse
+V: Vocal
+"Am"z16|"Am"z16|"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+e4d4c4A4|c4B2c4A2c2d2|e4d4c4A4|c4B2c4A2c2d2|
+V: Vocal
+"Dm7"z16|"Dm7"z16|"E7"z16|"E7"z16|
+V: Ins
+e4d4c4A4|c4B2c4A2c2d2|e16-|e16|
+V: Vocal
+"Am"z16|"Am"z16|"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+e4d4c4A4|c4B2c4A2c2d2|e4d4c4A4|c4B2c4A2c2d2|
+V: Vocal
+"Dm7"z16|"Dm7"z16|"E7"z16|"E7"z16|
+V: Ins
+e4d4c4A4|c4B2c4A2c2d2|e16-|e16|
+% chorus
+V: Vocal
+"Fmaj7"z16|"Fmaj7"z16|"Am"z16|"Am"z16|
+V: Ins
+e4d4c4A4|c4B2c4A2c2d2|e4d4c4A4|c4B2c4A2c2d2|
+V: Vocal
+"Fmaj7"z16|"Fmaj7"z16|"E7"z16|"E7"z16|
+V: Ins
+e4d4c4A4|c4B2c4A2c2d2|e16-|e16|
+V: Vocal
+"Fmaj7"z16|"Fmaj7"z16|"Am"z16|"Am"z16|
+V: Ins
+e4d4c4A4|c4B2c4A2c2d2|e4d4c4A4|c4B2c4A2c2d2|
+V: Vocal
+"Fmaj7"z16|"Fmaj7"z16|"E7"z16|"E7"z16|
+V: Ins
+e4d4c4A4|c4B2c4A2c2d2|e16-|e16|
+V: Vocal
+"E7"z16|"E7"z16|
+V: Ins
+e'2b2^g2e2d'2b2g2e2|e'2b2^g2e2d'2b2g2e2|
+% interlude
+V: Vocal
+"Am"z16|"Am"z16|"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+a4c'4c'4a4|c'4a2c'4a2c'2d'2|e'4d'4c'4a4|c'4a2c'4a2c'2d'2|
+V: Vocal
+"Dm7"z16|"Dm7"z16|"E7"z16|"E7"z16|
+V: Ins
+e'4d'4c'4a4|c'4a2c'4a2c'2d'2|e'16-|e'16|
+V: Vocal
+"Am"z16|"Am"z16|"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+e'4d'4c'4a4|c'4a2c'4a2c'2d'2|e'4d'4c'4a4|c'4a2c'4a2c'2d'2|
+V: Vocal
+"Dm7"z16|"Dm7"z16|"E7"z16|"E7"z16|
+V: Ins
+e'4d'4c'4a4|c'4a2c'4a2c'2d'2|e'16-|e'16|
+V: Vocal
+"Am"z16|"Am"z16|"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+e4d4c4A4|c4A2c4A2c2d2|e4d4c4A4|c4A2c4A2c2d2|
+V: Vocal
+"Dm7"z16|"Dm7"z16|"E7"z16|"E7"z16|
+V: Ins
+e4d4c4A4|c4A2c4A2c2d2|e16-|e16|
+V: Vocal
+"Am"z16|"Am"z16|"Fmaj7"z16|"Fmaj7"z16|
+V: Ins
+e4d4c4A4|c4A2c4A2c2d2|e4d4c4A4|c4A2c4A2c2d2|
+V: Vocal
+"Dm7"z16|"Dm7"z16|"E7"z16|"E7"z16|
+V: Ins
+e4d4c4A4|c4A2c4A2c2d2|e16-|e16|
+V: Vocal
+"E"z16|"E"z16|"Am"z8z8|
+V: Ins
+e'2b2^g2e2d'2b2g2e2|e'2b2^g2e2d'2b2g2e2|a8z8|
+
+</abc
