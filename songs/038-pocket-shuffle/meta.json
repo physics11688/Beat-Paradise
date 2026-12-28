@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 38,
+  "title": "Pocket Shuffle",
+  "genre": "jazz",
+  "label": "ジャズ",
+  "icon": "🪩",
+  "bpm": 102,
+  "key": "E-flat major",
+  "lead": "trumpet",
+  "seconds": 82,
+  "caption": "Swinging small-combo jazz with piano comping, upright bass and ride cymbal, at 102 BPM in E-flat major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 3801,
+ "try_": 2,
+ "generate_seconds": 2527,
+ "report": {
+  "file": "ai-ace-pocket-shuffle.mp3",
+  "bpm": 101,
+  "bars": 32,
+  "offset": -1.696,
+  "salience": 2.95,
+  "salience_median": 1.17,
+  "duration": 77.2396,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Pocket Shuffle Easy": 41,
+   "Pocket Shuffle Normal": 72,
+   "Pocket Shuffle": 244
+  }
+ }
+}
