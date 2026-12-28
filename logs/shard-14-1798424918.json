@@ -1,0 +1,37 @@
+[
+ {
+  "id": 34,
+  "seed": 3400,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 3.88 vs 2.45)"
+ },
+ {
+  "id": 34,
+  "seed": 3401,
+  "result": "made",
+  "minutes": 56.2
+ },
+ {
+  "id": 46,
+  "seed": 4600,
+  "result": "made",
+  "minutes": 61.2
+ },
+ {
+  "id": 47,
+  "seed": 4700,
+  "result": "made",
+  "minutes": 51.8
+ },
+ {
+  "id": 79,
+  "seed": 7900,
+  "result": "made",
+  "minutes": 64.6
+ },
+ {
+  "id": 94,
+  "result": "no time",
+  "left_min": 23
+ }
+]
