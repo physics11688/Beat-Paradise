@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 52,
+  "title": "Ocean Coast",
+  "genre": "latin",
+  "label": "ラテン",
+  "icon": "🌴",
+  "bpm": 104,
+  "key": "F-sharp minor",
+  "lead": "trumpet",
+  "seconds": 80,
+  "caption": "Festive Latin instrumental with congas, timbales, piano montuno and bass in a 3+3+2 feel, at 104 BPM in F-sharp minor, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 5200,
+ "try_": 1,
+ "generate_seconds": 1903,
+ "report": {
+  "file": "ai-ace-ocean-coast.mp3",
+  "bpm": 102,
+  "bars": 32,
+  "offset": -0.331,
+  "salience": 2.54,
+  "salience_median": 0.93,
+  "duration": 76.4941,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Ocean Coast Easy": 32,
+   "Ocean Coast Normal": 57,
+   "Ocean Coast": 227
+  }
+ }
+}
