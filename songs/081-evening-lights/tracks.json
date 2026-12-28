@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Evening Lights Easy",
+  "bpm": 94,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-evening-lights.mp3",
+  "peak": 0.83176,
+  "duration": 82.9021
+ },
+ {
+  "title": "Evening Lights Normal",
+  "bpm": 94,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-evening-lights.mp3",
+  "peak": 0.83176,
+  "duration": 82.9021
+ },
+ {
+  "title": "Evening Lights",
+  "bpm": 94,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-evening-lights.mp3",
+  "peak": 0.83176,
+  "duration": 82.9021
+ }
+]
