@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Power Dungeon Easy",
+  "bpm": 135,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-power-dungeon.mp3",
+  "peak": 0.81283,
+  "duration": 58.0889
+ },
+ {
+  "title": "Power Dungeon Normal",
+  "bpm": 135,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-power-dungeon.mp3",
+  "peak": 0.81283,
+  "duration": 58.0889
+ },
+ {
+  "title": "Power Dungeon",
+  "bpm": 135,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-power-dungeon.mp3",
+  "peak": 0.81283,
+  "duration": 58.0889
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 92,
+  "title": "Power Dungeon",
+  "genre": "chiptune",
+  "label": "チップチューン",
+  "icon": "👾",
+  "bpm": 134,
+  "key": "G major",
+  "lead": "square-wave lead",
+  "seconds": 63,
+  "caption": "Upbeat 8-bit chiptune video game music with arpeggios and noise drums, at 134 BPM in G major, 4/4. A clear, memorable square-wave lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 9200,
+ "try_": 1,
+ "generate_seconds": 1938,
+ "report": {
+  "file": "ai-ace-power-dungeon.mp3",
+  "bpm": 135,
+  "bars": 32,
+  "offset": -1.562,
+  "salience": 3.5,
+  "salience_median": 1.3,
+  "duration": 58.0889,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Power Dungeon Easy": 57,
+   "Power Dungeon Normal": 106,
+   "Power Dungeon": 342
+  }
+ }
+}
