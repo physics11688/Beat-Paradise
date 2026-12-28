@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 40,
+  "title": "Midnight Club",
+  "genre": "bigband",
+  "label": "ビッグバンド",
+  "icon": "🪩",
+  "bpm": 94,
+  "key": "B-flat major",
+  "lead": "trumpet section",
+  "seconds": 89,
+  "caption": "Big band swing with saxophone section, walking bass and swing drums, at 94 BPM in B-flat major, 4/4. A clear, memorable trumpet section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 4009,
+ "try_": 1,
+ "generate_seconds": 2839,
+ "report": {
+  "file": "ai-ace-midnight-club.mp3",
+  "bpm": 200,
+  "bars": 32,
+  "offset": -0.48,
+  "salience": 2.2,
+  "salience_median": 1.11,
+  "duration": 39.6,
+  "peak": 0.82224,
+  "empty_bars": 2,
+  "charts": {
+   "Midnight Club Easy": 33,
+   "Midnight Club Normal": 71,
+   "Midnight Club": 114
+  }
+ }
+}

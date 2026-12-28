@@ -1,0 +1,95 @@
+X:1
+T:
+M:4/4
+L:1/16
+Q:1/4=200
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:D#m
+% intro
+V: Vocal
+z12"D#m7"z4|"D#m7"z16|"D#m7"z16|"G#m7"z16|
+V: Ins
+z12z2A2|z2A2^^G4A4G4|A6A2z2F2z2B2-|B2B2A4B4A4|
+V: Vocal
+"G#m7"z16|"C#7"z16|"C#7"z16|"F#"z16|
+V: Ins
+B6B2z6c2-|c2c2^B4c4B4|c6c2z2c2d2f2|z4A,4D4E4|
+V: Vocal
+"F#"z16|"E#m7"z16|"A#7"z16|"D#m7"z16|
+V: Ins
+F2GFE2D2z2F2z2G2-|G4E4G4B4|A4G2F2z2E2z2F2-|F4D4F4G4|
+V: Vocal
+"D#m7"z16|"E#m7"z16|"A#7"z16|"D#m7"z16|
+V: Ins
+A4G2F2z2D2z2E2-|E6D2E4G4|F4E2D2z2^^C2z2D2-|D4F4A4G2F2|
+V: Vocal
+"D#m7"z16|
+V: Ins
+D2A,2A,2A,2D4E4|
+% verse
+V: Vocal
+"D#m7"z16|"D#m7"z16|"G#m7"z16|"G#m7"z16|
+V: Ins
+F4z12|z2A,2A,2A,2D4E4|F4G2E2z8|z8E4F4|
+V: Vocal
+"C#7"z16|"C#7"z16|"F#maj7"z16|"F#maj7"z16|
+V: Ins
+G4E4G4E4|G4E2C2z2B,2z2A,2-|A,6z8z2|z2A,2A,2A,2D4E4|
+V: Vocal
+"D#m7"z16|"D#m7"z16|"G#m7"z16|"G#m7"z16|
+V: Ins
+F4z12|z2A,2A,2A,2D4E4|F4G2E2z8|z8E4F4|
+V: Vocal
+"E#m7"z16|"A#7"z16|"D#m7"z16|"D#m7"z16|
+V: Ins
+G4E4G4E4|G4E2C2z2B,4A,2-|A,12-A,2z2|z6A,2D4E4|
+% chorus
+V: Vocal
+"D#m7"z16|"D#m7"z16|"G#m7"z16|"G#m7"z16|
+V: Ins
+F4z12|z2A,2A,2A,2D4E4|F4G2E2z8|z8E4F4|
+V: Vocal
+"C#7"z16|"C#7"z16|"F#maj7"z16|"F#maj7"z16|
+V: Ins
+G4E4G4E4|G4E2C2z2B,4A,2-|A,12-A,2z2|z2A,2A,2A,2D4E4|
+V: Vocal
+"D#m7"z16|"D#m7"z16|"G#m7"z16|"G#m7"z16|
+V: Ins
+F4z12|z2A,2A,2A,2D4E4|F4G2E2z8|z8E4F4|
+V: Vocal
+"E#m7"z16|"A#7"z16|"D#m7"z16|"D#m7"z16|
+V: Ins
+G4E4G4E4|G4E2C2z2B,4A,2-|A,12-A,2z2|z6A2d4e4|
+% interlude
+V: Vocal
+"D#m7"z16|"D#m7"z16|"G#m7"z16|"G#m7"z16|
+V: Ins
+f4z12|z2A2A2A2d4e4|f4g2e2z8|z8e4f4|
+V: Vocal
+"C#7"z16|"C#7"z16|"F#maj7"z16|"F#maj7"z16|
+V: Ins
+g4e4g4e4|g4e2c4B4A2-|A12-A2z2|z2A2A2A2d4e4|
+V: Vocal
+"D#m7"z16|"D#m7"z16|"G#m7"z16|"G#m7"z16|
+V: Ins
+f4z12|z2A2A2A2d4e4|f4g2e2z8|z8e4f4|
+V: Vocal
+"E#m7"z16|"A#7"z16|"D#m7"z16|"D#m7"z16|
+V: Ins
+g4e4g4e4|g4e2c4B4A2-|A12-A2z2|z8A4d4|
+% chorus
+V: Vocal
+"D#m7"z16|"D#m7"z16|"G#m7"z16|"G#m7"z16|
+V: Ins
+e16|z2d2z2A4F2z2G2-|G4F2G2A2F2D2B,2|z8z2B,2D2F2|
+V: Vocal
+"C#7"z16|"C#7"z16|"F#maj7"z16|"F#maj7"z16|
+V: Ins
+E4G2B4d4e2-|e8-e2d2c2B2|A4c4A4F2D2-|D6z4A,2D2E2|
+V: Vocal
+"D#m7"z16|"D#m7"z16|"G#m7"z16|
+V: Ins
+F4E4F4E4|F2E2z2F4G6|E4D4E4D4|
+
+</abc

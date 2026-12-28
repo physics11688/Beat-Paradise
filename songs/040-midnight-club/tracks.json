@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Midnight Club Easy",
+  "bpm": 200,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-midnight-club.mp3",
+  "peak": 0.82224,
+  "duration": 39.6
+ },
+ {
+  "title": "Midnight Club Normal",
+  "bpm": 200,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-midnight-club.mp3",
+  "peak": 0.82224,
+  "duration": 39.6
+ },
+ {
+  "title": "Midnight Club",
+  "bpm": 200,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-midnight-club.mp3",
+  "peak": 0.82224,
+  "duration": 39.6
+ }
+]
