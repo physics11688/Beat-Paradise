@@ -1,0 +1,69 @@
+"""Build a preview game where the catalog songs are replaced by their ACE Music remakes.
+
+    python research/acemusic/assemble_preview.py OUTPUT BASE_DOCS DEST
+
+OUTPUT is a checkout of the ace-remake-output branch (songs/NNN-title/). BASE_DOCS is a game
+directory (index.html + audio/); it is copied to DEST and left as it was. Each remade song keeps
+its catalog title, place, genre and icon. It takes the remake's tempo, bars and audio, and the
+remake's chart (Easy, Normal or Hard) whose notes per bar are closest to the old chart, so the
+difficulty curve of the catalog stays about the same. Songs that were not remade stay as they
+were. Preview only: never point DEST at the repository's docs/.
+"""
+import json, re, shutil, sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / "jpop"))
+from game_song import onsets  # noqa: E402
+
+
+def density(stage):
+    return len(onsets(stage)) / max(1, len(stage["bars"]))
+
+
+def main():
+    output, base, dest = map(Path, sys.argv[1:4])
+    if dest.resolve() == (HERE.parents[1] / "docs").resolve():
+        raise SystemExit("refusing to write into the repository's docs/")
+    if dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(base, dest)
+    html_path, man_path = dest / "index.html", dest / "audio" / "manifest.json"
+    html = html_path.read_text(encoding="utf-8")
+    m = re.search(r"^const stages=(.*);$", html, re.M)
+    stages = json.loads(m.group(1))
+    man = json.loads(man_path.read_text(encoding="utf-8"))
+    by_title = {s["title"]: i for i, s in enumerate(stages)}
+    tracks = {t["title"]: i for i, t in enumerate(man["tracks"])}
+    done, missing = [], []
+    for meta_path in sorted(output.glob("songs/*/meta.json")):
+        folder = meta_path.parent
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        title = meta["song"]["title"]
+        if title not in by_title or title not in tracks:
+            missing.append(title)
+            continue
+        old = stages[by_title[title]]
+        new = json.loads((folder / "stages.json").read_text(encoding="utf-8"))
+        pick = min(new, key=lambda s: abs(density(s) - density(old)))
+        level = ("Easy" if pick is new[0] else "Normal" if pick is new[1] else "Hard")
+        stage = dict(title=title, genre=old.get("genre", pick["genre"]), icon=old.get("icon", pick["icon"]),
+                     desc=f"{pick['desc'].rsplit(' · ', 1)[0]} · {level}", bpm=pick["bpm"], bars=pick["bars"])
+        stages[by_title[title]] = stage
+        tr = json.loads((folder / "tracks.json").read_text(encoding="utf-8"))[0]
+        old_file = man["tracks"][tracks[title]]["file"]
+        man["tracks"][tracks[title]] = dict(title=title, bpm=tr["bpm"], bars=tr["bars"], swing=.5, file=tr["file"],
+                                            peak=tr["peak"], duration=tr["duration"])
+        shutil.copyfile(folder / tr["file"], dest / "audio" / tr["file"])
+        if not any(t["file"] == old_file for t in man["tracks"]):
+            (dest / "audio" / old_file).unlink(missing_ok=True)
+        done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
+                         old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
+    html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
+    html_path.write_text(html, encoding="utf-8")
+    man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(dict(replaced=len(done), not_in_game=missing, songs=done), ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()
