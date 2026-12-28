@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 36,
+  "title": "Groovy Room",
+  "genre": "fusion",
+  "label": "フュージョン",
+  "icon": "🪩",
+  "bpm": 93,
+  "key": "G major",
+  "lead": "lead synthesizer and electric guitar in unison",
+  "seconds": 90,
+  "caption": "Japanese jazz fusion instrumental with active bass, tight drums and keyboards, at 93 BPM in G major, 4/4. A clear, memorable lead synthesizer and electric guitar in unison plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 3600,
+ "try_": 1,
+ "generate_seconds": 2062,
+ "report": {
+  "file": "ai-ace-groovy-room.mp3",
+  "bpm": 110,
+  "bars": 32,
+  "offset": -1.501,
+  "salience": 4.49,
+  "salience_median": 1.81,
+  "duration": 71.01821,
+  "peak": 0.8414,
+  "empty_bars": 1,
+  "charts": {
+   "Groovy Room Easy": 31,
+   "Groovy Room Normal": 48,
+   "Groovy Room": 95
+  }
+ }
+}
