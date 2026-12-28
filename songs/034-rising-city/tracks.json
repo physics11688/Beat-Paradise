@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Rising City Easy",
+  "bpm": 140,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-rising-city.mp3",
+  "peak": 0.82224,
+  "duration": 56.0571
+ },
+ {
+  "title": "Rising City Normal",
+  "bpm": 140,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-rising-city.mp3",
+  "peak": 0.82224,
+  "duration": 56.0571
+ },
+ {
+  "title": "Rising City",
+  "bpm": 140,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-rising-city.mp3",
+  "peak": 0.82224,
+  "duration": 56.0571
+ }
+]

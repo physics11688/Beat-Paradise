@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 34,
+  "title": "Rising City",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 111,
+  "key": "E minor",
+  "lead": "lead electric guitar",
+  "seconds": 76,
+  "caption": "Driving instrumental J-rock with crunchy rhythm guitars, electric bass and powerful drums, at 111 BPM in E minor, 4/4. A clear, memorable lead electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 3401,
+ "try_": 2,
+ "generate_seconds": 3372,
+ "report": {
+  "file": "ai-ace-rising-city.mp3",
+  "bpm": 140,
+  "bars": 32,
+  "offset": -0.553,
+  "salience": 4.4,
+  "salience_median": 1.92,
+  "duration": 56.0571,
+  "peak": 0.82224,
+  "empty_bars": 1,
+  "charts": {
+   "Rising City Easy": 58,
+   "Rising City Normal": 96,
+   "Rising City": 216
+  }
+ }
+}
