@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Summer Ride Easy",
+  "bpm": 102,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-summer-ride.mp3",
+  "peak": 0.83176,
+  "duration": 76.4941
+ },
+ {
+  "title": "Summer Ride Normal",
+  "bpm": 102,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-summer-ride.mp3",
+  "peak": 0.83176,
+  "duration": 76.4941
+ },
+ {
+  "title": "Summer Ride",
+  "bpm": 102,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-summer-ride.mp3",
+  "peak": 0.83176,
+  "duration": 76.4941
+ }
+]
