@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Disco Avenue Easy",
+  "bpm": 109,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-disco-avenue.mp3",
+  "peak": 0.8414,
+  "duration": 71.65871
+ },
+ {
+  "title": "Disco Avenue Normal",
+  "bpm": 109,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-disco-avenue.mp3",
+  "peak": 0.8414,
+  "duration": 71.65871
+ },
+ {
+  "title": "Disco Avenue",
+  "bpm": 109,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-disco-avenue.mp3",
+  "peak": 0.8414,
+  "duration": 71.65871
+ }
+]

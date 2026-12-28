@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 39,
+  "title": "Disco Avenue",
+  "genre": "citypop",
+  "label": "シティポップ",
+  "icon": "🪩",
+  "bpm": 109,
+  "key": "D major",
+  "lead": "electric guitar",
+  "seconds": 77,
+  "caption": "1980s Japanese city pop instrumental with electric piano, slap bass and crisp drums, at 109 BPM in D major, 4/4. A clear, memorable electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 3900,
+ "try_": 1,
+ "generate_seconds": 1983,
+ "report": {
+  "file": "ai-ace-disco-avenue.mp3",
+  "bpm": 109,
+  "bars": 32,
+  "offset": 0.125,
+  "salience": 4.52,
+  "salience_median": 1.1,
+  "duration": 71.65871,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Disco Avenue Easy": 35,
+   "Disco Avenue Normal": 71,
+   "Disco Avenue": 213
+  }
+ }
+}
