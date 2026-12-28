@@ -1,0 +1,32 @@
+[
+ {
+  "id": 2,
+  "seed": 200,
+  "result": "made",
+  "minutes": 51.9
+ },
+ {
+  "id": 61,
+  "seed": 6100,
+  "result": "made",
+  "minutes": 44.2
+ },
+ {
+  "id": 69,
+  "seed": 6900,
+  "result": "made",
+  "minutes": 47.0
+ },
+ {
+  "id": 84,
+  "seed": 8400,
+  "result": "made",
+  "minutes": 73.9
+ },
+ {
+  "id": 97,
+  "seed": 9700,
+  "result": "made",
+  "minutes": 56.2
+ }
+]
