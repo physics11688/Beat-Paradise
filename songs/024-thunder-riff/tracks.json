@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Thunder Riff Easy",
+  "bpm": 150,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-thunder-riff.mp3",
+  "peak": 0.82224,
+  "duration": 52.4
+ },
+ {
+  "title": "Thunder Riff Normal",
+  "bpm": 150,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-thunder-riff.mp3",
+  "peak": 0.82224,
+  "duration": 52.4
+ },
+ {
+  "title": "Thunder Riff",
+  "bpm": 150,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-thunder-riff.mp3",
+  "peak": 0.82224,
+  "duration": 52.4
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 24,
+  "title": "Thunder Riff",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 149,
+  "key": "F-sharp minor",
+  "lead": "lead synthesizer",
+  "seconds": 57,
+  "caption": "Driving instrumental J-rock with crunchy rhythm guitars, electric bass and powerful drums, at 149 BPM in F-sharp minor, 4/4. A clear, memorable lead synthesizer plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 2400,
+ "try_": 1,
+ "generate_seconds": 1976,
+ "report": {
+  "file": "ai-ace-thunder-riff.mp3",
+  "bpm": 150,
+  "bars": 32,
+  "offset": -1.28,
+  "salience": 2.94,
+  "salience_median": 0.86,
+  "duration": 52.4,
+  "peak": 0.82224,
+  "empty_bars": 2,
+  "charts": {
+   "Thunder Riff Easy": 32,
+   "Thunder Riff Normal": 56,
+   "Thunder Riff": 168
+  }
+ }
+}
