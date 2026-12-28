@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Liberty Cadence Easy",
+  "bpm": 108,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-liberty-cadence.mp3",
+  "peak": 0.81283,
+  "duration": 72.3111
+ },
+ {
+  "title": "Liberty Cadence Normal",
+  "bpm": 108,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-liberty-cadence.mp3",
+  "peak": 0.81283,
+  "duration": 72.3111
+ },
+ {
+  "title": "Liberty Cadence",
+  "bpm": 108,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-liberty-cadence.mp3",
+  "peak": 0.81283,
+  "duration": 72.3111
+ }
+]
