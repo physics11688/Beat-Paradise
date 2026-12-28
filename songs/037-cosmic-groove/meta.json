@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 37,
+  "title": "Cosmic Groove",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🪩",
+  "bpm": 109,
+  "key": "A major",
+  "lead": "brass section",
+  "seconds": 77,
+  "caption": "Tight funk instrumental with slap bass, clavinet, wah guitar and a punchy groove, at 109 BPM in A major, 4/4. A clear, memorable brass section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 3709,
+ "try_": 1,
+ "generate_seconds": 3407,
+ "report": {
+  "file": "ai-ace-cosmic-groove.mp3",
+  "bpm": 106,
+  "bars": 32,
+  "offset": -1.7,
+  "salience": 1.74,
+  "salience_median": 0.76,
+  "duration": 73.65279,
+  "peak": 0.82224,
+  "empty_bars": 1,
+  "charts": {
+   "Cosmic Groove Easy": 44,
+   "Cosmic Groove Normal": 74,
+   "Cosmic Groove": 175
+  }
+ }
+}

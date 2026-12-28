@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Cosmic Groove Easy",
+  "bpm": 106,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-cosmic-groove.mp3",
+  "peak": 0.82224,
+  "duration": 73.65279
+ },
+ {
+  "title": "Cosmic Groove Normal",
+  "bpm": 106,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-cosmic-groove.mp3",
+  "peak": 0.82224,
+  "duration": 73.65279
+ },
+ {
+  "title": "Cosmic Groove",
+  "bpm": 106,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-cosmic-groove.mp3",
+  "peak": 0.82224,
+  "duration": 73.65279
+ }
+]
