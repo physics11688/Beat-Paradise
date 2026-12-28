@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 31,
+  "title": "Storm Drive",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 131,
+  "key": "D major",
+  "lead": "lead electric guitar",
+  "seconds": 64,
+  "caption": "Driving instrumental J-rock with crunchy rhythm guitars, electric bass and powerful drums, at 131 BPM in D major, 4/4. A clear, memorable lead electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 3100,
+ "try_": 1,
+ "generate_seconds": 1595,
+ "report": {
+  "file": "ai-ace-storm-drive.mp3",
+  "bpm": 131,
+  "bars": 32,
+  "offset": -0.089,
+  "salience": 2.37,
+  "salience_median": 1.03,
+  "duration": 59.826,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Storm Drive Easy": 41,
+   "Storm Drive Normal": 80,
+   "Storm Drive": 151
+  }
+ }
+}
