@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 3,
+  "title": "Midnight Groove",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🎵",
+  "bpm": 116,
+  "key": "E major",
+  "lead": "brass section",
+  "seconds": 72,
+  "caption": "Tight funk instrumental with slap bass, clavinet, wah guitar and a punchy groove, at 116 BPM in E major, 4/4. A clear, memorable brass section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 309,
+ "try_": 1,
+ "generate_seconds": 2397,
+ "report": {
+  "file": "ai-ace-midnight-groove.mp3",
+  "bpm": 115,
+  "bars": 32,
+  "offset": -5.574,
+  "salience": 1.37,
+  "salience_median": 0.87,
+  "duration": 67.9826,
+  "peak": 0.85114,
+  "empty_bars": 1,
+  "charts": {
+   "Midnight Groove Easy": 36,
+   "Midnight Groove Normal": 51,
+   "Midnight Groove": 204
+  }
+ }
+}

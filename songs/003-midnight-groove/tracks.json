@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Midnight Groove Easy",
+  "bpm": 115,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-midnight-groove.mp3",
+  "peak": 0.85114,
+  "duration": 67.9826
+ },
+ {
+  "title": "Midnight Groove Normal",
+  "bpm": 115,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-midnight-groove.mp3",
+  "peak": 0.85114,
+  "duration": 67.9826
+ },
+ {
+  "title": "Midnight Groove",
+  "bpm": 115,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-midnight-groove.mp3",
+  "peak": 0.85114,
+  "duration": 67.9826
+ }
+]
