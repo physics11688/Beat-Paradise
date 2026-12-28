@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 96,
+  "title": "Level World",
+  "genre": "chiptune",
+  "label": "チップチューン",
+  "icon": "👾",
+  "bpm": 135,
+  "key": "B-flat major",
+  "lead": "pulse-wave lead",
+  "seconds": 62,
+  "caption": "Upbeat 8-bit chiptune video game music with arpeggios and noise drums, at 135 BPM in B-flat major, 4/4. A clear, memorable pulse-wave lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 9600,
+ "try_": 1,
+ "generate_seconds": 1463,
+ "report": {
+  "file": "ai-ace-level-world.mp3",
+  "bpm": 135,
+  "bars": 32,
+  "offset": 0.009,
+  "salience": 3.6,
+  "salience_median": 1.15,
+  "duration": 58.0889,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Level World Easy": 42,
+   "Level World Normal": 71,
+   "Level World": 188
+  }
+ }
+}
