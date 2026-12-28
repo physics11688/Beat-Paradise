@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Salsa Dance Easy",
+  "bpm": 120,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-salsa-dance.mp3",
+  "peak": 0.83176,
+  "duration": 65.2
+ },
+ {
+  "title": "Salsa Dance Normal",
+  "bpm": 120,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-salsa-dance.mp3",
+  "peak": 0.83176,
+  "duration": 65.2
+ },
+ {
+  "title": "Salsa Dance",
+  "bpm": 120,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-salsa-dance.mp3",
+  "peak": 0.83176,
+  "duration": 65.2
+ }
+]

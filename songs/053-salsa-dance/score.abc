@@ -1,0 +1,85 @@
+X:1
+T:
+M:2/4
+L:1/32
+Q:1/4=120
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:A
+% intro
+V: Vocal
+z12"A"z4|"A"z16|"A"z16|"E7"z16|
+V: Ins
+Z|a6e4c4f2-|f2c4e4c4d2-|d2e4g2b4d'4|
+V: Vocal
+"E7"z16|"A"z16|"A"z16|"E7"z16|
+V: Ins
+z2e2g2b2d'4^d'2e'2-|e'2a4c'2e'4^e'2f'2-|f'2a4c'2f'4^e'2=e'2-|e'2g4b2d'4e'4|
+V: Vocal
+"E7"z16|"A"z16|"A"z16|"E7"z16|
+V: Ins
+z2g4b2d'4e'4|a6e2c4f2e2-|e2c4f4c4d2-|d2e4g2b4d'4|
+V: Vocal
+"E7"z16|"A"z16|"A"z16|"E7"z16|
+V: Ins
+z2e2g2b2d'4^d'2e'2-|e'2a4c'2e'4^e'2f'2-|f'2a4c'2f'4^e'2=e'2-|e'2g4b2d'4e'4|
+V: Vocal
+"E7"z16|"A"z16|"A"z16|
+V: Ins
+z2g4b2d'4e'4|a6a6a4|a6c'2d'4^d'2e'2-|
+% interlude
+V: Vocal
+"E7"z16|"E7"z16|"A"z16|"A"z16|
+V: Ins
+e'2b4d'2f'4^e'2=e'2-|e'2g4b2d'4^d'2e'2-|e'2a4c'2f'4^e'2=e'2-|e'2a4c'2f'4^e'2=e'2-|
+V: Vocal
+"E7"z16|"E7"z16|"A"z16|"A"z16|
+V: Ins
+e'2b4d'2f'4^e'2=e'2-|e'2g4b2d'4^d'2e'2-|e'2a4c'2f'4^e'2=e'2-|e'2a4c'2f'4^e'2=e'2-|
+V: Vocal
+"E7"z16|"E7"z16|"A"z16|"A"z16|
+V: Ins
+e'2b4d'2f'4^e'2=e'2-|e'2g4b2d'4^d'2e'2-|e'2a4c'2f'4^e'2=e'2-|e'2a4c'2f'4^e'2=e'2-|
+V: Vocal
+"E7"z16|"E7"z16|"A"z16|"A"z8"E7"z8|
+V: Ins
+e'2b4d'2f'4^e'2=e'2-|e'2g4b2d'4^d'4|a6a6a4|a6a6e'4-|
+V: Vocal
+"E7"z16|"E7"z16|"A"z16|"A"z8"E7"z8|
+V: Ins
+e'2b4d'2f'4^e'2=e'2-|e'2g4b2d'4^d'2e'2-|e'2a4c'2f'4^e'2=e'2-|e'2a4c'2f'4^e'2=e'2-|
+V: Vocal
+"E7"z16|"E7"z16|"A"z16|"A"z16|
+V: Ins
+e'2b4d'2f'4^e'2=e'2-|e'2g4b2d'4^d'2e'2-|e'2a4c'2f'4^e'2=e'2-|e'2a4c'2f'4^e'2=e'2-|
+V: Vocal
+"E7"z16|"E7"z16|"A"z16|"A"z16|
+V: Ins
+e'2b4d'2f'4^e'2=e'2-|e'2g4b2d'4^d'2e'2-|e'2a4c'2f'4^e'2=e'2-|e'2a4c'2f'4^e'2=e'2-|
+V: Vocal
+"E7"z16|"E7"z16|"A"z16|"A"z8"E7"z8|
+V: Ins
+e'2b4d'2f'4^e'2=e'2-|e'2g4b2d'4^d'4|a6a6a4|a6a6e4-|
+V: Vocal
+"E7"z16|"E7"z16|"A"z16|"A"z16|
+V: Ins
+e2B2d2f2g4a2b2-|b2c'4d'4^d'4e'2-|e'2c'4a2f4^e2=e2-|e2c4e2f4^e2=e2-|
+V: Vocal
+"E7"z16|"E7"z16|"A"z16|"A"z16|
+V: Ins
+e2B2d2f2g4a2b2-|b2c'4d'4^d'4e'2-|e'2c'4a2f4^e2=e2-|e2c4e2f4^e2=e2-|
+V: Vocal
+"E7"z16|"E7"z16|"A"z16|"A"z16|
+V: Ins
+e2B2d2f2g4a2b2-|b2c'4d'4^d'4e'2-|e'2c'4a2f4^e2=e2-|e2c4e2f4^e2=e2-|
+V: Vocal
+"E7"z16|"E7"z16|"A"z16|"A"z16|
+V: Ins
+e2B2d2f2g4a2b2-|b2c'4d'4^d'6|a6a6a4|a6a6a4|
+% silence
+V: Vocal
+"A"z8z8|Z|
+V: Ins
+Z2|
+
+</abc
