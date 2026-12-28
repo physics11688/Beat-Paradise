@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 35,
+  "title": "Velvet Beat",
+  "genre": "jazz",
+  "label": "ジャズ",
+  "icon": "🪩",
+  "bpm": 116,
+  "key": "E major",
+  "lead": "tenor saxophone",
+  "seconds": 72,
+  "caption": "Swinging small-combo jazz with piano comping, upright bass and ride cymbal, at 116 BPM in E major, 4/4. A clear, memorable tenor saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 3500,
+ "try_": 1,
+ "generate_seconds": 1833,
+ "report": {
+  "file": "ai-ace-velvet-beat.mp3",
+  "bpm": 127,
+  "bars": 32,
+  "offset": -1.272,
+  "salience": 6.25,
+  "salience_median": 1.47,
+  "duration": 61.6724,
+  "peak": 0.8414,
+  "empty_bars": 1,
+  "charts": {
+   "Velvet Beat Easy": 44,
+   "Velvet Beat Normal": 78,
+   "Velvet Beat": 134
+  }
+ }
+}
