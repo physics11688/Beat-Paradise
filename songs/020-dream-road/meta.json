@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 20,
+  "title": "Dream Road",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 114,
+  "key": "G major",
+  "lead": "flute",
+  "seconds": 74,
+  "caption": "Bright, catchy instrumental J-pop with piano, electric bass and pop drums, at 114 BPM in G major, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 2000,
+ "try_": 1,
+ "generate_seconds": 3214,
+ "report": {
+  "file": "ai-ace-dream-road.mp3",
+  "bpm": 113,
+  "bars": 32,
+  "offset": -1.463,
+  "salience": 3.29,
+  "salience_median": 0.99,
+  "duration": 69.1646,
+  "peak": 0.86099,
+  "empty_bars": 0,
+  "charts": {
+   "Dream Road Easy": 35,
+   "Dream Road Normal": 60,
+   "Dream Road": 160
+  }
+ }
+}
