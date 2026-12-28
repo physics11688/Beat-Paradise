@@ -1,0 +1,33 @@
+{
+ "song": {
+  "id": 28,
+  "title": "Silver Express",
+  "genre": "ska",
+  "label": "スカ",
+  "icon": "⚡",
+  "bpm": 108,
+  "key": "G major",
+  "lead": "horn section",
+  "seconds": 78,
+  "caption": "Upbeat ska with offbeat guitar skank, organ, walking bass and fast drums, at 108 BPM in G major, 4/4. A clear, memorable horn section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 2800,
+ "try_": 1,
+ "generate_seconds": 2587,
+ "report": {
+  "file": "ai-ace-silver-express.mp3",
+  "bpm": 210,
+  "bars": 32,
+  "offset": -0.971,
+  "salience": 2.66,
+  "salience_median": 1.02,
+  "duration": 37.7714,
+  "peak": 0.82224,
+  "empty_bars": 1,
+  "charts": {
+   "Silver Express Easy": 41,
+   "Silver Express Normal": 54,
+   "Silver Express": 101
+  }
+ }
+}
