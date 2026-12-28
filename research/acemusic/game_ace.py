@@ -140,13 +140,13 @@ def loudness(audio, rate=11025, hop=256):
     return 20 * np.log10(rms / rms.max()), hop / rate
 
 
-def audible_beats(audio, bpm, floor=-30., window=.1):
+def audible_beats(audio, bpm, floor=-30., window=.1, start=0.):
     """A test for chart times (in beats): is the music sounding there? True when the audio
     gets within `floor` dB of its loudest moment in the `window` seconds after the beat.
     Keeps taps out of the silence before the music starts and out of quiet breaks."""
     db, step = loudness(audio)
     def ok(beat):
-        i = int(beat * 60 / bpm / step)
+        i = max(0, int((start + beat * 60 / bpm) / step))
         return i < len(db) and db[i:i + max(1, int(window / step))].max() >= floor
     return ok
 
@@ -164,6 +164,27 @@ def level_taps(melody_taps, bpm, audible=None):
     easy = sorted(easy + [min(t for t in hard if t // 4 == b) for b in {int(t // 4) for t in hard} - beats])
     normal = sorted(set(easy) | {t for t in hard if t % 1 and not (t - .5 in on and t - 1 in on)})
     return dict(easy=easy, normal=normal, hard=hard)
+
+
+def lead_rest_bars(charts):
+    """Whole bars of rest before the first tap of any level (Hard has the earliest taps).
+    Those bars are cut, with the audio under them, so taps start right after the count-in."""
+    k = 0
+    while k < len(charts["hard"]) and not any(hit for _, hit, *_ in charts["hard"][k]):
+        k += 1
+    return k
+
+
+def trim_audio(src, dst, seconds):
+    """Copy an mp3 without its first `seconds`, or with `-seconds` of silence added in front when
+    negative (re-encoded at the game's bitrate). Decoding honours the encoder delay, so the cut is exact."""
+    if seconds >= 0:
+        cmd = ["-ss", f"{seconds:.6f}", "-i", str(src), "-af", "afade=t=in:d=0.005"]
+    else:
+        cmd = ["-i", str(src), "-af", f"adelay={-seconds * 1000:.3f}:all=1"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y"] + cmd + ["-c:a", "libmp3lame", "-b:a", "192k", str(dst)], check=True)
+    dur, peak = probe(dst)
+    return round(dur, 5), round(peak, 5)
 
 
 def level_charts(melody_taps, n, bpm, audible=None):
@@ -222,6 +243,11 @@ def convert(run, title, out, bars=32, min_bars=24, genre="pop", desc="AI作曲�
     name = slug(title).replace("ai-jpop-", "ai-ace-") + ".mp3"
     dur, peak = render(run / "music.wav", out / name, offset, fit * bar_s)
     charts = level_charts(onsets(full), fit, bpm, audible_beats(out / name, bpm))
+    lead = lead_rest_bars(charts)
+    if lead:  # start the song at the first bar with a tap
+        offset += lead * bar_s; fit -= lead
+        charts = {k: v[lead:] for k, v in charts.items()}
+        dur, peak = render(run / "music.wav", out / name, offset, fit * bar_s)
     notes = dict(easy="拍の頭のメロディ", normal="8分音符を少し", hard="8分音符までのメロディ")
     stages = []
     for level in ("easy", "normal", "hard"):

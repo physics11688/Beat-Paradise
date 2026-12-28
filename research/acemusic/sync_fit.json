@@ -1,0 +1,402 @@
+{
+ "First Steps": {
+  "bpm": 95.9991,
+  "zero_ms": -3.45
+ },
+ "Offbeat Avenue": {
+  "bpm": 105.6386,
+  "zero_ms": -85.606
+ },
+ "Midnight Groove": {
+  "bpm": 114.3912,
+  "zero_ms": -133.251
+ },
+ "Sunshine Station": {
+  "bpm": 100.0009,
+  "zero_ms": -3.45
+ },
+ "Neon Highway": {
+  "bpm": 133.0051,
+  "zero_ms": -5.72
+ },
+ "Pocket Funk": {
+  "bpm": 102.9756,
+  "zero_ms": -20.39
+ },
+ "Island Bounce": {
+  "bpm": 109.9965,
+  "zero_ms": 15.11
+ },
+ "Clockwork City": {
+  "bpm": 119.9986,
+  "zero_ms": 4.77
+ },
+ "Brass Boulevard": {
+  "bpm": 114.9987,
+  "zero_ms": 27.63
+ },
+ "Moonlight Letters": {
+  "bpm": 82.0019,
+  "zero_ms": -0.4
+ },
+ "Pixel Carnival": {
+  "bpm": 142.2405,
+  "zero_ms": 67.8
+ },
+ "After Hours": {
+  "bpm": 90.9123,
+  "zero_ms": -63.36
+ },
+ "Golden Street": {
+  "bpm": 200.0,
+  "zero_ms": -2.76
+ },
+ "Candy Garden": {
+  "bpm": 110.36,
+  "zero_ms": 13.547
+ },
+ "Morning Radio": {
+  "bpm": 105.6208,
+  "zero_ms": -84.04
+ },
+ "Skyline Station": {
+  "bpm": 112.2694,
+  "zero_ms": 79.873
+ },
+ "Summer Ride": {
+  "bpm": 101.9568,
+  "zero_ms": -2.64
+ },
+ "Rainbow Steps": {
+  "bpm": 113.9901,
+  "zero_ms": 4.797
+ },
+ "Happy Cafe": {
+  "bpm": 100.0,
+  "zero_ms": 7.4
+ },
+ "Dream Road": {
+  "bpm": 113.0,
+  "zero_ms": 5.37
+ },
+ "Lemon Street": {
+  "bpm": 199.6449,
+  "zero_ms": -77.824
+ },
+ "Bright Garden": {
+  "bpm": 114.1686,
+  "zero_ms": 54.8
+ },
+ "Cloud Radio": {
+  "bpm": 102.002,
+  "zero_ms": 6.24
+ },
+ "Thunder Riff": {
+  "bpm": 150.0534,
+  "zero_ms": 5.89
+ },
+ "Electric Run": {
+  "bpm": 127.9934,
+  "zero_ms": 0.263
+ },
+ "Wild City": {
+  "bpm": 150.0559,
+  "zero_ms": -7.88
+ },
+ "Crimson Line": {
+  "bpm": 129.9984,
+  "zero_ms": 0.87
+ },
+ "Silver Express": {
+  "bpm": 210.0082,
+  "zero_ms": -14.74
+ },
+ "Rapid Highway": {
+  "bpm": 130.0146,
+  "zero_ms": 18.2
+ },
+ "Fire Rush": {
+  "bpm": 108.747,
+  "zero_ms": -42.44
+ },
+ "Storm Drive": {
+  "bpm": 131.0508,
+  "zero_ms": -13.03
+ },
+ "Rocket Riff": {
+  "bpm": 107.3414,
+  "zero_ms": -34.935
+ },
+ "Steel Run": {
+  "bpm": 130.9956,
+  "zero_ms": -18.781
+ },
+ "Rising City": {
+  "bpm": 140.002,
+  "zero_ms": -4.466
+ },
+ "Velvet Beat": {
+  "bpm": 127.1334,
+  "zero_ms": 31.243
+ },
+ "Groovy Room": {
+  "bpm": 110.0109,
+  "zero_ms": -13.718
+ },
+ "Cosmic Groove": {
+  "bpm": 106.0011,
+  "zero_ms": 19.753
+ },
+ "Pocket Shuffle": {
+  "bpm": 101.7486,
+  "zero_ms": 37.97
+ },
+ "Disco Avenue": {
+  "bpm": 109.0263,
+  "zero_ms": 4.7
+ },
+ "Midnight Club": {
+  "bpm": 199.8554,
+  "zero_ms": -19.35
+ },
+ "Purple Machine": {
+  "bpm": 108.0,
+  "zero_ms": 12.43
+ },
+ "Lucky Walk": {
+  "bpm": 190.2009,
+  "zero_ms": 63.264
+ },
+ "Cool Beat": {
+  "bpm": 115.9906,
+  "zero_ms": 4.512
+ },
+ "Magic Room": {
+  "bpm": 94.9361,
+  "zero_ms": -19.77
+ },
+ "Urban Groove": {
+  "bpm": 109.9514,
+  "zero_ms": -22.27
+ },
+ "Tropical Beach": {
+  "bpm": 152.0075,
+  "zero_ms": 0.838
+ },
+ "Coral Bounce": {
+  "bpm": 120.0,
+  "zero_ms": 7.28
+ },
+ "Mango Bay": {
+  "bpm": 104.9866,
+  "zero_ms": 30.03
+ },
+ "Sunny Party": {
+  "bpm": 123.9997,
+  "zero_ms": 9.65
+ },
+ "Palm Island": {
+  "bpm": 101.7878,
+  "zero_ms": -63.78
+ },
+ "Coconut Market": {
+  "bpm": 123.0087,
+  "zero_ms": 65.192
+ },
+ "Ocean Coast": {
+  "bpm": 102.0532,
+  "zero_ms": 35.197
+ },
+ "Salsa Dance": {
+  "bpm": 120.0212,
+  "zero_ms": 10.13
+ },
+ "Breeze Beach": {
+  "bpm": 102.3244,
+  "zero_ms": -21.73
+ },
+ "Rio Bounce": {
+  "bpm": 123.0096,
+  "zero_ms": 26.722
+ },
+ "Carnival Bay": {
+  "bpm": 105.0177,
+  "zero_ms": 35.875
+ },
+ "Digital Dash": {
+  "bpm": 140.0007,
+  "zero_ms": 7.317
+ },
+ "Laser Signal": {
+  "bpm": 124.0933,
+  "zero_ms": 24.73
+ },
+ "Future Core": {
+  "bpm": 125.0,
+  "zero_ms": 8.0
+ },
+ "Plasma Space": {
+  "bpm": 124.0104,
+  "zero_ms": 10.89
+ },
+ "Cyber Grid": {
+  "bpm": 137.9963,
+  "zero_ms": -2.09
+ },
+ "Neon Wave": {
+  "bpm": 123.0,
+  "zero_ms": 4.69
+ },
+ "Quantum Drive": {
+  "bpm": 141.1839,
+  "zero_ms": 23.68
+ },
+ "Pulse Loop": {
+  "bpm": 125.0015,
+  "zero_ms": 1.14
+ },
+ "Circuit Dash": {
+  "bpm": 132.0035,
+  "zero_ms": 0.46
+ },
+ "Electric Signal": {
+  "bpm": 126.0,
+  "zero_ms": -2.91
+ },
+ "Binary Core": {
+  "bpm": 142.6292,
+  "zero_ms": 96.874
+ },
+ "Royal Gate": {
+  "bpm": 106.809,
+  "zero_ms": 5.939
+ },
+ "Copper March": {
+  "bpm": 126.0127,
+  "zero_ms": 16.196
+ },
+ "Grand Square": {
+  "bpm": 106.359,
+  "zero_ms": 109.53
+ },
+ "Festival Hall": {
+  "bpm": 186.434,
+  "zero_ms": -72.32
+ },
+ "Victory Procession": {
+  "bpm": 106.4558,
+  "zero_ms": -83.09
+ },
+ "Parade Road": {
+  "bpm": 129.0533,
+  "zero_ms": 33.678
+ },
+ "Liberty Cadence": {
+  "bpm": 108.3013,
+  "zero_ms": 87.582
+ },
+ "Golden Park": {
+  "bpm": 173.6318,
+  "zero_ms": -10.743
+ },
+ "Morning Gate": {
+  "bpm": 110.0228,
+  "zero_ms": 34.172
+ },
+ "Banner March": {
+  "bpm": 125.1242,
+  "zero_ms": 55.079
+ },
+ "Brass Square": {
+  "bpm": 107.0088,
+  "zero_ms": -5.79
+ },
+ "Quiet Rain": {
+  "bpm": 72.0178,
+  "zero_ms": 13.844
+ },
+ "Blue River": {
+  "bpm": 76.0059,
+  "zero_ms": -2.992
+ },
+ "Evening Lights": {
+  "bpm": 94.0114,
+  "zero_ms": 7.98
+ },
+ "Gentle Dream": {
+  "bpm": 78.006,
+  "zero_ms": 7.946
+ },
+ "Starlit Waltz": {
+  "bpm": 96.0047,
+  "zero_ms": 2.992
+ },
+ "Paper Window": {
+  "bpm": 74.0,
+  "zero_ms": -6.13
+ },
+ "Silver Letters": {
+  "bpm": 65.0009,
+  "zero_ms": 1.469
+ },
+ "Winter Moon": {
+  "bpm": 72.9964,
+  "zero_ms": -5.05
+ },
+ "Soft Rain": {
+  "bpm": 65.0008,
+  "zero_ms": 6.905
+ },
+ "Distant River": {
+  "bpm": 76.9977,
+  "zero_ms": 1.1
+ },
+ "Little Lights": {
+  "bpm": 70.0005,
+  "zero_ms": -1.03
+ },
+ "Pixel Zone": {
+  "bpm": 133.6626,
+  "zero_ms": -23.65
+ },
+ "Tiny Run": {
+  "bpm": 120.0,
+  "zero_ms": 4.86
+ },
+ "Power Dungeon": {
+  "bpm": 134.9983,
+  "zero_ms": 5.91
+ },
+ "Turbo Quest": {
+  "bpm": 225.0522,
+  "zero_ms": 25.82
+ },
+ "Retro Castle": {
+  "bpm": 134.6638,
+  "zero_ms": -5.21
+ },
+ "Arcade Jump": {
+  "bpm": 214.7445,
+  "zero_ms": 39.07
+ },
+ "Level World": {
+  "bpm": 135.0001,
+  "zero_ms": 8.0
+ },
+ "Bonus Game": {
+  "bpm": 122.3466,
+  "zero_ms": -55.31
+ },
+ "Bit Zone": {
+  "bpm": 134.8382,
+  "zero_ms": -5.5
+ },
+ "Rainbow Run": {
+  "bpm": 210.4843,
+  "zero_ms": -26.4
+ },
+ "Secret Dungeon": {
+  "bpm": 138.0719,
+  "zero_ms": 22.0
+ }
+}
