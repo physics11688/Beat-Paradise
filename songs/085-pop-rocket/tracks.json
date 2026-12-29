@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Pop Rocket Easy",
+  "bpm": 135,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-pop-rocket.mp3",
+  "peak": 0.81283,
+  "duration": 80.66671
+ },
+ {
+  "title": "Pop Rocket Normal",
+  "bpm": 135,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-pop-rocket.mp3",
+  "peak": 0.81283,
+  "duration": 80.66671
+ },
+ {
+  "title": "Pop Rocket",
+  "bpm": 135,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-pop-rocket.mp3",
+  "peak": 0.81283,
+  "duration": 80.66671
+ }
+]

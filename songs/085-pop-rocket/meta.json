@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 85,
+  "title": "Pop Rocket",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 136,
+  "key": "G major",
+  "lead": "glockenspiel",
+  "seconds": 76,
+  "caption": "Retro Motown-style pop with tambourine, horn stabs, piano and a walking bass, at 136 BPM in G major, 4/4. A clear, memorable glockenspiel plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Silver Letters"
+ },
+ "seed": 8527,
+ "try_": 1,
+ "generate_seconds": 2741,
+ "report": {
+  "file": "ai-ace-pop-rocket.mp3",
+  "bpm": 135,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.636,
+  "salience": 1.92,
+  "salience_median": 0.82,
+  "duration": 80.66671,
+  "peak": 0.81283,
+  "empty_bars": 1,
+  "charts": {
+   "Pop Rocket Easy": 93,
+   "Pop Rocket Normal": 137,
+   "Pop Rocket": 182
+  },
+  "tempo_wander_ms": 0.78,
+  "pulse": 4.41
+ }
+}
