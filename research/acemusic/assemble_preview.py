@@ -464,6 +464,59 @@ SIMPLE_SETTINGS = [
 ]
 
 
+def spread_genres(stages, fixed=3):
+    """A new order where songs of one genre are spread over the whole list. The first `fixed`
+    songs stay first. A genre's songs, in their catalog order, are placed evenly along the list;
+    then each next song is the one placed earliest whose genre is not among the last three songs
+    (or two, or one, as far as the next few songs allow). The おすすめ level follows the new place
+    (see level_by_place), so the charts still get harder down the list."""
+    rest = range(fixed, len(stages))
+    by = {}
+    for i in rest:
+        by.setdefault(stages[i]["genre"], []).append(i)
+    spot = {}
+    for g, ids in by.items():
+        shift = (sum(map(ord, g)) % 97) / 97 / len(ids) * .5  # genres of the same size do not tie
+        for j, i in enumerate(ids):
+            spot[i] = (j + .25 + shift) / len(ids)
+    left = sorted(rest, key=lambda i: (spot[i], i))
+    order = list(range(fixed))
+    while left:
+        for back in (3, 2, 1, 0):
+            recent = {stages[i]["genre"] for i in order[len(order) - back:]} if back else set()
+            ok = [i for i in left[:12] if stages[i]["genre"] not in recent]
+            if ok:
+                break
+        order.append(ok[0])
+        left.remove(ok[0])
+    return order
+
+
+def level_by_place(stages):
+    """おすすめ: Easy for the first third of the list, Normal for the middle, Hard for the last."""
+    n = len(stages)
+    for j, st in enumerate(stages):
+        if "levels" in st:
+            lv = st["levels"]
+            level = "easy" if j / n < 1 / 3 else "normal" if j / n < 2 / 3 else "hard"
+            lv["auto"] = lv[level]
+            st["bars"] = lv[level]
+    return stages
+
+
+ORDER_ANCHOR = "safeSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};"
+
+
+def reorder_records(html, order, tag):
+    """Scores are saved by song place (bp-best-N, bp-clear-N); move them once to the new places."""
+    if html.count(ORDER_ANCHOR) != 1:
+        raise SystemExit("the game's storage helpers changed; update reorder_records")
+    js = ("if(!safeGet('bp-order-%s')){const o=%s,v={};for(const k of['best','clear'])o.forEach(i=>v[k+i]=safeGet('bp-'+k+'-'+i));"
+          "for(const k of['best','clear'])o.forEach((i,j)=>{const x=v[k+i];try{x==null?localStorage.removeItem('bp-'+k+'-'+j):"
+          "safeSet('bp-'+k+'-'+j,x)}catch{}});safeSet('bp-order-%s',true)}") % (tag, json.dumps(order), tag)
+    return html.replace(ORDER_ANCHOR, ORDER_ANCHOR + js)
+
+
 def simple_settings(html):
     """One audio path, the fastest: no engine choice, no low-latency switch, no diagnostics."""
     if "$('audioEngine').value='legacy';" in html:
@@ -501,10 +554,13 @@ def main():
     by_title = {s["title"]: i for i, s in enumerate(stages)}
     tracks = {t["title"]: i for i, t in enumerate(man["tracks"])}
     done, missing, meters = [], [], []
+    catalog = {x["id"]: x["title"] for x in json.loads((HERE / "songs100.json").read_text(encoding="utf-8"))}
     for meta_path in sorted(output.glob("songs/*/meta.json")):
         folder = meta_path.parent
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         title = meta["song"]["title"]
+        if catalog.get(meta["song"]["id"], title) != title:
+            continue  # an earlier song in a place the catalog has given to a new one
         was = meta["song"].get("was", title)  # a new song in another song's catalog place
         if was not in by_title or was not in tracks:
             missing.append(title)
@@ -560,6 +616,9 @@ def main():
             (dest / "audio" / old_file).unlink(missing_ok=True)
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
+    order = spread_genres(stages)
+    stages = level_by_place([stages[i] for i in order])
+    html = reorder_records(html, order, "v74")
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
     html = simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio")))))))))))))
     html_path.write_text(html, encoding="utf-8")
