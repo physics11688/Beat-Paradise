@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 49,
+  "title": "Sunny Party",
+  "genre": "samba",
+  "label": "サンバ",
+  "icon": "🌴",
+  "bpm": 121,
+  "key": "C major",
+  "lead": "flute",
+  "seconds": 85,
+  "caption": "Lively samba with surdo, tamborim, cavaquinho and a bright carnival feel, at 121 BPM in C major, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 4927,
+ "try_": 1,
+ "generate_seconds": 2498,
+ "report": {
+  "file": "ai-ace-sunny-party.mp3",
+  "bpm": 122,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -1.08,
+  "salience": 4.92,
+  "salience_median": 1.06,
+  "duration": 90.59021,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Sunny Party Easy": 97,
+   "Sunny Party Normal": 120,
+   "Sunny Party": 199
+  },
+  "tempo_wander_ms": 2.89,
+  "pulse": 3.82
+ }
+}

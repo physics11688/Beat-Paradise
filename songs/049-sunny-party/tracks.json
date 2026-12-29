@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Sunny Party Easy",
+  "bpm": 122,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-sunny-party.mp3",
+  "peak": 0.81283,
+  "duration": 90.59021
+ },
+ {
+  "title": "Sunny Party Normal",
+  "bpm": 122,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-sunny-party.mp3",
+  "peak": 0.81283,
+  "duration": 90.59021
+ },
+ {
+  "title": "Sunny Party",
+  "bpm": 122,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-sunny-party.mp3",
+  "peak": 0.81283,
+  "duration": 90.59021
+ }
+]
