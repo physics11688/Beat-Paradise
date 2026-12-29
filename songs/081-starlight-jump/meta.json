@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 81,
+  "title": "Starlight Jump",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 132,
+  "key": "B-flat major",
+  "lead": "alto saxophone",
+  "seconds": 78,
+  "caption": "Dreamy synth-pop with shimmering pads, a bouncing synth bass and electronic drums, at 132 BPM in B-flat major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Evening Lights"
+ },
+ "seed": 8127,
+ "try_": 1,
+ "generate_seconds": 1796,
+ "report": {
+  "file": "ai-ace-starlight-jump.mp3",
+  "bpm": 132,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.026,
+  "salience": 3.04,
+  "salience_median": 1.16,
+  "duration": 82.3636,
+  "peak": 0.86099,
+  "empty_bars": 4,
+  "charts": {
+   "Starlight Jump Easy": 72,
+   "Starlight Jump Normal": 123,
+   "Starlight Jump": 158
+  },
+  "tempo_wander_ms": 0.88,
+  "pulse": 4.12
+ }
+}

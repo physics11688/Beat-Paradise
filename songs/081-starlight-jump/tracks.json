@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Starlight Jump Easy",
+  "bpm": 132,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-starlight-jump.mp3",
+  "peak": 0.86099,
+  "duration": 82.3636
+ },
+ {
+  "title": "Starlight Jump Normal",
+  "bpm": 132,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-starlight-jump.mp3",
+  "peak": 0.86099,
+  "duration": 82.3636
+ },
+ {
+  "title": "Starlight Jump",
+  "bpm": 132,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-starlight-jump.mp3",
+  "peak": 0.86099,
+  "duration": 82.3636
+ }
+]
