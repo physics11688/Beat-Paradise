@@ -7,7 +7,7 @@ from docs/index.html. The prompt describes a new instrumental in that genre with
 melody (the charts follow the lead) and asks for about 42 bars, a whole song with its ending
 after ACE's own intro. Keys rotate so the catalog does not sit in one key.
 """
-import json, re
+import json, re, subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -66,8 +66,13 @@ REPLACE = {
     78: ("Slick Strut", "funk", 108), 80: ("Night Cruise", "citypop", 112), 81: ("Starlight Jump", "pop", 132),
     82: ("Funky Signal", "funk", 114), 84: ("Sunset Highway", "citypop", 110), 85: ("Pop Rocket", "pop", 136),
     87: ("Bass Parade", "funk", 118), 88: ("Glass City", "citypop", 104), 89: ("Sparkle Line", "pop", 140),
+    # ACE plays jazz straight (the charts swung, so they never started) and its big band and
+    # orchestra sounded odd: these places get straight-beat genres it plays well.
+    35: ("Blue Horizon", "fusion", 124), 38: ("Rooftop Cypher", "hiphop", 94), 40: ("Sunny Skank", "ska", 144),
+    44: ("Lazy Lagoon", "reggae", 86), 68: ("Fiesta Road", "latin", 120), 74: ("Crystal Drive", "fusion", 132),
 }
-ICON = {"pop": "☀️", "citypop": "🌃", "funk": "🪩"}
+ICON = {"pop": "☀️", "citypop": "🌃", "funk": "🪩", "fusion": "🎸", "hiphop": "🎧", "ska": "⚡", "reggae": "🌴",
+        "latin": "🌴"}
 # Each new song gets its own style, so songs of one genre do not sound alike.
 STYLE = {
     23: "mellow 1980s Japanese city pop with Rhodes electric piano, chorus-drenched guitar and slap bass",
@@ -81,12 +86,22 @@ STYLE = {
     85: "retro Motown-style pop with tambourine, horn stabs, piano and a walking bass",
     87: "slap-bass funk rock with distorted rhythm guitar, organ and hard-hitting drums",
     88: "jazzy city pop with rich seventh chords, fretless bass and brushed drums",
+    35: "bright Japanese jazz fusion with a catchy unison synth-and-guitar melody, slap bass, electric piano and tight straight-eighth drums",
+    38: "head-nodding instrumental hip-hop with crisp boom-bap drums, warm Rhodes chords, vinyl crackle and a deep bass",
+    40: "bouncy two-tone ska with a brisk offbeat guitar skank, Hammond organ, punchy horns and fast straight drums",
+    44: "sunny roots reggae with one-drop drums, an offbeat guitar skank, organ bubble and a round melodic bassline",
+    68: "salsa-flavoured Latin dance with piano montuno, congas, timbales, a brass section and a driving tumbao bass",
+    74: "upbeat 1980s Japanese fusion with a soaring lead guitar, synth brass, busy electric bass and crisp straight drums",
     89: "sparkling idol pop with glockenspiel, fast synth arpeggios, a four-on-the-floor kick and a big brass hit",
 }
 
 
+CATALOG = "753e3910"  # the last game with the original catalog; docs/ now holds the remakes
+
+
 def stages():
-    html = (ROOT / "docs/index.html").read_text(encoding="utf-8")
+    html = subprocess.run(["git", "-C", str(ROOT), "show", f"{CATALOG}:docs/index.html"],
+                          capture_output=True, text=True, check=True).stdout
     return {s["title"]: s for s in json.loads(re.search(r"^const stages=(.*);$", html, re.M)[1])}
 
 
