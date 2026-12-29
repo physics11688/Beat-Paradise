@@ -97,24 +97,25 @@ def bar_melody(mel, bars):
 
 
 def _rests(start, end):
-    """Rests from `start` to `end` (beats in a bar): an eighth up to the next beat,
-    then half rests on beats 1 and 3, quarter rests otherwise."""
+    """Rests from `start` to `end` (beats in a bar): a sixteenth up to the next eighth, an eighth
+    up to the next beat, then half rests on beats 1 and 3, quarter rests otherwise."""
     out, t = [], start
     while t < end - 1e-9:
-        v = .5 if t % 1 or end - t < 1 else 2 if t % 2 == 0 and end - t >= 2 else 1
+        v = .25 if t % .5 or end - t < .5 else .5 if t % 1 or end - t < 1 else 2 if t % 2 == 0 and end - t >= 2 else 1
         out.append([v, 0, 0, 0]); t += v
     return out
 
 
-def tap_bars(taps, n):
-    """Chart bars from tap times (beats from the start, on the eighth-note grid).
-    Each tap is written as a quarter note when it is on a beat and the next tap is
-    at least a beat away, otherwise as an eighth; the rest of the time is rests.
-    Only quarters, eighths and plain rests, so the score reads at a glance."""
+def tap_bars(taps, n, grid=.5):
+    """Chart bars from tap times (beats from the start, on the eighth-note grid, or the sixteenth
+    grid with grid=.25). Each tap is written as a quarter note when it is on a beat and the next tap
+    is at least a beat away, as an eighth when it is on the eighth grid and the next tap is at least
+    an eighth away, otherwise as a sixteenth; the rest of the time is rests. Only plain values, so
+    the score reads at a glance."""
     by_bar = [[] for _ in range(n)]
     for t in sorted(set(taps)):
-        if t % .5 or not 0 <= t < 4 * n:
-            raise ValueError(f"tap {t} is off the eighth-note grid")
+        if t % grid or not 0 <= t < 4 * n:
+            raise ValueError(f"tap {t} is off the {'eighth' if grid == .5 else 'sixteenth'}-note grid")
         by_bar[int(t // 4)].append(t % 4)
     bars = []
     for i, ts in enumerate(by_bar):
@@ -122,12 +123,68 @@ def tap_bars(taps, n):
         for k, t in enumerate(ts):
             row += _rests(cur, t)
             nxt = ts[k + 1] if k + 1 < len(ts) else 4.
-            v = 1 if t % 1 == 0 and nxt - t >= 1 else .5
+            v = 1 if t % 1 == 0 and nxt - t >= 1 else .5 if t % .5 == 0 and nxt - t >= .5 else .25
             accent = int(k == 0 and t == 0 and i >= 16 and i % 4 == 0)  # chorus phrase starts
             row.append([v, 1, accent, 0]); cur = t + v
         row += _rests(cur, 4.)
         bars.append(row)
     return bars
+
+
+def onset_curve(audio, bpm, start=0., rate=22050, n_fft=1024, hop=128):
+    """Attack strength of the music at a time given in beats (spectral flux of the log spectrum,
+    the strongest within 25 ms, scaled so 1 is a loud attack for this song). Shows where the
+    drums and the band hit, for bars whose melody alone would be a flat run of eighths."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    y = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    k = (len(y) - n_fft) // hop
+    win = np.hanning(n_fft).astype(np.float32)
+    mag = np.empty((k, n_fft // 2 + 1), np.float32)
+    for a in range(0, k, 2048):  # in blocks, to keep memory small
+        idx = np.arange(a, min(k, a + 2048))[:, None] * hop + np.arange(n_fft)[None, :]
+        mag[a:a + len(idx)] = np.log1p(100 * np.abs(np.fft.rfft(y[idx] * win, axis=1)))
+    flux = np.r_[0, np.maximum(np.diff(mag, axis=0), 0).sum(1)]
+    times = (np.arange(k) * hop + n_fft / 2) / rate
+    scale = np.percentile(flux, 98) + 1e-9
+    p = 60 / bpm
+
+    def strength(beat):
+        t = start + beat * p
+        sel = flux[(times >= t - .025) & (times <= t + .025)]
+        return float(sel.max() / scale) if len(sel) else 0.
+    return strength
+
+
+def _gallop(taps, bpm):
+    """Sixteenths that stay playable: none when a sixteenth is shorter than 0.1 s, and never two
+    off-eighth sixteenths in a row (a run of sixteenths becomes sixteenth-sixteenth-eighth)."""
+    out, last = [], None
+    for t in sorted(taps):
+        if t % .5:
+            if 15 / bpm < .1 or (last is not None and abs(t - .5 - last) < 1e-9):
+                continue
+            last = t
+        out.append(t)
+    return out
+
+
+def _accent_bar(bar, strength, audible, bpm):
+    """Taps for one bar from where the music hits hardest: beat 1 and the strongest eighths (four,
+    up to six when they hit at least 45 % as hard as the strongest), so the bar keeps rests, plus
+    a sixteenth after a tapped eighth when it hits as hard as the strongest eighth."""
+    eighths = [bar * 4 + k * .5 for k in range(8)]
+    st = {t: strength(t) for t in eighths}
+    top = max(st.values()) or 1.
+    order = [bar * 4] + sorted((t for t in eighths if t != bar * 4), key=lambda t: -st[t])
+    # the strongest eighths: four at least, six at most, so every bar keeps some rests
+    taps = set(order[:4]) | {t for t in order[4:6] if st[t] >= .45 * top}
+    if all(t % 1 == 0 for t in taps):  # not just the four beats: add the strongest off-beat
+        taps.add(max((t for t in eighths if t % 1), key=lambda t: st[t]))
+    for t in eighths:
+        if t in taps and strength(t + .25) >= .95 * top:
+            taps.add(t + .25)
+    return [t for t in _gallop(taps, bpm) if audible is None or audible(t)]
 
 
 def loudness(audio, rate=11025, hop=256):
@@ -151,18 +208,35 @@ def audible_beats(audio, bpm, floor=-30., window=.1, start=0.):
     return ok
 
 
-def level_taps(melody_taps, bpm, audible=None):
-    """Tap times for each level, all on melody notes the listener can hear (beats from
-    the start). Bars without such notes are left as rests.
+def level_taps(melody_taps, bpm, audible=None, strength=None):
+    """Tap times for each level, on notes the listener can hear (beats from the start).
+    Bars without such notes are left as rests.
     easy: melody notes that start on a beat (the first note of a bar that has none);
     normal: easy plus the off-beat eighths that do not continue a run of eighths;
-    hard: every melody note on the eighth-note grid (sixteenths are left out)."""
-    hard = [t for t in melody_taps if t % .5 == 0 and (audible is None or audible(t))]
-    on = set(hard)
-    easy = [t for t in hard if t % 1 == 0]
+    hard: every melody note on the sixteenth grid, thinned by _gallop. Where the melody is a flat
+    run of eighths or sixteenths for a whole bar (an ostinato), Hard follows the band's accents
+    instead (with `strength` from onset_curve), so it never drums one note value for bars on end.
+    At most two off-eighth sixteenths a bar."""
+    ok = (lambda t: True) if audible is None else audible
+    eighth = [t for t in melody_taps if t % .5 == 0 and ok(t)]
+    on = set(eighth)
+    easy = [t for t in eighth if t % 1 == 0]
     beats = {int(t // 4) for t in easy}
-    easy = sorted(easy + [min(t for t in hard if t // 4 == b) for b in {int(t // 4) for t in hard} - beats])
-    normal = sorted(set(easy) | {t for t in hard if t % 1 and not (t - .5 in on and t - 1 in on)})
+    easy = sorted(easy + [min(t for t in eighth if t // 4 == b) for b in {int(t // 4) for t in eighth} - beats])
+    normal = sorted(set(easy) | {t for t in eighth if t % 1 and not (t - .5 in on and t - 1 in on)})
+    hard = _gallop([t for t in melody_taps if t % .25 == 0 and ok(t)], bpm)
+    if strength is not None:
+        out = []
+        for b in sorted({int(t // 4) for t in hard}):
+            ts = [t for t in hard if t // 4 == b]
+            flat = len(ts) >= 7 and all(t % .5 == 0 for t in ts) or len(ts) >= 12
+            out += _accent_bar(b, strength, audible, bpm) if flat else ts
+        hard = sorted(set(out))
+    rank = (lambda t: -strength(t)) if strength is not None else (lambda t: t)
+    keep = set()
+    for b in {int(t // 4) for t in hard}:  # at most two off-eighth sixteenths a bar
+        keep |= set(sorted([t for t in hard if t // 4 == b and t % .5], key=rank)[:2])
+    hard = [t for t in hard if t % .5 == 0 or t in keep]
     return dict(easy=easy, normal=normal, hard=hard)
 
 
@@ -175,20 +249,26 @@ def lead_rest_bars(charts):
     return k
 
 
-def trim_audio(src, dst, seconds):
+def trim_audio(src, dst, seconds, fade_at=None, fade=0.):
     """Copy an mp3 without its first `seconds`, or with `-seconds` of silence added in front when
-    negative (re-encoded at the game's bitrate). Decoding honours the encoder delay, so the cut is exact."""
+    negative (re-encoded at the game's bitrate). Decoding honours the encoder delay, so the cut is
+    exact. With `fade_at`, the copy fades out over `fade` seconds from there and ends with the fade."""
     if seconds >= 0:
-        cmd = ["-ss", f"{seconds:.6f}", "-i", str(src), "-af", "afade=t=in:d=0.005"]
+        cmd, af = ["-ss", f"{seconds:.6f}", "-i", str(src)], ["afade=t=in:d=0.005"]
     else:
-        cmd = ["-i", str(src), "-af", f"adelay={-seconds * 1000:.3f}:all=1"]
-    subprocess.run(["ffmpeg", "-v", "error", "-y"] + cmd + ["-c:a", "libmp3lame", "-b:a", "192k", str(dst)], check=True)
+        cmd, af = ["-i", str(src)], [f"adelay={-seconds * 1000:.3f}:all=1"]
+    if fade_at is not None:
+        af.append(f"afade=t=out:st={fade_at:.4f}:d={fade:.4f}:curve=qsin")
+        cmd += ["-t", f"{fade_at + fade:.4f}"]
+    subprocess.run(["ffmpeg", "-v", "error", "-y"] + cmd + ["-af", ",".join(af), "-c:a", "libmp3lame", "-b:a", "192k",
+                    str(dst)], check=True)
     dur, peak = probe(dst)
     return round(dur, 5), round(peak, 5)
 
 
-def level_charts(melody_taps, n, bpm, audible=None):
-    return {k: tap_bars(v, n) for k, v in level_taps(melody_taps, bpm, audible).items()}
+def level_charts(melody_taps, n, bpm, audible=None, strength=None):
+    return {k: tap_bars(v, n, .25 if k == "hard" else .5)
+            for k, v in level_taps(melody_taps, bpm, audible, strength).items()}
 
 
 def render(wav, mp3, offset, seconds):

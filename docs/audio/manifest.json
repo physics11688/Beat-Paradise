@@ -5,902 +5,906 @@
     {
       "title": "First Steps",
       "bpm": 95.9991,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-first-steps-sync1.mp3",
+      "file": "ai-ace-first-steps-s1e28.mp3",
       "peak": 0.79433,
-      "duration": 81.24
+      "duration": 75.192
     },
     {
       "title": "Offbeat Avenue",
       "bpm": 105.6386,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-offbeat-avenue-sync2.mp3",
+      "file": "ai-ace-offbeat-avenue-s2e28.mp3",
       "peak": 0.82224,
-      "duration": 71.496
+      "duration": 66.072
     },
     {
       "title": "Midnight Groove",
       "bpm": 114.3912,
-      "bars": 29,
+      "bars": 26,
       "swing": 0.5,
-      "file": "ai-ace-midnight-groove-sync4.mp3",
-      "peak": 0.8414,
-      "duration": 61.848
+      "file": "ai-ace-midnight-groove-s3e28.mp3",
+      "peak": 0.80353,
+      "duration": 58.92
     },
     {
       "title": "Sunshine Station",
       "bpm": 100.0009,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-sunshine-station-sync1.mp3",
+      "file": "ai-ace-sunshine-station-s1e28.mp3",
       "peak": 0.81283,
-      "duration": 78.048
+      "duration": 72.192
     },
     {
       "title": "Neon Highway",
       "bpm": 133.0051,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-neon-highway-sync1.mp3",
+      "file": "ai-ace-neon-highway-s1e28.mp3",
       "peak": 0.78524,
-      "duration": 58.992
+      "duration": 54.288
     },
     {
       "title": "Pocket Funk",
       "bpm": 102.9756,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-pocket-funk-sync1.mp3",
+      "file": "ai-ace-pocket-funk-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 75.816
+      "duration": 70.104
     },
     {
       "title": "Island Bounce",
       "bpm": 109.9965,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-island-bounce-sync1.mp3",
+      "file": "ai-ace-island-bounce-s1e28.mp3",
       "peak": 0.79433,
-      "duration": 71.04
+      "duration": 65.64
     },
     {
       "title": "Clockwork City",
       "bpm": 119.9986,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-clockwork-city-sync1.mp3",
+      "file": "ai-ace-clockwork-city-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 65.232
+      "duration": 60.168
     },
     {
       "title": "Brass Boulevard",
       "bpm": 114.9987,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-brass-boulevard-sync1.mp3",
+      "file": "ai-ace-brass-boulevard-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 67.992
+      "duration": 62.784
     },
     {
       "title": "Moonlight Letters",
       "bpm": 82.0019,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-moonlight-letters-sync1.mp3",
+      "file": "ai-ace-moonlight-letters-s1e28.mp3",
       "peak": 0.81283,
-      "duration": 94.896
+      "duration": 87.168
     },
     {
       "title": "Pixel Carnival",
       "bpm": 142.2405,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-pixel-carnival-sync1.mp3",
+      "file": "ai-ace-pixel-carnival-s1e28.mp3",
       "peak": 0.79433,
-      "duration": 55.248
+      "duration": 50.76
     },
     {
       "title": "After Hours",
       "bpm": 90.9123,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-after-hours-sync1.mp3",
+      "file": "ai-ace-after-hours-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 85.704
+      "duration": 79.128
     },
     {
       "title": "Golden Street",
       "bpm": 200.0,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-golden-street-sync1.mp3",
+      "file": "ai-ace-golden-street-s1e28.mp3",
       "peak": 0.78524,
-      "duration": 39.648
+      "duration": 36.72
     },
     {
       "title": "Candy Garden",
       "bpm": 110.36,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-candy-garden-sync2.mp3",
-      "peak": 0.80353,
-      "duration": 68.856
+      "file": "ai-ace-candy-garden-s2e28.mp3",
+      "peak": 0.76736,
+      "duration": 63.24
     },
     {
       "title": "Morning Radio",
       "bpm": 105.6208,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-morning-radio-sync1.mp3",
+      "file": "ai-ace-morning-radio-s1e28.mp3",
       "peak": 0.79433,
-      "duration": 73.776
+      "duration": 68.352
     },
     {
       "title": "Skyline Station",
       "bpm": 112.2694,
-      "bars": 30,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-skyline-station-sync3.mp3",
-      "peak": 0.80353,
-      "duration": 65.448
+      "file": "ai-ace-skyline-station-s2e28.mp3",
+      "peak": 0.81283,
+      "duration": 62.16
     },
     {
       "title": "Summer Ride",
       "bpm": 101.9568,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-summer-ride-sync1.mp3",
+      "file": "ai-ace-summer-ride-s1e28.mp3",
       "peak": 0.81283,
-      "duration": 76.536
+      "duration": 70.8
     },
     {
       "title": "Rainbow Steps",
       "bpm": 113.9901,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-rainbow-steps-sync2.mp3",
+      "file": "ai-ace-rainbow-steps-s2e28.mp3",
       "peak": 0.79433,
-      "duration": 66.504
+      "duration": 61.224
     },
     {
       "title": "Happy Cafe",
       "bpm": 100.0,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-happy-cafe-sync2.mp3",
+      "file": "ai-ace-happy-cafe-s2e28.mp3",
       "peak": 0.81283,
-      "duration": 75.624
+      "duration": 69.792
     },
     {
       "title": "Dream Road",
       "bpm": 113.0,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-dream-road-sync1.mp3",
-      "peak": 0.83176,
-      "duration": 69.192
+      "file": "ai-ace-dream-road-s1e28.mp3",
+      "peak": 0.81283,
+      "duration": 63.888
     },
     {
       "title": "Lemon Street",
       "bpm": 199.6449,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-lemon-street-sync2.mp3",
+      "file": "ai-ace-lemon-street-s2e28.mp3",
       "peak": 0.78524,
-      "duration": 38.52
+      "duration": 35.568
     },
     {
       "title": "Bright Garden",
       "bpm": 114.1686,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-bright-garden-sync1.mp3",
+      "file": "ai-ace-bright-garden-s1e28.mp3",
       "peak": 0.79433,
-      "duration": 68.544
+      "duration": 63.24
     },
     {
       "title": "Cloud Radio",
       "bpm": 102.002,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-cloud-radio-sync1.mp3",
+      "file": "ai-ace-cloud-radio-s1e28.mp3",
       "peak": 0.79433,
-      "duration": 76.512
+      "duration": 70.776
     },
     {
       "title": "Thunder Riff",
       "bpm": 150.0534,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-thunder-riff-sync2.mp3",
+      "file": "ai-ace-thunder-riff-s2e28.mp3",
       "peak": 0.79433,
-      "duration": 50.832
+      "duration": 46.512
     },
     {
       "title": "Electric Run",
       "bpm": 127.9934,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-electric-run-sync2.mp3",
+      "file": "ai-ace-electric-run-s2e28.mp3",
       "peak": 0.81283,
-      "duration": 59.352
+      "duration": 54.528
     },
     {
       "title": "Wild City",
       "bpm": 150.0559,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-wild-city-sync1.mp3",
+      "file": "ai-ace-wild-city-s1e28.mp3",
       "peak": 0.78524,
-      "duration": 52.44
+      "duration": 48.12
     },
     {
       "title": "Crimson Line",
       "bpm": 129.9984,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-crimson-line-sync1.mp3",
+      "file": "ai-ace-crimson-line-s1e28.mp3",
       "peak": 0.81283,
-      "duration": 60.312
+      "duration": 55.536
     },
     {
       "title": "Silver Express",
       "bpm": 210.0082,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-silver-express-sync1.mp3",
+      "file": "ai-ace-silver-express-s1e28.mp3",
       "peak": 0.79433,
-      "duration": 37.824
+      "duration": 35.112
     },
     {
       "title": "Rapid Highway",
       "bpm": 130.0146,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-rapid-highway-sync1.mp3",
+      "file": "ai-ace-rapid-highway-s1e28.mp3",
       "peak": 0.82224,
-      "duration": 60.288
+      "duration": 55.536
     },
     {
       "title": "Fire Rush",
       "bpm": 108.747,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-fire-rush-sync1.mp3",
-      "peak": 0.76736,
-      "duration": 71.736
+      "file": "ai-ace-fire-rush-s1e28.mp3",
+      "peak": 0.73282,
+      "duration": 66.384
     },
     {
       "title": "Storm Drive",
       "bpm": 131.0508,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-storm-drive-sync1.mp3",
+      "file": "ai-ace-storm-drive-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 59.88
+      "duration": 55.08
     },
     {
       "title": "Rocket Riff",
       "bpm": 107.3414,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-rocket-riff-sync2.mp3",
-      "peak": 0.80353,
-      "duration": 70.152
+      "file": "ai-ace-rocket-riff-s2e28.mp3",
+      "peak": 0.71614,
+      "duration": 65.016
     },
     {
       "title": "Steel Run",
       "bpm": 130.9956,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-steel-run-sync2.mp3",
+      "file": "ai-ace-steel-run-s2e28.mp3",
       "peak": 0.80353,
-      "duration": 58.056
+      "duration": 53.28
     },
     {
       "title": "Rising City",
       "bpm": 140.002,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-rising-city-sync2.mp3",
+      "file": "ai-ace-rising-city-s2e28.mp3",
       "peak": 0.81283,
-      "duration": 54.384
+      "duration": 49.848
     },
     {
       "title": "Velvet Beat",
       "bpm": 127.1334,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-velvet-beat-sync2.mp3",
+      "file": "ai-ace-velvet-beat-s2e28.mp3",
       "peak": 0.82224,
-      "duration": 59.784
+      "duration": 54.888
     },
     {
       "title": "Groovy Room",
       "bpm": 110.0109,
-      "bars": 30,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-groovy-room-sync3.mp3",
-      "peak": 0.79433,
-      "duration": 66.696
+      "file": "ai-ace-groovy-room-s2e28.mp3",
+      "peak": 0.80353,
+      "duration": 63.432
     },
     {
       "title": "Cosmic Groove",
       "bpm": 106.0011,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-cosmic-groove-sync2.mp3",
+      "file": "ai-ace-cosmic-groove-s2e28.mp3",
       "peak": 0.79433,
-      "duration": 71.4
+      "duration": 65.832
     },
     {
       "title": "Pocket Shuffle",
-      "bpm": 101.7486,
+      "bpm": 102,
       "bars": 32,
-      "swing": 0.5,
-      "file": "ai-ace-pocket-shuffle-sync1.mp3",
-      "peak": 0.85114,
-      "duration": 77.232
+      "swing": 0.57,
+      "file": "v15-melodic-track-038.mp3",
+      "peak": 0.66901,
+      "rms": 0.10173,
+      "duration": 75.64413
     },
     {
       "title": "Disco Avenue",
       "bpm": 109.0263,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-disco-avenue-sync1.mp3",
-      "peak": 0.8414,
-      "duration": 71.688
+      "file": "ai-ace-disco-avenue-s1e28.mp3",
+      "peak": 0.82224,
+      "duration": 66.216
     },
     {
       "title": "Midnight Club",
       "bpm": 199.8554,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-midnight-club-sync1.mp3",
+      "file": "ai-ace-midnight-club-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 39.648
+      "duration": 36.744
     },
     {
       "title": "Purple Machine",
       "bpm": 108.0,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-purple-machine-sync1.mp3",
+      "file": "ai-ace-purple-machine-s1e28.mp3",
       "peak": 0.83176,
-      "duration": 72.336
+      "duration": 66.84
     },
     {
       "title": "Lucky Walk",
       "bpm": 190.2009,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-lucky-walk-sync2.mp3",
+      "file": "ai-ace-lucky-walk-s2e28.mp3",
       "peak": 0.78524,
-      "duration": 40.344
+      "duration": 37.176
     },
     {
       "title": "Cool Beat",
       "bpm": 115.9906,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-cool-beat-sync2.mp3",
+      "file": "ai-ace-cool-beat-s2e28.mp3",
       "peak": 0.8414,
-      "duration": 65.376
+      "duration": 60.168
     },
     {
       "title": "Magic Room",
-      "bpm": 94.9361,
-      "bars": 32,
-      "swing": 0.5,
-      "file": "ai-ace-magic-room-sync1.mp3",
-      "peak": 0.82224,
-      "duration": 82.104
+      "bpm": 95,
+      "bars": 8,
+      "swing": 0.6666666666666666,
+      "file": "v3-jazz-track-044.mp3",
+      "peak": 0.67042,
+      "rms": 0.11478,
+      "duration": 20.56052
     },
     {
       "title": "Urban Groove",
       "bpm": 109.9514,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-urban-groove-sync1.mp3",
+      "file": "ai-ace-urban-groove-s1e28.mp3",
       "peak": 0.82224,
-      "duration": 71.088
+      "duration": 65.664
     },
     {
       "title": "Tropical Beach",
       "bpm": 152.0075,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-tropical-beach-sync2.mp3",
+      "file": "ai-ace-tropical-beach-s2e28.mp3",
       "peak": 0.80353,
-      "duration": 50.184
+      "duration": 45.912
     },
     {
       "title": "Coral Bounce",
       "bpm": 120.0,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-coral-bounce-sync2.mp3",
-      "peak": 0.81283,
-      "duration": 63.24
+      "file": "ai-ace-coral-bounce-s2e28.mp3",
+      "peak": 0.74131,
+      "duration": 58.152
     },
     {
       "title": "Mango Bay",
       "bpm": 104.9866,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-mango-bay-sync1.mp3",
+      "file": "ai-ace-mango-bay-s1e28.mp3",
       "peak": 0.8414,
-      "duration": 74.352
+      "duration": 68.76
     },
     {
       "title": "Sunny Party",
       "bpm": 123.9997,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-sunny-party-sync1.mp3",
+      "file": "ai-ace-sunny-party-s1e28.mp3",
       "peak": 0.79433,
-      "duration": 63.168
+      "duration": 58.224
     },
     {
       "title": "Palm Island",
       "bpm": 101.7878,
-      "bars": 30,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-palm-island-sync1.mp3",
+      "file": "ai-ace-palm-island-s1e28.mp3",
       "peak": 0.77625,
-      "duration": 71.88
+      "duration": 70.92
     },
     {
       "title": "Coconut Market",
       "bpm": 123.0087,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-coconut-market-sync2.mp3",
-      "peak": 0.80353,
-      "duration": 62.16
+      "file": "ai-ace-coconut-market-s2e28.mp3",
+      "peak": 0.76736,
+      "duration": 56.736
     },
     {
       "title": "Ocean Coast",
       "bpm": 102.0532,
-      "bars": 31,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-ocean-coast-sync2.mp3",
-      "peak": 0.81283,
-      "duration": 74.136
+      "file": "ai-ace-ocean-coast-s1e28.mp3",
+      "peak": 0.79433,
+      "duration": 70.728
     },
     {
       "title": "Salsa Dance",
       "bpm": 120.0212,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-salsa-dance-sync1.mp3",
+      "file": "ai-ace-salsa-dance-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 65.232
+      "duration": 60.144
     },
     {
       "title": "Breeze Beach",
       "bpm": 102.3244,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-breeze-beach-sync1.mp3",
+      "file": "ai-ace-breeze-beach-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 76.56
+      "duration": 70.536
     },
     {
       "title": "Rio Bounce",
       "bpm": 123.0096,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-rio-bounce-sync2.mp3",
+      "file": "ai-ace-rio-bounce-s2e28.mp3",
       "peak": 0.80353,
-      "duration": 61.704
+      "duration": 56.736
     },
     {
       "title": "Carnival Bay",
       "bpm": 105.0177,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-carnival-bay-sync2.mp3",
+      "file": "ai-ace-carnival-bay-s2e28.mp3",
       "peak": 0.80353,
-      "duration": 72.048
+      "duration": 66.456
     },
     {
       "title": "Digital Dash",
       "bpm": 140.0007,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-digital-dash-sync1.mp3",
+      "file": "ai-ace-digital-dash-s1e28.mp3",
       "peak": 0.83176,
-      "duration": 56.088
+      "duration": 51.576
     },
     {
       "title": "Laser Signal",
       "bpm": 124.0933,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-laser-signal-sync1.mp3",
+      "file": "ai-ace-laser-signal-s1e28.mp3",
       "peak": 0.81283,
-      "duration": 63.144
+      "duration": 58.176
     },
     {
       "title": "Future Core",
       "bpm": 125.0,
-      "bars": 30,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-future-core-sync1.mp3",
+      "file": "ai-ace-future-core-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 58.824
+      "duration": 57.744
     },
     {
       "title": "Plasma Space",
       "bpm": 124.0104,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-plasma-space-sync1.mp3",
+      "file": "ai-ace-plasma-space-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 63.168
+      "duration": 58.224
     },
     {
       "title": "Cyber Grid",
       "bpm": 137.9963,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-cyber-grid-sync1.mp3",
-      "peak": 0.80353,
-      "duration": 56.88
+      "file": "ai-ace-cyber-grid-s1e28.mp3",
+      "peak": 0.77625,
+      "duration": 52.32
     },
     {
       "title": "Neon Wave",
       "bpm": 123.0,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-neon-wave-sync1.mp3",
+      "file": "ai-ace-neon-wave-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 63.672
+      "duration": 58.704
     },
     {
       "title": "Quantum Drive",
       "bpm": 141.1839,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-quantum-drive-sync1.mp3",
+      "file": "ai-ace-quantum-drive-s1e28.mp3",
       "peak": 0.78524,
-      "duration": 55.68
+      "duration": 51.144
     },
     {
       "title": "Pulse Loop",
       "bpm": 125.0015,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-pulse-loop-sync1.mp3",
-      "peak": 0.80353,
-      "duration": 62.664
+      "file": "ai-ace-pulse-loop-s1e28.mp3",
+      "peak": 0.74989,
+      "duration": 57.744
     },
     {
       "title": "Circuit Dash",
       "bpm": 132.0035,
-      "bars": 31,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-circuit-dash-sync1.mp3",
+      "file": "ai-ace-circuit-dash-s1e28.mp3",
       "peak": 0.79433,
-      "duration": 57.6
+      "duration": 54.696
     },
     {
       "title": "Electric Signal",
       "bpm": 126.0,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-electric-signal-sync1.mp3",
+      "file": "ai-ace-electric-signal-s1e28.mp3",
       "peak": 0.79433,
-      "duration": 62.184
+      "duration": 57.288
     },
     {
       "title": "Binary Core",
       "bpm": 142.6292,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-binary-core-sync1.mp3",
+      "file": "ai-ace-binary-core-s1e28.mp3",
       "peak": 0.78524,
-      "duration": 54.84
+      "duration": 50.616
     },
     {
       "title": "Royal Gate",
-      "bpm": 106.809,
-      "bars": 31,
+      "bpm": 106,
+      "bars": 8,
       "swing": 0.5,
-      "file": "ai-ace-royal-gate-sync2.mp3",
-      "peak": 0.79433,
-      "duration": 70.752
+      "file": "v16-catalog-track-068.mp3",
+      "peak": 0.55531,
+      "rms": 0.13203,
+      "duration": 18.4632
     },
     {
       "title": "Copper March",
       "bpm": 126.0127,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-copper-march-sync2.mp3",
-      "peak": 0.82224,
-      "duration": 60.264
+      "file": "ai-ace-copper-march-s2e28.mp3",
+      "peak": 0.80353,
+      "duration": 55.392
     },
     {
       "title": "Grand Square",
       "bpm": 106.359,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-grand-square-sync1.mp3",
+      "file": "ai-ace-grand-square-s1e28.mp3",
       "peak": 0.79433,
-      "duration": 73.584
+      "duration": 67.872
     },
     {
       "title": "Festival Hall",
       "bpm": 186.434,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-festival-hall-sync1.mp3",
+      "file": "ai-ace-festival-hall-s1e28.mp3",
       "peak": 0.81283,
-      "duration": 42.384
+      "duration": 39.168
     },
     {
       "title": "Victory Procession",
-      "bpm": 106.4558,
-      "bars": 32,
+      "bpm": 108,
+      "bars": 8,
       "swing": 0.5,
-      "file": "ai-ace-victory-procession-sync1.mp3",
-      "peak": 0.81283,
-      "duration": 73.776
+      "file": "v16-catalog-track-072.mp3",
+      "peak": 0.66262,
+      "rms": 0.10739,
+      "duration": 18.12778
     },
     {
       "title": "Parade Road",
       "bpm": 129.0533,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-parade-road-sync1.mp3",
+      "file": "ai-ace-parade-road-s1e28.mp3",
       "peak": 0.78524,
-      "duration": 60.744
+      "duration": 55.944
     },
     {
       "title": "Liberty Cadence",
       "bpm": 108.3013,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-liberty-cadence-sync2.mp3",
+      "file": "ai-ace-liberty-cadence-s2e28.mp3",
       "peak": 0.79433,
-      "duration": 70.032
+      "duration": 64.44
     },
     {
       "title": "Golden Park",
       "bpm": 173.6318,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-golden-park-sync2.mp3",
+      "file": "ai-ace-golden-park-s2e28.mp3",
       "peak": 0.78524,
-      "duration": 44.256
+      "duration": 40.44
     },
     {
       "title": "Morning Gate",
       "bpm": 110.0228,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-morning-gate-sync2.mp3",
+      "file": "ai-ace-morning-gate-s2e28.mp3",
       "peak": 0.82224,
-      "duration": 68.832
+      "duration": 63.432
     },
     {
       "title": "Banner March",
       "bpm": 125.1242,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-banner-march-sync1.mp3",
+      "file": "ai-ace-banner-march-s1e28.mp3",
       "peak": 0.81283,
-      "duration": 62.616
+      "duration": 57.696
     },
     {
       "title": "Brass Square",
       "bpm": 107.0088,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-brass-square-sync1.mp3",
+      "file": "ai-ace-brass-square-s1e28.mp3",
       "peak": 0.82224,
-      "duration": 73.008
+      "duration": 67.464
     },
     {
       "title": "Quiet Rain",
       "bpm": 72.0178,
-      "bars": 26,
+      "bars": 23,
       "swing": 0.5,
-      "file": "ai-ace-quiet-rain-sync2.mp3",
+      "file": "ai-ace-quiet-rain-s2e24.mp3",
       "peak": 0.82224,
-      "duration": 87.888
+      "duration": 81.888
     },
     {
       "title": "Blue River",
       "bpm": 76.0059,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-blue-river-sync1.mp3",
+      "file": "ai-ace-blue-river-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 102.288
+      "duration": 93.648
     },
     {
       "title": "Evening Lights",
       "bpm": 94.0114,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-evening-lights-sync2.mp3",
+      "file": "ai-ace-evening-lights-s2e28.mp3",
       "peak": 0.80353,
-      "duration": 80.376
+      "duration": 74.112
     },
     {
       "title": "Gentle Dream",
       "bpm": 78.006,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-gentle-dream-sync2.mp3",
+      "file": "ai-ace-gentle-dream-s2e28.mp3",
       "peak": 0.80353,
-      "duration": 96.624
+      "duration": 88.296
     },
     {
       "title": "Starlit Waltz",
       "bpm": 96.0047,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-starlit-waltz-sync2.mp3",
-      "peak": 0.79433,
-      "duration": 78.744
+      "file": "ai-ace-starlit-waltz-s2e28.mp3",
+      "peak": 0.76736,
+      "duration": 72.696
     },
     {
       "title": "Paper Window",
       "bpm": 74.0,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-paper-window-sync2.mp3",
+      "file": "ai-ace-paper-window-s2e28.mp3",
       "peak": 0.87096,
-      "duration": 101.784
+      "duration": 92.808
     },
     {
       "title": "Silver Letters",
       "bpm": 65.0009,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-silver-letters-sync1.mp3",
-      "peak": 0.86099,
-      "duration": 119.4
+      "file": "ai-ace-silver-letters-s1e28.mp3",
+      "peak": 0.80353,
+      "duration": 108.648
     },
     {
       "title": "Winter Moon",
       "bpm": 72.9964,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-winter-moon-sync1.mp3",
+      "file": "ai-ace-winter-moon-s1e28.mp3",
       "peak": 0.90157,
-      "duration": 106.44
+      "duration": 97.296
     },
     {
       "title": "Soft Rain",
       "bpm": 65.0008,
-      "bars": 31,
+      "bars": 27,
       "swing": 0.5,
-      "file": "ai-ace-soft-rain-sync2.mp3",
+      "file": "ai-ace-soft-rain-s2e28.mp3",
       "peak": 0.8414,
-      "duration": 115.68
+      "duration": 104.952
     },
     {
       "title": "Distant River",
       "bpm": 76.9977,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-distant-river-sync1.mp3",
+      "file": "ai-ace-distant-river-s1e28.mp3",
       "peak": 0.85114,
-      "duration": 100.968
+      "duration": 92.496
     },
     {
       "title": "Little Lights",
       "bpm": 70.0005,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-little-lights-sync1.mp3",
+      "file": "ai-ace-little-lights-s1e28.mp3",
       "peak": 0.8414,
-      "duration": 110.952
+      "duration": 101.256
     },
     {
       "title": "Pixel Zone",
       "bpm": 133.6626,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-pixel-zone-sync1.mp3",
-      "peak": 0.79433,
-      "duration": 58.584
+      "file": "ai-ace-pixel-zone-s1e28.mp3",
+      "peak": 0.75858,
+      "duration": 54.024
     },
     {
       "title": "Tiny Run",
       "bpm": 120.0,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-tiny-run-sync1.mp3",
+      "file": "ai-ace-tiny-run-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 65.232
+      "duration": 60.168
     },
     {
       "title": "Power Dungeon",
       "bpm": 134.9983,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-power-dungeon-sync1.mp3",
+      "file": "ai-ace-power-dungeon-s1e28.mp3",
       "peak": 0.78524,
-      "duration": 58.128
+      "duration": 53.472
     },
     {
       "title": "Turbo Quest",
       "bpm": 225.0522,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-turbo-quest-sync1.mp3",
-      "peak": 0.79433,
-      "duration": 35.352
+      "file": "ai-ace-turbo-quest-s1e28.mp3",
+      "peak": 0.78524,
+      "duration": 32.952
     },
     {
       "title": "Retro Castle",
       "bpm": 134.6638,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-retro-castle-sync1.mp3",
+      "file": "ai-ace-retro-castle-s1e28.mp3",
       "peak": 0.83176,
-      "duration": 58.128
+      "duration": 53.616
     },
     {
       "title": "Arcade Jump",
       "bpm": 214.7445,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-arcade-jump-sync1.mp3",
+      "file": "ai-ace-arcade-jump-s1e28.mp3",
       "peak": 0.81283,
-      "duration": 37.08
+      "duration": 34.392
     },
     {
       "title": "Level World",
       "bpm": 135.0001,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-level-world-sync1.mp3",
-      "peak": 0.80353,
-      "duration": 58.128
+      "file": "ai-ace-level-world-s1e28.mp3",
+      "peak": 0.79433,
+      "duration": 53.472
     },
     {
       "title": "Bonus Game",
       "bpm": 122.3466,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-bonus-game-sync1.mp3",
+      "file": "ai-ace-bonus-game-s1e28.mp3",
       "peak": 0.85114,
-      "duration": 63.72
+      "duration": 59.016
     },
     {
       "title": "Bit Zone",
       "bpm": 134.8382,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-bit-zone-sync1.mp3",
+      "file": "ai-ace-bit-zone-s1e28.mp3",
       "peak": 0.78524,
-      "duration": 58.128
+      "duration": 53.544
     },
     {
       "title": "Rainbow Run",
       "bpm": 210.4843,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-rainbow-run-sync1.mp3",
+      "file": "ai-ace-rainbow-run-s1e28.mp3",
       "peak": 0.80353,
-      "duration": 37.824
+      "duration": 35.04
     },
     {
       "title": "Secret Dungeon",
       "bpm": 138.0719,
-      "bars": 32,
+      "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-secret-dungeon-sync1.mp3",
+      "file": "ai-ace-secret-dungeon-s1e28.mp3",
       "peak": 0.79433,
-      "duration": 56.856
+      "duration": 52.296
     }
   ]
 }

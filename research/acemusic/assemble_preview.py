@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "jpop"))
 from game_song import onsets  # noqa: E402
 sys.path.insert(0, str(HERE))
-from game_ace import level_charts, audible_beats, lead_rest_bars, trim_audio  # noqa: E402
+from game_ace import level_charts, audible_beats, lead_rest_bars, trim_audio, onset_curve  # noqa: E402
 
 
 def density(stage):
@@ -152,6 +152,39 @@ def drum_tap(html):
     return TAP_OLD.sub(lambda m: TAP_NEW, html)
 
 
+def phrase_end(start_bar, lead, n):
+    """Where the chart stops: the last end of a 4-bar phrase of the score that leaves two bars of
+    music for the fade-out (the remake's mp3 holds `n` bars from score bar `start_bar`)."""
+    for end in range(n - 2, lead + 8, -1):
+        if (start_bar + end) % 4 == 0:
+            return end
+    return n
+
+
+FADE_PATCHES = [
+    # the mp3 now runs past the last bar while it fades out
+    ("buffer.duration>expected+2", "buffer.duration>expected+8"),
+    # keep the music playing through its fade when the results come up; the next stop() ends it
+    ("source.connect(gain).connect(master);{const sh=decodeShift",
+     "musicSource=source;source.connect(gain).connect(master);{const sh=decodeShift"),
+    ("stop();$('status').textContent='演奏終了'",
+     "{const ms=musicSource;sources=sources.filter(n=>n!==ms);stop();fadingMusic=ms}$('status').textContent='演奏終了'"),
+    ("function stop(){",
+     "let musicSource=null,fadingMusic=null;function stop(){if(fadingMusic){try{fadingMusic.stop()}catch{}fadingMusic=null}"),
+]
+
+
+def fade_out_ending(html):
+    """Songs end at a phrase and fade out instead of stopping dead at the last bar."""
+    if "fadingMusic" in html:
+        return html
+    for a, b in FADE_PATCHES:
+        if html.count(a) != 1:
+            raise SystemExit(f"the game changed near {a!r}; update fade_out_ending")
+        html = html.replace(a, b)
+    return html
+
+
 def tap_on(html):
     """The tap sound starts at 80 % (the game set the volume slider to 0 unless a value was saved,
     so most players never heard their taps). A new storage key gives everyone the new default."""
@@ -191,17 +224,19 @@ def main():
         fit = SYNC.get(title)  # measured true tempo and the time of score beat 0 in the remake's mp3
         bpm = fit["bpm"] if fit else new[2]["bpm"]
         zero = fit["zero_ms"] / 1000 if fit else 0.
-        charts = level_charts(onsets(new[2]), len(new[2]["bars"]), bpm,  # new[2]: the melody onsets
-                              audible_beats(folder / tr["file"], bpm, start=zero))
+        n = len(new[2]["bars"])
+        charts = level_charts(onsets(new[2]), n, bpm,  # new[2]: the melody onsets
+                              audible_beats(folder / tr["file"], bpm, start=zero),
+                              onset_curve(folder / tr["file"], bpm, start=zero))
         lead = lead_rest_bars(charts)  # whole bars of rest at the start are cut, with their audio
-        charts = {k: v[lead:] for k, v in charts.items()}
-        cut = zero + lead * 4 * 60 / bpm
-        if abs(cut) > 1e-6:
-            name = tr["file"].replace(".mp3", f"-sync{lead + 1}.mp3")
-            dur, peak = trim_audio(folder / tr["file"], dest / "audio" / name, cut)
-            tr = dict(tr, file=name, bars=tr["bars"] - lead, duration=dur, peak=peak)
-        else:
-            shutil.copyfile(folder / tr["file"], dest / "audio" / tr["file"])
+        end = phrase_end(meta["report"].get("start_bar", 0), lead, n)
+        charts = {k: v[lead:end] for k, v in charts.items()}
+        bar_s = 4 * 60 / bpm
+        fade = min(5., max(3., 2 * bar_s))  # the music goes on past the last bar and fades out
+        name = tr["file"].replace(".mp3", f"-s{lead + 1}e{end}.mp3")  # a new name: the game caches by name
+        dur, peak = trim_audio(folder / tr["file"], dest / "audio" / name, zero + lead * bar_s,
+                               fade_at=(end - lead) * bar_s + 15 / bpm, fade=fade)
+        tr = dict(tr, file=name, bars=end - lead, duration=dur, peak=peak)
         tr = dict(tr, bpm=bpm)
         place = by_title[title] / len(stages)
         level = "easy" if place < 1 / 3 else "normal" if place < 2 / 3 else "hard"
@@ -218,7 +253,7 @@ def main():
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
-    html = tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio")))))
+    html = fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))
     html_path.write_text(html, encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, songs=done), ensure_ascii=False, indent=1))
