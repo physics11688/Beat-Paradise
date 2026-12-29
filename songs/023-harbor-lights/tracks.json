@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Harbor Lights Easy",
+  "bpm": 106,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-harbor-lights.mp3",
+  "peak": 0.86099,
+  "duration": 98.83021
+ },
+ {
+  "title": "Harbor Lights Normal",
+  "bpm": 106,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-harbor-lights.mp3",
+  "peak": 0.86099,
+  "duration": 98.83021
+ },
+ {
+  "title": "Harbor Lights",
+  "bpm": 106,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-harbor-lights.mp3",
+  "peak": 0.86099,
+  "duration": 98.83021
+ }
+]

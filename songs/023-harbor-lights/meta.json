@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 23,
+  "title": "Harbor Lights",
+  "genre": "citypop",
+  "label": "シティポップ",
+  "icon": "🌃",
+  "bpm": 108,
+  "key": "F major",
+  "lead": "alto saxophone",
+  "seconds": 95,
+  "caption": "Mellow 1980s Japanese city pop with Rhodes electric piano, chorus-drenched guitar and slap bass, at 108 BPM in F major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Cloud Radio"
+ },
+ "seed": 2327,
+ "try_": 1,
+ "generate_seconds": 2342,
+ "report": {
+  "file": "ai-ace-harbor-lights.mp3",
+  "bpm": 106,
+  "bars": 41,
+  "start_bar": 0,
+  "offset": -0.573,
+  "salience": 2.65,
+  "salience_median": 1.03,
+  "duration": 98.83021,
+  "peak": 0.86099,
+  "empty_bars": 3,
+  "charts": {
+   "Harbor Lights Easy": 67,
+   "Harbor Lights Normal": 126,
+   "Harbor Lights": 174
+  },
+  "tempo_wander_ms": 0.86,
+  "pulse": 4.81
+ }
+}
