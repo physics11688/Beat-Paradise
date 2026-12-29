@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Sunset Highway Easy",
+  "bpm": 107,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-sunset-highway.mp3",
+  "peak": 0.85114,
+  "duration": 97.9626
+ },
+ {
+  "title": "Sunset Highway Normal",
+  "bpm": 107,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-sunset-highway.mp3",
+  "peak": 0.85114,
+  "duration": 97.9626
+ },
+ {
+  "title": "Sunset Highway",
+  "bpm": 107,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-sunset-highway.mp3",
+  "peak": 0.85114,
+  "duration": 97.9626
+ }
+]

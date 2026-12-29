@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 84,
+  "title": "Sunset Highway",
+  "genre": "citypop",
+  "label": "シティポップ",
+  "icon": "🌃",
+  "bpm": 110,
+  "key": "A major",
+  "lead": "electric guitar",
+  "seconds": 94,
+  "caption": "West Coast AOR city pop with crisp guitar cutting, lush strings and a breezy groove, at 110 BPM in A major, 4/4. A clear, memorable electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Paper Window"
+ },
+ "seed": 8427,
+ "try_": 1,
+ "generate_seconds": 2668,
+ "report": {
+  "file": "ai-ace-sunset-highway.mp3",
+  "bpm": 107,
+  "bars": 41,
+  "start_bar": 1,
+  "offset": 0.646,
+  "salience": 2.3,
+  "salience_median": 1.2,
+  "duration": 97.9626,
+  "peak": 0.85114,
+  "empty_bars": 2,
+  "charts": {
+   "Sunset Highway Easy": 55,
+   "Sunset Highway Normal": 140,
+   "Sunset Highway": 182
+  },
+  "tempo_wander_ms": 0.63,
+  "pulse": 4.71
+ }
+}
