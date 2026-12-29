@@ -144,7 +144,17 @@ def tap_bars(taps, n, grid=.5):
         for k, t in enumerate(ts):
             row += _rests(cur, t)
             nxt = ts[k + 1] if k + 1 < len(ts) else size
-            v = 1 if t % 1 == 0 and nxt - t >= 1 else .5 if t % .5 == 0 and nxt - t >= .5 else .25
+            gap, to_beat = nxt - t, 1 - t % 1
+            if t % 1 == 0 and gap >= 1:
+                v = 1
+            elif t % .5 == 0 and gap >= .5:
+                v = .5
+            elif t % .5 and gap >= to_beat:  # a sixteenth after the eighth: hold it to the beat
+                v = to_beat                      # (a dotted eighth or eighth, not a flag and a rest)
+            elif t % 1 == 0 and gap >= .75:
+                v = .75
+            else:
+                v = .25
             accent = int(k == 0 and t == 0 and i >= 16 and i % 4 == 0)  # chorus phrase starts
             row.append([v, 1, accent, 0]); cur = t + v
         row += _rests(cur, size)
@@ -175,6 +185,18 @@ def onset_curve(audio, bpm, start=0., rate=22050, n_fft=1024, hop=128):
         sel = flux[(times >= t - .025) & (times <= t + .025)]
         return float(sel.max() / scale) if len(sel) else 0.
     return strength
+
+
+def swing_ratio(strength, beats):
+    """Where the off-beat eighth falls in the beat (0.5 straight, about 0.6-0.67 swung), from the
+    music's attacks folded over `beats` beats. Returns 0.5 unless a swung place (up to 0.70) hits
+    clearly harder than both the straight eighth (0.5) and the straight sixteenth (0.75): music
+    with straight sixteenths (samba, latin) is not swung."""
+    xs = np.round(np.arange(.45, .7801, .01), 2)
+    fold = {x: sum(strength(b + x) for b in range(1, int(beats) - 1)) for x in xs}
+    r = max((x for x in xs if .56 <= x <= .70), key=lambda x: fold[x])
+    near = lambda c: max(fold[x] for x in xs if abs(x - c) <= .02)  # noqa: E731
+    return float(r) if fold[r] >= 1.15 * near(.5) and fold[r] >= 1.1 * near(.75) else .5
 
 
 def _gallop(taps, bpm):

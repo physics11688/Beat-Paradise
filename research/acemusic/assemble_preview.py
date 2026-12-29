@@ -19,8 +19,9 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "jpop"))
 from game_song import onsets  # noqa: E402
+from abc_score import parse  # noqa: E402
 sys.path.insert(0, str(HERE))
-from game_ace import level_charts, audible_beats, lead_rest_bars, trim_audio, onset_curve  # noqa: E402
+from game_ace import level_charts, audible_beats, lead_rest_bars, trim_audio, onset_curve, swing_ratio  # noqa: E402
 
 
 def density(stage):
@@ -152,13 +153,48 @@ def drum_tap(html):
     return TAP_OLD.sub(lambda m: TAP_NEW, html)
 
 
-def phrase_end(start_bar, lead, n):
-    """Where the chart stops: the last end of a 4-bar phrase of the score that leaves two bars of
-    music for the fade-out (the remake's mp3 holds `n` bars from score bar `start_bar`)."""
-    for end in range(n - 2, lead + 8, -1):
-        if (start_bar + end) % 4 == 0:
-            return end
-    return n
+def song_bars(score, b0, beats, half=1):
+    """Bar starts (beats from the mp3's start) of the song's own meter, over the `beats` the mp3
+    charts, and the score bar number of the first. 2/4 and 4/4 make 4-beat bars; 3/4 makes 3-beat
+    bars, 6/8 bars of three quarter beats, 5/4 five."""
+    s = parse(score)
+    size = s["bar"] / 8 / half  # 32nds -> beats (in half time when the score runs double)
+    while size < 3 - 1e-9:  # 2/4 (or 4/4 in half time) bars pair up into 4-beat bars
+        size *= 2
+    k0 = int(-(-(b0 - 1e-9) // size))  # first whole bar at or after the mp3's start
+    starts, k = [], k0
+    while k * size - b0 <= beats + 1e-9:
+        starts.append(k * size - b0); k += 1
+    return starts, k0
+
+
+ENDS_AFTER = {"chorus"}            # a song ends best when a chorus has just finished
+ENDS_BEFORE = {"outro", "silence"}  # or where the outro begins
+
+
+def song_end(score, b0, starts, first, lead, p, tail, half=1):
+    """Where the chart stops (bar index), where the fade-out starts (s from the mp3's bar 0) and its
+    length. Ends after the last chorus, or where the outro begins, when the mp3 holds music for a
+    fade after it; otherwise plays to the last bar and fades over it and what follows."""
+    s = parse(score)
+    secs = [(pos / 8 / half - b0, name.lower()) for pos, name in s["sections"]]
+    nb = len(starts) - 1
+    bar_s = (starts[1] - starts[0]) * p if nb else 4 * p
+    cands = []
+    for k in range(1, len(secs)):
+        at, prev, nxt = secs[k][0], secs[k - 1][1], secs[k][1]
+        if prev not in ENDS_AFTER and nxt not in ENDS_BEFORE:
+            continue
+        e = min(range(len(starts)), key=lambda i: (abs(starts[i] - at), -i))  # nearest barline
+        room = (starts[-1] - starts[e]) * p + tail
+        if e - lead >= 20 and e < nb and room >= 3:  # at least 20 bars of play
+            cands.append((prev in ENDS_AFTER, e, min(5., max(3., 2 * bar_s), room)))
+    if cands:  # the last chorus end, else the last outro start
+        _, e, fade = max(cands)
+        return e, starts[e] * p + p / 4, fade
+    # the last chorus runs to the end of the recording: play it all, fade over the last bar
+    fade = bar_s + max(0., min(tail, 6.))
+    return nb, starts[nb] * p - bar_s, fade
 
 
 FADE_PATCHES = [
@@ -183,6 +219,104 @@ def fade_out_ending(html):
             raise SystemExit(f"the game changed near {a!r}; update fade_out_ending")
         html = html.replace(a, b)
     return html
+
+
+BAR_HELPERS = ("const barStartCache=new WeakMap();function barStarts(st){let m=barStartCache.get(st.bars);if(!m){m=[0];"
+               "for(const bar of st.bars)m.push(m[m.length-1]+bar.reduce((a,n)=>a+n[0],0));barStartCache.set(st.bars,m)}"
+               "return m}function barStart(st,i){const m=barStarts(st);return m[Math.min(i,m.length-1)]}"
+               "function barBeats(st,i){const m=barStarts(st);return m[i+1]-m[i]}"
+               "function totalBeats(st){const m=barStarts(st);return m[m.length-1]}"
+               "function barIndexAt(m,b){let lo=0,hi=m.length-2;while(lo<hi){const mid=(lo+hi+1)>>1;if(m[mid]<=b)lo=mid;"
+               "else hi=mid-1}return Math.max(0,lo)}function barAt(st,b){return barIndexAt(barStarts(st),b)}"
+               "function meterMark(st,j,x){const n=barBeats(st,j),prev=j?barBeats(st,j-1):4;if(Math.abs(n-prev)<1e-9)return '';"
+               "const top=Number.isInteger(n)?n:n*2,bottom=Number.isInteger(n)?4:8;return '<text x=\"'+(x+2)+'\" y=\"22\" "
+               "font-size=\"13\" font-weight=\"700\" fill=\"#262330\">'+top+'/'+bottom+'</text>'}")
+METER_PATCHES = [
+    ("function notesFor(st){", BAR_HELPERS + "function notesFor(st){"),
+    ("st.bars.forEach((bar,i)=>{let b=i*4;", "st.bars.forEach((bar,i)=>{let b=barStart(st,i);"),
+    ("times[times.length-1]=4;positions[positions.length-1]=4;",
+     "{const L=bar.reduce((a,n)=>a+n[0],0);times[times.length-1]=L;positions[positions.length-1]=L}"),
+    ("return {bars,minDev,maxDev};", "return {bars,minDev,maxDev,starts:barStarts(st)};"),
+    ("i=Math.floor(b/4);if(i>=map.bars.length)return b;",
+     "i=barIndexAt(map.starts,b);if(b>=map.starts[map.starts.length-1])return b;"),
+    ("const {times,positions}=map.bars[i],t=b-i*4;", "const {times,positions}=map.bars[i],t=b-map.starts[i];"),
+    ("return i*4+positions[k]", "return map.starts[i]+positions[k]"),
+    ("const gap=4-map.bars[i-1].positions[k];", "const gap=(map.starts[i]-map.starts[i-1])-map.bars[i-1].positions[k];"),
+    ("const x=scoreX(i*4,w);", "const x=scoreX(map.starts[Math.min(i,map.starts.length-1)],w);"),
+    ("total=scoreX(bars.length*4,w)", "total=scoreX(totalBeats(st),w)"),
+    ("s+=rhythmGlyphs(bar,scoreX(j*4,w),j,w,map.bars[j].positions)",
+     "s+=meterMark(st,j,scoreX(map.starts[j],w))+rhythmGlyphs(bar,scoreX(map.starts[j],w),j,w,map.bars[j].positions)"),
+    ("Math.min(stages[stage].bars.length*4,scoreViewBeat)", "Math.min(totalBeats(stages[stage]),scoreViewBeat)"),
+    ("const expected=st.bars.length*4*60/st.bpm", "const expected=totalBeats(st)*60/st.bpm"),
+    ("for(let i=4;i>0;i--)synthTone(ac,master,add,t-i*p,i===4?72:67,.09,.075,'sine');",
+     "{const ci=Math.min(4,Math.max(2,Math.round(barBeats(st,0))));for(let i=ci;i>0;i--)"
+     "synthTone(ac,master,add,t-i*p,i===ci?72:67,.09,.075,'sine')}"),
+    ("for(let i=0;i<st.bars.length*4;i++)synthTone(ac,master,add,t+i*p,i%4===0?72:67,.045,.055,'sine');",
+     "for(let j=0;j<st.bars.length;j++)for(let k=0;k<barBeats(st,j)-1e-9;k++)"
+     "synthTone(ac,master,add,t+(barStart(st,j)+k)*p,k===0?72:67,.045,.055,'sine');"),
+    ("scrollScore(Math.max(0,b),b<stages[stage].bars.length*4)", "scrollScore(Math.max(0,b),b<totalBeats(stages[stage]))"),
+    ("Math.floor(b/4)+1)+' 小節 / '", "barAt(stages[stage],b)+1)+' 小節 / '"),
+    ("b/(stages[stage].bars.length*4)", "b/totalBeats(stages[stage])"),
+    ("if(b>=stages[stage].bars.length*4+", "if(b>=totalBeats(stages[stage])+"),
+]
+
+
+def variable_meter(html):
+    """Bars may hold any number of beats (3/4, 6/8, a bar of 2 in the middle): the game takes each
+    bar's length from its notes instead of assuming four beats. A meter change shows on the score."""
+    if "function barStarts(" in html:
+        return html
+    for a, b in METER_PATCHES:
+        if html.count(a) != 1:
+            raise SystemExit(f"the game changed near {a!r}; update variable_meter")
+        html = html.replace(a, b)
+    if html.count("barIndex*4+beat") != 2:
+        raise SystemExit("the game's score marks changed; update variable_meter")
+    return html.replace("barIndex*4+beat", "barStart(stages[stage],barIndex)+beat")
+
+
+SCALE_PATCHES = [
+    # room between every two neighbouring symbols, from their ink (a lone sixteenth's flag
+    # reaches 16 units to the right), not only from the shortest note value
+    ("let shortest=1;for(const {positions} of map.bars){for(let k=1;k<positions.length;k++)shortest=Math.min(shortest,"
+     "positions[k]-positions[k-1])}\n let glyphScale=Math.min(1,beatPx*shortest/13);",
+     "let glyphScale=1;st.bars.forEach((bar,i)=>{const pos=map.bars[i].positions;for(let k=0;k+1<bar.length;k++){"
+     "const gap=pos[k+1]-pos[k],need=scoreInk(bar,k).right+scoreInk(bar,k+1).left+3;"
+     "glyphScale=Math.min(glyphScale,beatPx*gap/need)}});"),
+    ("const beatPx=Math.min(68,available/(lookahead+map.maxDev-map.minDev));\n const anchor=base-map.minDev*beatPx;",
+     "let beatPx=Math.min(68,available/(lookahead+map.maxDev-map.minDev));"),
+    (" const w=beatPx/glyphScale,viewHeight=",
+     " if(glyphScale<.85){const k=Math.min(150/beatPx,.85/glyphScale);beatPx*=k;glyphScale=Math.min(1,glyphScale*k)}\n"
+     " const anchor=base-map.minDev*beatPx;const w=beatPx/glyphScale,viewHeight="),
+]
+
+
+def readable_score(html):
+    """Dense bars (sixteenths at a barline) used to shrink every note on the score to half size, and
+    a sixteenth's flag could still run into the next rest. Now every pair of neighbouring symbols
+    gets room for its ink, and the score gets wider (fewer beats in view) so notes stay at least
+    85 % size."""
+    if "glyphScale<.85" in html:
+        return html
+    for a, b in SCALE_PATCHES:
+        if html.count(a) != 1:
+            raise SystemExit(f"the game changed near {a!r}; update readable_score")
+        html = html.replace(a, b)
+    return html
+
+
+SWING_LABEL_OLD = ("if(st.swing)s+='<text x=\"'+FIRST_X+'\" y=\"15\" font-size=\"12\" font-style=\"italic\">Swing ' + "
+                   "Math.round(st.swing*100) + '%</text>';else if(swingRatio(st)>.5)")
+
+
+def triplet_swing_label(html):
+    """Swung songs show the usual swing mark (two eighths = a triplet quarter and eighth, the middle
+    note left out) instead of a percentage; taps still follow the measured swing."""
+    if html.count(SWING_LABEL_OLD) != 1:
+        if "if(swingRatio(st)>.5)s+='<g transform" in html:
+            return html
+        raise SystemExit("the game's swing label changed; update triplet_swing_label")
+    return html.replace(SWING_LABEL_OLD, "if(swingRatio(st)>.5)")
 
 
 def tap_on(html):
@@ -210,7 +344,7 @@ def main():
     man = json.loads(man_path.read_text(encoding="utf-8"))
     by_title = {s["title"]: i for i, s in enumerate(stages)}
     tracks = {t["title"]: i for i, t in enumerate(man["tracks"])}
-    done, missing = [], []
+    done, missing, meters = [], [], []
     for meta_path in sorted(output.glob("songs/*/meta.json")):
         folder = meta_path.parent
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -227,39 +361,50 @@ def main():
         fit = SYNC.get(title)  # measured true tempo and the time of score beat 0 in the remake's mp3
         bpm = fit["bpm"] if fit else new[2]["bpm"]
         zero = fit["zero_ms"] / 1000 if fit else 0.
-        n = len(new[2]["bars"])
-        charts = level_charts(onsets(new[2]), n, bpm,  # new[2]: the melody onsets
-                              audible_beats(folder / tr["file"], bpm, start=zero),
-                              onset_curve(folder / tr["file"], bpm, start=zero))
+        score = (folder / "score.abc").read_text(encoding="utf-8")
+        # The score's own tempo counts the beat, even when ACE wrote twice the asked tempo: a fast
+        # swing (Lemon Street, 200) swings at that beat. half=2 would count it in half time.
+        half = 1
+        bpm /= half
+        b0 = 4. * meta["report"].get("start_bar", 0) / half  # score beat at the start of the remake's mp3
+        starts, first = song_bars(score, b0, 4 * len(new[2]["bars"]) / half, half)
+        taps = [t / half for t in onsets(new[2])]  # new[2]: the melody onsets
+        taps = [t for t in taps if starts[0] <= t < starts[-1] and t % .25 == 0]
+        strength = onset_curve(folder / tr["file"], bpm, start=zero)
+        swing = swing_ratio(strength, starts[-1])  # where the music's off-beat eighths fall
+        charts = level_charts(taps, starts, bpm, audible_beats(folder / tr["file"], bpm, start=zero), strength)
         lead = lead_rest_bars(charts)  # whole bars of rest at the start are cut, with their audio
-        end = phrase_end(meta["report"].get("start_bar", 0), lead, n)
+        p = 60 / bpm
+        tail = tr["duration"] - zero - starts[-1] * p  # music the mp3 holds after its last bar
+        end, fade_at, fade = song_end(score, b0, starts, first, lead, p, tail, half)
         charts = {k: v[lead:end] for k, v in charts.items()}
-        bar_s = 4 * 60 / bpm
-        fade = min(5., max(3., 2 * bar_s))  # the music goes on past the last bar and fades out
         name = tr["file"].replace(".mp3", f"-s{lead + 1}e{end}.mp3")  # a new name: the game caches by name
-        dur, peak = trim_audio(folder / tr["file"], dest / "audio" / name, zero + lead * bar_s,
-                               fade_at=(end - lead) * bar_s + 15 / bpm, fade=fade)
+        dur, peak = trim_audio(folder / tr["file"], dest / "audio" / name, zero + starts[lead] * p,
+                               fade_at=fade_at - starts[lead] * p, fade=fade)
         tr = dict(tr, file=name, bars=end - lead, duration=dur, peak=peak)
+        if any(abs(starts[i + 1] - starts[i] - 4) > 1e-9 for i in range(lead, end)):
+            meters.append(title)
         tr = dict(tr, bpm=bpm)
         place = by_title[was] / len(stages)
         level = "easy" if place < 1 / 3 else "normal" if place < 2 / 3 else "hard"
         pick = dict(new[0], bars=charts[level])
         stage = dict(title=title, genre=old.get("genre", pick["genre"]), icon=old.get("icon", pick["icon"]),
                      desc=pick["desc"].rsplit(" · ", 1)[0], bpm=bpm, bars=pick["bars"],
-                     levels=dict(auto=charts[level], **charts))
+                     levels=dict(auto=charts[level], **charts), **({"swing": swing} if swing > .5 else {}))
         stages[by_title[was]] = stage
         old_file = man["tracks"][tracks[was]]["file"]
-        man["tracks"][tracks[was]] = dict(title=title, bpm=tr["bpm"], bars=tr["bars"], swing=.5, file=tr["file"],
+        man["tracks"][tracks[was]] = dict(title=title, bpm=tr["bpm"], bars=tr["bars"], swing=swing, file=tr["file"],
                                             peak=tr["peak"], duration=tr["duration"])
         if not any(t["file"] == old_file for t in man["tracks"]):
             (dest / "audio" / old_file).unlink(missing_ok=True)
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
-    html = fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))
+    html = triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio")))))))))
     html_path.write_text(html, encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(dict(replaced=len(done), not_in_game=missing, songs=done), ensure_ascii=False, indent=1))
+    print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
+                     indent=1))
 
 
 if __name__ == "__main__":

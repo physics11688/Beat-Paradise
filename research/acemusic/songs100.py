@@ -68,6 +68,21 @@ REPLACE = {
     87: ("Bass Parade", "funk", 118), 88: ("Glass City", "citypop", 104), 89: ("Sparkle Line", "pop", 140),
 }
 ICON = {"pop": "☀️", "citypop": "🌃", "funk": "🪩"}
+# Each new song gets its own style, so songs of one genre do not sound alike.
+STYLE = {
+    23: "mellow 1980s Japanese city pop with Rhodes electric piano, chorus-drenched guitar and slap bass",
+    51: "P-funk groove with a fat synth bass, wah clavinet and a laid-back swaggering beat",
+    71: "power pop with bright jangly electric guitars, handclaps and a driving straight beat",
+    78: "1970s horn funk with tight brass stabs, clavinet, chicken-scratch guitar and a syncopated drum break",
+    80: "night-drive city pop with analog synth brass, gated-reverb drums and a smooth bassline",
+    81: "dreamy synth-pop with shimmering pads, a bouncing synth bass and electronic drums",
+    82: "disco funk with string stabs, octave-jumping bass and four-on-the-floor hi-hats",
+    84: "West Coast AOR city pop with crisp guitar cutting, lush strings and a breezy groove",
+    85: "retro Motown-style pop with tambourine, horn stabs, piano and a walking bass",
+    87: "slap-bass funk rock with distorted rhythm guitar, organ and hard-hitting drums",
+    88: "jazzy city pop with rich seventh chords, fretless bass and brushed drums",
+    89: "sparkling idol pop with glockenspiel, fast synth arpeggios, a four-on-the-floor kick and a big brass hit",
+}
 
 
 def stages():
@@ -103,6 +118,7 @@ def main():
         lead = leads[n % len(leads)]
         key = MAJOR[(song["id"] * 5) % len(MAJOR)]
         seconds = round(BARS * 4 * 60 / bpm + 2)
+        desc = STYLE.get(song["id"], desc)
         caption = (f"{desc[0].upper()}{desc[1:]}, at {bpm} BPM in {key}, 4/4. "
                    f"A clear, memorable {lead} plays the main melody all the way through, "
                    f"with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.")
