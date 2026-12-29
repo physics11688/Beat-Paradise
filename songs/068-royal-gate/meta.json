@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 68,
+  "title": "Royal Gate",
+  "genre": "orchestra",
+  "label": "オーケストラ",
+  "icon": "🎺",
+  "bpm": 106,
+  "key": "G major",
+  "lead": "french horns",
+  "seconds": 97,
+  "caption": "Cinematic orchestral piece with strings, timpani and a heroic build, at 106 BPM in G major, 4/4. A clear, memorable french horns plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 6827,
+ "try_": 1,
+ "generate_seconds": 3278,
+ "report": {
+  "file": "ai-ace-royal-gate.mp3",
+  "bpm": 106,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.055,
+  "salience": 3.1,
+  "salience_median": 1.11,
+  "duration": 101.09429,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Royal Gate Easy": 167,
+   "Royal Gate Normal": 171,
+   "Royal Gate": 204
+  },
+  "tempo_wander_ms": 99.0,
+  "pulse": 1.6
+ }
+}
