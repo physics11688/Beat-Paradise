@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Laser Signal Easy",
+  "bpm": 123,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-laser-signal.mp3",
+  "peak": 0.8414,
+  "duration": 89.9024
+ },
+ {
+  "title": "Laser Signal Normal",
+  "bpm": 123,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-laser-signal.mp3",
+  "peak": 0.8414,
+  "duration": 89.9024
+ },
+ {
+  "title": "Laser Signal",
+  "bpm": 123,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-laser-signal.mp3",
+  "peak": 0.8414,
+  "duration": 89.9024
+ }
+]
