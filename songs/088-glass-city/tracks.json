@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Glass City Easy",
+  "bpm": 104,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-glass-city.mp3",
+  "peak": 0.81283,
+  "duration": 105.23079
+ },
+ {
+  "title": "Glass City Normal",
+  "bpm": 104,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-glass-city.mp3",
+  "peak": 0.81283,
+  "duration": 105.23079
+ },
+ {
+  "title": "Glass City",
+  "bpm": 104,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-glass-city.mp3",
+  "peak": 0.81283,
+  "duration": 105.23079
+ }
+]

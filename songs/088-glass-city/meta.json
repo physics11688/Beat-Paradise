@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 88,
+  "title": "Glass City",
+  "genre": "citypop",
+  "label": "シティポップ",
+  "icon": "🌃",
+  "bpm": 104,
+  "key": "C major",
+  "lead": "alto saxophone",
+  "seconds": 99,
+  "caption": "Jazzy city pop with rich seventh chords, fretless bass and brushed drums, at 104 BPM in C major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Distant River"
+ },
+ "seed": 8829,
+ "try_": 3,
+ "generate_seconds": 3013,
+ "report": {
+  "file": "ai-ace-glass-city.mp3",
+  "bpm": 104,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -1.382,
+  "salience": 3.1,
+  "salience_median": 1.1,
+  "duration": 105.23079,
+  "peak": 0.81283,
+  "empty_bars": 2,
+  "charts": {
+   "Glass City Easy": 72,
+   "Glass City Normal": 116,
+   "Glass City": 180
+  },
+  "tempo_wander_ms": 1.38,
+  "pulse": 2.89
+ }
+}
