@@ -1,0 +1,41 @@
+[
+ {
+  "id": 38,
+  "seed": 3824,
+  "result": "rejected",
+  "reason": "module 'numpy' has no attribute 'row_stack'"
+ },
+ {
+  "id": 38,
+  "seed": 3825,
+  "result": "rejected",
+  "reason": "module 'numpy' has no attribute 'row_stack'"
+ },
+ {
+  "id": 38,
+  "seed": 3826,
+  "result": "rejected",
+  "reason": "module 'numpy' has no attribute 'row_stack'"
+ },
+ {
+  "id": 38,
+  "seed": 3827,
+  "result": "rejected",
+  "reason": "module 'numpy' has no attribute 'row_stack'"
+ },
+ {
+  "id": 38,
+  "result": "no time",
+  "left_min": 53
+ },
+ {
+  "id": 81,
+  "result": "no time",
+  "left_min": 53
+ },
+ {
+  "id": 89,
+  "result": "no time",
+  "left_min": 53
+ }
+]
