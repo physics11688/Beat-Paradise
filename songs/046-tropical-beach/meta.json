@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 46,
+  "title": "Tropical Beach",
+  "genre": "bossa",
+  "label": "ボサノバ",
+  "icon": "🌴",
+  "bpm": 102,
+  "key": "E-flat major",
+  "lead": "tenor saxophone",
+  "seconds": 101,
+  "caption": "Relaxed bossa nova with nylon-string guitar, soft percussion and upright bass, at 102 BPM in E-flat major, 4/4. A clear, memorable tenor saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 4627,
+ "try_": 1,
+ "generate_seconds": 2436,
+ "report": {
+  "file": "ai-ace-tropical-beach.mp3",
+  "bpm": 101,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -1.36,
+  "salience": 8.6,
+  "salience_median": 1.72,
+  "duration": 105.802,
+  "peak": 0.83176,
+  "empty_bars": 3,
+  "charts": {
+   "Tropical Beach Easy": 61,
+   "Tropical Beach Normal": 122,
+   "Tropical Beach": 165
+  },
+  "tempo_wander_ms": 1.14,
+  "pulse": 2.52
+ }
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Tropical Beach Easy",
+  "bpm": 101,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-tropical-beach.mp3",
+  "peak": 0.83176,
+  "duration": 105.802
+ },
+ {
+  "title": "Tropical Beach Normal",
+  "bpm": 101,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-tropical-beach.mp3",
+  "peak": 0.83176,
+  "duration": 105.802
+ },
+ {
+  "title": "Tropical Beach",
+  "bpm": 101,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-tropical-beach.mp3",
+  "peak": 0.83176,
+  "duration": 105.802
+ }
+]
