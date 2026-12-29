@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Morning Radio Easy",
+  "bpm": 107,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-morning-radio.mp3",
+  "peak": 0.86099,
+  "duration": 100.2056
+ },
+ {
+  "title": "Morning Radio Normal",
+  "bpm": 107,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-morning-radio.mp3",
+  "peak": 0.86099,
+  "duration": 100.2056
+ },
+ {
+  "title": "Morning Radio",
+  "bpm": 107,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-morning-radio.mp3",
+  "peak": 0.86099,
+  "duration": 100.2056
+ }
+]

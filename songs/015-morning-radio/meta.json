@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 15,
+  "title": "Morning Radio",
+  "genre": "citypop",
+  "label": "シティポップ",
+  "icon": "☀️",
+  "bpm": 106,
+  "key": "D major",
+  "lead": "alto saxophone",
+  "seconds": 97,
+  "caption": "1980s Japanese city pop instrumental with electric piano, slap bass and crisp drums, at 106 BPM in D major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 1527,
+ "try_": 1,
+ "generate_seconds": 3880,
+ "report": {
+  "file": "ai-ace-morning-radio.mp3",
+  "bpm": 107,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 1.061,
+  "salience": 2.9,
+  "salience_median": 0.66,
+  "duration": 100.2056,
+  "peak": 0.86099,
+  "empty_bars": 5,
+  "charts": {
+   "Morning Radio Easy": 62,
+   "Morning Radio Normal": 104,
+   "Morning Radio": 168
+  },
+  "tempo_wander_ms": 3.02,
+  "pulse": 4.05
+ }
+}
