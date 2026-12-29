@@ -114,3 +114,9 @@ body.onPlay .credit{display:none}
 .hitRing{position:absolute;top:54%;width:42px;height:42px;border-radius:50%;border:5px solid;pointer-events:none;opacity:0;z-index:3;will-change:transform,opacity}
 #judgment,#combo,#comboBanner,.perfectRipple{will-change:transform}
 #myMusic{display:none!important}
+/* song list: the page scrolls, not a small box; compact cards so more songs show at once */
+#songList{max-height:none!important;overflow:visible!important;gap:12px;padding:4px 2px 8px}
+#songList .stage{min-height:0;padding:10px 14px;position:relative}
+#songList .stage .songIcon{font-size:24px}
+#songList .stage small{display:inline-block}#songList .stage .songStatus{position:static;display:inline-block;margin-left:10px;font-size:12px}
+#stages .row:has(#songSearch){position:sticky;top:0;z-index:5;background:var(--cream,#fff8ee);padding:8px 0;margin:0}
