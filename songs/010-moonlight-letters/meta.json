@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 10,
+  "title": "Moonlight Letters",
+  "genre": "ballad",
+  "label": "バラード",
+  "icon": "🌙",
+  "bpm": 84,
+  "key": "F major",
+  "lead": "violin",
+  "seconds": 122,
+  "caption": "Gentle, emotional instrumental ballad with piano, warm strings and soft drums, at 84 BPM in F major, 4/4. A clear, memorable violin plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 1027,
+ "try_": 1,
+ "generate_seconds": 2892,
+ "report": {
+  "file": "ai-ace-moonlight-letters.mp3",
+  "bpm": 84,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.547,
+  "salience": 2.79,
+  "salience_median": 0.91,
+  "duration": 126.0,
+  "peak": 0.85114,
+  "empty_bars": 6,
+  "charts": {
+   "Moonlight Letters Easy": 77,
+   "Moonlight Letters Normal": 128,
+   "Moonlight Letters": 143
+  },
+  "tempo_wander_ms": 1.21,
+  "pulse": 4.03
+ }
+}
