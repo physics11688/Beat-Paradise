@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 90,
+  "title": "Pixel Zone",
+  "genre": "chiptune",
+  "label": "チップチューン",
+  "icon": "👾",
+  "bpm": 133,
+  "key": "F major",
+  "lead": "pulse-wave lead",
+  "seconds": 78,
+  "caption": "Upbeat 8-bit chiptune video game music with arpeggios and noise drums, at 133 BPM in F major, 4/4. A clear, memorable pulse-wave lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 9027,
+ "try_": 1,
+ "generate_seconds": 1839,
+ "report": {
+  "file": "ai-ace-pixel-zone.mp3",
+  "bpm": 126,
+  "bars": 38,
+  "start_bar": 1,
+  "offset": -0.019,
+  "salience": 4.11,
+  "salience_median": 1.58,
+  "duration": 78.381,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Pixel Zone Easy": 128,
+   "Pixel Zone Normal": 147,
+   "Pixel Zone": 226
+  },
+  "tempo_wander_ms": 1.13,
+  "pulse": 3.81
+ }
+}
