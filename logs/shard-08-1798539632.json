@@ -1,0 +1,22 @@
+[
+ {
+  "id": 56,
+  "seed": 5627,
+  "result": "rejected",
+  "reason": "render check failed: 102.00s peak 0.955"
+ },
+ {
+  "id": 56,
+  "seed": 5628,
+  "result": "made",
+  "minutes": 54.2,
+  "tempo_wander_ms": 1.34
+ },
+ {
+  "id": 71,
+  "seed": 7127,
+  "result": "made",
+  "minutes": 44.5,
+  "tempo_wander_ms": 3.05
+ }
+]
