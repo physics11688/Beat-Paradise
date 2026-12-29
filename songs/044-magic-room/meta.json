@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 44,
+  "title": "Magic Room",
+  "genre": "bigband",
+  "label": "ビッグバンド",
+  "icon": "🪩",
+  "bpm": 95,
+  "key": "G major",
+  "lead": "clarinet",
+  "seconds": 108,
+  "caption": "Big band swing with saxophone section, walking bass and swing drums, at 95 BPM in G major, 4/4. A clear, memorable clarinet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 4427,
+ "try_": 1,
+ "generate_seconds": 3875,
+ "report": {
+  "file": "ai-ace-magic-room.mp3",
+  "bpm": 127,
+  "bars": 47,
+  "start_bar": 1,
+  "offset": 0.607,
+  "salience": 2.84,
+  "salience_median": 1.33,
+  "duration": 94.8189,
+  "peak": 0.82224,
+  "empty_bars": 1,
+  "charts": {
+   "Magic Room Easy": 117,
+   "Magic Room Normal": 187,
+   "Magic Room": 258
+  },
+  "tempo_wander_ms": 2.91,
+  "pulse": 2.71
+ }
+}
