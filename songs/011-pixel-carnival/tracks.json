@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Pixel Carnival Easy",
+  "bpm": 144,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-pixel-carnival.mp3",
+  "peak": 0.82224,
+  "duration": 77.66671
+ },
+ {
+  "title": "Pixel Carnival Normal",
+  "bpm": 144,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-pixel-carnival.mp3",
+  "peak": 0.82224,
+  "duration": 77.66671
+ },
+ {
+  "title": "Pixel Carnival",
+  "bpm": 144,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-pixel-carnival.mp3",
+  "peak": 0.82224,
+  "duration": 77.66671
+ }
+]
