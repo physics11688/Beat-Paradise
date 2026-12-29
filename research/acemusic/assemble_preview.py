@@ -215,10 +215,13 @@ def main():
         folder = meta_path.parent
         meta = json.loads(meta_path.read_text(encoding="utf-8"))
         title = meta["song"]["title"]
-        if title not in by_title or title not in tracks:
+        was = meta["song"].get("was", title)  # a new song in another song's catalog place
+        if was not in by_title or was not in tracks:
             missing.append(title)
             continue
-        old = stages[by_title[title]]
+        old = stages[by_title[was]]
+        if was != title:
+            old = dict(old, genre=meta["song"]["genre"], icon=meta["song"]["icon"])
         new = json.loads((folder / "stages.json").read_text(encoding="utf-8"))
         tr = json.loads((folder / "tracks.json").read_text(encoding="utf-8"))[0]
         fit = SYNC.get(title)  # measured true tempo and the time of score beat 0 in the remake's mp3
@@ -238,15 +241,15 @@ def main():
                                fade_at=(end - lead) * bar_s + 15 / bpm, fade=fade)
         tr = dict(tr, file=name, bars=end - lead, duration=dur, peak=peak)
         tr = dict(tr, bpm=bpm)
-        place = by_title[title] / len(stages)
+        place = by_title[was] / len(stages)
         level = "easy" if place < 1 / 3 else "normal" if place < 2 / 3 else "hard"
         pick = dict(new[0], bars=charts[level])
         stage = dict(title=title, genre=old.get("genre", pick["genre"]), icon=old.get("icon", pick["icon"]),
                      desc=pick["desc"].rsplit(" · ", 1)[0], bpm=bpm, bars=pick["bars"],
                      levels=dict(auto=charts[level], **charts))
-        stages[by_title[title]] = stage
-        old_file = man["tracks"][tracks[title]]["file"]
-        man["tracks"][tracks[title]] = dict(title=title, bpm=tr["bpm"], bars=tr["bars"], swing=.5, file=tr["file"],
+        stages[by_title[was]] = stage
+        old_file = man["tracks"][tracks[was]]["file"]
+        man["tracks"][tracks[was]] = dict(title=title, bpm=tr["bpm"], bars=tr["bars"], swing=.5, file=tr["file"],
                                             peak=tr["peak"], duration=tr["duration"])
         if not any(t["file"] == old_file for t in man["tracks"]):
             (dest / "audio" / old_file).unlink(missing_ok=True)

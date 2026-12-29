@@ -59,6 +59,15 @@ MAJOR = ["C major", "G major", "D major", "F major", "A major", "B-flat major", 
 MINOR = ["A minor", "E minor", "D minor", "B minor", "C minor", "G minor", "F-sharp minor"]
 MINOR_GENRES = {"rock", "electro", "orchestra", "celtic", "fusion", "latin"}
 BARS = 34
+# Fewer ballads and bossa novas, no Celtic: these catalog places get new pop, city pop and funk
+# songs (id: title, genre, bpm). The places keep their order in the catalog.
+REPLACE = {
+    23: ("Harbor Lights", "citypop", 108), 51: ("Strut Machine", "funk", 112), 71: ("Spark Parade", "pop", 128),
+    78: ("Slick Strut", "funk", 108), 80: ("Night Cruise", "citypop", 112), 81: ("Starlight Jump", "pop", 132),
+    82: ("Funky Signal", "funk", 114), 84: ("Sunset Highway", "citypop", 110), 85: ("Pop Rocket", "pop", 136),
+    87: ("Bass Parade", "funk", 118), 88: ("Glass City", "citypop", 104), 89: ("Sparkle Line", "pop", 140),
+}
+ICON = {"pop": "☀️", "citypop": "🌃", "funk": "🪩"}
 
 
 def stages():
@@ -85,6 +94,20 @@ def main():
                    f"with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.")
         songs.append(dict(id=i + 1, title=t["title"], genre=genre, label=label, icon=s.get("icon", "🎵"),
                           bpm=bpm, key=key, lead=lead, seconds=seconds, caption=caption))
+    for song in songs:  # after the loop, so the other songs keep their keys and leads
+        if song["id"] not in REPLACE:
+            continue
+        title, genre, bpm = REPLACE[song["id"]]
+        label, desc, leads = GENRE[genre]
+        n = used[genre] = used[genre] + 1
+        lead = leads[n % len(leads)]
+        key = MAJOR[(song["id"] * 5) % len(MAJOR)]
+        seconds = round(BARS * 4 * 60 / bpm + 2)
+        caption = (f"{desc[0].upper()}{desc[1:]}, at {bpm} BPM in {key}, 4/4. "
+                   f"A clear, memorable {lead} plays the main melody all the way through, "
+                   f"with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.")
+        song.update(title=title, was=song["title"], genre=genre, label=label, icon=ICON.get(genre, song["icon"]),
+                    bpm=bpm, key=key, lead=lead, seconds=seconds, caption=caption)
     out = Path(__file__).with_name("songs100.json")
     out.write_text(json.dumps(songs, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(len(songs), "songs ->", out)
