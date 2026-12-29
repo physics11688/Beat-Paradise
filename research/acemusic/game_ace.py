@@ -301,7 +301,7 @@ def convert(run, title, out, bars=32, min_bars=24, genre="pop", desc="AI作曲�
                            bpm=bpm, source=SOURCE, bars=charts[level]))
     tracks = [dict(title=st["title"], bpm=bpm, bars=fit, swing=.5, file=name, peak=peak, duration=dur)
               for st in stages]
-    report = dict(file=name, bpm=bpm, bars=fit, offset=round(float(offset), 3), salience=round(float(sal), 2),
+    report = dict(file=name, bpm=bpm, bars=fit, start_bar=lead, offset=round(float(offset), 3), salience=round(float(sal), 2),
                   salience_median=round(float(base), 2), duration=dur, peak=peak,
                   empty_bars=sum(not b for b in melody), charts={st["title"]: len(onsets(st)) for st in stages})
     return stages, tracks, out / name, report
