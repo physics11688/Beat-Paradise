@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Happy Cafe Easy",
+  "bpm": 100,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-happy-cafe.mp3",
+  "peak": 0.81283,
+  "duration": 106.8
+ },
+ {
+  "title": "Happy Cafe Normal",
+  "bpm": 100,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-happy-cafe.mp3",
+  "peak": 0.81283,
+  "duration": 106.8
+ },
+ {
+  "title": "Happy Cafe",
+  "bpm": 100,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-happy-cafe.mp3",
+  "peak": 0.81283,
+  "duration": 106.8
+ }
+]

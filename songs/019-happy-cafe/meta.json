@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 19,
+  "title": "Happy Cafe",
+  "genre": "bossa",
+  "label": "ボサノバ",
+  "icon": "☀️",
+  "bpm": 100,
+  "key": "E major",
+  "lead": "flute",
+  "seconds": 103,
+  "caption": "Relaxed bossa nova with nylon-string guitar, soft percussion and upright bass, at 100 BPM in E major, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 1927,
+ "try_": 1,
+ "generate_seconds": 4705,
+ "report": {
+  "file": "ai-ace-happy-cafe.mp3",
+  "bpm": 100,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -0.9,
+  "salience": 3.84,
+  "salience_median": 1.22,
+  "duration": 106.8,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Happy Cafe Easy": 51,
+   "Happy Cafe Normal": 67,
+   "Happy Cafe": 126
+  },
+  "tempo_wander_ms": 2.47,
+  "pulse": 2.69
+ }
+}
