@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Pulse Loop Easy",
+  "bpm": 124,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-pulse-loop.mp3",
+  "peak": 0.80353,
+  "duration": 87.29029
+ },
+ {
+  "title": "Pulse Loop Normal",
+  "bpm": 124,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-pulse-loop.mp3",
+  "peak": 0.80353,
+  "duration": 87.29029
+ },
+ {
+  "title": "Pulse Loop",
+  "bpm": 124,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-pulse-loop.mp3",
+  "peak": 0.80353,
+  "duration": 87.29029
+ }
+]
