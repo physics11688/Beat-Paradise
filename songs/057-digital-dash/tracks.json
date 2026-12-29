@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Digital Dash Easy",
+  "bpm": 138,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-digital-dash.mp3",
+  "peak": 0.85114,
+  "duration": 79.0435
+ },
+ {
+  "title": "Digital Dash Normal",
+  "bpm": 138,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-digital-dash.mp3",
+  "peak": 0.85114,
+  "duration": 79.0435
+ },
+ {
+  "title": "Digital Dash",
+  "bpm": 138,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-digital-dash.mp3",
+  "peak": 0.85114,
+  "duration": 79.0435
+ }
+]
