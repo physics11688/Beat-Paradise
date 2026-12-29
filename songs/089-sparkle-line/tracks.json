@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Sparkle Line Easy",
+  "bpm": 140,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-sparkle-line.mp3",
+  "peak": 0.80353,
+  "duration": 78.0
+ },
+ {
+  "title": "Sparkle Line Normal",
+  "bpm": 140,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-sparkle-line.mp3",
+  "peak": 0.80353,
+  "duration": 78.0
+ },
+ {
+  "title": "Sparkle Line",
+  "bpm": 140,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-sparkle-line.mp3",
+  "peak": 0.80353,
+  "duration": 78.0
+ }
+]
