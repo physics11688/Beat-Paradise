@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Spark Parade Easy",
+  "bpm": 129,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-spark-parade.mp3",
+  "peak": 0.83176,
+  "duration": 86.0
+ },
+ {
+  "title": "Spark Parade Normal",
+  "bpm": 129,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-spark-parade.mp3",
+  "peak": 0.83176,
+  "duration": 86.0
+ },
+ {
+  "title": "Spark Parade",
+  "bpm": 129,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-spark-parade.mp3",
+  "peak": 0.83176,
+  "duration": 86.0
+ }
+]
