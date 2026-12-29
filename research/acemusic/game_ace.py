@@ -211,6 +211,51 @@ def render(wav, mp3, offset, seconds):
     return round(dur, 5), round(peak, 5)
 
 
+def tempo_steadiness(audio, bpm, bars, hop=32, rate=44100):
+    """How steadily the music keeps one tempo. Folds the onset strength (above 1.5 kHz) of every
+    8 beats on the score's beat grid, finds where the beats really fall, and fits a line through
+    those times (a constant offset and a constant tempo error are corrected per song later).
+    Returns (residual in ms, pulse strength). ACE sometimes drifts: the residual then grows to tens
+    of ms, which no single tempo can fix, so the game could not stay in time with it."""
+    import librosa
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", str(rate), "-af",
+                          "highpass=f=1500", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    y = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    env = librosa.onset.onset_strength(y=y, sr=rate, hop_length=hop, n_fft=512, center=True)
+    n, ft = bars * 4, np.arange(len(env)) * hop / rate
+    # ACE often plays a few tenths of a percent off the score's tempo: find that tempo first
+    beats, lags, best = np.arange(1, n - 1), np.arange(-.1, .1001, .0015), (-1., 60 / bpm, 0.)
+    for r in np.arange(.985, 1.0151, .0002):
+        sc = np.interp(beats[None, :] * 60 / bpm * r + lags[:, None], ft, env, left=0, right=0).sum(1)
+        if sc.max() > best[0]:
+            best = (sc.max(), 60 / bpm * r, lags[int(sc.argmax())])
+    _, p, t0 = best
+    w = int(.12 * rate / hop)
+    at, lag, peak = [], [], []
+    for s in range(0, n, 8):
+        acc = np.zeros(2 * w + 1)
+        for b in range(max(s, 1), min(s + 8, n - 1)):
+            c = int(round((t0 + b * p) * rate / hop))
+            if c - w >= 0 and c + w + 1 <= len(env):
+                acc += env[c - w:c + w + 1]
+        if not acc.any():
+            continue
+        i = int(acc.argmax())
+        at.append(s + 4); lag.append((i - w) * hop / rate * 1000); peak.append(acc[i] / (np.median(acc) + 1e-9))
+    at, lag, peak = map(np.array, (at, lag, peak))
+    keep = peak >= 1.6  # sections with a clear beat
+    for _ in range(4):  # robust line: drop sections far from it (a syncopated intro, a break)
+        if keep.sum() < 6:
+            return 99., float(np.median(peak))
+        k, c = np.polyfit(at[keep], lag[keep], 1)
+        res = np.abs(lag - (c + k * at))
+        keep &= res <= max(4., 3 * np.median(res[keep]))
+    k, c = np.polyfit(at[keep], lag[keep], 1)
+    if keep.sum() < .6 * len(at):  # most of the song must follow one tempo
+        return 99., float(np.median(peak))
+    return float(np.sqrt(np.mean((lag[keep] - (c + k * at[keep])) ** 2))), float(np.median(peak))
+
+
 def convert(run, title, out, bars=32, min_bars=24, genre="pop", desc="AI作曲（ACE Music・試作）", icon="🎧",
             min_ratio=1.5):
     """Make the stages and the mp3 for one run. Returns (stages, tracks, mp3 path, report).

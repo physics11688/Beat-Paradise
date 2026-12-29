@@ -5,7 +5,9 @@
 Used by .github/workflows/ace-remake.yml. Songs (research/acemusic/songs100.json) are spread over
 the shards by length. For each song up to --tries seeds are tried. A try is rejected when
 game_ace.convert() rejects it: bars that do not add up, no melody found in the audio, too few
-bars, or too many bars without melody. A song is skipped when the time left is too short.
+bars, or too many bars without melody. A song is skipped when the time left is too short. A made try whose tempo
+wanders (game_ace.tempo_steadiness above STEADY_MS) is kept only as a fallback: the next seed is
+tried, and the steadiest try wins when none is steady.
 A finished song is committed to OUTPUT/songs/NNN-slug/ (mp3, stages.json, tracks.json,
 score.abc, meta.json) and pushed at once, so a job that runs out of time keeps what it made.
 """
@@ -14,8 +16,9 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from game_ace import convert  # noqa: E402
+from game_ace import convert, tempo_steadiness  # noqa: E402
 
+STEADY_MS = 4.0  # beat positions within this of one straight tempo line
 SECONDS_PER_AUDIO_SECOND = 23.0  # measured: 64 s of audio in about 24 min on 4 cores
 
 
@@ -70,7 +73,7 @@ def main():
     ap.add_argument("--models", type=Path, default=Path("ace-models").resolve())
     ap.add_argument("--work", type=Path, default=Path("/tmp/ace-work"))
     ap.add_argument("--budget-min", type=float, default=320)
-    ap.add_argument("--tries", type=int, default=3)
+    ap.add_argument("--tries", type=int, default=5)
     ap.add_argument("--seed-offset", type=int, default=0, help="added to every seed, so a rerun tries new ones")
     a = ap.parse_args()
     start = time.time()
@@ -87,7 +90,7 @@ def main():
         if (folder / "meta.json").exists():
             print(f"#{song['id']} already made", flush=True)
             continue
-        made = None
+        made, best = None, None
         for t in range(a.tries):
             left = a.budget_min * 60 - (time.time() - start)
             need = song["seconds"] * rate * 1.15
@@ -101,30 +104,40 @@ def main():
                 run = generate(song, seed, a.ace, a.models, a.work / "runs")
                 gen_s = time.time() - t0
                 rate = max(rate * 0.5 + gen_s / song["seconds"] * 0.5, 10.0)
-                tmp = a.work / "song"
+                tmp = a.work / f"song{t}"
                 if tmp.exists():
                     shutil.rmtree(tmp)
                 desc = f"AI作曲（ACE Music）· {song['label']}"
                 stages, tracks, mp3, report = convert(run, song["title"], tmp, genre=song["genre"], desc=desc,
                                                       icon=song["icon"])
+                wander, pulse = tempo_steadiness(mp3, report["bpm"], report["bars"])
+                report = dict(report, tempo_wander_ms=round(wander, 2), pulse=round(pulse, 2))
+                shutil.copy(run / "score.abc", tmp / "score.abc")
             except Exception as e:  # a rejected try: log it and try the next seed
                 msg = str(e)[-600:]
                 log.append(dict(id=song["id"], seed=seed, result="rejected", reason=msg))
                 print(f"#{song['id']} seed {seed} rejected after {(time.time() - t0) / 60:.0f} min: {msg}", flush=True)
                 continue
+            print(f"#{song['id']} seed {seed}: tempo wander {wander:.1f} ms, pulse {pulse:.1f}", flush=True)
+            if best is None or wander < best[0]:
+                best = (wander, seed, t, gen_s, stages, tracks, mp3, report, tmp)
+            if wander <= STEADY_MS:
+                break
+        if best is not None:
+            wander, seed, t, gen_s, stages, tracks, mp3, report, tmp = best
             folder.mkdir(parents=True, exist_ok=True)
             shutil.copy(mp3, folder / mp3.name)
-            shutil.copy(run / "score.abc", folder / "score.abc")
+            shutil.copy(tmp / "score.abc", folder / "score.abc")
             (folder / "stages.json").write_text(json.dumps(stages, ensure_ascii=False), encoding="utf-8")
             (folder / "tracks.json").write_text(json.dumps(tracks, ensure_ascii=False, indent=1), encoding="utf-8")
             meta = dict(song=song, seed=seed, try_=t + 1, generate_seconds=round(gen_s), report=report)
             (folder / "meta.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1), encoding="utf-8")
             push(a.output, f"ACE remake #{song['id']} {song['title']} (seed {seed})")
             made = report
-            log.append(dict(id=song["id"], seed=seed, result="made", minutes=round(gen_s / 60, 1)))
+            log.append(dict(id=song["id"], seed=seed, result="made", minutes=round(gen_s / 60, 1),
+                            tempo_wander_ms=report["tempo_wander_ms"]))
             print(f"#{song['id']} {song['title']}: made in {gen_s / 60:.0f} min, {report['bars']} bars at "
-                  f"{report['bpm']} BPM, salience {report['salience']}", flush=True)
-            break
+                  f"{report['bpm']} BPM, salience {report['salience']}, tempo wander {wander:.1f} ms", flush=True)
         if made is None and not any(x["id"] == song["id"] and x["result"] == "no time" for x in log):
             log.append(dict(id=song["id"], result="failed"))
     print(json.dumps(log, ensure_ascii=False, indent=1))
