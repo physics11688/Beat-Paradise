@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 51,
+  "title": "Strut Machine",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🪩",
+  "bpm": 112,
+  "key": "E-flat major",
+  "lead": "alto saxophone",
+  "seconds": 92,
+  "caption": "P-funk groove with a fat synth bass, wah clavinet and a laid-back swaggering beat, at 112 BPM in E-flat major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Coconut Market"
+ },
+ "seed": 5131,
+ "try_": 2,
+ "generate_seconds": 3219,
+ "report": {
+  "file": "ai-ace-strut-machine.mp3",
+  "bpm": 111,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -0.491,
+  "salience": 2.43,
+  "salience_median": 1.29,
+  "duration": 96.81079,
+  "peak": 0.85114,
+  "empty_bars": 3,
+  "charts": {
+   "Strut Machine Easy": 70,
+   "Strut Machine Normal": 107,
+   "Strut Machine": 176
+  },
+  "tempo_wander_ms": 0.99,
+  "pulse": 4.99
+ }
+}
