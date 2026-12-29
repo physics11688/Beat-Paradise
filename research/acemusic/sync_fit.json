@@ -60,8 +60,8 @@
   "zero_ms": 52.795
  },
  "Skyline Station": {
-  "bpm": 112.2694,
-  "zero_ms": 79.873
+  "bpm": 112.5439,
+  "zero_ms": -93.36
  },
  "Summer Ride": {
   "bpm": 100.0002,
@@ -442,5 +442,9 @@
  "Glass City": {
   "bpm": 103.658,
   "zero_ms": -8.63
+ },
+ "Strut Machine": {
+  "bpm": 111.0018,
+  "zero_ms": -8.95
  }
 }

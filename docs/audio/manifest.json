@@ -139,12 +139,12 @@
     },
     {
       "title": "Skyline Station",
-      "bpm": 112.2694,
-      "bars": 31,
+      "bpm": 112.5439,
+      "bars": 36,
       "swing": 0.5,
-      "file": "ai-ace-skyline-station-s2e32.mp3",
-      "peak": 0.81283,
-      "duration": 67.584
+      "file": "ai-ace-skyline-station-s1e36.mp3",
+      "peak": 0.79433,
+      "duration": 81.216
     },
     {
       "title": "Summer Ride",
@@ -453,14 +453,13 @@
       "duration": 96.48
     },
     {
-      "title": "Coconut Market",
-      "bpm": 122,
-      "bars": 8,
+      "title": "Strut Machine",
+      "bpm": 111.0018,
+      "bars": 41,
       "swing": 0.5,
-      "file": "v16-catalog-track-051.mp3",
-      "peak": 0.65935,
-      "rms": 0.10946,
-      "duration": 16.08771
+      "file": "ai-ace-strut-machine-s1e41.mp3",
+      "peak": 0.83176,
+      "duration": 93.144
     },
     {
       "title": "Ocean Coast",
