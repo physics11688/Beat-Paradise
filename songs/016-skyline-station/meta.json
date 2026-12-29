@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 16,
+  "title": "Skyline Station",
+  "genre": "citypop",
+  "label": "シティポップ",
+  "icon": "☀️",
+  "bpm": 113,
+  "key": "B-flat major",
+  "lead": "synth brass",
+  "seconds": 91,
+  "caption": "1980s Japanese city pop instrumental with electric piano, slap bass and crisp drums, at 113 BPM in B-flat major, 4/4. A clear, memorable synth brass plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 1630,
+ "try_": 1,
+ "generate_seconds": 3133,
+ "report": {
+  "file": "ai-ace-skyline-station.mp3",
+  "bpm": 112,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -1.01,
+  "salience": 1.8,
+  "salience_median": 0.73,
+  "duration": 96.0,
+  "peak": 0.83176,
+  "empty_bars": 0,
+  "charts": {
+   "Skyline Station Easy": 86,
+   "Skyline Station Normal": 144,
+   "Skyline Station": 236
+  },
+  "tempo_wander_ms": 1.45,
+  "pulse": 3.9
+ }
+}
