@@ -1,4 +1,4 @@
-name: Mobile performance comparison (isolated)
+name: Mobile performance comparison (8x CPU stress)
 on:
   push:
     branches: [codex/mobile-perf-benchmark-20261230]
@@ -42,6 +42,8 @@ jobs:
             npx playwright-core install --with-deps chromium
           fi
       - name: CPU-throttled playback comparison
+        env:
+          BENCH_CPU: '8'
         run: node tests/mobile-perf-browser.cjs | tee mobile-perf-console.log
         shell: bash
       - name: Publish results
