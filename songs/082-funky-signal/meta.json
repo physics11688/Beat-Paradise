@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 82,
+  "title": "Funky Signal",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🪩",
+  "bpm": 114,
+  "key": "D major",
+  "lead": "alto saxophone",
+  "seconds": 90,
+  "caption": "Disco funk with string stabs, octave-jumping bass and four-on-the-floor hi-hats, at 114 BPM in D major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Gentle Dream"
+ },
+ "seed": 8227,
+ "try_": 1,
+ "generate_seconds": 3780,
+ "report": {
+  "file": "ai-ace-funky-signal.mp3",
+  "bpm": 119,
+  "bars": 43,
+  "start_bar": 1,
+  "offset": 0.972,
+  "salience": 2.31,
+  "salience_median": 0.84,
+  "duration": 92.72271,
+  "peak": 0.82224,
+  "empty_bars": 2,
+  "charts": {
+   "Funky Signal Easy": 109,
+   "Funky Signal Normal": 146,
+   "Funky Signal": 169
+  },
+  "tempo_wander_ms": 1.77,
+  "pulse": 3.71
+ }
+}

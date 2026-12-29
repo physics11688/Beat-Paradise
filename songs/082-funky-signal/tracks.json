@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Funky Signal Easy",
+  "bpm": 119,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-funky-signal.mp3",
+  "peak": 0.82224,
+  "duration": 92.72271
+ },
+ {
+  "title": "Funky Signal Normal",
+  "bpm": 119,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-funky-signal.mp3",
+  "peak": 0.82224,
+  "duration": 92.72271
+ },
+ {
+  "title": "Funky Signal",
+  "bpm": 119,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-funky-signal.mp3",
+  "peak": 0.82224,
+  "duration": 92.72271
+ }
+]
