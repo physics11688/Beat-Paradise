@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Velvet Beat Easy",
+  "bpm": 117,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-velvet-beat.mp3",
+  "peak": 0.82224,
+  "duration": 94.2051
+ },
+ {
+  "title": "Velvet Beat Normal",
+  "bpm": 117,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-velvet-beat.mp3",
+  "peak": 0.82224,
+  "duration": 94.2051
+ },
+ {
+  "title": "Velvet Beat",
+  "bpm": 117,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-velvet-beat.mp3",
+  "peak": 0.82224,
+  "duration": 94.2051
+ }
+]
