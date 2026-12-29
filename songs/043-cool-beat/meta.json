@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 43,
+  "title": "Cool Beat",
+  "genre": "fusion",
+  "label": "フュージョン",
+  "icon": "🪩",
+  "bpm": 111,
+  "key": "A minor",
+  "lead": "electric guitar",
+  "seconds": 93,
+  "caption": "Japanese jazz fusion instrumental with active bass, tight drums and keyboards, at 111 BPM in A minor, 4/4. A clear, memorable electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 4327,
+ "try_": 1,
+ "generate_seconds": 3081,
+ "report": {
+  "file": "ai-ace-cool-beat.mp3",
+  "bpm": 111,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.621,
+  "salience": 4.53,
+  "salience_median": 1.89,
+  "duration": 96.81079,
+  "peak": 0.82224,
+  "empty_bars": 3,
+  "charts": {
+   "Cool Beat Easy": 57,
+   "Cool Beat Normal": 87,
+   "Cool Beat": 175
+  },
+  "tempo_wander_ms": 0.92,
+  "pulse": 5.09
+ }
+}
