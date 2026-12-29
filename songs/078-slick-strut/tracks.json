@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Slick Strut Easy",
+  "bpm": 106,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-slick-strut.mp3",
+  "peak": 0.83176,
+  "duration": 101.09429
+ },
+ {
+  "title": "Slick Strut Normal",
+  "bpm": 106,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-slick-strut.mp3",
+  "peak": 0.83176,
+  "duration": 101.09429
+ },
+ {
+  "title": "Slick Strut",
+  "bpm": 106,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-slick-strut.mp3",
+  "peak": 0.83176,
+  "duration": 101.09429
+ }
+]
