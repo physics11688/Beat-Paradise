@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Electric Signal Easy",
+  "bpm": 125,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-electric-signal.mp3",
+  "peak": 0.80353,
+  "duration": 86.64
+ },
+ {
+  "title": "Electric Signal Normal",
+  "bpm": 125,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-electric-signal.mp3",
+  "peak": 0.80353,
+  "duration": 86.64
+ },
+ {
+  "title": "Electric Signal",
+  "bpm": 125,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-electric-signal.mp3",
+  "peak": 0.80353,
+  "duration": 86.64
+ }
+]
