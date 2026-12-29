@@ -101,3 +101,7 @@ main>p:last-child small{opacity:.8}
 #judgment[data-grade=good]{color:#ffb24a}#judgment[data-grade=ok]{color:#e9e3f2}
 #timingDelta{top:clamp(44px,9vw,62px);font-size:clamp(15px,3.6vw,20px);font-weight:800;color:#fff;-webkit-text-stroke:1px var(--grape);paint-order:stroke fill}
 body.onPlay #score .hint{display:none}
+.spark{display:block;position:absolute;width:11px;height:11px;border-radius:3px;background:var(--c);border:2px solid var(--grape)}
+.perfectRipple{display:block;position:absolute;left:50%;top:38%;width:70px;height:70px;border-radius:50%;border:6px solid var(--lemon);box-shadow:0 0 0 3px var(--grape);opacity:0}
+#scene.perfectPulse{box-shadow:0 6px 0 var(--grape),0 0 0 5px var(--lemon)}
+#comboBanner{font-size:clamp(15px,4vw,20px)}

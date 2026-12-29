@@ -350,6 +350,52 @@ def clear_feedback(html):
     return html
 
 
+JUICE_PATCHES = [
+    # the PERFECT chime is on unless the player turns it off
+    ('<input id="accentEnabled" type="checkbox">', '<input id="accentEnabled" type="checkbox" checked>'),
+    # pops, sparks and the PERFECT ripple also in low-latency mode: they run in the frame loop,
+    # after the tap is judged and sounded, as compositor animations
+    ("(latencyPriority&&el.id!=='countBig')",
+     "(latencyPriority&&!['countBig','judgment','combo','comboBanner'].includes(el.id))"),
+    ("el.animate([{transform:'scale(.92)'},{transform:'scale(1.10)',offset:.42},{transform:'scale(1)'}],{duration:210,easing:'ease-out'})}",
+     "const big=el.id==='judgment'&&el.textContent==='PERFECT'?1.32:el.id==='combo'?1.25:1.10;"
+     "el.animate([{transform:'scale(.92)'},{transform:'scale('+big+')',offset:.42},{transform:'scale(1)'}],{duration:big>1.2?260:210,easing:'ease-out'})}"),
+    ("if(latencyPriority&&target==='particles')return;", "if(latencyPriority&&target==='particles')n=Math.min(n,8);"),
+    ("if(!reducedFx.matches&&!latencyPriority){const root=$('perfectRing')", "if(!reducedFx.matches){const root=$('perfectRing')"),
+    # every 10 in a row: a banner, a burst and a rising chime
+    ("const milestone=run.combo===12||run.combo%24===0;", "const milestone=run.combo>=10&&run.combo%10===0;"),
+    ("if(item.milestone&&!latencyPriority){burst(24);restartPop($('comboBanner'))}",
+     "if(item.milestone){burst(24);restartPop($('comboBanner'));comboChime(run.combo)}"),
+    # the combo number jumps on each hit
+    ("$('combo').textContent=run.combo;", "$('combo').textContent=run.combo;if(run.combo)restartPop($('combo'));"),
+    # the tapped note bursts in the judgment's colour
+    ("e.textContent=n.state===2?'×':a<=10?'◎':a<=25?'○':a<=45?'△':'・'}",
+     "e.textContent=n.state===2?'×':a<=10?'◎':a<=25?'○':a<=45?'△':'・';"
+     "if(n.state===1&&a<=45&&!reducedFx.matches)hitRing(g.head,color,a<=10)}"
+     "function hitRing(h,color,big){const x=h.getAttribute('cx'),y=h.getAttribute('cy');if(!x||!h.parentNode)return;"
+     "const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);"
+     "c.setAttribute('r',big?24:17);c.setAttribute('fill',big?color:'none');c.setAttribute('fill-opacity','.25');"
+     "c.setAttribute('stroke',color);c.setAttribute('stroke-width',big?4:3);c.style.transformBox='fill-box';c.style.transformOrigin='center';"
+     "h.parentNode.append(c);c.animate([{transform:'scale(.2)',opacity:1},{transform:'scale(1)',opacity:0}],"
+     "{duration:big?380:280,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>c.remove()}"
+     "function comboChime(c){if(!$('accentEnabled').checked||!ac||ac.state!=='running')return;"
+     "const t=ac.currentTime+.02,base=c>=50?79:c>=30?76:72;[0,4,7,12].forEach((d,i)=>tone(t+i*.055,base+d,.07,i===3?.3:.12,'triangle'))}"),
+]
+
+
+def juicy_hits(html):
+    """Make a run of good taps feel good: the PERFECT chime on by default, a burst on the tapped
+    note, a bigger PERFECT pop, sparks and a ripple, the combo number jumping, and a banner with a
+    rising chime every 10 in a row."""
+    if "function hitRing(" in html:
+        return html
+    for a, b in JUICE_PATCHES:
+        if html.count(a) != 1:
+            raise SystemExit(f"the game changed near {a!r}; update juicy_hits")
+        html = html.replace(a, b)
+    return html
+
+
 def tap_on(html):
     """The tap sound starts at 80 % (the game set the volume slider to 0 unless a value was saved,
     so most players never heard their taps). A new storage key gives everyone the new default."""
@@ -431,7 +477,7 @@ def main():
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
-    html = clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))
+    html = juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio")))))))))))
     html_path.write_text(html, encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
