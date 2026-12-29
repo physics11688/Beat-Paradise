@@ -1,0 +1,34 @@
+[
+ {
+  "id": 75,
+  "seed": 7528,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 2.49 vs 1.75)"
+ },
+ {
+  "id": 75,
+  "seed": 7529,
+  "result": "made",
+  "minutes": 39.1,
+  "tempo_wander_ms": 1.92
+ },
+ {
+  "id": 88,
+  "seed": 8827,
+  "result": "rejected",
+  "reason": "score has bars that do not add up: [('Ins', 2), ('Ins', 4), ('Ins', 6), ('Ins', 8)]"
+ },
+ {
+  "id": 88,
+  "seed": 8828,
+  "result": "rejected",
+  "reason": "score has bars that do not add up: [('Ins', 2), ('Ins', 4), ('Ins', 6), ('Ins', 8)]"
+ },
+ {
+  "id": 88,
+  "seed": 8829,
+  "result": "made",
+  "minutes": 50.2,
+  "tempo_wander_ms": 1.38
+ }
+]
