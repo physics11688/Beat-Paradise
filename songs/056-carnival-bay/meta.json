@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 56,
+  "title": "Carnival Bay",
+  "genre": "samba",
+  "label": "サンバ",
+  "icon": "🌴",
+  "bpm": 105,
+  "key": "B-flat major",
+  "lead": "trumpet",
+  "seconds": 98,
+  "caption": "Lively samba with surdo, tamborim, cavaquinho and a bright carnival feel, at 105 BPM in B-flat major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 5628,
+ "try_": 2,
+ "generate_seconds": 3253,
+ "report": {
+  "file": "ai-ace-carnival-bay.mp3",
+  "bpm": 104,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -0.76,
+  "salience": 2.97,
+  "salience_median": 1.04,
+  "duration": 102.9231,
+  "peak": 0.83176,
+  "empty_bars": 0,
+  "charts": {
+   "Carnival Bay Easy": 81,
+   "Carnival Bay Normal": 90,
+   "Carnival Bay": 170
+  },
+  "tempo_wander_ms": 1.34,
+  "pulse": 2.42
+ }
+}
