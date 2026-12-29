@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Pocket Shuffle Easy",
+  "bpm": 102,
+  "bars": 40,
+  "swing": 0.5,
+  "file": "ai-ace-pocket-shuffle.mp3",
+  "peak": 0.81283,
+  "duration": 100.1176
+ },
+ {
+  "title": "Pocket Shuffle Normal",
+  "bpm": 102,
+  "bars": 40,
+  "swing": 0.5,
+  "file": "ai-ace-pocket-shuffle.mp3",
+  "peak": 0.81283,
+  "duration": 100.1176
+ },
+ {
+  "title": "Pocket Shuffle",
+  "bpm": 102,
+  "bars": 40,
+  "swing": 0.5,
+  "file": "ai-ace-pocket-shuffle.mp3",
+  "peak": 0.81283,
+  "duration": 100.1176
+ }
+]
