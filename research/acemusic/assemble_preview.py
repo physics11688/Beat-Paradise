@@ -319,6 +319,37 @@ def triplet_swing_label(html):
     return html.replace(SWING_LABEL_OLD, "if(swingRatio(st)>.5)")
 
 
+FEEDBACK_PATCHES = [
+    # below the big judgment: early or late in words, not "-46ms"
+    ("$('timingDelta').textContent=parts?parts[2]:'';",
+     "$('timingDelta').textContent=parts&&!text.startsWith('PERFECT')?(parseFloat(parts[2])<0?'◀ はやい':'おそい ▶'):'';"),
+    # GOOD and OK get their own colours instead of looking like MISS
+    ("j.dataset.grade=text.startsWith('PERFECT')?'perfect':good?'great':'miss';",
+     "j.dataset.grade=text.startsWith('PERFECT')?'perfect':text.startsWith('GREAT')?'great':"
+     "text.startsWith('GOOD')?'good':text.startsWith('OK')?'ok':'miss';"),
+    # on the score: the note turns the judgment's colour and gets a mark (◎ ○ △ ×) under it
+    ("const color=n.state===2?'#c44262':Math.abs(n.error)<=20?'#008d76':'#bd7d14';",
+     "const a=Math.abs(n.error),color=n.state===2?'#c44262':a<=10?'#d18b00':a<=25?'#00a383':a<=45?'#e06d00':'#8a7f99';"),
+    ("e.textContent=n.state===2?'MISS':(n.error>0?'+':'')+Math.round(n.error)",
+     "e.setAttribute('font-size','14');e.setAttribute('font-weight','700');"
+     "e.textContent=n.state===2?'×':a<=10?'◎':a<=25?'○':a<=45?'△':'・'"),
+    # the playhead sits further right, so the notes just played stay in view with their marks
+    ("base=Math.max(SCORE_CLEF+15,Math.min(92,width*.19))", "base=Math.max(SCORE_CLEF+15,Math.min(150,width*.3))"),
+]
+
+
+def clear_feedback(html):
+    """Whether a tap was good, at a glance: PERFECT / GREAT / GOOD / OK in their own colours with
+    はやい or おそい under them, and the note on the score coloured and marked where it can be seen."""
+    if "'◀ はやい'" in html:
+        return html
+    for a, b in FEEDBACK_PATCHES:
+        if html.count(a) != 1:
+            raise SystemExit(f"the game changed near {a!r}; update clear_feedback")
+        html = html.replace(a, b)
+    return html
+
+
 def tap_on(html):
     """The tap sound starts at 80 % (the game set the volume slider to 0 unless a value was saved,
     so most players never heard their taps). A new storage key gives everyone the new default."""
@@ -400,7 +431,7 @@ def main():
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
-    html = triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio")))))))))
+    html = clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))
     html_path.write_text(html, encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,

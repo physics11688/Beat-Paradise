@@ -98,3 +98,6 @@ body.onPlay #padScreen{background:var(--grape)}
 main>p:last-child{margin-top:18px;text-align:center;color:var(--grape)}
 main>p:last-child small{opacity:.8}
 .themePick{display:flex;gap:6px;flex-wrap:wrap}.themePick a{background:#fff;border:2.5px solid var(--grape);border-radius:99px;padding:3px 12px;text-decoration:none;font-size:13px}.themePick a[aria-current]{background:var(--grape);color:var(--lemon)}
+#judgment[data-grade=good]{color:#ffb24a}#judgment[data-grade=ok]{color:#e9e3f2}
+#timingDelta{top:clamp(44px,9vw,62px);font-size:clamp(15px,3.6vw,20px);font-weight:800;color:#fff;-webkit-text-stroke:1px var(--grape);paint-order:stroke fill}
+body.onPlay #score .hint{display:none}
