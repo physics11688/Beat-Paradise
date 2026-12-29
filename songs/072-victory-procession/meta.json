@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 72,
+  "title": "Victory Procession",
+  "genre": "march",
+  "label": "マーチ",
+  "icon": "🎺",
+  "bpm": 108,
+  "key": "B-flat major",
+  "lead": "trumpets",
+  "seconds": 95,
+  "caption": "Festive brass band march with snare drum, bass drum, tuba and cymbals, at 108 BPM in B-flat major, 4/4. A clear, memorable trumpets plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 7227,
+ "try_": 1,
+ "generate_seconds": 2976,
+ "report": {
+  "file": "ai-ace-victory-procession.mp3",
+  "bpm": 106,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -0.881,
+  "salience": 2.17,
+  "salience_median": 1.08,
+  "duration": 101.09429,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Victory Procession Easy": 129,
+   "Victory Procession Normal": 166,
+   "Victory Procession": 206
+  },
+  "tempo_wander_ms": 1.91,
+  "pulse": 2.88
+ }
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Victory Procession Easy",
+  "bpm": 106,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-victory-procession.mp3",
+  "peak": 0.81283,
+  "duration": 101.09429
+ },
+ {
+  "title": "Victory Procession Normal",
+  "bpm": 106,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-victory-procession.mp3",
+  "peak": 0.81283,
+  "duration": 101.09429
+ },
+ {
+  "title": "Victory Procession",
+  "bpm": 106,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-victory-procession.mp3",
+  "peak": 0.81283,
+  "duration": 101.09429
+ }
+]
