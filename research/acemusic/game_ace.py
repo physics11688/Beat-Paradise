@@ -387,7 +387,7 @@ def tempo_steadiness(audio, bpm, bars, hop=32, rate=44100):
     return float(np.sqrt(np.mean((lag[keep] - (c + k * at[keep])) ** 2))), float(np.median(peak))
 
 
-def convert(run, title, out, bars=40, min_bars=24, genre="pop", desc="AI作曲（ACE Music・試作）", icon="🎧",
+def convert(run, title, out, bars=48, min_bars=24, genre="pop", desc="AI作曲（ACE Music・試作）", icon="🎧",
             min_ratio=1.5):
     """Make the stages and the mp3 for one run. Returns (stages, tracks, mp3 path, report).
 

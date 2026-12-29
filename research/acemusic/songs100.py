@@ -4,7 +4,7 @@
 
 Each of the 100 catalog tracks (tools/audio-score.json) keeps its title, tempo, genre and icon
 from docs/index.html. The prompt describes a new instrumental in that genre with a clear lead
-melody (the charts follow the lead) and asks for about 34 bars, so 32 bars can be charted
+melody (the charts follow the lead) and asks for about 42 bars, a whole song with its ending
 after ACE's own intro. Keys rotate so the catalog does not sit in one key.
 """
 import json, re
@@ -58,7 +58,7 @@ OPENING = {"First Steps": "pop", "Offbeat Avenue": "reggae", "Midnight Groove": 
 MAJOR = ["C major", "G major", "D major", "F major", "A major", "B-flat major", "E major", "E-flat major"]
 MINOR = ["A minor", "E minor", "D minor", "B minor", "C minor", "G minor", "F-sharp minor"]
 MINOR_GENRES = {"rock", "electro", "orchestra", "celtic", "fusion", "latin"}
-BARS = 34
+BARS = 42  # a whole song: a second chorus and an ending fit (was 34)
 # Fewer ballads and bossa novas, no Celtic: these catalog places get new pop, city pop and funk
 # songs (id: title, genre, bpm). The places keep their order in the catalog.
 REPLACE = {
