@@ -14,6 +14,7 @@ Easy for the first third of the songs, Normal for the middle third, Hard for the
 Songs that were not remade stay as they were. Preview only: never point DEST at the repository's docs/.
 """
 import json, re, shutil, sys
+import numpy as np
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -396,6 +397,63 @@ def juicy_hits(html):
     return html
 
 
+SWING_ALWAYS = {"jazz", "bigband"}  # these swing all the way through
+
+
+def swing_bars(strength, starts, swing):
+    """The bars whose off-beat eighths are played swung, for a song that swings only in places.
+    A bar swings when the music hits clearly harder at the swung place than at the straight
+    eighth; a bar with no clear off-beat keeps its neighbour's feel, and a lone bar that differs
+    from both neighbours follows them, so the mark does not flicker."""
+    feel = []
+    for j in range(len(starts) - 1):
+        sw = sum(strength(b + swing) for b in np.arange(starts[j], starts[j + 1] - .5))
+        st = sum(strength(b + .5) for b in np.arange(starts[j], starts[j + 1] - .5))
+        feel.append(None if max(sw, st) < .25 else sw > 1.1 * st)
+    last = True
+    for j, f in enumerate(feel):
+        feel[j] = last = last if f is None else f
+    for j in range(1, len(feel) - 1):
+        if feel[j - 1] == feel[j + 1] != feel[j]:
+            feel[j] = feel[j - 1]
+    return [j for j, f in enumerate(feel) if f]
+
+
+SWING_MARK_RE = re.compile(r"if\(swingRatio\(st\)>\.5\)s\+=('<g transform=\"translate\('\+FIRST_X\+' 2\)\".*?</g>');")
+BAR_SWING_PATCHES = [
+    ("function swingBeat(b,r){",
+     "function barSwing(st,i){const r=swingRatio(st);return r>.5&&st.swingBars&&!st.swingBars.includes(i)?.5:r}"
+     "function swingBeat(b,r){"),
+    ("timeBeat:swingBeat(b,ratio)", "timeBeat:swingBeat(b,barSwing(st,i))"),
+    ("const bars=st.bars.map(bar=>{", "const bars=st.bars.map((bar,bi)=>{const ratio=barSwing(st,bi);"),
+    ("bars.forEach((bar,j)=>{s+=meterMark(", "bars.forEach((bar,j)=>{s+=swingMark(st,j,scoreX(map.starts[j],w))+meterMark("),
+    ("+(swingRatio(stages[i])>.5?' · SWING':'')", ""),
+    ("'+(swingRatio(st)>.5?'SWING · ':'')+'", ""),
+]
+
+
+def bar_swing(html):
+    """Swing marked where it is played: the triplet swing mark (two eighths = a triplet quarter and
+    eighth) at the first bar of each swung passage and "Even" where straight eighths come back,
+    taps timed bar by bar. A song with no swingBars list swings throughout, as before."""
+    if "function barSwing(" in html:
+        return html
+    m = SWING_MARK_RE.search(html)
+    if not m:
+        raise SystemExit("the game's swing mark changed; update bar_swing")
+    mark = m.group(1).replace("'+FIRST_X+'", "'+(x+4)+'")
+    html = html[:m.start()] + html[m.end():]
+    html = html.replace("function meterMark(st,j,x){",
+                        "function swingMark(st,j,x){const r=barSwing(st,j)>.5,p=j>0&&barSwing(st,j-1)>.5;"
+                        "if(r&&!p)return " + mark + ";if(!r&&p)return '<text x=\"'+(x+4)+'\" y=\"15\" font-size=\"12\" "
+                        "font-weight=\"700\" font-style=\"italic\">Even</text>';return ''}function meterMark(st,j,x){", 1)
+    for a, b in BAR_SWING_PATCHES:
+        if html.count(a) != 1:
+            raise SystemExit(f"the game changed near {a!r}; update bar_swing")
+        html = html.replace(a, b)
+    return html
+
+
 def tap_on(html):
     """The tap sound starts at 80 % (the game set the volume slider to 0 unless a value was saved,
     so most players never heard their taps). A new storage key gives everyone the new default."""
@@ -468,6 +526,11 @@ def main():
         stage = dict(title=title, genre=old.get("genre", pick["genre"]), icon=old.get("icon", pick["icon"]),
                      desc=pick["desc"].rsplit(" · ", 1)[0], bpm=bpm, bars=pick["bars"],
                      levels=dict(auto=charts[level], **charts), **({"swing": swing} if swing > .5 else {}))
+        if swing > .5 and stage["genre"] not in SWING_ALWAYS:
+            sb = [j - lead for j in swing_bars(strength, starts, swing) if lead <= j < end]
+            if len(sb) < end - lead:
+                stage["swingBars"] = sb
+                print(f"{title}: swings in {len(sb)} of {end - lead} bars", flush=True)
         stages[by_title[was]] = stage
         old_file = man["tracks"][tracks[was]]["file"]
         man["tracks"][tracks[was]] = dict(title=title, bpm=tr["bpm"], bars=tr["bars"], swing=swing, file=tr["file"],
@@ -477,7 +540,7 @@ def main():
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
-    html = juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio")))))))))))
+    html = bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))
     html_path.write_text(html, encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
