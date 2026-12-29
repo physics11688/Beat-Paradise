@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Secret Dungeon Easy",
+  "bpm": 137,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-secret-dungeon.mp3",
+  "peak": 0.81283,
+  "duration": 81.3285
+ },
+ {
+  "title": "Secret Dungeon Normal",
+  "bpm": 137,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-secret-dungeon.mp3",
+  "peak": 0.81283,
+  "duration": 81.3285
+ },
+ {
+  "title": "Secret Dungeon",
+  "bpm": 137,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-secret-dungeon.mp3",
+  "peak": 0.81283,
+  "duration": 81.3285
+ }
+]

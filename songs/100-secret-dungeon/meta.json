@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 100,
+  "title": "Secret Dungeon",
+  "genre": "chiptune",
+  "label": "チップチューン",
+  "icon": "👾",
+  "bpm": 137,
+  "key": "G major",
+  "lead": "triangle and square lead",
+  "seconds": 76,
+  "caption": "Upbeat 8-bit chiptune video game music with arpeggios and noise drums, at 137 BPM in G major, 4/4. A clear, memorable triangle and square lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 10027,
+ "try_": 1,
+ "generate_seconds": 2615,
+ "report": {
+  "file": "ai-ace-secret-dungeon.mp3",
+  "bpm": 137,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -0.014,
+  "salience": 4.46,
+  "salience_median": 1.4,
+  "duration": 81.3285,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Secret Dungeon Easy": 128,
+   "Secret Dungeon Normal": 158,
+   "Secret Dungeon": 252
+  },
+  "tempo_wander_ms": 0.68,
+  "pulse": 2.48
+ }
+}
