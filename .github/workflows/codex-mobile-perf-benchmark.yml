@@ -1,0 +1,55 @@
+name: Mobile performance comparison (isolated)
+on:
+  push:
+    branches: [codex/mobile-perf-benchmark-20261230]
+    paths:
+      - '.github/workflows/codex-mobile-perf-benchmark.yml'
+      - 'tests/mobile-perf-browser.cjs'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tests/mobile-perf-browser.cjs
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Retrieve only the three app HTML files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p bench-input
+          for item in 'v073 ceed296e8c3e819f7beaee53587cabbdbaed72a9' 'virtual 6260d84deeb5a688a9d91be3a3fd83f06b9d8689' 'no_virtual c8d458ad3471deaa2f013767f20ace2295c1f0d3'; do
+            read -r name rev <<< "$item"
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/${{ github.repository }}/contents/docs/index.html?ref=$rev" > "bench-input/$name.html"
+            test "$(wc -c < "bench-input/$name.html")" -gt 1000000
+          done
+      - name: Install Playwright client
+        run: npm install --no-save --no-package-lock playwright-core@1.51.1
+      - name: Select Chromium
+        run: |
+          chrome=$(command -v google-chrome || command -v chromium || true)
+          if [ -n "$chrome" ]; then
+            echo "CHROME_BIN=$chrome" >> "$GITHUB_ENV"
+            "$chrome" --version
+          else
+            npx playwright-core install --with-deps chromium
+          fi
+      - name: CPU-throttled playback comparison
+        run: node tests/mobile-perf-browser.cjs | tee mobile-perf-console.log
+        shell: bash
+      - name: Publish results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-perf-comparison
+          path: |
+            mobile-perf-results.json
+            mobile-perf-console.log
+          if-no-files-found: warn
