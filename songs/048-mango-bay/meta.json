@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 48,
+  "title": "Mango Bay",
+  "genre": "samba",
+  "label": "サンバ",
+  "icon": "🌴",
+  "bpm": 108,
+  "key": "B-flat major",
+  "lead": "trumpet",
+  "seconds": 95,
+  "caption": "Lively samba with surdo, tamborim, cavaquinho and a bright carnival feel, at 108 BPM in B-flat major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 4827,
+ "try_": 1,
+ "generate_seconds": 3116,
+ "report": {
+  "file": "ai-ace-mango-bay.mp3",
+  "bpm": 105,
+  "bars": 40,
+  "start_bar": 0,
+  "offset": 1.218,
+  "salience": 1.84,
+  "salience_median": 0.74,
+  "duration": 97.4286,
+  "peak": 0.83176,
+  "empty_bars": 0,
+  "charts": {
+   "Mango Bay Easy": 66,
+   "Mango Bay Normal": 68,
+   "Mango Bay": 135
+  },
+  "tempo_wander_ms": 0.97,
+  "pulse": 2.62
+ }
+}
