@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Bit Zone Easy",
+  "bpm": 208,
+  "bars": 48,
+  "swing": 0.5,
+  "file": "ai-ace-bit-zone.mp3",
+  "peak": 0.80353,
+  "duration": 61.3846
+ },
+ {
+  "title": "Bit Zone Normal",
+  "bpm": 208,
+  "bars": 48,
+  "swing": 0.5,
+  "file": "ai-ace-bit-zone.mp3",
+  "peak": 0.80353,
+  "duration": 61.3846
+ },
+ {
+  "title": "Bit Zone",
+  "bpm": 208,
+  "bars": 48,
+  "swing": 0.5,
+  "file": "ai-ace-bit-zone.mp3",
+  "peak": 0.80353,
+  "duration": 61.3846
+ }
+]
