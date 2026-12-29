@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 17,
+  "title": "Summer Ride",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 100,
+  "key": "C major",
+  "lead": "alto saxophone",
+  "seconds": 103,
+  "caption": "Bright, catchy instrumental J-pop with piano, electric bass and pop drums, at 100 BPM in C major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 1727,
+ "try_": 1,
+ "generate_seconds": 2253,
+ "report": {
+  "file": "ai-ace-summer-ride.mp3",
+  "bpm": 100,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -0.435,
+  "salience": 3.15,
+  "salience_median": 1.0,
+  "duration": 109.2,
+  "peak": 0.83176,
+  "empty_bars": 1,
+  "charts": {
+   "Summer Ride Easy": 112,
+   "Summer Ride Normal": 145,
+   "Summer Ride": 238
+  },
+  "tempo_wander_ms": 0.67,
+  "pulse": 4.39
+ }
+}
