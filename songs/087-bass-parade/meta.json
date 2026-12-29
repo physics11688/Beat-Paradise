@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 87,
+  "title": "Bass Parade",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🪩",
+  "bpm": 118,
+  "key": "F major",
+  "lead": "brass section",
+  "seconds": 87,
+  "caption": "Slap-bass funk rock with distorted rhythm guitar, organ and hard-hitting drums, at 118 BPM in F major, 4/4. A clear, memorable brass section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Soft Rain"
+ },
+ "seed": 8727,
+ "try_": 1,
+ "generate_seconds": 2797,
+ "report": {
+  "file": "ai-ace-bass-parade.mp3",
+  "bpm": 118,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.073,
+  "salience": 3.26,
+  "salience_median": 0.96,
+  "duration": 91.42371,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Bass Parade Easy": 108,
+   "Bass Parade Normal": 139,
+   "Bass Parade": 159
+  },
+  "tempo_wander_ms": 0.81,
+  "pulse": 4.64
+ }
+}

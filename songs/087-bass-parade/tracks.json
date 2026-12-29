@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Bass Parade Easy",
+  "bpm": 118,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-bass-parade.mp3",
+  "peak": 0.82224,
+  "duration": 91.42371
+ },
+ {
+  "title": "Bass Parade Normal",
+  "bpm": 118,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-bass-parade.mp3",
+  "peak": 0.82224,
+  "duration": 91.42371
+ },
+ {
+  "title": "Bass Parade",
+  "bpm": 118,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-bass-parade.mp3",
+  "peak": 0.82224,
+  "duration": 91.42371
+ }
+]
