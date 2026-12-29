@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Level World Easy",
+  "bpm": 134,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-level-world.mp3",
+  "peak": 0.81283,
+  "duration": 83.0149
+ },
+ {
+  "title": "Level World Normal",
+  "bpm": 134,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-level-world.mp3",
+  "peak": 0.81283,
+  "duration": 83.0149
+ },
+ {
+  "title": "Level World",
+  "bpm": 134,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-level-world.mp3",
+  "peak": 0.81283,
+  "duration": 83.0149
+ }
+]
