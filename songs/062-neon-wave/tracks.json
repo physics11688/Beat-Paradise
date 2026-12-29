@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Neon Wave Easy",
+  "bpm": 124,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-neon-wave.mp3",
+  "peak": 0.83176,
+  "duration": 87.29029
+ },
+ {
+  "title": "Neon Wave Normal",
+  "bpm": 124,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-neon-wave.mp3",
+  "peak": 0.83176,
+  "duration": 87.29029
+ },
+ {
+  "title": "Neon Wave",
+  "bpm": 124,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-neon-wave.mp3",
+  "peak": 0.83176,
+  "duration": 87.29029
+ }
+]
