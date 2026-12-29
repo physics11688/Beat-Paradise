@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Banner March Easy",
+  "bpm": 120,
+  "bars": 39,
+  "swing": 0.5,
+  "file": "ai-ace-banner-march.mp3",
+  "peak": 0.8414,
+  "duration": 84.0
+ },
+ {
+  "title": "Banner March Normal",
+  "bpm": 120,
+  "bars": 39,
+  "swing": 0.5,
+  "file": "ai-ace-banner-march.mp3",
+  "peak": 0.8414,
+  "duration": 84.0
+ },
+ {
+  "title": "Banner March",
+  "bpm": 120,
+  "bars": 39,
+  "swing": 0.5,
+  "file": "ai-ace-banner-march.mp3",
+  "peak": 0.8414,
+  "duration": 84.0
+ }
+]

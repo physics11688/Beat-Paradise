@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 77,
+  "title": "Banner March",
+  "genre": "march",
+  "label": "マーチ",
+  "icon": "🎺",
+  "bpm": 129,
+  "key": "A major",
+  "lead": "piccolo and clarinets",
+  "seconds": 80,
+  "caption": "Festive brass band march with snare drum, bass drum, tuba and cymbals, at 129 BPM in A major, 4/4. A clear, memorable piccolo and clarinets plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 7727,
+ "try_": 1,
+ "generate_seconds": 2617,
+ "report": {
+  "file": "ai-ace-banner-march.mp3",
+  "bpm": 120,
+  "bars": 39,
+  "start_bar": 1,
+  "offset": 0.24,
+  "salience": 2.95,
+  "salience_median": 1.12,
+  "duration": 84.0,
+  "peak": 0.8414,
+  "empty_bars": 1,
+  "charts": {
+   "Banner March Easy": 120,
+   "Banner March Normal": 155,
+   "Banner March": 198
+  },
+  "tempo_wander_ms": 0.47,
+  "pulse": 2.63
+ }
+}
