@@ -354,14 +354,13 @@ def clear_feedback(html):
 JUICE_PATCHES = [
     # the PERFECT chime is on unless the player turns it off
     ('<input id="accentEnabled" type="checkbox">', '<input id="accentEnabled" type="checkbox" checked>'),
-    # pops, sparks and the PERFECT ripple also in low-latency mode: they run in the frame loop,
+    # pops and the PERFECT ripple also in low-latency mode: they run in the frame loop,
     # after the tap is judged and sounded, as compositor animations
     ("(latencyPriority&&el.id!=='countBig')",
      "(latencyPriority&&!['countBig','judgment','combo','comboBanner'].includes(el.id))"),
     ("el.animate([{transform:'scale(.92)'},{transform:'scale(1.10)',offset:.42},{transform:'scale(1)'}],{duration:210,easing:'ease-out'})}",
      "const big=el.id==='judgment'&&el.textContent==='PERFECT'?1.32:el.id==='combo'?1.25:1.10;"
      "el.animate([{transform:'scale(.92)'},{transform:'scale('+big+')',offset:.42},{transform:'scale(1)'}],{duration:big>1.2?260:210,easing:'ease-out'})}"),
-    ("if(latencyPriority&&target==='particles')return;", "if(latencyPriority&&target==='particles')n=Math.min(n,8);"),
     ("if(!reducedFx.matches&&!latencyPriority){const root=$('perfectRing')", "if(!reducedFx.matches){const root=$('perfectRing')"),
     # every 10 in a row: a banner, a burst and a rising chime
     ("const milestone=run.combo===12||run.combo%24===0;", "const milestone=run.combo>=10&&run.combo%10===0;"),
@@ -373,12 +372,10 @@ JUICE_PATCHES = [
     ("e.textContent=n.state===2?'×':a<=10?'◎':a<=25?'○':a<=45?'△':'・'}",
      "e.textContent=n.state===2?'×':a<=10?'◎':a<=25?'○':a<=45?'△':'・';"
      "if(n.state===1&&a<=45&&!reducedFx.matches)hitRing(g.head,color,a<=10)}"
-     "function hitRing(h,color,big){const x=h.getAttribute('cx'),y=h.getAttribute('cy');if(!x||!h.parentNode)return;"
-     "const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',x);c.setAttribute('cy',y);"
-     "c.setAttribute('r',big?24:17);c.setAttribute('fill',big?color:'none');c.setAttribute('fill-opacity','.25');"
-     "c.setAttribute('stroke',color);c.setAttribute('stroke-width',big?4:3);c.style.transformBox='fill-box';c.style.transformOrigin='center';"
-     "h.parentNode.append(c);c.animate([{transform:'scale(.2)',opacity:1},{transform:'scale(1)',opacity:0}],"
-     "{duration:big?380:280,easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>c.remove()}"
+     "function hitRing(h,color,big){const sc=$('score'),head=$('playhead');if(!sc||!head)return;let r=sc.querySelector('.hitRing');"
+     "if(!r){r=document.createElement('i');r.className='hitRing';sc.append(r)}r.style.left=head.style.left;r.style.borderColor=color;"
+     "r.getAnimations().forEach(a=>a.cancel());r.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},"
+     "{transform:'translate(-50%,-50%) scale('+(big?1.5:1.15)+')',opacity:0}],{duration:big?300:240,easing:'ease-out'})}"
      "function comboChime(c){if(!$('accentEnabled').checked||!ac||ac.state!=='running')return;"
      "const t=ac.currentTime+.02,base=c>=50?79:c>=30?76:72;[0,4,7,12].forEach((d,i)=>tone(t+i*.055,base+d,.07,i===3?.3:.12,'triangle'))}"),
 ]

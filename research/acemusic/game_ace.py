@@ -230,6 +230,44 @@ def _accent_bar(start, size, strength, audible, bpm):
     return [t for t in _gallop(taps, bpm) if audible is None or audible(t)]
 
 
+def _unflatten(taps, starts, strength, ok, offbeats):
+    """Easy and Normal without bars on end of four straight quarter notes (an ostinato melody makes
+    every beat a tap). Where two or more such bars follow each other, each is rebuilt from where
+    the music hits hardest: beat 1 and the strongest other beats, keeping a rest; Normal also takes
+    the strongest off-beat eighth. A bar where every beat is equally strong follows a phrase shape
+    (1-2-3, 1-3, 1-2-3, 1-2-3-4) so the run still breathes."""
+    bar = lambda t: bar_of(starts, t)  # noqa: E731
+    by = {}
+    for t in taps:
+        by.setdefault(bar(t), []).append(t)
+    def flat(b):
+        size = starts[b + 1] - starts[b]
+        return size >= 3 and sorted(by.get(b, [])) == [starts[b] + k for k in range(int(size))]
+    fl = [flat(b) for b in range(len(starts) - 1)]
+    out = []
+    for b in range(len(starts) - 1):
+        ts = by.get(b, [])
+        if not fl[b] or not ((b and fl[b - 1]) or (b + 1 < len(fl) and fl[b + 1])):
+            out += ts
+            continue
+        s0, size = starts[b], int(starts[b + 1] - starts[b])
+        beats = [s0 + k for k in range(size)]
+        st = {t: strength(t) for t in beats}
+        top = max(st.values()) or 1.
+        strong = [t for t in beats[1:] if st[t] >= .75 * top]
+        if len(strong) >= size - 1:  # four on the floor: shape the phrase instead
+            shape = [(0, 1, 2), (0, 2), (0, 1, 2), tuple(range(size))][b % 4]
+            pick = [beats[k] for k in shape if k < size]
+        else:
+            pick = [s0] + sorted(sorted(beats[1:], key=lambda t: -st[t])[:2])
+        if offbeats:
+            off = max((t + .5 for t in beats if t + .5 < s0 + size and ok(t + .5)), key=strength, default=None)
+            if off is not None:
+                pick = sorted(set(pick) | {off})
+        out += [t for t in pick if ok(t)]
+    return sorted(out)
+
+
 def loudness(audio, rate=11025, hop=256):
     """Level of an audio file in dB below its loudest moment, one value per `hop` samples."""
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"],
@@ -269,12 +307,16 @@ def level_taps(melody_taps, bpm, audible=None, strength=None, starts=None):
     beats = {bar(t) for t in easy}
     easy = sorted(easy + [min(t for t in eighth if bar(t) == b) for b in {bar(t) for t in eighth} - beats])
     normal = sorted(set(easy) | {t for t in eighth if t % 1 and not (t - .5 in on and t - 1 in on)})
+    if strength is not None:  # no bars on end of nothing but quarter notes
+        easy, normal = _unflatten(easy, starts, strength, ok, False), _unflatten(normal, starts, strength, ok, True)
     hard = _gallop([t for t in melody_taps if t % .25 == 0 and ok(t)], bpm)
     if strength is not None:
         out = []
+        quarters = lambda b: sorted(t for t in hard if bar(t) == b) == [starts[b] + k for k in range(int(starts[b + 1] - starts[b]))]  # noqa: E731
         for b in sorted({bar(t) for t in hard}):
             ts, size = [t for t in hard if bar(t) == b], starts[b + 1] - starts[b]
-            flat = len(ts) >= 2 * size - 1 and all(t % .5 == 0 for t in ts) or len(ts) >= 3 * size
+            flat = len(ts) >= 2 * size - 1 and all(t % .5 == 0 for t in ts) or len(ts) >= 3 * size or \
+                quarters(b) and ((b > 0 and quarters(b - 1)) or (b + 2 < len(starts) and quarters(b + 1)))
             out += _accent_bar(starts[b], size, strength, audible, bpm) if flat else ts
         hard = sorted(set(out))
     rank = (lambda t: -strength(t)) if strength is not None else (lambda t: t)
