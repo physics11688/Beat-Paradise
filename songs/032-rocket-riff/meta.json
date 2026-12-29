@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 32,
+  "title": "Rocket Riff",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 110,
+  "key": "D minor",
+  "lead": "lead synthesizer",
+  "seconds": 94,
+  "caption": "Driving instrumental J-rock with crunchy rhythm guitars, electric bass and powerful drums, at 110 BPM in D minor, 4/4. A clear, memorable lead synthesizer plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 3227,
+ "try_": 1,
+ "generate_seconds": 2915,
+ "report": {
+  "file": "ai-ace-rocket-riff.mp3",
+  "bpm": 106,
+  "bars": 39,
+  "start_bar": 2,
+  "offset": -0.912,
+  "salience": 1.45,
+  "salience_median": 0.92,
+  "duration": 94.3019,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Rocket Riff Easy": 72,
+   "Rocket Riff Normal": 106,
+   "Rocket Riff": 166
+  },
+  "tempo_wander_ms": 0.71,
+  "pulse": 2.69
+ }
+}

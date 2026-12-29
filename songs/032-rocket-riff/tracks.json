@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Rocket Riff Easy",
+  "bpm": 106,
+  "bars": 39,
+  "swing": 0.5,
+  "file": "ai-ace-rocket-riff.mp3",
+  "peak": 0.8414,
+  "duration": 94.3019
+ },
+ {
+  "title": "Rocket Riff Normal",
+  "bpm": 106,
+  "bars": 39,
+  "swing": 0.5,
+  "file": "ai-ace-rocket-riff.mp3",
+  "peak": 0.8414,
+  "duration": 94.3019
+ },
+ {
+  "title": "Rocket Riff",
+  "bpm": 106,
+  "bars": 39,
+  "swing": 0.5,
+  "file": "ai-ace-rocket-riff.mp3",
+  "peak": 0.8414,
+  "duration": 94.3019
+ }
+]
