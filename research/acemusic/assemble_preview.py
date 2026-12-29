@@ -521,7 +521,7 @@ def main():
         level = "easy" if place < 1 / 3 else "normal" if place < 2 / 3 else "hard"
         pick = dict(new[0], bars=charts[level])
         stage = dict(title=title, genre=old.get("genre", pick["genre"]), icon=old.get("icon", pick["icon"]),
-                     desc=pick["desc"].rsplit(" · ", 1)[0], bpm=bpm, bars=pick["bars"],
+                     desc=pick["desc"].rsplit(" · ", 1)[0].replace("AI作曲（ACE Music）· ", "").replace("AI作曲（ACE Music）", ""), bpm=bpm, bars=pick["bars"],
                      levels=dict(auto=charts[level], **charts), **({"swing": swing} if swing > .5 else {}))
         if swing > .5 and stage["genre"] not in SWING_ALWAYS:
             sb = [j - lead for j in swing_bars(strength, starts, swing) if lead <= j < end]

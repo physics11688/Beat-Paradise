@@ -113,3 +113,4 @@ body.onPlay .credit{display:none}
 @media (max-width:360px){#tempo{font-size:12px;padding:2px 7px}#playBack{padding:6px 8px}}
 .hitRing{position:absolute;top:54%;width:42px;height:42px;border-radius:50%;border:5px solid;pointer-events:none;opacity:0;z-index:3;will-change:transform,opacity}
 #judgment,#combo,#comboBanner,.perfectRipple{will-change:transform}
+#myMusic{display:none!important}
