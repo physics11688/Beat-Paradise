@@ -1,0 +1,46 @@
+[
+ {
+  "id": 16,
+  "seed": 1627,
+  "result": "rejected",
+  "reason": "me/runner/work/Beat-Paradise/Beat-Paradise/ace/acemusic/generate.py\", line 60, in generate\n    pipeline = Pipeline(worker_commands(args), session.directory / \"logs\", staged=args.staged, quiet=args.quiet)\n                        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Beat-Paradise/Beat-Paradise/ace/acemusic/backend/__init__.py\", line 353, in worker_commands\n    raise FileNotFoundError(\nFileNotFoundError: No model found in /home/runner/work/Beat-Paradise/Beat-Paradise/ace-models/lm. Put the downloaded models in the models folder (see docs/INSTALL.md, Models) or choose it with --models.\n"
+ },
+ {
+  "id": 16,
+  "seed": 1628,
+  "result": "rejected",
+  "reason": "me/runner/work/Beat-Paradise/Beat-Paradise/ace/acemusic/generate.py\", line 60, in generate\n    pipeline = Pipeline(worker_commands(args), session.directory / \"logs\", staged=args.staged, quiet=args.quiet)\n                        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Beat-Paradise/Beat-Paradise/ace/acemusic/backend/__init__.py\", line 353, in worker_commands\n    raise FileNotFoundError(\nFileNotFoundError: No model found in /home/runner/work/Beat-Paradise/Beat-Paradise/ace-models/lm. Put the downloaded models in the models folder (see docs/INSTALL.md, Models) or choose it with --models.\n"
+ },
+ {
+  "id": 16,
+  "seed": 1629,
+  "result": "rejected",
+  "reason": "me/runner/work/Beat-Paradise/Beat-Paradise/ace/acemusic/generate.py\", line 60, in generate\n    pipeline = Pipeline(worker_commands(args), session.directory / \"logs\", staged=args.staged, quiet=args.quiet)\n                        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Beat-Paradise/Beat-Paradise/ace/acemusic/backend/__init__.py\", line 353, in worker_commands\n    raise FileNotFoundError(\nFileNotFoundError: No model found in /home/runner/work/Beat-Paradise/Beat-Paradise/ace-models/lm. Put the downloaded models in the models folder (see docs/INSTALL.md, Models) or choose it with --models.\n"
+ },
+ {
+  "id": 16,
+  "result": "failed"
+ },
+ {
+  "id": 51,
+  "seed": 5127,
+  "result": "rejected",
+  "reason": "me/runner/work/Beat-Paradise/Beat-Paradise/ace/acemusic/generate.py\", line 60, in generate\n    pipeline = Pipeline(worker_commands(args), session.directory / \"logs\", staged=args.staged, quiet=args.quiet)\n                        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Beat-Paradise/Beat-Paradise/ace/acemusic/backend/__init__.py\", line 353, in worker_commands\n    raise FileNotFoundError(\nFileNotFoundError: No model found in /home/runner/work/Beat-Paradise/Beat-Paradise/ace-models/lm. Put the downloaded models in the models folder (see docs/INSTALL.md, Models) or choose it with --models.\n"
+ },
+ {
+  "id": 51,
+  "seed": 5128,
+  "result": "rejected",
+  "reason": "me/runner/work/Beat-Paradise/Beat-Paradise/ace/acemusic/generate.py\", line 60, in generate\n    pipeline = Pipeline(worker_commands(args), session.directory / \"logs\", staged=args.staged, quiet=args.quiet)\n                        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Beat-Paradise/Beat-Paradise/ace/acemusic/backend/__init__.py\", line 353, in worker_commands\n    raise FileNotFoundError(\nFileNotFoundError: No model found in /home/runner/work/Beat-Paradise/Beat-Paradise/ace-models/lm. Put the downloaded models in the models folder (see docs/INSTALL.md, Models) or choose it with --models.\n"
+ },
+ {
+  "id": 51,
+  "seed": 5129,
+  "result": "rejected",
+  "reason": "me/runner/work/Beat-Paradise/Beat-Paradise/ace/acemusic/generate.py\", line 60, in generate\n    pipeline = Pipeline(worker_commands(args), session.directory / \"logs\", staged=args.staged, quiet=args.quiet)\n                        ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/Beat-Paradise/Beat-Paradise/ace/acemusic/backend/__init__.py\", line 353, in worker_commands\n    raise FileNotFoundError(\nFileNotFoundError: No model found in /home/runner/work/Beat-Paradise/Beat-Paradise/ace-models/lm. Put the downloaded models in the models folder (see docs/INSTALL.md, Models) or choose it with --models.\n"
+ },
+ {
+  "id": 51,
+  "result": "failed"
+ }
+]
