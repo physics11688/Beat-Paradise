@@ -79,7 +79,7 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg
           pipx install uv
-          uv venv -q -p 3.12 /tmp/tools && VIRTUAL_ENV=/tmp/tools uv pip install -q numpy librosa
+          uv venv -q -p 3.12 /tmp/tools && VIRTUAL_ENV=/tmp/tools uv pip install -q numpy==2.5.5 librosa==1.0.1 scipy==1.18.1 numba==0.68.1 soundfile==0.14.0  # pinned: an unpinned resolve broke the analysis
       - name: Build ACE Music
         run: |
           bash research/acemusic/ci_setup.sh build

@@ -11,6 +11,7 @@ tried, and the steadiest try wins when none is steady.
 A finished song is committed to OUTPUT/songs/NNN-slug/ (mp3, stages.json, tracks.json,
 score.abc, meta.json) and pushed at once, so a job that runs out of time keeps what it made.
 """
+import traceback
 import argparse, json, os, random, re, shutil, subprocess, sys, time
 from pathlib import Path
 
@@ -73,7 +74,7 @@ def main():
     ap.add_argument("--models", type=Path, default=Path("ace-models").resolve())
     ap.add_argument("--work", type=Path, default=Path("/tmp/ace-work"))
     ap.add_argument("--budget-min", type=float, default=320)
-    ap.add_argument("--tries", type=int, default=5)
+    ap.add_argument("--tries", type=int, default=3)
     ap.add_argument("--seed-offset", type=int, default=0, help="added to every seed, so a rerun tries new ones")
     a = ap.parse_args()
     start = time.time()
@@ -110,10 +111,15 @@ def main():
                 desc = f"AI作曲（ACE Music）· {song['label']}"
                 stages, tracks, mp3, report = convert(run, song["title"], tmp, genre=song["genre"], desc=desc,
                                                       icon=song["icon"])
-                wander, pulse = tempo_steadiness(mp3, report["bpm"], report["bars"])
+                try:  # a failed check must not throw away a finished song
+                    wander, pulse = tempo_steadiness(mp3, report["bpm"], report["bars"])
+                except Exception:
+                    print(traceback.format_exc(), flush=True)
+                    wander, pulse = 99.0, 0.0
                 report = dict(report, tempo_wander_ms=round(wander, 2), pulse=round(pulse, 2))
                 shutil.copy(run / "score.abc", tmp / "score.abc")
             except Exception as e:  # a rejected try: log it and try the next seed
+                print(traceback.format_exc(), flush=True)
                 msg = str(e)[-600:]
                 log.append(dict(id=song["id"], seed=seed, result="rejected", reason=msg))
                 print(f"#{song['id']} seed {seed} rejected after {(time.time() - t0) / 60:.0f} min: {msg}", flush=True)
