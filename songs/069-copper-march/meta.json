@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 69,
+  "title": "Copper March",
+  "genre": "march",
+  "label": "マーチ",
+  "icon": "🎺",
+  "bpm": 127,
+  "key": "A major",
+  "lead": "piccolo and clarinets",
+  "seconds": 81,
+  "caption": "Festive brass band march with snare drum, bass drum, tuba and cymbals, at 127 BPM in A major, 4/4. A clear, memorable piccolo and clarinets plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 6927,
+ "try_": 1,
+ "generate_seconds": 2703,
+ "report": {
+  "file": "ai-ace-copper-march.mp3",
+  "bpm": 120,
+  "bars": 40,
+  "start_bar": 1,
+  "offset": 0.285,
+  "salience": 3.14,
+  "salience_median": 1.38,
+  "duration": 86.0,
+  "peak": 0.8414,
+  "empty_bars": 1,
+  "charts": {
+   "Copper March Easy": 153,
+   "Copper March Normal": 187,
+   "Copper March": 281
+  },
+  "tempo_wander_ms": 1.4,
+  "pulse": 2.77
+ }
+}
