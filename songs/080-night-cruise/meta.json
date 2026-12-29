@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 80,
+  "title": "Night Cruise",
+  "genre": "citypop",
+  "label": "シティポップ",
+  "icon": "🌃",
+  "bpm": 112,
+  "key": "C major",
+  "lead": "synth brass",
+  "seconds": 92,
+  "caption": "Night-drive city pop with analog synth brass, gated-reverb drums and a smooth bassline, at 112 BPM in C major, 4/4. A clear, memorable synth brass plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Blue River"
+ },
+ "seed": 8027,
+ "try_": 1,
+ "generate_seconds": 3946,
+ "report": {
+  "file": "ai-ace-night-cruise.mp3",
+  "bpm": 110,
+  "bars": 41,
+  "start_bar": 0,
+  "offset": -0.001,
+  "salience": 3.43,
+  "salience_median": 1.33,
+  "duration": 95.4545,
+  "peak": 0.81283,
+  "empty_bars": 1,
+  "charts": {
+   "Night Cruise Easy": 70,
+   "Night Cruise Normal": 121,
+   "Night Cruise": 171
+  },
+  "tempo_wander_ms": 1.19,
+  "pulse": 2.93
+ }
+}

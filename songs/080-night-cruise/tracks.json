@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Night Cruise Easy",
+  "bpm": 110,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-night-cruise.mp3",
+  "peak": 0.81283,
+  "duration": 95.4545
+ },
+ {
+  "title": "Night Cruise Normal",
+  "bpm": 110,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-night-cruise.mp3",
+  "peak": 0.81283,
+  "duration": 95.4545
+ },
+ {
+  "title": "Night Cruise",
+  "bpm": 110,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-night-cruise.mp3",
+  "peak": 0.81283,
+  "duration": 95.4545
+ }
+]
