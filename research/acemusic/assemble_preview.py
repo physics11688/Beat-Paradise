@@ -451,6 +451,30 @@ def bar_swing(html):
     return html
 
 
+SIMPLE_SETTINGS = [
+    # always the fastest path: the tap sound starts on the main thread at once (no Worklet hop)
+    ("$('audioEngine').value=['legacy','worklet','direct','shared'].includes(safeGet('bp-audio-engine-v44'))?safeGet('bp-audio-engine-v44'):'legacy';",
+     "$('audioEngine').value='legacy';"),
+    ("latencyPriority=safeGet('bp-latency-mode')!==false;", "latencyPriority=true;"),
+    # the choices and the diagnostics they needed are hidden
+    ('<label><span>音声エンジン</span><select id="audioEngine">', '<label hidden><span>音声エンジン</span><select id="audioEngine">'),
+    ('<label><span>低遅延優先（演出を簡略化）</span>', '<label hidden><span>低遅延優先（演出を簡略化）</span>'),
+    ('<section class="panel"><h2>入力・音声診断</h2>', '<section class="panel" hidden><h2>入力・音声診断</h2>'),
+    ('<section class="panel"><h2>伴奏キャッシュ</h2>', '<section class="panel" hidden><h2>伴奏キャッシュ</h2>'),
+]
+
+
+def simple_settings(html):
+    """One audio path, the fastest: no engine choice, no low-latency switch, no diagnostics."""
+    if "$('audioEngine').value='legacy';" in html:
+        return html
+    for a, b in SIMPLE_SETTINGS:
+        if html.count(a) != 1:
+            raise SystemExit(f"the game changed near {a!r}; update simple_settings")
+        html = html.replace(a, b)
+    return html
+
+
 def tap_on(html):
     """The tap sound starts at 80 % (the game set the volume slider to 0 unless a value was saved,
     so most players never heard their taps). A new storage key gives everyone the new default."""
@@ -537,7 +561,7 @@ def main():
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
-    html = bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))
+    html = simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio")))))))))))))
     html_path.write_text(html, encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
