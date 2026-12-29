@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 55,
+  "title": "Rio Bounce",
+  "genre": "samba",
+  "label": "サンバ",
+  "icon": "🌴",
+  "bpm": 123,
+  "key": "D major",
+  "lead": "brass section",
+  "seconds": 84,
+  "caption": "Lively samba with surdo, tamborim, cavaquinho and a bright carnival feel, at 123 BPM in D major, 4/4. A clear, memorable brass section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 5527,
+ "try_": 1,
+ "generate_seconds": 2554,
+ "report": {
+  "file": "ai-ace-rio-bounce.mp3",
+  "bpm": 122,
+  "bars": 35,
+  "start_bar": 1,
+  "offset": 8.82,
+  "salience": 1.97,
+  "salience_median": 0.59,
+  "duration": 74.8525,
+  "peak": 0.8414,
+  "empty_bars": 1,
+  "charts": {
+   "Rio Bounce Easy": 61,
+   "Rio Bounce Normal": 96,
+   "Rio Bounce": 148
+  },
+  "tempo_wander_ms": 1.49,
+  "pulse": 3.83
+ }
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Rio Bounce Easy",
+  "bpm": 122,
+  "bars": 35,
+  "swing": 0.5,
+  "file": "ai-ace-rio-bounce.mp3",
+  "peak": 0.8414,
+  "duration": 74.8525
+ },
+ {
+  "title": "Rio Bounce Normal",
+  "bpm": 122,
+  "bars": 35,
+  "swing": 0.5,
+  "file": "ai-ace-rio-bounce.mp3",
+  "peak": 0.8414,
+  "duration": 74.8525
+ },
+ {
+  "title": "Rio Bounce",
+  "bpm": 122,
+  "bars": 35,
+  "swing": 0.5,
+  "file": "ai-ace-rio-bounce.mp3",
+  "peak": 0.8414,
+  "duration": 74.8525
+ }
+]
