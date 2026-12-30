@@ -1,0 +1,83 @@
+name: Blank browser controls and opt-in Worklet test
+on:
+  push:
+    branches: ['codex/zero-controls-20261230']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [blank, audio, compositor]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tests/blank-control.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node tests/blank-control.cjs
+        env:
+          CONTROL_MODE: ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: control-${{ matrix.mode }}
+          path: blank-control.json
+  worklet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - song: Electric Signal
+            ms: 78000
+            id: electric-a
+          - song: Electric Signal
+            ms: 78000
+            id: electric-b
+          - song: Turbo Quest
+            ms: 36000
+            id: turbo-a
+          - song: Turbo Quest
+            ms: 36000
+            id: turbo-b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            docs/index.html
+            tests/mobile-perf-browser.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p bench-input
+          cp docs/index.html bench-input/zero_fx.html
+          cp docs/index.html bench-input/compact.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node tests/mobile-perf-browser.cjs
+        env:
+          BENCH_CPU: 8
+          BENCH_SONG: ${{ matrix.song }}
+          BENCH_MS: ${{ matrix.ms }}
+          BENCH_TRIALS: 1
+          BENCH_AUDIO: worklet
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: worklet-${{ matrix.id }}
+          path: mobile-perf-results.json

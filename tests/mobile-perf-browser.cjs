@@ -86,10 +86,11 @@ async function main() {
       const origUpdate=update;update=function(){if(m.on&&run&&Number.isFinite(run.hudDirtySince))m.hudLag.push(performance.now()-run.hudDirtySince);return origUpdate();};
       return {title:stages[idx].title,bpm:stages[idx].bpm,bars:stages[idx].bars.length,targets:notesFor(stages[idx]).length,svg:document.getElementById('scoreStrip').querySelectorAll('*').length,draws:m.draw.slice(),latencyPriority:typeof latencyPriority==='undefined'?null:latencyPriority};
      },benchSong);
+     if(process.env.BENCH_AUDIO)await page.evaluate(mode=>{$('audioEngine').value=mode},process.env.BENCH_AUDIO);
      await page.locator('#pad').tap();
      await page.waitForFunction(()=>!!run&&!!ac,{},{timeout:20000});
      await page.waitForFunction(()=>run&&audioAt(performance.now())>=run.start+.05,{},{timeout:20000});
-     if(name==='compact')assert(await page.evaluate(()=>comboChimeBuffers?.byBase.size===3),'missing pre-rendered chimes');
+     if(name==='compact')assert(await page.evaluate(()=>comboChimeBuffers?.byBase.size===3),'missing pre-rendered chimes');const engine=await page.evaluate(()=>activeEngine);if(process.env.BENCH_AUDIO==='worklet')assert.equal(engine,'AudioWorklet','failed to start requested Worklet engine');
      const before=metricMap(await cdp.send('Performance.getMetrics'));
      const domBefore=await cdp.send('Memory.getDOMCounters');
      const data=await page.evaluate(async ms=>{
@@ -114,7 +115,7 @@ async function main() {
      assert(data.gap.length>100,'insufficient frames: '+name);
      assert.equal(data.events,data.expected,'missing simulated inputs: '+name);assert.equal(data.points,data.events*1000,'score mismatch: '+name);assert.equal(data.extra,0);assert(data.visualLag.length>=data.events-1,'missing visual mark delivery');assert.equal(data.polls,0,'disconnected gamepad should not poll during play');assert.equal(data.completed,true,'full song did not complete: '+name);
      const elapsed=data.elapsed, over25=data.gap.filter(x=>x>25).length;
-     const result={name,attempt:attempt+1,setup,completed:data.completed,tiled:data.tiled,tileCount:data.tileCount,marks:data.marks,elapsed:round(elapsed),frame:summarize(data.frame),gap:summarize(data.gap),scroll:summarize(data.scroll),hit:summarize(data.hit),delivery:summarize(data.arrival),hudLag:summarize(data.hudLag),visualLag:summarize(data.visualLag),probe:summarize(data.probe),mount:summarize(data.mount),draw:summarize(data.draw),pool:data.pool,domBefore,domAfter,over25,longGaps:data.longGaps.slice(0,25),over25PerSecond:round(over25*1000/elapsed),over50:data.gap.filter(x=>x>50).length,polls:data.polls,expected:data.expected,events:data.events,done:data.done,points:data.points,extra:data.extra,svgEnd:data.svg};
+     const result={name,engine,attempt:attempt+1,setup,completed:data.completed,tiled:data.tiled,tileCount:data.tileCount,marks:data.marks,elapsed:round(elapsed),frame:summarize(data.frame),gap:summarize(data.gap),scroll:summarize(data.scroll),hit:summarize(data.hit),delivery:summarize(data.arrival),hudLag:summarize(data.hudLag),visualLag:summarize(data.visualLag),probe:summarize(data.probe),mount:summarize(data.mount),draw:summarize(data.draw),pool:data.pool,domBefore,domAfter,over25,longGaps:data.longGaps.slice(0,25),over25PerSecond:round(over25*1000/elapsed),over50:data.gap.filter(x=>x>50).length,polls:data.polls,expected:data.expected,events:data.events,done:data.done,points:data.points,extra:data.extra,svgEnd:data.svg};
      result.heapBefore=before.JSHeapUsedSize;result.heapAfter=after.JSHeapUsedSize;for (const k of ['TaskDuration','ScriptDuration','LayoutDuration','RecalcStyleDuration','LayoutCount','RecalcStyleCount'])result[k]=round((after[k]-before[k])*(k.endsWith('Duration')?1000:1));
      results.push(result);console.log('TRIAL '+JSON.stringify(result));
     }finally{await context.close()}
