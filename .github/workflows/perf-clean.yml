@@ -1,23 +1,23 @@
 name: Recorded audio frame and GC comparison
 on:
   push:
-    branches: ['codex/real-audio-gc-52757079619']
+    branches: ['codex/recorded-stalls-52761290992']
     paths: ['docs/index.html', 'tests/perf-clean.cjs', '.github/workflows/perf-clean.yml']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
-  trace:
+  compare:
     runs-on: ubuntu-latest
     timeout-minutes: 16
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {id: turbo-a, song: Turbo Quest, cpu: 8, input: hits, order: 'gc improved'}
-          - {id: turbo-b, song: Turbo Quest, cpu: 8, input: hits, order: 'improved gc'}
-          - {id: turbo-c, song: Turbo Quest, cpu: 8, input: hits, order: 'gc improved'}
-          - {id: turbo-d, song: Turbo Quest, cpu: 8, input: hits, order: 'improved gc'}
+          - {id: T-0, song: Turbo Quest, cpu: 8, input: hits, order: 'gc layers'}
+          - {id: T-1, song: Turbo Quest, cpu: 8, input: hits, order: 'layers gc'}
+          - {id: E-0, song: Electric Signal, cpu: 8, input: hits, order: 'gc layers'}
+          - {id: E-1, song: Electric Signal, cpu: 8, input: hits, order: 'layers gc'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -29,11 +29,58 @@ jobs:
             docs/audio/ai-ace-turbo-quest-s1e32.mp3
             tests/perf-clean.cjs
           sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node tests/perf-clean.cjs --validate
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: |
+          i=0
+          status=0
+          for name in $ORDER; do
+            i=$((i+1))
+            PERF_CASE=$name PERF_TRIAL=$i node tests/perf-clean.cjs || status=1
+          done
+          exit "$status"
+        env:
+          PERF_CPU: ${{ matrix.cpu }}
+          PERF_SONG: ${{ matrix.song }}
+          PERF_INPUT: ${{ matrix.input }}
+          DELAY: ${{ matrix.delay || 0 }}
+          ORDER: ${{ matrix.order }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: perf-${{ matrix.id }}
+          path: perf-*.json
+
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: T-0, song: Turbo Quest, cpu: 8, input: hits, order: 'gc layers'}
+          - {id: T-1, song: Turbo Quest, cpu: 8, input: hits, order: 'layers gc'}
+          - {id: E-0, song: Electric Signal, cpu: 8, input: hits, order: 'gc layers'}
+          - {id: E-1, song: Electric Signal, cpu: 8, input: hits, order: 'layers gc'}
+          - {id: timing-0, song: Turbo Quest, cpu: 8, input: hits, order: 'gc stable'}
+          - {id: timing-1, song: Turbo Quest, cpu: 8, input: hits, order: 'stable gc'}
+          - {id: timing-2, song: Turbo Quest, cpu: 8, input: hits, order: 'gc stable'}
+          - {id: timing-3, song: Turbo Quest, cpu: 8, input: hits, order: 'stable gc'}
+    steps:
       - uses: actions/checkout@v4
         with:
-          ref: ceed296e8c3e819f7beaee53587cabbdbaed72a9
-          path: baseline
-          sparse-checkout: docs/index.html
+          sparse-checkout: |
+            docs/index.html
+            docs/audio/manifest.json
+            docs/audio/sync.mp3
+            docs/audio/ai-ace-electric-signal-s1e40.mp3
+            docs/audio/ai-ace-turbo-quest-s1e32.mp3
+            tests/perf-clean.cjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:

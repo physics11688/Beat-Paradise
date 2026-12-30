@@ -5,7 +5,7 @@ const http = require('node:http');
 const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
-const cases=['main','improved','gc'];
+const cases=['gc','layers','stable'];
 const original = fs.readFileSync('docs/index.html', 'utf8');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
@@ -14,6 +14,10 @@ function replaceOnce(html, from, to) {
 function fixture(name) {
   if(name==='main')return fs.readFileSync('baseline/docs/index.html','utf8');
   let html = original;
+  if(name==='layers'){
+    html=replaceOnce(html,'#score{position:relative;overflow:hidden;height:110px}', '#score{position:relative;overflow:hidden;height:110px;contain:layout paint}body.playing #scene,body.playing #score,body.playing #pad,body.playing #judgment,body.playing .dancer{will-change:transform}');
+  }
+  name='gc';
   if(name==='gc'){
     html=replaceOnce(html,'ring.getAnimations().forEach(a=>a.cancel());ring.animate(', 'ring._bpAnim?.cancel();ring._bpAnim=ring.animate(');
   }
@@ -184,7 +188,10 @@ async function main() {
       traceDone=new Promise(r=>cdp.once('Tracing.tracingComplete',r));
       await cdp.send('Tracing.start',{categories:'toplevel,devtools.timeline,disabled-by-default-devtools.timeline.frame,v8,disabled-by-default-v8.gc,blink.user_timing',options:'record-as-much-as-possible',transferMode:'ReturnAsStream'});
     }
-    const result = await page.evaluate(async ({input,tracing,delay}) => {
+    const result = await page.evaluate(async ({input,tracing,delay,stabilize}) => {
+      const originalClock=audioAt;
+      let measuring=false,used,stamp;
+      audioAt=function(t){const a=originalClock(t);if(measuring){used=a;stamp=t}return a};
       const r = run, start = performance.now(), audioStart = audioAt(start);
       if(tracing)performance.mark('PERF_CLEAN_BEGIN');
       const firstBeat = start + (r.start-audioStart)*1000;
@@ -196,6 +203,11 @@ async function main() {
         for(let i=0;i<wave.length;i++)peak=Math.max(peak,Math.abs(wave[i]));
         peaks.push(+peak.toFixed(5));
       },firstBeat-start+f*(lastBeat-firstBeat)));
+      const offset0=audioStart-start/1000;
+      const early=ac.getOutputTimestamp();
+      const target = r.targets.map(n=>r.start+n.timeBeat*r.p+r.offset+correction('touch')/1000);
+      const timing=[];
+      let late=offset0;
       const due = input === 'hits' ? r.targets.map(n =>
         start + (r.start+n.timeBeat*r.p+r.offset+correction('touch')/1000-audioStart)*1000
       ) : [];
@@ -203,11 +215,19 @@ async function main() {
       const samples = new Float64Array(Math.ceil((lastBeat-start+5000)/4));
       const timestamps = new Float64Array(samples.length);
       let count=0, last=0, probe=0, events=0, maxDelivery=0, completed=false;
-      const timers = due.map(t => setTimeout(() => {
+      if(input==='hits'){
+        await new Promise(done=>setTimeout(done,Math.max(0,firstBeat-performance.now()-230)));
+        const now=performance.now();
+        late=audioAt(now)-now/1000;
+        if(stabilize)for(let i=0;i<due.length;i++)due[i]=(target[i]-late)*1000;
+      }
+      const timers = due.map((t,i) => setTimeout(() => {
         if (run === r) {
           events++;
           maxDelivery = Math.max(maxDelivery, performance.now()-t);
-          hit('touch',t);
+          const arrival=performance.now();measuring=true;
+          hit('touch',t);measuring=false;
+          timing.push([arrival-t,stamp-t,1000*(used-target[i]),1000*(used-stamp/1000-offset0),1000*(used-stamp/1000-late)]);
         }
       }, Math.max(0,t+delay-performance.now())));
       try {
@@ -241,13 +261,14 @@ async function main() {
         if(gap>25) long.push({gap,at:t-firstBeat});
         if(t<=lastBeat) active.push(gap);
       }
-      const timing=r.targets.filter(n=>n.state===1).map(n=>+n.error.toFixed(2));
-      const abs=timing.map(Math.abs);
-      const drift={min:Math.min(...timing),max:Math.max(...timing),misses:r.targets.filter(n=>n.state===2).length,off:abs.filter(x=>x>10).length,first:timing.slice(0,4),last:timing.slice(-4)};
-      return {drift,peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
+      audioAt=originalClock;
+      const maxAbs=i=>Math.max(0,...timing.map(a=>Math.abs(a[i])));
+      const off=i=>timing.filter(a=>Math.abs(a[i])>10).length;
+      const clock={initial:early.performanceTime,change:(late-offset0)*1000,sub:maxAbs(1),err:maxAbs(2),off:off(2),earlyOff:off(3),lateOff:off(4),lateMax:maxAbs(4),miss:r.targets.filter(n=>n.state===2).length,wrong:r.targets.filter(n=>n.state===1&&Math.abs(n.error)>10).length,disagree:r.targets.filter((n,i)=>n.state===1&&Math.abs(n.error-timing[i]?.[2])>.01).length};
+      return {clock,timing,peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
         activeFrames:active.length,events,expected:due.length,done:r.done,targets:r.targets.length,
         points:r.points,extra:r.extra,completed,maxDelivery,probeLeadMs:firstBeat-start,songMs:lastBeat-firstBeat};
-    }, {input,tracing,delay});
+    }, {input,tracing,delay,stabilize:name==='stable'});
     let traceSummary=null;
     if(tracing){
       await cdp.send('Tracing.end');
@@ -273,15 +294,20 @@ async function main() {
       const main=complete.filter(e=>e.pid===begin.pid&&e.tid===begin.tid&&e.dur>=500&&e.ts<end.ts&&e.ts+e.dur>begin.ts);
       const categories=/(?:GC|FireAnimationFrame|FunctionCall|UpdateLayoutTree|Layout|PrePaint|Paint|Raster|Composite|Commit|RunTask)/;
       const specific=main.filter(e=>categories.test(e.name));
-      const gapDetails=result.long.map(g=>{
+      const details=[];const gapDetails=result.long.map(g=>{
         const to=begin.ts+(g.at+result.probeLeadMs)*1000,from=to-g.gap*1000;
         const overlap=e=>Math.max(0,Math.min(to,e.ts+e.dur)-Math.max(from,e.ts))/1000;
+        if(g.gap>=50){
+          const active=main.filter(e=>overlap(e)>0);
+          const sum=re=>{let stop=from,total=0;for(const e of active.filter(e=>re.test(e.name)).sort((a,b)=>a.ts-b.ts)){const end=Math.min(to,e.ts+e.dur);total+=Math.max(0,end-Math.max(stop,e.ts));stop=Math.max(stop,end)}return +(total/1000).toFixed(1)};
+          details.push([+g.gap.toFixed(1),sum(/GC/),sum(/^Paint$/),sum(/Layout|PrePaint/),sum(/FireAnimationFrame|TimerFire|EventDispatch/),sum(/RunTask/),Math.round(g.at)]);
+        }
         return {gap:g.gap,at:g.at,events:specific.filter(e=>overlap(e)>=1).map(e=>({name:e.name,ms:e.dur/1000,overlap:overlap(e)})).sort((a,b)=>b.overlap-a.overlap).slice(0,8)};
       });
       const summary={};
       for(const g of gapDetails)for(const n of new Set(g.events.map(e=>e.name)))summary[n]=(summary[n]||0)+1;
       const gc=main.filter(e=>/^(MajorGC|MinorGC|V8\.GCIncrementalMarkingStart)$/.test(e.name));
-      traceSummary={noGc50:gapDetails.filter(g=>g.gap>=50&&!g.events.some(e=>/GC/.test(e.name))).length,maxGC:Math.max(0,...gc.map(e=>e.dur/1000)),gcOver40:gc.filter(e=>e.dur>=40000).length,dataLoss:completion.dataLossOccurred||false,events:raw.length,mainEvents:main.length,gaps:result.long.length,unattributed:gapDetails.filter(g=>g.events.length===0).length,overlapCount:summary,worst:gapDetails.sort((a,b)=>b.gap-a.gap).slice(0,10)};
+      traceSummary={details,maxGC:Math.max(0,...gc.map(e=>e.dur/1000)),gcOver40:gc.filter(e=>e.dur>=40000).length,dataLoss:completion.dataLossOccurred||false,events:raw.length,mainEvents:main.length,gaps:result.long.length,unattributed:gapDetails.filter(g=>g.events.length===0).length,overlapCount:summary,worst:gapDetails.sort((a,b)=>b.gap-a.gap).slice(0,10)};
       console.log('TRACE '+JSON.stringify(traceSummary));
     }
     const metricsAfter = await cdp.send('Performance.getMetrics');
@@ -290,7 +316,7 @@ async function main() {
     const metrics = Object.fromEntries(['TaskDuration','ScriptDuration','LayoutDuration','LayoutCount','RecalcStyleDuration','RecalcStyleCount'].map(k => [k,after[k]-before[k]]));
     const heapAfter = await cdp.send('Runtime.getHeapUsage');
     const domAfter = await cdp.send('Memory.getDOMCounters');
-    console.log('SUMMARY '+JSON.stringify({name,input,song,trial,drift:result.drift,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),noGc50:traceSummary?.noGc50,gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
+    console.log('SUMMARY '+JSON.stringify({clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
     const out = {name,delay,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
     fs.writeFileSync('perf-'+name+'-'+trial+'.json',JSON.stringify(out,null,2));
     console.log('PERF '+JSON.stringify(out));
