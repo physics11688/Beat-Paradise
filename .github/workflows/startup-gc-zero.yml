@@ -1,0 +1,117 @@
+name: Startup GC origin / no temporary SVG documents
+on:
+  push:
+    branches: ['codex/startup-gc-zero-20261230']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  origin:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: control-a, mode: control, order: 'baseline candidate'}
+          - {id: control-b, mode: control, order: 'candidate baseline'}
+          - {id: none-a, mode: none, order: 'baseline candidate'}
+          - {id: none-b, mode: none, order: 'candidate baseline'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+          sparse-checkout: |
+            docs/index.html
+            tests/startup-gc.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p bench-input
+          git show 2b93cc90be0e2b08249965f5c8e94b09b9069001:docs/index.html > bench-input/zero_fx.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: |
+          for build in $ORDER; do
+            TRACE_BUILD=$build node tests/startup-gc.cjs
+            mv ablation-$ABLATION-trace.json $build-$ABLATION-trace.json
+          done
+          PRECOLLECT=1 TRACE_BUILD=baseline node tests/startup-gc.cjs
+          mv ablation-$ABLATION-trace.json baseline-precollect-$ABLATION-trace.json
+        env:
+          ABLATION: ${{ matrix.mode }}
+          ORDER: ${{ matrix.order }}
+          PROFILE: trace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: origin-${{ matrix.id }}
+          path: '*-trace.json'
+  pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: electric8, cpu: 8, input: hits, order: 'baseline candidate'}
+          - {id: electric8b, cpu: 8, input: hits, order: 'candidate baseline'}
+          - {id: none8, cpu: 8, input: none, order: 'baseline candidate'}
+          - {id: none8b, cpu: 8, input: none, order: 'candidate baseline'}
+          - {id: electric4, cpu: 4, input: hits, order: 'candidate baseline'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+          sparse-checkout: |
+            docs/index.html
+            tests/zero-gc.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p bench-input
+          git show 2b93cc90be0e2b08249965f5c8e94b09b9069001:docs/index.html > bench-input/zero_fx.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: |
+          for build in $ORDER; do
+            LEAN_BUILD=$build node tests/zero-gc.cjs
+            mv lean-zero.json $build-zero.json
+          done
+        env:
+          LEAN_CPU: ${{matrix.cpu}}
+          LEAN_SONG: Electric Signal
+          LEAN_MS: 78000
+          LEAN_INPUT: ${{matrix.input}}
+          ORDER: ${{matrix.order}}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pair-${{matrix.id}}
+          path: '*-zero.json'
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 5
+          sparse-checkout: |
+            docs/index.html
+            tests/mobile-perf.cjs
+            tests/idle-compositor.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/mobile-perf.cjs
+      - run: |
+          mkdir -p bench-input
+          git show 2b93cc90be0e2b08249965f5c8e94b09b9069001:docs/index.html > bench-input/zero_fx.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1 pngjs@7.0.0
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node tests/idle-compositor.cjs

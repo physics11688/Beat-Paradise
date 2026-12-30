@@ -9,13 +9,14 @@ class Node {
  constructor(){this.style={};this.attrs={};this.children=[];this.isConnected=true;this.dataset={};this.checked=true}
  getAttribute(k){return this.attrs[k]??null}
  removeAttribute(k){delete this.attrs[k]}
- setAttribute(k,v){this.attrs[k]=String(v)}
+ setAttribute(k,v){this.attrs[k]=String(v);if(k==='data-beat')this.dataset.beat=String(v)}
  append(n){this.insertBefore(n,null)}
  insertBefore(n,next){if(n.parent){const old=n.parent.children.indexOf(n);if(old>=0)n.parent.children.splice(old,1)}n.parent=this;const i=next?this.children.indexOf(next):this.children.length;assert(i>=0);this.children.splice(i,0,n)}
  remove(){const i=this.parent.children.indexOf(this);assert(i>=0);this.parent.children.splice(i,1);this.parent=null}
  set innerHTML(s){this._html=s;const parts=s.split(/<g data-score-bar="(\d+)">/);if(parts.length>1){this.children=[];for(let i=1;i<parts.length;i+=2){const n=new Node();n.setAttribute('data-score-bar',parts[i]);n.innerHTML=parts[i+1];this.append(n)}return}this.marks=[...s.matchAll(/data-beat="([^"]+)"/g)].map(m=>{const n=new Node();n.dataset.beat=m[1];n.head=new Node();n.err=new Node();n.querySelector=sel=>sel==='.head'?n.head:n.err;return n})}
  get innerHTML(){return this._html||''}
- querySelectorAll(){return this.marks||[]}
+ querySelectorAll(sel){if(this.marks)return this.marks;const found=[];const walk=n=>{if(sel==='[data-beat]'&&n.dataset.beat!==undefined)found.push(n);for(const c of n.children)walk(c)};walk(this);return found}
+ querySelector(sel){const name=sel.slice(1);for(const c of this.children){if(c.attrs.class===name)return c;const n=c.querySelector(sel);if(n)return n}return null}
 }
 const el=new Map(),$=id=>{if(!el.has(id))el.set(id,new Node());return el.get(id)};
 const score=$('score');Object.defineProperty(score,'innerHTML',{set(s){this._html=s;for(const id of ['scoreStrip','playhead','scoreStaff','scoreContent','scoreBarLines','scoreNotes'])el.set(id,new Node())},get(){return this._html}});
