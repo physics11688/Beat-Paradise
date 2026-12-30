@@ -316,7 +316,7 @@ function scoreSpacing(st){
   for(let k=0;k<bar.length;k++){const [d]=bar[k];beat+=d;weight+=weights[k];const t=swingBeat(beat,ratio),p=t;times.push(t);positions.push(p);minDev=Math.min(minDev,p-t);maxDev=Math.max(maxDev,p-t)}
   {const L=bar.reduce((a,n)=>a+n[0],0);times[times.length-1]=L;positions[positions.length-1]=L}
   return {times,positions};
- });return {bars,minDev,maxDev,starts:barStarts(st)};
+ });return {bars,minDev,maxDev,starts:barStarts(st),identity:true};
 }
 function scoreNotationBeat(timeBeat,map){
  const b=Math.max(0,timeBeat),i=barIndexAt(map.starts,b);if(b>=map.starts[map.starts.length-1])return b;
@@ -415,11 +415,16 @@ function prepareScorePool(st,layout,total){
   const x=scoreBarlineX(st,i,w,map),line=document.createElementNS(SVG_NS,'path');
   line.setAttribute('data-barline',i);line.setAttribute('d','M'+x+' 42V74');lines.push(line);lineX.push(x);
  }
+ // Parse one SVG fragment, not one temporary parsing document per measure.
+ const fragment=document.createElementNS(SVG_NS,'g'),markup=[];
  for(let i=0;i<bars.length;i++){
-  const node=document.createElementNS(SVG_NS,'g'),base=scoreX(map.starts[i],w);
-  node.setAttribute('data-score-bar',i);node.innerHTML=swingMark(st,i,base)+meterMark(st,i,base)+rhythmGlyphs(bars[i],base,i,w,map.bars[i].positions);
-  const keys=[],marks=[];node.querySelectorAll('[data-beat]').forEach(n=>{const key=Number(n.dataset.beat);keys.push(key);marks.push([key,{head:n.querySelector('.head'),err:n.querySelector('.err'),color:null,symbol:null}])});
-  entries.push({node,keys,marks});
+  const base=scoreX(map.starts[i],w);
+  markup.push('<g data-score-bar="'+i+'">'+swingMark(st,i,base)+meterMark(st,i,base)+rhythmGlyphs(bars[i],base,i,w,map.bars[i].positions)+'</g>');
+ }
+ fragment.innerHTML=markup.join('');
+ for(const node of Array.from(fragment.children)){
+  const keys=[],marks=[];node.querySelectorAll('[data-beat]').forEach(n=>{const key=Number(n.dataset.beat),head=n.querySelector('.head'),err=n.querySelector('.err');keys.push(key);marks.push([key,{head,err,baseFill:head?.getAttribute('fill')??null,color:null,symbol:null}])});
+  entries.push({node,keys,marks});node.remove();
  }
  // Bound the surface for every possible window, including the final staff tail.
  // Keeping its dimensions constant avoids resize/reallocation at measure changes.
@@ -432,9 +437,24 @@ function prepareScorePool(st,layout,total){
  }
  scorePool={st,bars,w,width,glyphScale,layout,run,entries,lines,lineX,span};return scorePool;
 }
+function resetScoreInk(pool){
+ for(const entry of pool.entries)for(const [,r] of entry.marks){
+  if(r.color===null)continue;
+  if(r.baseFill===null)r.head.removeAttribute('fill');else r.head.setAttribute('fill',r.baseFill);
+  r.err.removeAttribute('fill');r.err.setAttribute('font-size','10');r.err.removeAttribute('font-weight');r.err.textContent='';r.color=null;r.symbol=null;
+ }
+}
 function draw(preserve=false){
- if(scoreGeometry)stopScoreMotion(scoreGeometry);const oldBeat=scoreViewBeat,oldVisible=scoreViewVisible;scoreViewBeat=preserve?oldBeat:0;scoreViewVisible=preserve?oldVisible:false;scoreMarks.clear();
- const st=stages[stage],viewport=$('score'),width=viewport.clientWidth||Math.max(220,window.innerWidth-26),layout=scorePool&&scorePool.st===st&&scorePool.bars===st.bars&&scorePool.width===width?scorePool.layout:scoreViewportLayout(width,st),{w,glyphScale,viewHeight,viewY}=layout,total=scoreX(totalBeats(st),w)+Math.max(800,layout.width/glyphScale),pool=prepareScorePool(st,layout,total);
+ if(scoreGeometry)stopScoreMotion(scoreGeometry);const oldBeat=scoreViewBeat,oldVisible=scoreViewVisible;scoreViewBeat=preserve?oldBeat:0;scoreViewVisible=preserve?oldVisible:false;
+ const st=stages[stage],viewport=$('score'),width=viewport.clientWidth||Math.max(220,window.innerWidth-26),g=scoreGeometry;
+ // Preserve the live SVG tree across preview/start/stop/retry of the same chart.
+ // Merely bind the new authoritative targets and reset old judgment ink.
+ if(g&&g.strip.isConnected&&g.st===st&&g.pool.bars===st.bars&&g.width===width){
+  if(g.pool.run!==run){resetScoreInk(g.pool);g.pool.run=run;g.targets.clear();if(run)for(const n of run.targets)g.targets.set(n.beat,n)}
+  g.lastStripX=NaN;positionScore();if(run)for(const entry of g.mounted.values())for(const [key] of entry.marks){const n=g.targets.get(key);if(n?.state)mark(n,false)}return;
+ }
+ scoreMarks.clear();
+ const layout=scorePool&&scorePool.st===st&&scorePool.bars===st.bars&&scorePool.width===width?scorePool.layout:scoreViewportLayout(width,st),{w,glyphScale,viewHeight,viewY}=layout,total=scoreX(totalBeats(st),w)+Math.max(800,layout.width/glyphScale),pool=prepareScorePool(st,layout,total);
  const span=pool.span;let staff='';for(let y=42;y<=74;y+=8)staff+='<path d="M0 '+y+'H'+(width/glyphScale)+'"/>';
  const s='<svg id="scoreStrip" width="'+(span*glyphScale)+'" height="'+SCORE_HEIGHT+'" viewBox="0 '+viewY+' '+span+' '+viewHeight+'" role="img" aria-label="連続スクロール打楽器譜"><g id="scoreStaff"></g><g id="scoreContent"><g id="scoreBarLines" stroke="#262330" stroke-width="1"></g><g id="scoreNotes" fill="#262330"></g></g></svg>';
  viewport.innerHTML='<svg id="scoreFixedStaff" viewBox="0 '+viewY+' '+(width/glyphScale)+' '+viewHeight+'" aria-hidden="true"><g stroke="#262330" stroke-width="1">'+staff+'</g></svg>'+s+'<div class="clef"><svg viewBox="'+((49-49/glyphScale)/2)+' '+viewY+' '+(49/glyphScale)+' '+viewHeight+'"><g stroke="#262330">'+[42,50,58,66,74].map(y=>'<path d="M-200 '+y+'H249"/>').join('')+'</g><g fill="#262330"><rect x="8" y="48" width="4" height="20"/><rect x="16" y="48" width="4" height="20"/><text x="27" y="56" font-size="19" font-weight="bold">4</text><text x="27" y="75" font-size="19" font-weight="bold">4</text></g></svg></div><div id="playhead" hidden></div><span class="hint">先の音符を読もう →</span>';
@@ -471,22 +491,24 @@ function stopScoreMotion(g){if(g.motion){g.motion.animation.cancel();g.motion=nu
 function scoreTransform(x){return 'translate3d('+x+'px,0,0)'}
 function syncScoreMotion(g,stamp,rawBeat){
  if(!run||!latencyPriority||document.hidden||!Number.isFinite(stamp)||!Number.isFinite(rawBeat)||!Number.isFinite(document.timeline?.currentTime)||typeof g.strip.animate!=='function'||!(run.p>0))return false;
+ let m=g.motion;
+ // The compositor needs a clock correction, not 60 identical animation queries/sec.
+ if(m&&m.run===run&&m.tile===g.tileStart&&rawBeat<m.limit&&stamp-m.checked<100)return true;
  const span=g.width-g.anchor,beatEnd=totalBeats(g.st);
  // Never expose an unmounted bar, even through a long main-thread pause.
  const limit=Math.min(beatEnd,(g.tileEnd-FIRST_X-span/g.glyphScale)/g.w,g.last===g.st.bars.length-1?beatEnd:g.map.starts[g.last+1]-span/(g.glyphScale*g.w));
  if(!(limit>Math.max(0,rawBeat)))return false;
  const origin=stamp-rawBeat*run.p*1000,base=g.anchor-FIRST_X*g.glyphScale+g.tileStart*g.glyphScale;
- let m=g.motion;
  try{
   if(!m||m.run!==run||m.tile!==g.tileStart||m.limit!==limit){
    stopScoreMotion(g);const animation=g.strip.animate([{transform:scoreTransform(base)},{transform:scoreTransform(base-limit*g.w*g.glyphScale)}],{duration:limit*run.p*1000,fill:'both',easing:'linear'});
-   m=g.motion={animation,run,tile:g.tileStart,limit};animation.startTime=origin;
-  }else if(Math.abs(m.animation.startTime-origin)>3)m.animation.startTime=origin;
+   m=g.motion={animation,run,tile:g.tileStart,limit,checked:stamp};animation.startTime=origin;
+  }else{if(Math.abs(m.animation.startTime-origin)>3)m.animation.startTime=origin;m.checked=stamp}
   return true;
  }catch{stopScoreMotion(g);g.lastStripX=NaN;return false}
 }
 function positionScore(stamp=null,rawBeat=null){if(!scoreGeometry)return;const g=scoreGeometry,{strip,head,anchor,glyphScale,w,map}=g,b=Math.max(0,Math.min(totalBeats(g.st),scoreViewBeat)),x=scoreX(b,w)*glyphScale;mountScoreWindow(b,g);const tx=anchor-x+g.tileStart*glyphScale;const moving=Number.isFinite(stamp)?syncScoreMotion(g,stamp,rawBeat):!!(g.motion&&g.motion.run===run&&g.motion.tile===g.tileStart&&latencyPriority);
- if(moving)g.lastStripX=tx;else{const stopped=stopScoreMotion(g);if(stopped||g.lastStripX!==tx){g.lastStripX=tx;strip.style.transform=scoreTransform(tx)}}const left=Math.round((anchor+(scoreNotationX(b,w,map)*glyphScale-x))*1000)/1000,hidden=!run||!scoreViewVisible||!g.cursor.checked;if(g.headX!==left){g.headX=left;head.style.transform='translate3d('+left+'px,0,0)'}if(head.hidden!==hidden)head.hidden=hidden}
+ if(moving)g.lastStripX=tx;else{const stopped=stopScoreMotion(g);if(stopped||g.lastStripX!==tx){g.lastStripX=tx;strip.style.transform=scoreTransform(tx)}}const left=map.identity?Math.round(anchor*1000)/1000:Math.round((anchor+(scoreNotationX(b,w,map)*glyphScale-x))*1000)/1000,hidden=!run||!scoreViewVisible||!g.cursor.checked;if(g.headX!==left){g.headX=left;head.style.transform='translate3d('+left+'px,0,0)'}if(head.hidden!==hidden)head.hidden=hidden}
 function refreshScoreGeometry(){const viewport=$('score');if(!viewport.clientWidth)return;if(!scoreGeometry||!scoreGeometry.strip.isConnected||scoreGeometry.st!==stages[stage]||scoreGeometry.pool.bars!==stages[stage].bars||Math.abs(scoreGeometry.width-viewport.clientWidth)>.5){draw(true);if(run)requestPlayFrame()}else positionScore()}
 function scrollScore(beat,visible,stamp=null,rawBeat=null){scoreViewBeat=beat;scoreViewVisible=visible;if(!scoreGeometry||!scoreGeometry.strip.isConnected)refreshScoreGeometry();else positionScore(stamp,rawBeat)}
 function mark(n,animate=true){if(!n.state)return;const g=scoreMarks.get(n.beat);if(!g||!g.head||!g.err)return;const a=Math.abs(n.error),color=n.state===2?'#c44262':a<=10?'#d18b00':a<=25?'#00a383':a<=45?'#e06d00':'#8a7f99',symbol=n.state===2?'×':a<=10?'◎':a<=25?'○':a<=45?'△':'・';

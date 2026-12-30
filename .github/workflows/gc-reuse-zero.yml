@@ -1,0 +1,120 @@
+name: GC reduction / matched zero-frame tests
+on:
+  push:
+    branches: ['codex/gc-reuse-zero-20261230']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: electric8a, song: Electric Signal, cpu: 8, ms: 78000, input: hits, order: 'baseline candidate'}
+          - {id: electric8b, song: Electric Signal, cpu: 8, ms: 78000, input: hits, order: 'candidate baseline'}
+          - {id: none8a, song: Electric Signal, cpu: 8, ms: 78000, input: none, order: 'baseline candidate'}
+          - {id: none8b, song: Electric Signal, cpu: 8, ms: 78000, input: none, order: 'candidate baseline'}
+          - {id: turbo8a, song: Turbo Quest, cpu: 8, ms: 36000, input: hits, order: 'baseline candidate'}
+          - {id: turbo8b, song: Turbo Quest, cpu: 8, ms: 36000, input: hits, order: 'candidate baseline'}
+          - {id: electric4, song: Electric Signal, cpu: 4, ms: 78000, input: hits, order: 'baseline candidate'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          sparse-checkout: |
+            docs/index.html
+            tests/zero-gc.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p bench-input
+          git show bab97894868db149b77e4d76230a635fd2895da2:docs/index.html > bench-input/zero_fx.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: |
+          for build in $ORDER; do
+            LEAN_BUILD=$build node tests/zero-gc.cjs
+            mv lean-zero.json $build-zero.json
+          done
+        env:
+          LEAN_CPU: ${{ matrix.cpu }}
+          LEAN_SONG: ${{ matrix.song }}
+          LEAN_MS: ${{ matrix.ms }}
+          LEAN_INPUT: ${{ matrix.input }}
+          ORDER: ${{ matrix.order }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pair-${{ matrix.id }}
+          path: '*-zero.json'
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          sparse-checkout: |
+            docs/index.html
+            tests/mobile-perf.cjs
+            tests/idle-compositor.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/mobile-perf.cjs
+      - run: |
+          mkdir -p bench-input
+          git show bab97894868db149b77e4d76230a635fd2895da2:docs/index.html > bench-input/zero_fx.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1 pngjs@7.0.0
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node tests/idle-compositor.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: regression
+          path: idle-motion-*.json
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: control-heap, mode: control, profile: heap}
+          - {id: none-heap, mode: none, profile: heap}
+          - {id: control-trace, mode: control, profile: trace}
+          - {id: none-trace, mode: none, profile: trace}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          sparse-checkout: |
+            docs/index.html
+            tests/zero-ablation.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p bench-input
+          git show bab97894868db149b77e4d76230a635fd2895da2:docs/index.html > bench-input/zero_fx.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: |
+          TRACE_BUILD=baseline node tests/zero-ablation.cjs
+          mv ablation-${ABLATION}-${PROFILE}.json base-${ABLATION}-${PROFILE}.json
+          TRACE_BUILD=candidate node tests/zero-ablation.cjs
+        env:
+          ABLATION: ${{ matrix.mode }}
+          PROFILE: ${{ matrix.profile }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profile-${{ matrix.id }}
+          path: '*-*.json'
