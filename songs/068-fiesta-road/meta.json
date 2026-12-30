@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 68,
+  "title": "Fiesta Road",
+  "genre": "latin",
+  "label": "ラテン",
+  "icon": "🌴",
+  "bpm": 120,
+  "key": "A major",
+  "lead": "trumpet",
+  "seconds": 86,
+  "caption": "Salsa-flavoured Latin dance with piano montuno, congas, timbales, a brass section and a driving tumbao bass, at 120 BPM in A major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Royal Gate"
+ },
+ "seed": 6833,
+ "try_": 1,
+ "generate_seconds": 2629,
+ "report": {
+  "file": "ai-ace-fiesta-road.mp3",
+  "bpm": 100,
+  "bars": 36,
+  "start_bar": 0,
+  "offset": -1.1,
+  "salience": 1.97,
+  "salience_median": 0.94,
+  "duration": 92.4,
+  "peak": 0.85114,
+  "empty_bars": 0,
+  "charts": {
+   "Fiesta Road Easy": 25,
+   "Fiesta Road Normal": 26,
+   "Fiesta Road": 93
+  },
+  "tempo_wander_ms": 1.67,
+  "pulse": 3.5
+ }
+}

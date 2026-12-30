@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Fiesta Road Easy",
+  "bpm": 100,
+  "bars": 36,
+  "swing": 0.5,
+  "file": "ai-ace-fiesta-road.mp3",
+  "peak": 0.85114,
+  "duration": 92.4
+ },
+ {
+  "title": "Fiesta Road Normal",
+  "bpm": 100,
+  "bars": 36,
+  "swing": 0.5,
+  "file": "ai-ace-fiesta-road.mp3",
+  "peak": 0.85114,
+  "duration": 92.4
+ },
+ {
+  "title": "Fiesta Road",
+  "bpm": 100,
+  "bars": 36,
+  "swing": 0.5,
+  "file": "ai-ace-fiesta-road.mp3",
+  "peak": 0.85114,
+  "duration": 92.4
+ }
+]
