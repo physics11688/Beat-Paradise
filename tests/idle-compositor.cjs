@@ -1,6 +1,6 @@
 'use strict';
 const {chromium}=require('playwright-core'),{PNG}=require('pngjs'),assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),crypto=require('node:crypto');
-const server=http.createServer((req,res)=>{const f=req.url==='/baseline'?'bench-input/zero_fx.html':req.url==='/candidate'?'docs/index.html':null;if(!f){res.writeHead(404);res.end();return}res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fs.readFileSync(f))});
+const server=http.createServer((req,res)=>{if(require('./chart-assets.cjs')(req,res))return;const f=req.url==='/baseline'?'bench-input/zero_fx.html':req.url==='/candidate'?'docs/index.html':null;if(!f){res.writeHead(404);res.end();return}res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fs.readFileSync(f))});
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const summary=a=>({count:a.length,over25:a.filter(x=>x>25).length,max:Math.max(0,...a)});
 async function inspect(browser,name){
@@ -16,7 +16,7 @@ async function inspect(browser,name){
  const after=await metrics(),idle=await page.evaluate(()=>({polls:pollCount,timer:padLoop,pcmDBOpened:!!pcmDBPromise,context:ac?.state||null}));
  idle.polls-=pollBefore;idle.taskMs=(after.TaskDuration-before.TaskDuration)*1000;idle.scriptMs=(after.ScriptDuration-before.ScriptDuration)*1000;
  if(name==='candidate'){assert.equal(idle.polls,0);assert.equal(idle.timer,0);assert.equal(idle.pcmDBOpened,false)}
- await page.evaluate(()=>{loadRecordedBacking=async st=>({buffer:ac.createBuffer(2,Math.ceil((totalBeats(st)*60/st.bpm+1)*ac.sampleRate),ac.sampleRate),source:'silent-test'});applyLevel('hard');setStage(stages.findIndex(s=>s.title==='Electric Signal'));showScreen('play');draw()});
+ await page.evaluate(async ()=>{loadRecordedBacking=async st=>({buffer:ac.createBuffer(2,Math.ceil((totalBeats(st)*60/st.bpm+1)*ac.sampleRate),ac.sampleRate),source:'silent-test'});applyLevel('hard');await setStage(stages.findIndex(s=>s.title==='Electric Signal'));showScreen('play');draw()});
  await page.locator('#pad').tap();
  await page.waitForFunction(()=>run&&audioAt(performance.now())>run.start+.6,{},{timeout:20000});
  const clock=await page.evaluate(async()=>{const errs=[],animations=[];for(let i=0;i<20;i++){await new Promise(r=>requestAnimationFrame(r));const g=scoreGeometry,t=document.timeline.currentTime,b=Math.max(0,Math.min(totalBeats(g.st),(audioAt(t)-run.start)/run.p)),x=new DOMMatrixReadOnly(getComputedStyle(g.strip).transform).m41,expected=g.anchor-scoreX(b,g.w)*g.glyphScale+g.tileStart*g.glyphScale;errs.push(Math.abs(x-expected)/(g.w*g.glyphScale)*run.p*1000);animations.push(!!g.motion)}return {maxMs:Math.max(...errs),medianMs:errs.sort((a,b)=>a-b)[10],animationSamples:animations.filter(Boolean).length}});

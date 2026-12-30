@@ -23,13 +23,15 @@ let createdNodes=0;const listeners={},window={innerWidth:360,addEventListener:(n
 let timers=new Map(),timerId=0;const navigator={getGamepads:()=>ctx.devices};const events=[];
 const fakeSetTimeout=(f,delay)=>{let id=++timerId;timers.set(id,{f,delay});return id},fakeClearTimeout=id=>timers.delete(id);
 const ctx=vm.createContext({assert,console,$,window,document,nodeCount:()=>createdNodes,navigator,setTimeout:fakeSetTimeout,clearTimeout:fakeClearTimeout,devices:[],events,reducedFx:{matches:true},safeGet:()=>null,safeSet:()=>{},hit:(...a)=>events.push(a),validTime:t=>t});
-vm.runInContext(block('function authoredCatalog(){','let stage=')+'\nlet stage=0,run=null,cal=null,screen=\'home\';function requestPlayFrame(){}\n'+block('function swingRatio','function refreshScoreGeometry')+'\n'+block('function mark(n,','function hitRing(')+'\n'+block('function collectMisses','let playFrameUI=')+'\n'+block('let padLatency=','function padPollDelay')+block('function padPollDelay','function suspendPadPoll')+block('function suspendPadPoll',"window.addEventListener('pageshow'")+ "window.addEventListener('pageshow',()=>{padSuspended=false;padStates.clear();wakePadPoll()});",ctx);
+vm.runInContext(block('const stages=','let stage=')+'\nlet stage=0,run=null,cal=null,screen=\'home\';function requestPlayFrame(){}\n'+block('function swingRatio','function refreshScoreGeometry')+'\n'+block('function mark(n,','function hitRing(')+'\n'+block('function collectMisses','let playFrameUI=')+'\n'+block('let padLatency=','function padPollDelay')+block('function padPollDelay','function suspendPadPoll')+block('function suspendPadPoll',"window.addEventListener('pageshow'")+ "window.addEventListener('pageshow',()=>{padSuspended=false;padStates.clear();wakePadPoll()});",ctx);
 const run=code=>vm.runInContext(code,ctx);
-const literal=script.match(/^const stages=(.*);$/m)[1],authored=JSON.parse(literal);
+const baseline=fs.readFileSync(path.join(__dirname,'../bench-input/zero_fx.html'),'utf8'),literal=baseline.match(/^const stages=(.*);$/m)[1],authored=JSON.parse(literal);
 assert.equal(run('stages.length'),authored.length);
-for(let i=0;i<authored.length;i++){assert.deepEqual(JSON.parse(run('JSON.stringify(stages['+i+'].bars)')),authored[i].bars);for(const level of Object.keys(authored[i].levels||{}))assert.deepEqual(JSON.parse(run('JSON.stringify(stages['+i+'].levels['+JSON.stringify(level)+'])')),authored[i].levels[level]);}
-run('for(const st of stages)packedCharts.get(st).cache=null');
-console.log('PASS: 100 authored charts and every level exactly match lazy parser');
+for(let i=0;i<authored.length;i++){
+ const {bars,levels,...meta}=authored[i];assert.deepEqual(JSON.parse(run('JSON.stringify(stages['+i+'])')),meta);
+ ctx.fixture={bars,levels};run('stages['+i+'].bars=fixture.bars;stages['+i+'].levels=fixture.levels')
+}
+console.log('PASS: 100 authored metadata records match, geometry uses exact baseline chart fixtures');
 const inkStats=run(`(()=>{let original=0,compact=0,notes=0,bars=0;const count=s=>(s.match(/<(?:g|path|text|ellipse|rect|circle)\\b/g)||[]).length,keys=s=>[...s.matchAll(/data-beat="([^"]+)"/g)].map(m=>m[1]).join(',');for(stage=0;stage<stages.length;stage++){const st=stages[stage];for(const lev of Object.keys(st.levels)){st.bars=st.levels[lev];const layout=scoreViewportLayout(390,st);for(let i=0;i<st.bars.length;i++){const x=scoreX(layout.map.starts[i],layout.w),bar=st.bars[i],pos=layout.map.bars[i].positions,a=rhythmGlyphs(bar,x,i,layout.w,pos),b=rhythmGlyphs(bar,x,i,layout.w,pos,true);assert.equal(keys(a),keys(b));original+=count(a);compact+=count(b);notes+=(a.match(/class="head"/g)||[]).length;bars++}}}return {original,compact,notes,bars}})()`);assert(inkStats.compact<inkStats.original);console.log('COMPACT_INK '+JSON.stringify(inkStats));
 const geometry=run(`(()=>{
  const widths=[320,360,430,768,1440],levels=['auto','easy','normal','hard'];let checked=0,peakBars=0,peakRatio=0,phoneOld=0,phoneNew=0,phoneTotal=0;

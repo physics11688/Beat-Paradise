@@ -1,0 +1,25 @@
+'use strict';
+const {chromium}=require('playwright-core'),assert=require('node:assert/strict'),fs=require('node:fs'),http=require('node:http'),serve=require('./chart-assets.cjs');
+const server=http.createServer((req,res)=>{if(serve(req,res))return;if(req.url!=='/'){res.writeHead(404);res.end();return}res.setHeader('Content-Type','text/html; charset=utf-8');res.end(fs.readFileSync('docs/index.html'))});
+const chart=(i,l)=>JSON.parse(fs.readFileSync('docs/charts/shard-'+Math.floor(i/10)+'.json'))[i%10].levels[l];
+(async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});try{
+ const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block'}),page=await context.newPage(),errors=[],workers=[],requests=[];
+ page.on('pageerror',e=>errors.push(String(e)));page.on('worker',w=>{const item={closed:false};workers.push(item);w.on('close',()=>item.closed=true)});page.on('request',r=>{if(/chart-worker|\/charts\/shard-/.test(r.url()))requests.push(r.url())});
+ await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:')?r.continue():r.abort());
+ await page.goto('http://127.0.0.1:'+server.address().port+'/',{waitUntil:'domcontentloaded'});
+ const snap=()=>page.evaluate(()=>({stage,screen,loaded:stages.flatMap((s,i)=>Array.isArray(s.bars)?[i]:[]),level:activeChartLevel,active:activeChartStage,pending:!!chartPending,bars:stages[stage].bars||null}));
+ let s=await snap();assert.equal(s.screen,'home');assert.deepEqual(s.loaded,[]);assert.equal(requests.length,0);
+ await page.evaluate(()=>{applyLevel('hard');$('songLevel').value='hard';showScreen('select')});
+ await page.locator('[data-stage="78"]').tap();await page.waitForFunction(()=>stage===78&&Array.isArray(stages[78].bars)&&!chartPending);
+ s=await snap();assert.equal(s.screen,'play');assert.deepEqual(s.loaded,[78]);assert.equal(s.level,'hard');assert.deepEqual(s.bars,chart(78,'hard'));
+ await page.waitForTimeout(100);assert.equal(page.workers().length,0);const started=workers.length;
+ await page.evaluate(async()=>{await setStage(stage)});assert.equal(workers.length,started);
+ await page.locator('#playBack').tap();assert.equal((await snap()).screen,'select');
+ await page.evaluate(async()=>{applyLevel('normal');const a=setStage(1);const b=setStage(64);await Promise.all([a,b]);showScreen('play');draw()});
+ s=await snap();assert.equal(s.active,64);assert.deepEqual(s.loaded,[64]);assert.deepEqual(s.bars,chart(64,'normal'));
+ await page.route('**/chart-worker.js',r=>r.abort());
+ await page.evaluate(async()=>{applyLevel('easy');await setStage(22);draw()});
+ s=await snap();assert.deepEqual(s.loaded,[22]);assert.equal(s.level,'easy');assert.deepEqual(s.bars,chart(22,'easy'));assert.equal(s.pending,false);
+ await page.waitForTimeout(100);assert.equal(page.workers().length,0);assert.deepEqual(errors,[]);
+ console.log('CHART_BROWSER '+JSON.stringify({initialLoaded:0,loadedAfterSwitch:s.loaded,workerCount:workers.length,workerClosed:workers.every(w=>w.closed),fallback:true,requests:requests.length,errors}));
+ }finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});
