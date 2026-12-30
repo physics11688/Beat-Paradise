@@ -47,7 +47,7 @@ function updateBarWindow(g,b){
   html=replaceOnce(html,'function positionScore(){',code+'function positionScore(){');
   html=replaceOnce(html,"strip.style.transform='translate3d('","updateBarWindow(scoreGeometry,b);strip.style.transform='translate3d('");
   html=replaceOnce(html,'const g=scoreMarks.get(n.beat);if(!g||!g.head||!g.err)return;', "const g=scoreMarks.get(n.beat);if(!g||!g.head||!g.err){if(run&&Math.abs(n.timeBeat-scoreViewBeat)<1)window.unpainted=(window.unpainted||0)+1;return}");
-  return moving?applyWindow(html):html;
+  return html;
 }
 function fixture(name) {
   const moving=name==="window";
@@ -81,7 +81,7 @@ function fixture(name) {
     html=replaceOnce(html,"const e=g.err;e.setAttribute('visibility','visible');","scoreGeometry.dirty=true;const e=g.err;e.setAttribute('visibility','visible');");
     html=replaceOnce(html,"draw();frame()}catch","if(scoreGeometry?.song!==stages[stage]||scoreGeometry.bars!==stages[stage].bars||scoreGeometry.dirty||!scoreGeometry.strip.isConnected||Math.abs(scoreGeometry.width-$('score').clientWidth)>.5)draw();else scrollScore(0,true);frame()}catch");
   }
-  return html;
+  return moving?applyWindow(html):html;
 }
 if (process.argv.includes('--validate')) {
   for (const name of cases) {
