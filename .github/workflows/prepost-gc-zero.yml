@@ -1,0 +1,55 @@
+name: Pre-play and post-play GC control experiment
+on:
+  push:
+    branches: ['codex/prepost-gc-zero-20261230']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  gc-pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: electric-none8, song: Electric Signal, cpu: 8, ms: 78000, input: none, order: 'off prepost', build: candidate}
+          - {id: electric-hits8, song: Electric Signal, cpu: 8, ms: 78000, input: hits, order: 'prepost off', build: candidate}
+          - {id: electric-none4, song: Electric Signal, cpu: 4, ms: 78000, input: none, order: 'prepost off', build: candidate}
+          - {id: turbo-hits8, song: Turbo Quest, cpu: 8, ms: 36000, input: hits, order: 'off prepost', build: candidate}
+          - {id: turbo-none8-pre-only, song: Turbo Quest, cpu: 8, ms: 36000, input: none, order: 'pre prepost', build: candidate}
+          - {id: baseline-none8, song: Electric Signal, cpu: 8, ms: 78000, input: none, order: 'off prepost', build: baseline}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          sparse-checkout: |
+            docs/index.html
+            tests/zero-gc-cycle.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p bench-input
+          git show 2f799d5b8ad4805c0d490f27f5aa6fb5c12225fd:docs/index.html > bench-input/zero_fx.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: |
+          for phase in $ORDER; do
+            GC_MODE=$phase node tests/zero-gc-cycle.cjs
+          done
+        env:
+          LEAN_CPU: ${{ matrix.cpu }}
+          LEAN_SONG: ${{ matrix.song }}
+          LEAN_MS: ${{ matrix.ms }}
+          LEAN_INPUT: ${{ matrix.input }}
+          LEAN_BUILD: ${{ matrix.build }}
+          ORDER: ${{ matrix.order }}
+          MENU_NAV: menu
+          GC_RUNS: 2
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gc-${{ matrix.id }}
+          path: 'gc-*.json'
