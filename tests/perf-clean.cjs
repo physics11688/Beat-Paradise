@@ -5,7 +5,7 @@ const http = require('node:http');
 const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
-const cases=['gc','layers','stable'];
+const cases=['gc','ink','arrival','stamp'];
 const original = fs.readFileSync('docs/index.html', 'utf8');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
@@ -14,6 +14,10 @@ function replaceOnce(html, from, to) {
 function fixture(name) {
   if(name==='main')return fs.readFileSync('baseline/docs/index.html','utf8');
   let html = original;
+  if(name==='ink'){
+    html=replaceOnce(html,'text-anchor="middle">×</text></g>', 'text-anchor="middle">◎</text></g>');
+    html=replaceOnce(html,"if(n.state===2)return;e.setAttribute('fill',color);e.setAttribute('font-size','14');e.setAttribute('font-weight','700');e.textContent=n.state===2?'×':a<=10?'◎':a<=25?'○':a<=45?'△':'・';","if(n.state===2){e.textContent='×';return}e.setAttribute('fill',color);if(a>10)e.textContent=a<=25?'○':a<=45?'△':'・';");
+  }
   if(name==='layers'){
     html=replaceOnce(html,'#score{position:relative;overflow:hidden;height:110px}', '#score{position:relative;overflow:hidden;height:110px;contain:layout paint}body.playing #scene,body.playing #score,body.playing #pad,body.playing #judgment,body.playing .dancer{will-change:transform}');
   }
@@ -188,7 +192,7 @@ async function main() {
       traceDone=new Promise(r=>cdp.once('Tracing.tracingComplete',r));
       await cdp.send('Tracing.start',{categories:'toplevel,devtools.timeline,disabled-by-default-devtools.timeline.frame,v8,disabled-by-default-v8.gc,blink.user_timing',options:'record-as-much-as-possible',transferMode:'ReturnAsStream'});
     }
-    const result = await page.evaluate(async ({input,tracing,delay,stabilize}) => {
+    const result = await page.evaluate(async ({input,tracing,delay,stabilize,skew}) => {
       const originalClock=audioAt;
       let measuring=false,used,stamp;
       audioAt=function(t){const a=originalClock(t);if(measuring){used=a;stamp=t}return a};
@@ -226,8 +230,8 @@ async function main() {
           events++;
           maxDelivery = Math.max(maxDelivery, performance.now()-t);
           const arrival=performance.now();measuring=true;
-          hit('touch',t);measuring=false;
-          timing.push([arrival-t,stamp-t,1000*(used-target[i]),1000*(used-stamp/1000-offset0),1000*(used-stamp/1000-late)]);
+          hit('touch',t+skew);measuring=false;
+          timing.push([arrival-t,stamp-(t+skew),1000*(used-target[i]),1000*(used-stamp/1000-offset0),1000*(used-stamp/1000-late)]);
         }
       }, Math.max(0,t+delay-performance.now())));
       try {
@@ -268,7 +272,7 @@ async function main() {
       return {clock,timing,peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
         activeFrames:active.length,events,expected:due.length,done:r.done,targets:r.targets.length,
         points:r.points,extra:r.extra,completed,maxDelivery,probeLeadMs:firstBeat-start,songMs:lastBeat-firstBeat};
-    }, {input,tracing,delay,stabilize:name==='stable'});
+    }, {input,tracing,delay:name==='arrival'||name==='stamp'?35:0,stabilize:false,skew:name==='stamp'?15:0});
     let traceSummary=null;
     if(tracing){
       await cdp.send('Tracing.end');
@@ -325,7 +329,7 @@ async function main() {
     assert(result.count > 1000 && result.completed);
     assert.equal(result.events, result.expected);
     assert.equal(result.expected, input === 'hits' ? result.targets : 0);
-    if(delay && name==='control'){assert(result.extra>0);return}
+    if(name==='stamp'){assert.equal(result.clock.wrong,result.events);assert.equal(result.points,800*result.events);assert.equal(result.extra,0);return}
     assert.equal(result.points, result.events*1000);
     assert.equal(result.extra,0);
     assert.equal(result.done,result.targets);

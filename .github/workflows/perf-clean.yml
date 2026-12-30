@@ -14,10 +14,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: T-0, song: Turbo Quest, cpu: 8, input: hits, order: 'gc layers'}
-          - {id: T-1, song: Turbo Quest, cpu: 8, input: hits, order: 'layers gc'}
-          - {id: E-0, song: Electric Signal, cpu: 8, input: hits, order: 'gc layers'}
-          - {id: E-1, song: Electric Signal, cpu: 8, input: hits, order: 'layers gc'}
+          - {id: clock-check, song: Turbo Quest, cpu: 8, input: hits, order: 'arrival stamp'}
+          - {id: E-0, song: Electric Signal, cpu: 8, input: hits, order: 'gc ink'}
+          - {id: E-1, song: Electric Signal, cpu: 8, input: hits, order: 'ink gc'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -63,14 +62,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: T-0, song: Turbo Quest, cpu: 8, input: hits, order: 'gc layers'}
-          - {id: T-1, song: Turbo Quest, cpu: 8, input: hits, order: 'layers gc'}
-          - {id: E-0, song: Electric Signal, cpu: 8, input: hits, order: 'gc layers'}
-          - {id: E-1, song: Electric Signal, cpu: 8, input: hits, order: 'layers gc'}
-          - {id: timing-0, song: Turbo Quest, cpu: 8, input: hits, order: 'gc stable'}
-          - {id: timing-1, song: Turbo Quest, cpu: 8, input: hits, order: 'stable gc'}
-          - {id: timing-2, song: Turbo Quest, cpu: 8, input: hits, order: 'gc stable'}
-          - {id: timing-3, song: Turbo Quest, cpu: 8, input: hits, order: 'stable gc'}
+          - {id: E-0, song: Electric Signal, cpu: 8, input: hits, order: 'gc ink'}
+          - {id: E-1, song: Electric Signal, cpu: 8, input: hits, order: 'ink gc'}
     steps:
       - uses: actions/checkout@v4
         with:
