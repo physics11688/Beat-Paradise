@@ -28,7 +28,10 @@ async function auditCompact(browser,port){
   for(const name of ['zero_fx','compact']){
    const page=await context.newPage();const errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:')?r.continue():r.abort());
    await page.goto('http://127.0.0.1:'+port+'/'+name+'/index.html',{waitUntil:'domcontentloaded'});
-   const v=await page.evaluate(()=>{
+   const v=await page.evaluate(async()=>{
+    if(typeof makeComboChime!=='undefined'){
+      const rate=48000,offset=960;for(const base of [72,76,79]){const sample=await makeComboChime(rate,base),ref=new OfflineAudioContext(1,sample.length+offset,rate);[0,4,7,12].forEach((d,i)=>synthTone(ref,ref.destination,()=>{},.02+i*.055,base+d,.07,i===3?.3:.12,'triangle'));const expected=(await ref.startRendering()).getChannelData(0),actual=sample.getChannelData(0);let e=0,p=0;for(let i=0;i<actual.length;i++){const x=expected[i+offset];e+=(x-actual[i])**2;p+=x*x}if(Math.sqrt(e/p)>.002)throw Error('combo waveform mismatch: '+Math.sqrt(e/p));}
+    }
     applyLevel('hard');setStage(stages.findIndex(s=>s.title==='Electric Signal'));showScreen('play');draw();
     if(typeof packedCharts!=='undefined'){const count=stages.filter(st=>packedCharts.get(st)?.cache).length;if(count!==1)throw Error('expected exactly one materialized chart, got '+count);if(JSON.stringify(stages[stage].bars)!==JSON.stringify(stages[stage].levels.hard))throw Error('lazy chart mismatch');console.log('Materialized charts: '+count)}
     return [0,3.75,8.25,15.5,32.25,63.75,96.5,127.5,158.5].map(beat=>{
@@ -82,6 +85,7 @@ async function main() {
      await page.locator('#pad').tap();
      await page.waitForFunction(()=>!!run&&!!ac,{},{timeout:20000});
      await page.waitForFunction(()=>run&&audioAt(performance.now())>=run.start+.05,{},{timeout:20000});
+     if(name==='compact')assert(await page.evaluate(()=>comboChimeBuffers?.byBase.size===3),'missing pre-rendered chimes');
      const before=metricMap(await cdp.send('Performance.getMetrics'));
      const domBefore=await cdp.send('Memory.getDOMCounters');
      const data=await page.evaluate(async ms=>{
