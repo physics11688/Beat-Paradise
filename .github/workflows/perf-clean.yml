@@ -1,7 +1,7 @@
 name: Clean v0.73 frame diagnosis
 on:
   push:
-    branches: ['codex/layout-52746990088']
+    branches: ['codex/perf-idle-52752258871']
     paths: ['docs/index.html', 'tests/perf-clean.cjs', '.github/workflows/perf-clean.yml']
   workflow_dispatch:
 permissions:
@@ -14,16 +14,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: T-hits-0, song: Turbo Quest, cpu: 8, input: hits, order: 'control reuse score-motion combo'}
-          - {id: T-hits-1, song: Turbo Quest, cpu: 8, input: hits, order: 'combo score-motion reuse control'}
-          - {id: T-none-0, song: Turbo Quest, cpu: 8, input: none, order: 'control reuse score-motion combo'}
-          - {id: T-none-1, song: Turbo Quest, cpu: 8, input: none, order: 'combo score-motion reuse control'}
-          - {id: E-hits-0, song: Electric Signal, cpu: 8, input: hits, order: 'control reuse score-motion combo'}
-          - {id: E-hits-1, song: Electric Signal, cpu: 8, input: hits, order: 'combo score-motion reuse control'}
-          - {id: E-none-0, song: Electric Signal, cpu: 8, input: none, order: 'control reuse score-motion combo'}
-          - {id: E-none-1, song: Electric Signal, cpu: 8, input: none, order: 'combo score-motion reuse control'}
-          - {id: ripple, song: Turbo Quest, cpu: 8, input: hits, order: 'control ripple ripple control'}
-          - {id: ripple-e, song: Electric Signal, cpu: 8, input: hits, order: 'ripple control control ripple'}
+          - {id: T-hits-0, song: Turbo Quest, cpu: 8, input: hits, order: 'control ripple play bar'}
+          - {id: T-hits-1, song: Turbo Quest, cpu: 8, input: hits, order: 'bar play ripple control'}
+          - {id: T-none-0, song: Turbo Quest, cpu: 8, input: none, order: 'control miss bar idle'}
+          - {id: T-none-1, song: Turbo Quest, cpu: 8, input: none, order: 'idle bar miss control'}
+          - {id: E-hits-0, song: Electric Signal, cpu: 8, input: hits, order: 'control ripple play bar'}
+          - {id: E-hits-1, song: Electric Signal, cpu: 8, input: hits, order: 'bar play ripple control'}
+          - {id: E-none-0, song: Electric Signal, cpu: 8, input: none, order: 'control miss bar idle'}
+          - {id: E-none-1, song: Electric Signal, cpu: 8, input: none, order: 'idle bar miss control'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -64,9 +62,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: trace-electric, song: Electric Signal, cpu: 8, input: none, order: 'combo control'}
-          - {id: trace-none, song: Turbo Quest, cpu: 8, input: none, order: 'control combo'}
-          - {id: trace-hits, song: Turbo Quest, cpu: 8, input: hits, order: 'combo control'}
+          - {id: trace-electric, song: Electric Signal, cpu: 8, input: none, order: 'idle control'}
+          - {id: trace-none, song: Turbo Quest, cpu: 8, input: none, order: 'control idle'}
+          - {id: trace-hits, song: Turbo Quest, cpu: 8, input: hits, order: 'play control'}
     steps:
       - uses: actions/checkout@v4
         with:

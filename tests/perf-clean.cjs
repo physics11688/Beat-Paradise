@@ -5,7 +5,7 @@ const http = require('node:http');
 const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
-const cases = ['reuse','combo','ripple','control', 'head-transform', 'head-fixed', 'score-motion', 'scene-off', 'score-off', 'marks-off', 'hud-off'];
+const cases = ['miss','bar','idle','play','reuse','combo','ripple','control', 'head-transform', 'head-fixed', 'score-motion', 'scene-off', 'score-off', 'marks-off', 'hud-off'];
 const original = fs.readFileSync('docs/index.html', 'utf8');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
@@ -13,6 +13,18 @@ function replaceOnce(html, from, to) {
 }
 function fixture(name) {
   let html = original;
+  if(['miss','idle'].includes(name)){
+    html=replaceOnce(html,'font-size="10" text-anchor="middle"></text></g>', 'font-size="14" font-weight="700" fill="#c44262" visibility="hidden" text-anchor="middle">×</text></g>');
+    html=replaceOnce(html,"const e=g.err;e.setAttribute('fill',color);","const e=g.err;e.setAttribute('visibility','visible');if(n.state===2)return;e.setAttribute('fill',color);");
+  }
+  if(['bar','idle','play'].includes(name)){
+    html=replaceOnce(html,'<progress id="progress" value="0" max="1"></progress>', '<div id="progress" role="progressbar" aria-label="演奏の進捗" aria-valuenow="0" style="background:#ddd;border-radius:5px;overflow:hidden"><div style="background:var(--pink);height:100%;transform-origin:left;transform:scaleX(0);will-change:transform"></div></div>');
+    html=replaceOnce(html,'function frame(){', "function setProgress(x){const p=$('progress');p.firstElementChild.style.transform='scaleX('+x+')';const pct=String(Math.round(100*x));if(p.getAttribute('aria-valuenow')!==pct)p.setAttribute('aria-valuenow',pct)}function frame(){");
+    html=html.replaceAll("$('progress').value=0;",'setProgress(0);');
+    html=replaceOnce(html,"$('progress').value=Math.min(1,b/totalBeats(stages[stage]))","setProgress(Math.min(1,b/totalBeats(stages[stage])))");
+  }
+  if(name==='play')name='ripple';
+  if(['bar','idle','miss'].includes(name))name='control';
   if(name==='combo'||name==='reuse'){
     // Don't build hidden scores or discard a pristine SVG at count-in.
     html=replaceOnce(html,"$('progress').value=0;draw()}","$('progress').value=0;if(screen==='play')draw()}");
