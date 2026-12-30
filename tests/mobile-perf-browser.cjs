@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 
-const configs = ['prepared', 'bulk_full', 'bounded'];
+const configs = ['prepared', 'safe'];
 const dir = path.resolve('bench-input');
 const measureMs = Number(process.env.BENCH_MS || 18000);
 const trials = Number(process.env.BENCH_TRIALS || 3);
@@ -16,7 +16,7 @@ const q = (a, n) => { if (!a.length) return null; const sorted = a.slice().sort(
 const round = n => Number.isFinite(n) ? Math.round(n*100)/100 : null;
 const summarize = a => ({ count:a.length, p50:round(q(a,.50)), p95:round(q(a,.95)), p99:round(q(a,.99)), max:round(q(a,1)), sum:round(a.reduce((x,y)=>x+y,0)) });
 const server = http.createServer((req,res)=>{
-  const m = /^\/(prepared|bulk_full|bounded)\/index\.html$/.exec(req.url);
+  const m = /^\/(prepared|safe)\/index\.html$/.exec(req.url);
   if (!m) {res.writeHead(404);res.end();return;}
   res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
   res.end(fs.readFileSync(path.join(dir,m[1]+'.html')));
