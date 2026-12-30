@@ -1,0 +1,39 @@
+name: Turbo Quest residual frame trace
+on:
+  push:
+    branches: ['codex/trace-zero-20261230']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        build: [baseline, candidate]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 3
+          sparse-checkout: |
+            docs/index.html
+            tests/frame-trace.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p bench-input
+          git show 3520c6e7290d1f0c38918cc5af2e6db4f0f3e8a2:docs/index.html > bench-input/zero_fx.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node tests/frame-trace.cjs
+        env:
+          TRACE_BUILD: ${{ matrix.build }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trace-${{ matrix.build }}
+          path: frame-trace.json
