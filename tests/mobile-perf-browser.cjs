@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 
-const configs = process.env.BENCH_REVERSE==='1'?['compact','zero_fx']:['zero_fx','compact'];
+const configs = ['compact'];
 const dir = path.resolve('bench-input');
 const measureMs = Number(process.env.BENCH_MS || 18000);
 const benchSong=process.env.BENCH_SONG||'Electric Signal';
@@ -119,6 +119,7 @@ async function main() {
   const summary=configs.map(name=>({name,runs:results.filter(x=>x.name===name).length,zeroRuns:results.filter(x=>x.name===name&&x.over25===0).length,totalOver25:results.filter(x=>x.name===name).reduce((a,x)=>a+x.over25,0),over25:median(name,x=>x.over25),over25PerSecond:median(name,x=>x.over25PerSecond),over50:median(name,x=>x.over50),frameP95:median(name,x=>x.frame.p95),gapP95:median(name,x=>x.gap.p95),gapP99:median(name,x=>x.gap.p99),scrollP95:median(name,x=>x.scroll.p95),hitP95:median(name,x=>x.hit.p95),deliveryP95:median(name,x=>x.delivery.p95),probeP95:median(name,x=>x.probe.p95),probeP99:median(name,x=>x.probe.p99),mountMax:median(name,x=>x.mount.max),scrollMax:median(name,x=>x.scroll.max),drawMax:median(name,x=>x.draw.max),initialDrawMs:median(name,x=>x.setup.draws.reduce((a,b)=>a+b,0)),domNodes:median(name,x=>x.domAfter.nodes),poolPeak:median(name,x=>x.pool.peak),poolEnd:median(name,x=>x.pool.entries),idleBuilds:median(name,x=>x.pool.idle),fallbackBuilds:median(name,x=>x.pool.fallback),taskMs:median(name,x=>x.TaskDuration),layoutMs:median(name,x=>x.LayoutDuration),styleMs:median(name,x=>x.RecalcStyleDuration),polls:median(name,x=>x.polls),events:median(name,x=>x.events),svgInitial:median(name,x=>x.setup.svg)}));
   fs.writeFileSync('mobile-perf-results.json',JSON.stringify({browser:browser.version(),rate,measureMs,results,summary},null,2));
   console.log('SUMMARY '+JSON.stringify(summary));
+  const failures=results.filter(r=>r.over25!==0);if(failures.length)throw Error('ZERO FRAME GAP GATE FAILED: '+failures.map(r=>r.setup.title+': '+r.over25+' gaps >25 ms').join('; '));console.log('ZERO FRAME GAP GATE PASS');
  } finally {await browser.close();server.close();}
 }
 main().catch(e=>{console.error(e);server.close();process.exitCode=1;});

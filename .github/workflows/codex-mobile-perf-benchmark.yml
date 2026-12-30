@@ -1,7 +1,7 @@
-name: Stagger ancillary HUD paint away from input frames
+name: Strict zero frame gap gate
 on:
   push:
-    branches: [codex/mobile-perf-stagger-hud-20261230]
+    branches: [codex/mobile-perf-zero-gate-20261230]
     paths:
       - '.github/workflows/codex-mobile-perf-benchmark.yml'
       - 'tests/mobile-perf-browser.cjs'
@@ -31,6 +31,11 @@ jobs:
             duration: 78000
           - cpu: 8
             reverse: 0
+            song: Turbo Quest
+            slug: turbo
+            duration: 36000
+          - cpu: 8
+            reverse: 1
             song: Turbo Quest
             slug: turbo
             duration: 36000
@@ -84,7 +89,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-perf-stagger-hud-${{ matrix.slug }}-cpu-${{ matrix.cpu }}-order-${{ matrix.reverse }}
+          name: mobile-perf-zero-gate-${{ matrix.slug }}-cpu-${{ matrix.cpu }}-order-${{ matrix.reverse }}
           path: |
             mobile-perf-results.json
             mobile-perf-console.log
