@@ -1,0 +1,15 @@
+[
+ {
+  "id": 44,
+  "seed": 4433,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 1.35 vs 1.06)"
+ },
+ {
+  "id": 44,
+  "seed": 4434,
+  "result": "made",
+  "minutes": 85.2,
+  "tempo_wander_ms": 1.64
+ }
+]
