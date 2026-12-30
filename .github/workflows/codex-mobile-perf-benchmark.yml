@@ -1,7 +1,7 @@
-name: Preload versus bounded lookahead comparison
+name: Safe full preload confirmation
 on:
   push:
-    branches: [codex/mobile-perf-prefetch-bench-20261230]
+    branches: [codex/mobile-perf-preload-safe-bench-20261230]
     paths:
       - '.github/workflows/codex-mobile-perf-benchmark.yml'
       - 'tests/mobile-perf-browser.cjs'
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cpu: [4, 8]
+        cpu: [8]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -24,12 +24,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Retrieve only the three app HTML files
+      - name: Retrieve only the two app HTML files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p bench-input
-          for item in 'prepared 96db17ccc34a6da0563869fd2cac66a803f404ae' 'bulk_full 85e142ad4a05e664d123321fc1dc551b4d713fc2' 'bounded 602d31a1a5992c81c5e479cd4ecba8e66a210ae7'; do
+          for item in 'prepared 96db17ccc34a6da0563869fd2cac66a803f404ae' 'safe 235f134f012e85d103321c2e7982fc3b752b9c40'; do
             read -r name rev <<< "$item"
             gh api -H 'Accept: application/vnd.github.raw+json' "repos/${{ github.repository }}/contents/docs/index.html?ref=$rev" > "bench-input/$name.html"
             test "$(wc -c < "bench-input/$name.html")" -gt 1000000
@@ -54,7 +54,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-perf-prefetch-cpu-${{ matrix.cpu }}
+          name: mobile-perf-safe-cpu-${{ matrix.cpu }}
           path: |
             mobile-perf-results.json
             mobile-perf-console.log
