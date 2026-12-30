@@ -14,12 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: electric-none-motion, song: Electric Signal, cpu: 8, input: none, order: 'control score-motion score-motion control'}
-          - {id: electric-hits-motion, song: Electric Signal, cpu: 8, input: hits, order: 'score-motion control control score-motion'}
-          - {id: turbo-hits-motion, song: Turbo Quest, cpu: 8, input: hits, order: 'control score-motion score-motion control'}
-          - {id: electric-hits-motion-4, song: Electric Signal, cpu: 4, input: hits, order: 'score-motion control control score-motion'}
-          - {id: electric-none-fixed, song: Electric Signal, cpu: 8, input: none, order: 'head-fixed control control head-fixed'}
-          - {id: electric-hits-fixed, song: Electric Signal, cpu: 8, input: hits, order: 'control head-fixed head-fixed control'}
+          - {id: electric-none-marks, song: Electric Signal, cpu: 8, input: none, order: 'control marks-off marks-off control'}
+          - {id: electric-hits-marks, song: Electric Signal, cpu: 8, input: hits, order: 'marks-off control control marks-off'}
+          - {id: electric-hits-hud, song: Electric Signal, cpu: 8, input: hits, order: 'control hud-off hud-off control'}
+          - {id: turbo-hits-marks, song: Turbo Quest, cpu: 8, input: hits, order: 'marks-off control control marks-off'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,13 +51,15 @@ jobs:
           name: perf-${{ matrix.id }}
           path: perf-*.json
 
-  sync:
+  trace:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 12
     strategy:
       fail-fast: false
       matrix:
-        name: [control, score-motion, head-fixed]
+        include:
+          - {id: turbo-none-trace, song: Turbo Quest, cpu: 8, input: none, order: 'control score-motion'}
+          - {id: turbo-hits-trace, song: Turbo Quest, cpu: 8, input: hits, order: 'score-motion control'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -74,9 +74,56 @@ jobs:
           node tests/perf-clean.cjs --validate
           npm install --no-save --no-package-lock playwright-core@1.51.1
           echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: |
+          i=0
+          status=0
+          for name in $ORDER; do
+            i=$((i+1))
+            PERF_CASE=$name PERF_TRIAL=$i node tests/perf-clean.cjs || status=1
+          done
+          exit "$status"
+        env:
+          PERF_TRACE: 1
+          PERF_CPU: ${{ matrix.cpu }}
+          PERF_SONG: ${{ matrix.song }}
+          PERF_INPUT: ${{ matrix.input }}
+          ORDER: ${{ matrix.order }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trace-${{ matrix.id }}
+          path: perf-*.json
+
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [control, score-motion]
+        song: [Turbo Quest, Electric Signal]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/index.html
+            tests/perf-clean.cjs
+            docs/audio/manifest.json
+            docs/audio/sync.mp3
+            docs/audio/ai-ace-electric-signal-s1e40.mp3
+            docs/audio/ai-ace-turbo-quest-s1e32.mp3
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node tests/perf-clean.cjs --validate
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
       - run: node tests/perf-clean.cjs
         env:
           PERF_CASE: ${{ matrix.name }}
           PERF_SYNC: 1
+          PERF_REAL_AUDIO: 1
           PERF_CPU: 1
-          PERF_SONG: Turbo Quest
+          PERF_SONG: ${{ matrix.song }}

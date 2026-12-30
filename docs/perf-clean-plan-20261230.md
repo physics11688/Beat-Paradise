@@ -87,3 +87,26 @@ Run: https://github.com/physics11688/Beat-Paradise/actions/runs/52708033051
   score transform against the audio clock, before/after resizing, and check
   cursor position and animation cancellation on stop. Silent audio backing
   remains a limitation; physical audio/display sync is not established.
+
+## Second clean experiment — run 52709645510
+
+All 24 full-song trials and three separate sync checks passed. All synthetic targets in input trials scored 1000; no zero-gap trial.
+
+| Condition | Control gaps | Candidate gaps | Control task sum (s) | Candidate task sum (s) |
+| --- | ---: | ---: | ---: | ---: |
+| electric-none-fixed | 222, 233 | 237, 231 | 124.10 | 121.43 |
+| turbo-hits-motion | 198, 168 | 197, 185 | 47.57 | 40.68 |
+| electric-none-motion | 303, 292 | 266, 284 | 139.80 | 98.76 |
+| electric-hits-motion-4 | 3, 3 | 3, 3 | 58.94 | 46.24 |
+| electric-hits-motion | 217, 262 | 22, 264 | 96.31 | 69.73 |
+| electric-hits-fixed | 486, 495 | 476, 430 | 130.67 | 126.77 |
+
+The score-motion case lowered main-thread task duration in each of its four pairs, but gap improvements were not repeatable (Turbo worsened; Electric 4× unchanged; Electric 8× hits varied 22 to 264). Head-fixed eliminated a provably redundant calculation but did not produce reliable gap reduction. Neither is promoted to production yet.
+
+Separate CPU1× short sync checks (silent duration-matched audio): control max phase 0.799 ms, score-motion 0.581 ms, head-fixed 0.501 ms; zero cursor error; 306→346px resize, stop succeeds. Linear start-to-end score transform differs from original by at most 7.28e-12px across the 5,469,700 coordinate samples. This is mathematical/DOM-clock equivalence, not physical display/audio measurement.
+
+Run: https://github.com/physics11688/Beat-Paradise/actions/runs/52709645510
+
+## Third clean experiment
+
+Isolate judgment ink (`marks-off`) and HUD feedback (`hud-off`) independently, retaining the core hit/miss logic. Compare each to unchanged main. Separate trace runs (not counted as lean timing tests) correlate long intervals with main-thread GC, paint, layout, script/task events; overlap is not proof of cause. Also exercise the actual repository MP3 backing and existing decode-offset calibration in dedicated score/audio-clock sync tests for both songs. Keep all tests on the same branch; still no production changes.

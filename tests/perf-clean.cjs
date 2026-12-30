@@ -5,7 +5,7 @@ const http = require('node:http');
 const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
-const cases = ['control', 'head-transform', 'head-fixed', 'score-motion', 'scene-off', 'score-off'];
+const cases = ['control', 'head-transform', 'head-fixed', 'score-motion', 'scene-off', 'score-off', 'marks-off', 'hud-off'];
 const original = fs.readFileSync('docs/index.html', 'utf8');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
@@ -50,6 +50,14 @@ function fixture(name) {
     html = html.slice(0, start) + html.slice(end);
   } else if (name === 'score-off') {
     html = replaceOnce(html, 'scrollScore(Math.max(0,b),b<totalBeats(stages[stage]));', '');
+  } else if (name === 'marks-off') {
+    // Disable judgment ink only, retaining scroll, scores, and effects.
+    html = replaceOnce(html,'function mark(n){if(!n.state)return;', 'function mark(n){return;if(!n.state)return;');
+  } else if (name === 'hud-off') {
+    // Isolate the HUD/feedback update; all score/mark/scoring logic remains.
+    html = replaceOnce(html,'function flash(text,good){','function flash(text,good){return;');
+    html = replaceOnce(html,'function perfectFeedback(){','function perfectFeedback(){return;');
+    html = replaceOnce(html,'function update(){if(!run)return;','function update(){return;if(!run)return;');
   } else assert.equal(name, 'control');
   return html;
 }
@@ -69,24 +77,25 @@ if (process.argv.includes('--validate')) {
   const to = original.indexOf('// A score token',from);
   assert(start>=0 && end>start && from>end && to>from);
   const check = new Function(original.slice(start,end)+'\n'+original.slice(from,to)+`
-    let charts=0, samples=0, maxError=0;
+    let charts=0, samples=0, maxError=0, maxMotionError=0;
     for(const st of stages)for(const bars of Object.values({original:st.bars,...st.levels})){
       const song={...st,bars}, map=scoreSpacing(song);
       charts++;
       for(const bar of map.bars)for(let k=0;k<bar.times.length;k++)
         if(bar.times[k]!==bar.positions[k])throw Error('Nonlinear score map');
       for(const width of [220,320,390,768,1100]){
-        const l=scoreViewportLayout(width,song), total=totalBeats(song);
+        const l=scoreViewportLayout(width,song), total=totalBeats(song), x0=l.anchor-scoreX(0,l.w)*l.glyphScale, x1=l.anchor-scoreX(total,l.w)*l.glyphScale;
         for(let b=0;b<=total;b+=1/16){
           const x=scoreX(b,l.w)*l.glyphScale,y=scoreNotationX(b,l.w,map)*l.glyphScale;
           if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(l.anchor))throw Error('Invalid score geometry');
-          maxError=Math.max(maxError,Math.abs(y-x)); samples++;
+          maxError=Math.max(maxError,Math.abs(y-x));
+          maxMotionError=Math.max(maxMotionError,Math.abs(l.anchor-x-(x0+(x1-x0)*b/total))); samples++;
         }
       }
     }
-    return {songs:stages.length,charts,samples,maxError};
+    return {songs:stages.length,charts,samples,maxError,maxMotionError};
   `)();
-  assert(check.maxError<1e-8);
+  assert(check.maxError<1e-8 && check.maxMotionError<1e-8);
   console.log('CURSOR '+JSON.stringify(check));
   process.exit(0);
 }
@@ -97,13 +106,22 @@ const input = process.env.PERF_INPUT || 'none';
 const cpu = Number(process.env.PERF_CPU || 8);
 const song = process.env.PERF_SONG || 'Electric Signal';
 const trial = Number(process.env.PERF_TRIAL || 1);
+const realAudio = process.env.PERF_REAL_AUDIO === '1';
 assert(cases.includes(name));
 assert(['none', 'hits'].includes(input));
 const html = fixture(name);
 const server = http.createServer((req, res) => {
-  if (req.url !== '/') { res.writeHead(404); res.end(); return; }
-  res.setHeader('Content-Type', 'text/html; charset=utf-8');
-  res.end(html);
+  if (req.url === '/') {
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.end(html); return;
+  }
+  const files=['manifest.json','sync.mp3','ai-ace-electric-signal-s1e40.mp3','ai-ace-turbo-quest-s1e32.mp3'];
+  const file=files.find(f=>req.url==='/audio/'+f);
+  if(realAudio&&file){
+    res.setHeader('Content-Type',file.endsWith('.json')?'application/json':'audio/mpeg');
+    res.end(fs.readFileSync('docs/audio/'+file)); return;
+  }
+  res.writeHead(404); res.end();
 });
 
 async function main() {
@@ -124,9 +142,9 @@ async function main() {
     await cdp.send('Emulation.setCPUThrottlingRate', {rate:cpu});
     await cdp.send('Performance.enable');
     await page.goto('http://127.0.0.1:' + server.address().port + '/', {waitUntil:'domcontentloaded'});
-    const stageId = await page.evaluate(song => {
+    const stageId = await page.evaluate(({song,realAudio}) => {
       // Same silent, duration-matched audio buffer in every arm. No network/decode variance.
-      loadRecordedBacking = async st => ({
+      if(!realAudio)loadRecordedBacking = async st => ({
         buffer:ac.createBuffer(2, Math.ceil((totalBeats(st)*60/st.bpm+1)*ac.sampleRate), ac.sampleRate),
         source:'perf-silence'
       });
@@ -134,13 +152,18 @@ async function main() {
       $('songLevel').value = 'hard';
       showScreen('select');
       return stages.findIndex(s => s.title === song);
-    }, song);
+    }, {song,realAudio});
     assert(stageId >= 0);
     await page.locator('[data-stage="' + stageId + '"]').tap();
     await page.waitForFunction(i => screen === 'play' && stage === i, stageId);
     await page.locator('#pad').tap();
     await page.waitForFunction(() => run && ac.state === 'running', null, {timeout:20000});
 
+    const audio = await page.evaluate(() => ({
+      file:recordedCache?.file||null, decodeShift, mode:renderMode,
+      contextState:ac.state, sourceDuration:musicSource?.buffer?.duration
+    }));
+    if(realAudio)assert(audio.file && audio.sourceDuration>0 && Number.isFinite(audio.decodeShift));
     if (process.env.PERF_SYNC === '1') {
       // Dedicated geometry/sync probe; computed style reads are never made
       // during the independent frame-gap benchmark.
@@ -166,7 +189,7 @@ async function main() {
       await page.locator('#stop').tap();
       const stopped=await page.evaluate(()=>!run && !$('scoreStrip').getAnimations().some(a=>a.playState==='running'));
       const rows=[...beforeResize,...afterResize];
-      const sync={name,song,maxPhaseMs:Math.max(...rows.map(r=>r.phaseMs)),maxCursorError:Math.max(...rows.map(r=>r.cursorError)),widths:[...new Set(rows.map(r=>r.width))],stopped,errors};
+      const sync={name,song,realAudio,audio,maxPhaseMs:Math.max(...rows.map(r=>r.phaseMs)),maxCursorError:Math.max(...rows.map(r=>r.cursorError)),widths:[...new Set(rows.map(r=>r.width))],stopped,errors};
       console.log('SYNC '+JSON.stringify(sync));
       assert.deepEqual(errors,[]);
       assert(stopped && sync.widths.length>1);
@@ -179,8 +202,15 @@ async function main() {
     const domBefore = await cdp.send('Memory.getDOMCounters');
     const metricsBefore = await cdp.send('Performance.getMetrics');
 
-    const result = await page.evaluate(async input => {
+    const tracing=process.env.PERF_TRACE==='1';
+    let traceDone;
+    if(tracing){
+      traceDone=new Promise(r=>cdp.once('Tracing.tracingComplete',r));
+      await cdp.send('Tracing.start',{categories:'toplevel,devtools.timeline,disabled-by-default-devtools.timeline.frame,v8,disabled-by-default-v8.gc,blink.user_timing',options:'record-as-much-as-possible',transferMode:'ReturnAsStream'});
+    }
+    const result = await page.evaluate(async ({input,tracing}) => {
       const r = run, start = performance.now(), audioStart = audioAt(start);
+      if(tracing)performance.mark('PERF_CLEAN_BEGIN');
       const firstBeat = start + (r.start-audioStart)*1000;
       const lastBeat = firstBeat + totalBeats(stages[stage])*r.p*1000;
       const due = input === 'hits' ? r.targets.map(n =>
@@ -217,6 +247,7 @@ async function main() {
         cancelAnimationFrame(probe);
         for (const timer of timers) clearTimeout(timer);
       }
+      if(tracing)performance.mark('PERF_CLEAN_END');
       const long=[], countIn=[], active=[];
       let max=0;
       for (let i=0;i<count;i++) {
@@ -230,14 +261,49 @@ async function main() {
       return {count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
         activeFrames:active.length,events,expected:due.length,done:r.done,targets:r.targets.length,
         points:r.points,extra:r.extra,completed,maxDelivery,probeLeadMs:firstBeat-start,songMs:lastBeat-firstBeat};
-    }, input);
+    }, {input,tracing});
+    let traceSummary=null;
+    if(tracing){
+      await cdp.send('Tracing.end');
+      const completion=await traceDone;
+      assert(completion.stream);
+      const chunks=[];
+      for(;;){
+        const r=await cdp.send('IO.read',{handle:completion.stream,size:1048576});
+        chunks.push(r.base64Encoded?Buffer.from(r.data,'base64'):Buffer.from(r.data));
+        if(r.eof)break;
+      }
+      await cdp.send('IO.close',{handle:completion.stream});
+      const raw=JSON.parse(Buffer.concat(chunks).toString('utf8')).traceEvents;
+      const begin=raw.find(e=>e.name==='PERF_CLEAN_BEGIN'),end=raw.find(e=>e.name==='PERF_CLEAN_END');
+      assert(begin&&end,'Trace markers missing');
+      const complete=[], stacks=new Map();
+      for(const e of raw){
+        if(e.ph==='X'&&Number.isFinite(e.dur)){complete.push(e);continue}
+        const key=e.pid+':'+e.tid;
+        if(e.ph==='B'){if(!stacks.has(key))stacks.set(key,[]);stacks.get(key).push(e)}
+        if(e.ph==='E'){const b=stacks.get(key)?.pop();if(b)complete.push({...b,ph:'X',dur:Math.max(0,e.ts-b.ts)})}
+      }
+      const main=complete.filter(e=>e.pid===begin.pid&&e.tid===begin.tid&&e.dur>=500&&e.ts<end.ts&&e.ts+e.dur>begin.ts);
+      const categories=/(?:GC|FireAnimationFrame|FunctionCall|UpdateLayoutTree|Layout|PrePaint|Paint|Raster|Composite|Commit|RunTask)/;
+      const specific=main.filter(e=>categories.test(e.name));
+      const gapDetails=result.long.map(g=>{
+        const to=begin.ts+(g.at+result.probeLeadMs)*1000,from=to-g.gap*1000;
+        const overlap=e=>Math.max(0,Math.min(to,e.ts+e.dur)-Math.max(from,e.ts))/1000;
+        return {gap:g.gap,at:g.at,events:specific.filter(e=>overlap(e)>=1).map(e=>({name:e.name,ms:e.dur/1000,overlap:overlap(e)})).sort((a,b)=>b.overlap-a.overlap).slice(0,8)};
+      });
+      const summary={};
+      for(const g of gapDetails)for(const n of new Set(g.events.map(e=>e.name)))summary[n]=(summary[n]||0)+1;
+      traceSummary={dataLoss:completion.dataLossOccurred||false,events:raw.length,mainEvents:main.length,gaps:result.long.length,unattributed:gapDetails.filter(g=>g.events.length===0).length,overlapCount:summary,worst:gapDetails.sort((a,b)=>b.gap-a.gap).slice(0,10)};
+      console.log('TRACE '+JSON.stringify(traceSummary));
+    }
     const metricsAfter = await cdp.send('Performance.getMetrics');
     const before = Object.fromEntries(metricsBefore.metrics.map(m => [m.name,m.value]));
     const after = Object.fromEntries(metricsAfter.metrics.map(m => [m.name,m.value]));
     const metrics = Object.fromEntries(['TaskDuration','ScriptDuration','LayoutDuration','LayoutCount','RecalcStyleDuration','RecalcStyleCount'].map(k => [k,after[k]-before[k]]));
     const heapAfter = await cdp.send('Runtime.getHeapUsage');
     const domAfter = await cdp.send('Memory.getDOMCounters');
-    const out = {name,input,cpu,song,trial,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
+    const out = {name,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
     fs.writeFileSync('perf-'+name+'-'+trial+'.json',JSON.stringify(out,null,2));
     console.log('PERF '+JSON.stringify(out));
     assert.deepEqual(errors, []);
