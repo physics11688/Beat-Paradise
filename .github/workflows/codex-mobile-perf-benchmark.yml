@@ -1,7 +1,7 @@
-name: Prepared combo chime full-song comparison
+name: Compositor-only pad feedback full-song comparison
 on:
   push:
-    branches: [codex/mobile-perf-prepared-chime-20261230]
+    branches: [codex/mobile-perf-pad-compositor-20261230]
     paths:
       - '.github/workflows/codex-mobile-perf-benchmark.yml'
       - 'tests/mobile-perf-browser.cjs'
@@ -16,10 +16,24 @@ jobs:
         include:
           - cpu: 8
             reverse: 0
+            song: Electric Signal
+            slug: electric
+            duration: 78000
           - cpu: 8
             reverse: 1
+            song: Electric Signal
+            slug: electric
+            duration: 78000
           - cpu: 4
             reverse: 0
+            song: Electric Signal
+            slug: electric
+            duration: 78000
+          - cpu: 8
+            reverse: 0
+            song: Turbo Quest
+            slug: turbo
+            duration: 36000
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -58,7 +72,8 @@ jobs:
       - name: Full-song CPU-throttled playback comparison
         env:
           BENCH_CPU: ${{ matrix.cpu }}
-          BENCH_MS: 78000
+          BENCH_MS: ${{ matrix.duration }}
+          BENCH_SONG: ${{ matrix.song }}
           BENCH_REVERSE: ${{ matrix.reverse }}
           BENCH_TRIALS: 1
         run: |
@@ -69,7 +84,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-perf-prepared-chime-cpu-${{ matrix.cpu }}-order-${{ matrix.reverse }}
+          name: mobile-perf-pad-compositor-${{ matrix.slug }}-cpu-${{ matrix.cpu }}-order-${{ matrix.reverse }}
           path: |
             mobile-perf-results.json
             mobile-perf-console.log

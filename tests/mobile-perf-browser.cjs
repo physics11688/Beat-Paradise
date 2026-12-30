@@ -10,6 +10,7 @@ const path = require('node:path');
 const configs = process.env.BENCH_REVERSE==='1'?['compact','zero_fx']:['zero_fx','compact'];
 const dir = path.resolve('bench-input');
 const measureMs = Number(process.env.BENCH_MS || 18000);
+const benchSong=process.env.BENCH_SONG||'Electric Signal';
 const trials = Number(process.env.BENCH_TRIALS || 3);
 const rate = Number(process.env.BENCH_CPU || 4);
 const q = (a, n) => { if (!a.length) return null; const sorted = a.slice().sort((x,y)=>x-y); return sorted[Math.max(0,Math.ceil(sorted.length*n)-1)]; };
@@ -33,6 +34,7 @@ async function auditCompact(browser,port){
       const rate=48000,offset=960;for(const base of [72,76,79]){const sample=await makeComboChime(rate,base),ref=new OfflineAudioContext(1,sample.length+offset,rate);[0,4,7,12].forEach((d,i)=>synthTone(ref,ref.destination,()=>{},.02+i*.055,base+d,.07,i===3?.3:.12,'triangle'));const expected=(await ref.startRendering()).getChannelData(0),actual=sample.getChannelData(0);let e=0,p=0;for(let i=0;i<actual.length;i++){const x=expected[i+offset];e+=(x-actual[i])**2;p+=x*x}if(Math.sqrt(e/p)>.002)throw Error('combo waveform mismatch: '+Math.sqrt(e/p));}
     }
     applyLevel('hard');setStage(stages.findIndex(s=>s.title==='Electric Signal'));showScreen('play');draw();
+    const padVisual=$('padPressedVisual');if(padVisual){const pad=$('pad');document.body.classList.add('playing');setPadMode('tap');const before=getComputedStyle(padVisual).opacity;pad.classList.add('strike');const after=getComputedStyle(padVisual).opacity,rect=pad.getBoundingClientRect(),overlay=padVisual.getBoundingClientRect();if(before!=='0'||after!=='1'||Math.abs(rect.width-overlay.width)>.1||Math.abs(rect.height-overlay.height)>.1)throw Error('pad layer visual mismatch');pad.classList.remove('strike');document.body.classList.remove('playing');setPadMode('ready');}
     if(typeof packedCharts!=='undefined'){const count=stages.filter(st=>packedCharts.get(st)?.cache).length;if(count!==1)throw Error('expected exactly one materialized chart, got '+count);if(JSON.stringify(stages[stage].bars)!==JSON.stringify(stages[stage].levels.hard))throw Error('lazy chart mismatch');console.log('Materialized charts: '+count)}
     return [0,3.75,8.25,15.5,32.25,63.75,96.5,127.5,158.5].map(beat=>{
      scoreViewBeat=beat;positionScore();const rect=$('score').getBoundingClientRect(),staff=($('scoreFixedStaff')||$('scoreStaff')).querySelector('path').getBoundingClientRect();
@@ -67,11 +69,11 @@ async function main() {
     await cdp.send('Performance.enable');
     try{
      await page.goto('http://127.0.0.1:'+server.address().port+'/'+name+'/index.html',{waitUntil:'domcontentloaded'});
-     const setup=await page.evaluate(()=>{
+     const setup=await page.evaluate(title=>{
       // Silent, predecoded two-channel accompaniment; otherwise run the real app.
       loadRecordedBacking=async st=>({buffer:ac.createBuffer(2,Math.ceil((totalBeats(st)*60/st.bpm+1)*ac.sampleRate),ac.sampleRate),source:'benchmark-silence'});
       applyLevel('hard');
-      const idx=stages.findIndex(s=>s.title==='Electric Signal');
+      const idx=stages.findIndex(s=>s.title===title);
       if(idx<0)throw Error('benchmark chart missing');
       const m=window.__bench={on:false,frame:[],gap:[],scroll:[],hit:[],arrival:[],probe:[],mount:[],draw:[],last:0,lastHit:0,lastMount:0,longGaps:[],polls:0,events:0};
       const origDraw=draw;draw=function(...a){const t=performance.now(),out=origDraw(...a);m.draw.push(performance.now()-t);return out;};
@@ -81,7 +83,7 @@ async function main() {
       const origHit=hit;hit=function(...a){if(!m.on)return origHit(...a);const t=performance.now(),out=origHit(...a);m.hit.push(performance.now()-t);m.lastHit=performance.now();return out;};
       const origPoll=pollPads;pollPads=function(){if(m.on)m.polls++;return origPoll();};
       return {title:stages[idx].title,bpm:stages[idx].bpm,bars:stages[idx].bars.length,targets:notesFor(stages[idx]).length,svg:document.getElementById('scoreStrip').querySelectorAll('*').length,draws:m.draw.slice(),latencyPriority:typeof latencyPriority==='undefined'?null:latencyPriority};
-     });
+     },benchSong);
      await page.locator('#pad').tap();
      await page.waitForFunction(()=>!!run&&!!ac,{},{timeout:20000});
      await page.waitForFunction(()=>run&&audioAt(performance.now())>=run.start+.05,{},{timeout:20000});
