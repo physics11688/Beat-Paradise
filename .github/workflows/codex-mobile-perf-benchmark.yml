@@ -1,7 +1,7 @@
-name: Safe full preload confirmation
+name: Zero frame gap target comparison
 on:
   push:
-    branches: [codex/mobile-perf-preload-safe-bench-20261230]
+    branches: [codex/mobile-perf-zero-bench-20261230]
     paths:
       - '.github/workflows/codex-mobile-perf-benchmark.yml'
       - 'tests/mobile-perf-browser.cjs'
@@ -12,7 +12,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        cpu: [8]
+        cpu: [4, 8]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -29,7 +29,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p bench-input
-          for item in 'prepared 96db17ccc34a6da0563869fd2cac66a803f404ae' 'safe 235f134f012e85d103321c2e7982fc3b752b9c40'; do
+          for item in 'safe 235f134f012e85d103321c2e7982fc3b752b9c40' 'zero_fx 14b804923184e11cee1e1b19f4bb166935301498'; do
             read -r name rev <<< "$item"
             gh api -H 'Accept: application/vnd.github.raw+json' "repos/${{ github.repository }}/contents/docs/index.html?ref=$rev" > "bench-input/$name.html"
             test "$(wc -c < "bench-input/$name.html")" -gt 1000000
@@ -54,7 +54,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-perf-safe-cpu-${{ matrix.cpu }}
+          name: mobile-perf-zero-cpu-${{ matrix.cpu }}
           path: |
             mobile-perf-results.json
             mobile-perf-console.log
