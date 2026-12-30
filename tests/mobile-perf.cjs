@@ -76,17 +76,17 @@ const delay=()=>{assert.equal(timers.size,1);return [...timers.values()][0].dela
 const tick=()=>{assert.equal(timers.size,1);const [id,{f}]=[...timers.entries()][0];timers.delete(id);f()};
 run('wakePadPoll()');assert.equal(delay(),0);tick();assert.equal(timers.size,0,'home must have no repeating pad timer');
 listeners.gamepadconnected();tick();assert.equal(timers.size,0,'home connection event is one-shot');
-run('run={demo:false};wakePadPoll()');tick();assert.equal(delay(),100);
+run('run={demo:false};wakePadPoll()');tick();assert.equal(timers.size,0,'no pad: game uses connection events');
 const pad={index:0,id:'USB',timestamp:123,buttons:[{pressed:false,value:0},{pressed:false,value:0}]};ctx.devices=[pad];listeners.gamepadconnected();tick();assert.equal(delay(),4);assert.equal(events.length,0);
 pad.buttons[0].pressed=true;pad.buttons[1].value=.7;tick();assert.equal(events.length,1);tick();assert.equal(events.length,1);
 pad.buttons[0].pressed=false;pad.buttons[1].value=0;tick();pad.buttons[0].pressed=true;tick();assert.equal(events.length,2);
 run('run=null;screen="settings"');tick();assert.equal(delay(),16);$('padLearn').onclick();tick();assert.equal(delay(),4);
 pad.buttons[0].pressed=false;tick();pad.buttons[1].value=.7;tick();assert.equal(run('padBinding.button'),1);assert.equal(delay(),16);
-run('run={demo:false}');pad.buttons[1].value=0;tick();pad.buttons[0].pressed=true;tick();assert.equal(events.length,2);
+run('run={demo:false};screen="play"');pad.buttons[1].value=0;tick();pad.buttons[0].pressed=true;tick();assert.equal(events.length,2);
 pad.buttons[1].value=.7;tick();assert.equal(events.length,3);
 document.hidden=true;listeners.visibilitychange();assert.equal(timers.size,0);document.hidden=false;listeners.visibilitychange();tick();assert.equal(events.length,3);assert.equal(delay(),4);
-ctx.devices=[];listeners.gamepaddisconnected({gamepad:pad});tick();assert.equal(delay(),100);listeners.pagehide();assert.equal(timers.size,0);listeners.pageshow();tick();assert.equal(delay(),100);
-run('run=null;screen="home"');tick();assert.equal(timers.size,0);listeners.visibilitychange();tick();assert.equal(timers.size,0);
+ctx.devices=[];listeners.gamepaddisconnected({gamepad:pad});tick();assert.equal(timers.size,0);listeners.pagehide();assert.equal(timers.size,0);listeners.pageshow();tick();assert.equal(timers.size,0);
+run('run=null;screen="home"');assert.equal(timers.size,0);listeners.visibilitychange();tick();assert.equal(timers.size,0);
 console.log('PASS: score position, window, marks, miss cutoff, active pad polling, binding, visibility, idle zero recurring polling.');
 // Exercise real lifetime functions with a mock context and scheduled Web Audio nodes.
 run(`let starting=false,calBusy=false,testing=false,sources=[],suspends=0;const ac={state:'running',suspend(){suspends++;this.state='suspended';return Promise.resolve()}};`);

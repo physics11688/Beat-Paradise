@@ -12,7 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           sparse-checkout: |
             docs/index.html
             tests/mobile-perf.cjs
@@ -63,7 +63,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 3
           sparse-checkout: |
             docs/index.html
             tests/mobile-perf-browser.cjs

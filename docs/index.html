@@ -765,7 +765,9 @@ function pollPads(){
  for(const [i,state] of padStates)if(state.epoch!==epoch)padStates.delete(i);
  const status=first?'🎮 接続済：'+first.id.slice(0,50):navigator.getGamepads?'🎮 未検出：接続後にボタンを押す':'🎮 このブラウザは非対応';
  if(status!==padLastStatus){$('padStatus').textContent=status;padLastStatus=status}
- if(padNeedsPolling())schedulePadPoll(padPollDelay(!!first,!!(learning||cal||(run&&!run.demo))));
+ // With no exposed controller, connection/visibility/start events wake polling.
+ // Keep the settings screen's discovery fallback for browsers with delayed exposure.
+ if(padNeedsPolling()&&(first||screen==='settings'))schedulePadPoll(padPollDelay(!!first,!!(learning||cal||(run&&!run.demo))));
 }
 function suspendPadPoll(){clearTimeout(padLoop);padLoop=0;padStates.clear()}
 window.addEventListener('gamepadconnected',wakePadPoll);
