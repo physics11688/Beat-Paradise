@@ -362,11 +362,13 @@ function scoreViewportLayout(width,st){
  return {width,anchor,beatPx,glyphScale,w,viewHeight,viewY,lookahead,map};
 }
 // A score token's written duration and onset are independent of its visual glyph.
-function rhythmGlyphs(bar,base,barIndex,w,positions){
- const out=[],groups=[];let beat=0,group=[];
+function rhythmGlyphs(bar,base,barIndex,w,positions,compact=false){
+ const out=[],groups=[],ink=compact?{stems:[],accents:[],ties:[],flags1:[],flags2:[],beam1:[],beam2:[]}:null;let beat=0,group=[];
  const flush=()=>{if(group.length)groups.push(group);group=[]};
- const line=(x1,y1,x2,y2,sw=1.6)=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" fill="none" stroke="#262330" stroke-width="'+sw+'"/>';
- const flag=(x,y)=>'<path d="M'+x+' '+y+'c9 5 11 12 5 20c2 -7 -1 -12 -5 -14Z" fill="#262330"/>';
+ const line=(x1,y1,x2,y2,sw=1.6)=>{const d='M'+x1+' '+y1+'L'+x2+' '+y2;if(ink){ink[sw===4.5?'beam1':sw===3.8?'beam2':'stems'].push(d);return ''}return '<path d="'+d+'" fill="none" stroke="#262330" stroke-width="'+sw+'"/>'};
+ const flag=(x,y)=>{const d='M'+x+' '+y+'c9 5 11 12 5 20c2 -7 -1 -12 -5 -14Z';if(ink){ink[y===25?'flags1':'flags2'].push(d);return ''}return '<path d="'+d+'" fill="#262330"/>'};
+ const accentGlyph=x=>{const d='M'+(x-7)+' 12l14 4 -14 4';if(ink){ink.accents.push(d);return ''}return '<path d="'+d+'" stroke="#262330" fill="none" stroke-width="1.5"/>'};
+ const beam=(level,body)=>{if(body)out.push('<g data-beam-level="'+level+'">'+body+'</g>')};
  const rest=(x,d)=>{
   if(d===1)return '<path d="M'+(x-2)+' 38l8 12 -7 8 8 8 -5 5 4 7 -8 -6 2 -7 -5 -7 6 -9Z"/>';
   if(d===2||d===4)return '<rect x="'+(x-6)+'" y="'+(d===2?53:50)+'" width="12" height="5"/>';
@@ -383,25 +385,32 @@ function rhythmGlyphs(bar,base,barIndex,w,positions){
   const label=dur===.25?'16分':dur===.5?'8分':dur===.75?'付点8分':dur===1?'4分':dur===2?'2分':'全';
   if(hit){
    const filled=dur<2,head='<ellipse class="head" cx="'+x+'" cy="58" rx="6" ry="4.2" transform="rotate(-22 '+x+' 58)"'+(filled?'':' fill="#fffdf4" stroke="#262330" stroke-width="1.5"')+'/>';
-   out.push('<g '+(tie?'data-tied="true"':'data-beat="'+(barStart(stages[stage],barIndex)+beat)+'"')+' data-duration="'+dur+'" data-flags="'+flags+'" role="img" aria-label="'+label+'音符">'+head+(dur<4?line(x+5,58,x+5,25):'')+(accent?'<path d="M'+(x-7)+' 12l14 4 -14 4" stroke="#262330" fill="none" stroke-width="1.5"/>':'')+(dur===.75?'<circle cx="'+(x+11)+'" cy="58" r="1.7"/>':'')+'<text class="err" x="'+x+'" y="94" font-size="10" text-anchor="middle"></text></g>');
-   if(tie&&k>0){const px=base+positions[k-1]*w;out.push('<path class="note-tie" d="M'+(px+4)+' 65 Q'+((px+x)/2)+' 81 '+(x-4)+' 65" fill="none" stroke="#262330" stroke-width="1.5"/>')}
+   out.push('<g '+(tie?'data-tied="true"':'data-beat="'+(barStart(stages[stage],barIndex)+beat)+'"')+' data-duration="'+dur+'" data-flags="'+flags+'" role="img" aria-label="'+label+'音符">'+head+(dur<4?line(x+5,58,x+5,25):'')+(accent?accentGlyph(x):'')+(dur===.75?'<circle cx="'+(x+11)+'" cy="58" r="1.7"/>':'')+'<text class="err" x="'+x+'" y="94" font-size="10" text-anchor="middle"></text></g>');
+   if(tie&&k>0){const px=base+positions[k-1]*w,d='M'+(px+4)+' 65 Q'+((px+x)/2)+' 81 '+(x-4)+' 65';if(ink)ink.ties.push(d);else out.push('<path class="note-tie" d="'+d+'" fill="none" stroke="#262330" stroke-width="1.5"/>')}
    if(flags)group.push({x:x+5,flags,beatGroup:local});
   }else out.push('<g data-rest-beat="'+(barStart(stages[stage],barIndex)+beat)+'" data-duration="'+dur+'" role="img" aria-label="'+label+'休符">'+rest(x,dur)+'</g>');
   beat+=dur;
  }
  flush();
  for(const g of groups){
-  if(g.length===1){out.push('<g data-beam-level="1">'+flag(g[0].x,25)+'</g>');if(g[0].flags===2)out.push('<g data-beam-level="2">'+flag(g[0].x,33)+'</g>');continue}
-  out.push('<g data-beam-level="1">'+line(g[0].x,25,g.at(-1).x,25,4.5)+'</g>');
+  if(g.length===1){beam(1,flag(g[0].x,25));if(g[0].flags===2)beam(2,flag(g[0].x,33));continue}
+  beam(1,line(g[0].x,25,g.at(-1).x,25,4.5));
   for(let k=0;k<g.length;k++){
    const n=g[k];if(n.flags!==2)continue;
-   if(g[k+1]?.flags===2){out.push('<g data-beam-level="2">'+line(n.x,33,g[k+1].x,33,3.8)+'</g>');continue}
+   if(g[k+1]?.flags===2){beam(2,line(n.x,33,g[k+1].x,33,3.8));continue}
    if(g[k-1]?.flags===2)continue;
    const neighbor=g[k+1]||g[k-1],dx=Math.sign(neighbor.x-n.x)*Math.min(8,Math.abs(neighbor.x-n.x)*.45);
-   out.push('<g data-beam-level="2">'+line(n.x,33,n.x+dx,33,3.8)+'</g>');
+   beam(2,line(n.x,33,n.x+dx,33,3.8));
   }
  }
  if(Math.abs(beat-4)>1e-8)throw Error('4/4小節の音価が不正: '+beat);
+ if(ink){
+  // Keep individually colored noteheads and judgment labels. Merge only static
+  // equal-style subpaths, with stems still on top of the heads.
+  const stroke=(parts,sw,attrs='')=>{if(parts.length)out.push('<path '+attrs+' d="'+parts.join(' ')+'" fill="none" stroke="#262330" stroke-width="'+sw+'"/>')};
+  const fill=(parts,level)=>{if(parts.length)out.push('<path data-beam-level="'+level+'" d="'+parts.join(' ')+'" fill="#262330"/>')};
+  stroke(ink.stems,1.6);stroke(ink.accents,1.5);stroke(ink.ties,1.5,'class="note-tie"');fill(ink.flags1,1);fill(ink.flags2,2);stroke(ink.beam1,4.5,'data-beam-level="1"');stroke(ink.beam2,3.8,'data-beam-level="2"');
+ }
  return out.join('');
 }
 // Prepared score nodes: one chart cache, fixed SVG surface, rolling connected window.
@@ -419,7 +428,7 @@ function prepareScorePool(st,layout,total){
  const fragment=document.createElementNS(SVG_NS,'g'),markup=[];
  for(let i=0;i<bars.length;i++){
   const base=scoreX(map.starts[i],w);
-  markup.push('<g data-score-bar="'+i+'">'+swingMark(st,i,base)+meterMark(st,i,base)+rhythmGlyphs(bars[i],base,i,w,map.bars[i].positions)+'</g>');
+  markup.push('<g data-score-bar="'+i+'">'+swingMark(st,i,base)+meterMark(st,i,base)+rhythmGlyphs(bars[i],base,i,w,map.bars[i].positions,true)+'</g>');
  }
  fragment.innerHTML=markup.join('');
  for(const node of Array.from(fragment.children)){
