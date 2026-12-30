@@ -241,7 +241,10 @@ async function main() {
         if(gap>25) long.push({gap,at:t-firstBeat});
         if(t<=lastBeat) active.push(gap);
       }
-      return {peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
+      const timing=r.targets.filter(n=>n.state===1).map(n=>+n.error.toFixed(2));
+      const abs=timing.map(Math.abs);
+      const drift={min:Math.min(...timing),max:Math.max(...timing),misses:r.targets.filter(n=>n.state===2).length,off:abs.filter(x=>x>10).length,first:timing.slice(0,4),last:timing.slice(-4)};
+      return {drift,peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
         activeFrames:active.length,events,expected:due.length,done:r.done,targets:r.targets.length,
         points:r.points,extra:r.extra,completed,maxDelivery,probeLeadMs:firstBeat-start,songMs:lastBeat-firstBeat};
     }, {input,tracing,delay});
@@ -278,7 +281,7 @@ async function main() {
       const summary={};
       for(const g of gapDetails)for(const n of new Set(g.events.map(e=>e.name)))summary[n]=(summary[n]||0)+1;
       const gc=main.filter(e=>/^(MajorGC|MinorGC|V8\.GCIncrementalMarkingStart)$/.test(e.name));
-      traceSummary={maxGC:Math.max(0,...gc.map(e=>e.dur/1000)),gcOver40:gc.filter(e=>e.dur>=40000).length,dataLoss:completion.dataLossOccurred||false,events:raw.length,mainEvents:main.length,gaps:result.long.length,unattributed:gapDetails.filter(g=>g.events.length===0).length,overlapCount:summary,worst:gapDetails.sort((a,b)=>b.gap-a.gap).slice(0,10)};
+      traceSummary={noGc50:gapDetails.filter(g=>g.gap>=50&&!g.events.some(e=>/GC/.test(e.name))).length,maxGC:Math.max(0,...gc.map(e=>e.dur/1000)),gcOver40:gc.filter(e=>e.dur>=40000).length,dataLoss:completion.dataLossOccurred||false,events:raw.length,mainEvents:main.length,gaps:result.long.length,unattributed:gapDetails.filter(g=>g.events.length===0).length,overlapCount:summary,worst:gapDetails.sort((a,b)=>b.gap-a.gap).slice(0,10)};
       console.log('TRACE '+JSON.stringify(traceSummary));
     }
     const metricsAfter = await cdp.send('Performance.getMetrics');
@@ -287,7 +290,7 @@ async function main() {
     const metrics = Object.fromEntries(['TaskDuration','ScriptDuration','LayoutDuration','LayoutCount','RecalcStyleDuration','RecalcStyleCount'].map(k => [k,after[k]-before[k]]));
     const heapAfter = await cdp.send('Runtime.getHeapUsage');
     const domAfter = await cdp.send('Memory.getDOMCounters');
-    console.log('SUMMARY '+JSON.stringify({name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
+    console.log('SUMMARY '+JSON.stringify({name,input,song,trial,drift:result.drift,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),noGc50:traceSummary?.noGc50,gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
     const out = {name,delay,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
     fs.writeFileSync('perf-'+name+'-'+trial+'.json',JSON.stringify(out,null,2));
     console.log('PERF '+JSON.stringify(out));
