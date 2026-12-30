@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 38,
+  "title": "Rooftop Cypher",
+  "genre": "hiphop",
+  "label": "ヒップホップ",
+  "icon": "🎧",
+  "bpm": 94,
+  "key": "E major",
+  "lead": "muted trumpet",
+  "seconds": 109,
+  "caption": "Head-nodding instrumental hip-hop with crisp boom-bap drums, warm Rhodes chords, vinyl crackle and a deep bass, at 94 BPM in E major, 4/4. A clear, memorable muted trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Pocket Shuffle"
+ },
+ "seed": 3833,
+ "try_": 1,
+ "generate_seconds": 3574,
+ "report": {
+  "file": "ai-ace-rooftop-cypher.mp3",
+  "bpm": 92,
+  "bars": 41,
+  "start_bar": 0,
+  "offset": 0.032,
+  "salience": 2.76,
+  "salience_median": 1.04,
+  "duration": 112.9565,
+  "peak": 0.82224,
+  "empty_bars": 1,
+  "charts": {
+   "Rooftop Cypher Easy": 71,
+   "Rooftop Cypher Normal": 104,
+   "Rooftop Cypher": 178
+  },
+  "tempo_wander_ms": 1.02,
+  "pulse": 5.44
+ }
+}

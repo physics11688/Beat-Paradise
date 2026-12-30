@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Rooftop Cypher Easy",
+  "bpm": 92,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-rooftop-cypher.mp3",
+  "peak": 0.82224,
+  "duration": 112.9565
+ },
+ {
+  "title": "Rooftop Cypher Normal",
+  "bpm": 92,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-rooftop-cypher.mp3",
+  "peak": 0.82224,
+  "duration": 112.9565
+ },
+ {
+  "title": "Rooftop Cypher",
+  "bpm": 92,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-rooftop-cypher.mp3",
+  "peak": 0.82224,
+  "duration": 112.9565
+ }
+]
