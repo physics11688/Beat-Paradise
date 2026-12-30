@@ -1,0 +1,108 @@
+name: Event-driven play / independent zero frame gate
+on:
+  push:
+    branches: ['codex/event-driven-zero-20261230']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  idle-compositor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            docs/index.html
+            tests/mobile-perf.cjs
+            tests/idle-compositor.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/mobile-perf.cjs
+      - run: |
+          mkdir -p bench-input
+          git show 3520c6e7290d1f0c38918cc5af2e6db4f0f3e8a2:docs/index.html > bench-input/zero_fx.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1 pngjs@7.0.0
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node tests/idle-compositor.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: idle-compositor
+          path: idle-motion-*.json
+  strict:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cpu: 4
+            song: Electric Signal
+            ms: 78000
+            id: electric4
+            mode: candidate
+          - cpu: 8
+            song: Electric Signal
+            ms: 78000
+            id: electric8a
+            mode: candidate
+          - cpu: 8
+            song: Electric Signal
+            ms: 78000
+            id: electric8b
+            mode: candidate
+          - cpu: 8
+            song: Turbo Quest
+            ms: 36000
+            id: turbo8a
+            mode: candidate
+          - cpu: 8
+            song: Turbo Quest
+            ms: 36000
+            id: turbo8b
+            mode: candidate
+          - cpu: 8
+            song: Electric Signal
+            ms: 78000
+            id: electric-baseline
+            mode: baseline
+          - cpu: 8
+            song: Turbo Quest
+            ms: 36000
+            id: turbo-baseline
+            mode: baseline
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          sparse-checkout: |
+            docs/index.html
+            tests/mobile-perf-browser.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p bench-input
+          git show 3520c6e7290d1f0c38918cc5af2e6db4f0f3e8a2:docs/index.html > bench-input/zero_fx.html
+          cp docs/index.html bench-input/compact.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node tests/mobile-perf-browser.cjs
+        env:
+          BENCH_CPU: ${{ matrix.cpu }}
+          BENCH_SONG: ${{ matrix.song }}
+          BENCH_MS: ${{ matrix.ms }}
+          BENCH_TRIALS: 1
+          BENCH_CONFIG: ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-perf-${{ matrix.id }}
+          path: |
+            mobile-perf-results.json
+            score-*.png

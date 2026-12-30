@@ -29,6 +29,26 @@ async function inspect(browser,name){
  await wait(300);await cdp.send('Page.stopScreencast');
  const hashes=[];for(const f of frames){if(!(f.t>=stall.begin+16&&f.t<stall.end-8))continue;const png=PNG.sync.read(Buffer.from(f.data,'base64')),sx=png.width/crop.vw,sy=png.height/crop.vh,x=Math.max(0,Math.floor(crop.x*sx)),y=Math.max(0,Math.floor(crop.y*sy)),w=Math.min(png.width-x,Math.floor(crop.w*sx)),h=Math.min(png.height-y,Math.floor(crop.h*sy));assert(w>0&&h>0,'invalid notation crop');const hash=crypto.createHash('sha256');for(let j=y;j<y+h;j++)hash.update(png.data.subarray((j*png.width+x)*4,(j*png.width+x+w)*4));hashes.push({t:f.t-stall.begin,hash:hash.digest('hex')})}
  const visible={stallMs:stall.end-stall.begin,framesDuring:hashes.length,distinctScoreFrames:new Set(hashes.map(x=>x.hash)).size,screencastFrames:frames.length,times:hashes.map(x=>x.t)};
+ // Separate natural no-input playback: compare actual changing score images
+ // with a completely independent rAF callback stream and game JS wake count.
+ frames.length=0;
+ await cdp.send('Page.startScreencast',{format:'png',maxWidth:195,maxHeight:422,everyNthFrame:1});
+ await wait(250);
+ const natural=await page.evaluate(async()=>{
+   const duration=15000,start=Date.now(),p=performance.now(),gaps=new Float64Array(5000);
+   let running=true,count=0,last=0,rafId=0,gameWake=0;const originalFrame=frame;frame=function(...a){gameWake++;return originalFrame(...a)};
+   const probe=()=>{if(!running)return;const t=performance.now();if(last&&count<gaps.length)gaps[count++]=t-last;last=t;rafId=requestAnimationFrame(probe)};rafId=requestAnimationFrame(probe);
+   await new Promise(r=>setTimeout(r,duration));running=false;cancelAnimationFrame(rafId);
+   const end=Date.now(),elapsed=performance.now()-p,now=audioAt(performance.now()),cutoff=(now-run.offset-run.maxCorrection-run.start-run.window-.045-.075)/run.p;
+   const late=run.targets.filter(n=>n.timeBeat<cutoff&&n.state!==2).length;
+   return {start,end,elapsed,gameWake,gaps:Array.from(gaps.subarray(0,count)),missed:run.targets.filter(n=>n.state===2).length,lateMisses:late,points:run.points,extra:run.extra};
+ });
+ await cdp.send('Page.stopScreencast');
+ const changed=[];let priorHash=null,frameCount=0;for(const f of frames){if(f.t<natural.start+30||f.t>natural.end-30)continue;frameCount++;const png=PNG.sync.read(Buffer.from(f.data,'base64')),sx=png.width/crop.vw,sy=png.height/crop.vh,x=Math.max(0,Math.floor(crop.x*sx)),y=Math.max(0,Math.floor(crop.y*sy)),w=Math.min(png.width-x,Math.floor(crop.w*sx)),h=Math.min(png.height-y,Math.floor(crop.h*sy));assert(w>0&&h>0);const hash=crypto.createHash('sha256');for(let j=y;j<y+h;j++)hash.update(png.data.subarray((j*png.width+x)*4,(j*png.width+x+w)*4));const digest=hash.digest('hex');if(digest!==priorHash){changed.push(f.t);priorHash=digest}}
+ const visibleGaps=changed.slice(1).map((t,i)=>t-changed[i]);
+ const naturalSummary={elapsed: natural.elapsed,gameWake:natural.gameWake,callback:summary(natural.gaps),captureFrames:frameCount,distinctChanges:changed.length,visible:summary(visibleGaps),missed:natural.missed,lateMisses:natural.lateMisses,points:natural.points,extra:natural.extra};
+ assert.equal(natural.lateMisses,0);assert.equal(natural.points,0);assert.equal(natural.extra,0);assert(natural.gaps.length>500);assert(changed.length>300,'insufficient captured score images');
+ if(name==='candidate')assert(natural.gameWake<natural.gaps.length*.9,'idle JS wakes were not reduced');
  // Test natural tail after the result/stop transition, including a subsequent start.
  await page.evaluate(()=>{const t=ac.currentTime;synthTone(ac,master,add,t,72,.01,.8);sources=sources.filter(n=>n!==sources.at(-1));stop();showScreen('home')});
  await wait(220);
@@ -40,7 +60,7 @@ async function inspect(browser,name){
  await page.evaluate(()=>{stop();showScreen('settings')});if(name==='candidate')await page.waitForFunction(()=>ac.state==='suspended',{},{timeout:8000});
  await page.evaluate(()=>beginAudioTest('direct'));await page.waitForFunction(()=>testing&&ac.state==='running',{},{timeout:8000});await page.evaluate(()=>{endAudioTest();showScreen('home')});if(name==='candidate')await page.waitForFunction(()=>ac.state==='suspended',{},{timeout:8000});
  assert.deepEqual(errors,[]);
- return {name,idle,clock,visible,duringTail,stopped,resumeWorks:true};
+ return {name,idle,clock,visible,natural:naturalSummary,duringTail,stopped,resumeWorks:true};
  }finally{await context.close()}
 }
 (async()=>{await new Promise(r=>server.listen(0,'127.0.0.1',r));const browser=await chromium.launch({executablePath:process.env.CHROME_BIN||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--mute-audio','--autoplay-policy=no-user-gesture-required']});try{for(const name of ['baseline','candidate']){const result=await inspect(browser,name);console.log('IDLE_MOTION '+JSON.stringify(result));fs.writeFileSync('idle-motion-'+name+'.json',JSON.stringify(result,null,2))}}finally{await browser.close();server.close()}})().catch(e=>{console.error(e);server.close();process.exitCode=1});

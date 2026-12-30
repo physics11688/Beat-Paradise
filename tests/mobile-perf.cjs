@@ -21,7 +21,7 @@ let createdNodes=0;const listeners={},window={innerWidth:360,addEventListener:(n
 let timers=new Map(),timerId=0;const navigator={getGamepads:()=>ctx.devices};const events=[];
 const fakeSetTimeout=(f,delay)=>{let id=++timerId;timers.set(id,{f,delay});return id},fakeClearTimeout=id=>timers.delete(id);
 const ctx=vm.createContext({assert,console,$,window,document,nodeCount:()=>createdNodes,navigator,setTimeout:fakeSetTimeout,clearTimeout:fakeClearTimeout,devices:[],events,reducedFx:{matches:true},safeGet:()=>null,safeSet:()=>{},hit:(...a)=>events.push(a),validTime:t=>t});
-vm.runInContext(block('function authoredCatalog(){','let stage=')+'\nlet stage=0,run=null,cal=null,screen=\'home\';\n'+block('function swingRatio','function refreshScoreGeometry')+'\n'+block('function mark(n,','function hitRing(')+'\n'+block('function collectMisses','let playFrameUI=')+'\n'+block('let padLatency=','function padPollDelay')+block('function padPollDelay','function suspendPadPoll')+block('function suspendPadPoll',"window.addEventListener('pageshow'")+ "window.addEventListener('pageshow',()=>{padSuspended=false;padStates.clear();wakePadPoll()});",ctx);
+vm.runInContext(block('function authoredCatalog(){','let stage=')+'\nlet stage=0,run=null,cal=null,screen=\'home\';function requestPlayFrame(){}\n'+block('function swingRatio','function refreshScoreGeometry')+'\n'+block('function mark(n,','function hitRing(')+'\n'+block('function collectMisses','let playFrameUI=')+'\n'+block('let padLatency=','function padPollDelay')+block('function padPollDelay','function suspendPadPoll')+block('function suspendPadPoll',"window.addEventListener('pageshow'")+ "window.addEventListener('pageshow',()=>{padSuspended=false;padStates.clear();wakePadPoll()});",ctx);
 const run=code=>vm.runInContext(code,ctx);
 const literal=script.match(/^const stages=(.*);$/m)[1],authored=JSON.parse(literal);
 assert.equal(run('stages.length'),authored.length);
@@ -101,3 +101,24 @@ run('audioTestStarting=false;calBusy=true;requestIdleAudio()');assert.equal(time
 run('calBusy=false;run={demo:false};requestIdleAudio()');assert.equal(timers.size,0);
 run('run=null;requestIdleAudio()');assert.equal(delay(),150);tick();assert.equal(run('suspends'),2);
 console.log('PASS: idle audio suspends only after every scheduled tail ends; live run/calibration/test guards.');
+
+// Event-driven play scheduling: use the actual functions with controlled timers.
+const callbacks=new Map();let rafId=0;
+ctx.requestAnimationFrame=f=>{const id=++rafId;callbacks.set(id,f);return id};
+ctx.cancelAnimationFrame=id=>callbacks.delete(id);
+run('let raf=0,playWakeTimer=0,latencyPriority=true,pendingVisual=null,visualQueue=[],lastFlash=0;function frame(){}');
+run(block('function cancelPlayWake','function frame()'));
+run(`run={demo:false,p:.5,start:10,offset:.025,maxCorrection:.04,window:.08,targets:[{timeBeat:8}],missIndex:0,lastProgress:1000};
+const mockG={motion:{run},map:{starts:[0,4,8,12,16]},last:3,st:{bars:[[],[],[],[]]},width:360,anchor:110,w:60,glyphScale:1};
+function testWake(b=2,stamp=1000,now=11){return playWakeDelay(run,b,stamp,now,16,mockG)};
+assert(testWake()>0,'idle should sleep between deadlines');
+pendingVisual=1000;assert.equal(testWake(),0,'input must wake immediately');pendingVisual=null;
+run.hudDirty=true;assert.equal(testWake(),0,'HUD follow-up must wake immediately');run.hudDirty=false;
+run.strikeUntil=1010;assert.equal(testWake(),0,'pad release deadline');run.strikeUntil=0;
+run.targets[0].timeBeat=1.62;assert.equal(testWake(),0,'miss deadline within next frame');run.targets[0].timeBeat=8;
+latencyPriority=false;assert.equal(testWake(),0,'legacy visual path stays frame driven');latencyPriority=true;
+assert.equal(testWake(.1),0,'count-in transition stays frame driven');
+playWakeTimer=setTimeout(()=>{},40);requestPlayFrame();assert.equal(playWakeTimer,0);assert(raf);requestPlayFrame();
+`);
+assert.equal(timers.size,0);assert.equal(callbacks.size,1);run('cancelPlayWake()');assert.equal(callbacks.size,0);assert.equal(run('raf'),0);
+console.log('PASS: deadline-based play scheduler, input wake, HUD, miss, pad release, count-in, and cancel.');
