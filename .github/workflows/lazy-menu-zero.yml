@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   pair:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[menu-test-only]')
     runs-on: ubuntu-latest
     timeout-minutes: 9
     strategy:
@@ -54,6 +55,7 @@ jobs:
           name: pair-${{ matrix.id }}
           path: '*-zero.json'
   profile:
+    if: github.event_name == 'workflow_dispatch' || !contains(github.event.head_commit.message, '[menu-test-only]')
     runs-on: ubuntu-latest
     timeout-minutes: 7
     strategy:

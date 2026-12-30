@@ -1,0 +1,4 @@
+# Lazy menu isolation (run 52701589762)
+
+Initial DOM 1938 -> 918 nodes; listeners 259 -> 60. During play, hidden menu cards 100 -> 0. Direct-play start node counts decreased from 4311 to 3484 on Electric Signal; real navigation start still retained detached menu nodes pending GC (e.g. 4396 candidate with 6 documents vs 4313 baseline with 2). Document count and startup order confound persists.
+Paired strict lean gaps baseline/candidate: Electric menu hits 3/4, repeat 3/5; none menu 3/4; none direct 2/1; electric direct hits 1/4; Electric4 0/1; Turbo menu 3/2. Total 15/21; worst 63.2/64.0ms. All actual gameplay scores correct. Traces continue to show MajorGC e.g. 54ms at ~26.7s. This feature is not adopted as a frame-gap improvement. Menu lifecycle regression initially failed because the test tried to tap quickPlay while on home; that button is on selectScreen. Fix test navigation and rerun regression only, not the already-completed timing comparisons.
