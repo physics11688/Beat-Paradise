@@ -29,7 +29,11 @@ const literal=script.match(/^const stages=(.*);$/m)[1],authored=JSON.parse(liter
 assert.equal(run('stages.length'),authored.length);
 for(let i=0;i<authored.length;i++){assert.deepEqual(JSON.parse(run('JSON.stringify(stages['+i+'].bars)')),authored[i].bars);for(const level of Object.keys(authored[i].levels||{}))assert.deepEqual(JSON.parse(run('JSON.stringify(stages['+i+'].levels['+JSON.stringify(level)+'])')),authored[i].levels[level]);}
 run('for(const st of stages)packedCharts.get(st).cache=null');
-console.log('PASS: 100 authored charts and every level exactly match lazy parser');
+assert.equal(run('catalogIndexUsable(authoredCatalog.toString())'),true);
+assert.equal(run("catalogIndexUsable(authoredCatalog.toString().replace('First Steps','First Stepz'))"),false);
+run('const fallbackCatalog=loadPackedCatalog(true)');
+for(let i=0;i<authored.length;i++){assert.deepEqual(JSON.parse(run('JSON.stringify(fallbackCatalog['+i+'].bars)')),authored[i].bars);for(const level of Object.keys(authored[i].levels||{}))assert.deepEqual(JSON.parse(run('JSON.stringify(fallbackCatalog['+i+'].levels['+JSON.stringify(level)+'])')),authored[i].levels[level]);}
+console.log('PASS: 100 charts and all levels match in both indexed and stale-index fallback parsers');
 const geometry=run(`(()=>{
  const widths=[320,360,430,768,1440],levels=['auto','easy','normal','hard'];let checked=0,peakBars=0,peakRatio=0,phoneOld=0,phoneNew=0,phoneTotal=0;
  for(stage=0;stage<stages.length;stage++)for(const level of levels){
