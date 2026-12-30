@@ -5,7 +5,7 @@ const http = require('node:http');
 const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
-const cases = ['reuse','combo','ripple','control', 'head-transform', 'head-fixed', 'score-motion', 'scene-off', 'score-off', 'marks-off', 'hud-off'];
+const cases=['control','ripple','pool','guard','all'];
 const original = fs.readFileSync('docs/index.html', 'utf8');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
@@ -13,64 +13,27 @@ function replaceOnce(html, from, to) {
 }
 function fixture(name) {
   let html = original;
-  if(name==='combo'||name==='reuse'){
-    // Don't build hidden scores or discard a pristine SVG at count-in.
-    html=replaceOnce(html,"$('progress').value=0;draw()}","$('progress').value=0;if(screen==='play')draw()}");
-    html=replaceOnce(html,"scoreGeometry={...layout,strip:", "scoreGeometry={...layout,song:st,dirty:false,strip:");
-    html=replaceOnce(html,"function mark(n){if(!n.state)return;","function mark(n){if(!n.state)return;if(scoreGeometry)scoreGeometry.dirty=true;");
-    html=replaceOnce(html,"draw();frame()}catch","if(scoreGeometry?.song!==stages[stage]||scoreGeometry.dirty||!scoreGeometry.strip.isConnected||Math.abs(scoreGeometry.width-$('score').clientWidth)>.5)draw();else scrollScore(0,true);frame()}catch");
-    name=name==='combo'?'score-motion':'control';
-  }
-  if(name==='ripple'){
+  if(['ripple','pool','all'].includes(name)){
     html=replaceOnce(html,'ring.getAnimations().forEach(a=>a.cancel());ring.animate(', 'ring._bpAnim?.cancel();ring._bpAnim=ring.animate(');
-    name='control';
   }
-  if (name === 'head-transform') {
-    html = replaceOnce(html, '#score #playhead{position:absolute;', '#score #playhead{position:absolute;left:0;will-change:transform;');
-    html = replaceOnce(html, 'if(head.style.left!==left)head.style.left=left;', "scoreGeometry.headX=left;const transform='translate3d('+left+',0,0)';if(head.style.transform!==transform)head.style.transform=transform;");
-    html = replaceOnce(html, 'r.style.left=head.style.left;', "r.style.left=scoreGeometry?.headX||'0px';");
-  } else if (name === 'head-fixed') {
-    // The current notation map has positions[k] === times[k], so the
-    // playhead is stationary. Place it only when the geometry is rebuilt.
-    html = replaceOnce(html, "scoreGeometry={...layout,strip:$('scoreStrip'),head:$('playhead')};indexScoreMarks();", "scoreGeometry={...layout,strip:$('scoreStrip'),head:$('playhead')};scoreGeometry.head.style.left=layout.anchor+'px';indexScoreMarks();");
-    html = replaceOnce(html, 'const {strip,head,anchor,glyphScale,w,map}=scoreGeometry;', 'const {strip,head,anchor,glyphScale,w}=scoreGeometry;');
-    html = replaceOnce(html, "const left=(anchor+(scoreNotationX(b,w,map)*glyphScale-x))+'px',hidden=", 'const hidden=');
-    html = replaceOnce(html, 'if(head.style.left!==left)head.style.left=left;', '');
-  } else if (name === 'score-motion') {
-    // Replace many JS transform writes with one linear composited animation.
-    // Audio remains authoritative, and a seek corrects any drift over 8ms.
-    html = replaceOnce(html, "function draw(preserve=false){const oldBeat", "function draw(preserve=false){if(scoreGeometry?.motion)scoreGeometry.motion.cancel();const oldBeat");
-    html = replaceOnce(html, "strip.style.transform='translate3d('+(anchor-x)+'px,0,0)';", `
-      const g=scoreGeometry,total=totalBeats(stages[stage]),elapsed=b*(run?.p||0)*1000;
-      if(run&&scoreViewVisible&&b>0&&b<total){
-        if(!g.motion){
-          g.motion=strip.animate([
-            {transform:'translate3d('+(anchor-scoreX(0,w)*glyphScale)+'px,0,0)'},
-            {transform:'translate3d('+(anchor-scoreX(total,w)*glyphScale)+'px,0,0)'}
-          ],{duration:total*run.p*1000,easing:'linear',fill:'both'});
-          g.motion.currentTime=elapsed;
-        }else if(Math.abs(g.motion.currentTime-elapsed)>8)g.motion.currentTime=elapsed;
-      }else{
-        if(g.motion){g.motion.cancel();g.motion=null}
-        strip.style.transform='translate3d('+(anchor-x)+'px,0,0)';
-      }`);
-    html = replaceOnce(html, "run=null;$('pad').classList.remove('strike');", "run=null;if(scoreGeometry?.motion)positionScore();$('pad').classList.remove('strike');");
-  } else if (name === 'scene-off') {
-    const start = html.indexOf('const bounce=b>=0?');
-    const end = html.indexOf('if(performance.now()-lastFlash>400)', start);
-    assert(start > html.indexOf('function frame()') && end > start);
-    html = html.slice(0, start) + html.slice(end);
-  } else if (name === 'score-off') {
-    html = replaceOnce(html, 'scrollScore(Math.max(0,b),b<totalBeats(stages[stage]));', '');
-  } else if (name === 'marks-off') {
-    // Disable judgment ink only, retaining scroll, scores, and effects.
-    html = replaceOnce(html,'function mark(n){if(!n.state)return;', 'function mark(n){return;if(!n.state)return;');
-  } else if (name === 'hud-off') {
-    // Isolate the HUD/feedback update; all score/mark/scoring logic remains.
-    html = replaceOnce(html,'function flash(text,good){','function flash(text,good){return;');
-    html = replaceOnce(html,'function perfectFeedback(){','function perfectFeedback(){return;');
-    html = replaceOnce(html,'function update(){if(!run)return;','function update(){return;if(!run)return;');
-  } else assert.equal(name, 'control');
+  if(['pool','all'].includes(name)){
+    // Avoid rebuilding keyframes, animations and arrays at every tap.
+    for(const [id,key] of [['ring','1'],['el','big'],['r','big']]){
+      const token=id+'._bpAnim='+id+'.animate(';
+      const pos=html.indexOf(token);assert(pos>0);
+      html=replaceOnce(html,token,'if('+id+'._bpAnim&&'+id+'._variant==='+key+'){'+id+'._bpAnim.play()}else '+token);
+      const end=html.indexOf("easing:'ease-out'})",pos)+19;
+      assert(html.slice(end-2,end)==='})');
+      html=html.slice(0,end)+';'+id+'._variant='+key+';'+html.slice(end);
+    }
+    html=replaceOnce(html,'const batch=visualQueue.splice(0);','const batch=visualQueue;');
+    html=replaceOnce(html,'const item=batch.at(-1);','const item=batch.at(-1);batch.length=0;');
+    html=replaceOnce(html,'let list=[];try{list=Array.from(navigator.getGamepads?.()||[]).filter(Boolean)}catch{}', 'let pads;try{pads=navigator.getGamepads?.()}catch{}if(!pads?.some(Boolean)&&!padStates.size&&padLastStatus){padLoop=setTimeout(pollPads,4);return}const list=pads?pads.filter(Boolean):[];');
+  }
+  if(['guard','all'].includes(name)){
+    html=replaceOnce(html,'run.start-run.window-.045','run.start-run.window-.250');
+    html=replaceOnce(html,'run.maxCorrection+.045','run.maxCorrection+.250');
+  }
   return html;
 }
 if (process.argv.includes('--validate')) {
@@ -117,6 +80,7 @@ const name = process.env.PERF_CASE || 'control';
 const input = process.env.PERF_INPUT || 'none';
 const cpu = Number(process.env.PERF_CPU || 8);
 const song = process.env.PERF_SONG || 'Electric Signal';
+const delay=Number(process.env.DELAY||0);
 const trial = Number(process.env.PERF_TRIAL || 1);
 const realAudio = process.env.PERF_REAL_AUDIO === '1';
 assert(cases.includes(name));
@@ -220,7 +184,7 @@ async function main() {
       traceDone=new Promise(r=>cdp.once('Tracing.tracingComplete',r));
       await cdp.send('Tracing.start',{categories:'toplevel,devtools.timeline,disabled-by-default-devtools.timeline.frame,v8,disabled-by-default-v8.gc,blink.user_timing',options:'record-as-much-as-possible',transferMode:'ReturnAsStream'});
     }
-    const result = await page.evaluate(async ({input,tracing}) => {
+    const result = await page.evaluate(async ({input,tracing,delay}) => {
       const r = run, start = performance.now(), audioStart = audioAt(start);
       if(tracing)performance.mark('PERF_CLEAN_BEGIN');
       const firstBeat = start + (r.start-audioStart)*1000;
@@ -238,7 +202,7 @@ async function main() {
           maxDelivery = Math.max(maxDelivery, performance.now()-t);
           hit('touch',t);
         }
-      }, Math.max(0,t-performance.now())));
+      }, Math.max(0,t+delay-performance.now())));
       try {
         await new Promise((resolve,reject) => {
           const watchdog = setTimeout(() => reject(Error('Song did not finish')), lastBeat-start+10000);
@@ -273,7 +237,7 @@ async function main() {
       return {count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
         activeFrames:active.length,events,expected:due.length,done:r.done,targets:r.targets.length,
         points:r.points,extra:r.extra,completed,maxDelivery,probeLeadMs:firstBeat-start,songMs:lastBeat-firstBeat};
-    }, {input,tracing});
+    }, {input,tracing,delay});
     let traceSummary=null;
     if(tracing){
       await cdp.send('Tracing.end');
@@ -306,7 +270,8 @@ async function main() {
       });
       const summary={};
       for(const g of gapDetails)for(const n of new Set(g.events.map(e=>e.name)))summary[n]=(summary[n]||0)+1;
-      traceSummary={dataLoss:completion.dataLossOccurred||false,events:raw.length,mainEvents:main.length,gaps:result.long.length,unattributed:gapDetails.filter(g=>g.events.length===0).length,overlapCount:summary,worst:gapDetails.sort((a,b)=>b.gap-a.gap).slice(0,10)};
+      const gc=main.filter(e=>/^(MajorGC|MinorGC|V8\.GCIncrementalMarkingStart)$/.test(e.name));
+      traceSummary={maxGC:Math.max(0,...gc.map(e=>e.dur/1000)),gcOver40:gc.filter(e=>e.dur>=40000).length,dataLoss:completion.dataLossOccurred||false,events:raw.length,mainEvents:main.length,gaps:result.long.length,unattributed:gapDetails.filter(g=>g.events.length===0).length,overlapCount:summary,worst:gapDetails.sort((a,b)=>b.gap-a.gap).slice(0,10)};
       console.log('TRACE '+JSON.stringify(traceSummary));
     }
     const metricsAfter = await cdp.send('Performance.getMetrics');
@@ -315,13 +280,14 @@ async function main() {
     const metrics = Object.fromEntries(['TaskDuration','ScriptDuration','LayoutDuration','LayoutCount','RecalcStyleDuration','RecalcStyleCount'].map(k => [k,after[k]-before[k]]));
     const heapAfter = await cdp.send('Runtime.getHeapUsage');
     const domAfter = await cdp.send('Memory.getDOMCounters');
-    const out = {name,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
+    const out = {name,delay,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
     fs.writeFileSync('perf-'+name+'-'+trial+'.json',JSON.stringify(out,null,2));
     console.log('PERF '+JSON.stringify(out));
     assert.deepEqual(errors, []);
     assert(result.count > 1000 && result.completed);
     assert.equal(result.events, result.expected);
     assert.equal(result.expected, input === 'hits' ? result.targets : 0);
+    if(delay && name==='control'){assert(result.extra>0);return}
     assert.equal(result.points, result.events*1000);
     assert.equal(result.extra,0);
     assert.equal(result.done,result.targets);
