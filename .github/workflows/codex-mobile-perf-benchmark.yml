@@ -1,7 +1,7 @@
-name: Mobile performance comparison (8x CPU stress)
+name: Prepared score renderer CPU comparison
 on:
   push:
-    branches: [codex/mobile-perf-benchmark-20261230]
+    branches: [codex/mobile-perf-prepared-bench-20261230]
     paths:
       - '.github/workflows/codex-mobile-perf-benchmark.yml'
       - 'tests/mobile-perf-browser.cjs'
@@ -9,6 +9,10 @@ permissions:
   contents: read
 jobs:
   compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        cpu: [4, 8]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -20,12 +24,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Retrieve only the three app HTML files
+      - name: Retrieve only the two app HTML files
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p bench-input
-          for item in 'v073 ceed296e8c3e819f7beaee53587cabbdbaed72a9' 'virtual 6260d84deeb5a688a9d91be3a3fd83f06b9d8689' 'no_virtual c8d458ad3471deaa2f013767f20ace2295c1f0d3'; do
+          for item in 'virtual 6260d84deeb5a688a9d91be3a3fd83f06b9d8689' 'prepared 96db17ccc34a6da0563869fd2cac66a803f404ae'; do
             read -r name rev <<< "$item"
             gh api -H 'Accept: application/vnd.github.raw+json' "repos/${{ github.repository }}/contents/docs/index.html?ref=$rev" > "bench-input/$name.html"
             test "$(wc -c < "bench-input/$name.html")" -gt 1000000
@@ -43,14 +47,14 @@ jobs:
           fi
       - name: CPU-throttled playback comparison
         env:
-          BENCH_CPU: '8'
+          BENCH_CPU: ${{ matrix.cpu }}
         run: node tests/mobile-perf-browser.cjs | tee mobile-perf-console.log
         shell: bash
       - name: Publish results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-perf-comparison
+          name: mobile-perf-prepared-cpu-${{ matrix.cpu }}
           path: |
             mobile-perf-results.json
             mobile-perf-console.log
