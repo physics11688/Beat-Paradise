@@ -74,7 +74,7 @@ $('score').clientWidth=430;draw(true);assert.equal(scoreMarks.get(first.beat).er
 const sameWidthPool=scoreGeometry.pool,sameStrip=scoreGeometry.strip;run=null;draw();assert.equal(scoreGeometry.pool,sameWidthPool);assert.equal(scoreGeometry.strip,sameStrip);assert.equal(scoreMarks.get(first.beat).err.textContent,'');
 const countBeforeRetry=nodeCount();run={targets:notesFor(stages[stage])};draw();assert.equal(scoreGeometry.pool,sameWidthPool);assert.equal(nodeCount(),countBeforeRetry);assert.equal(scoreMarks.get(first.beat).err.textContent,'');
 run={demo:false,start:10,p:.5,offset:.02,maxCorrection:.04,window:.07,combo:5,done:1,missIndex:0,targets:[{timeBeat:0,state:1},{timeBeat:1,state:0},{timeBeat:2,state:0}]};
-assert.equal(collectMisses(10.6),null);assert.equal(run.missIndex,1);assert.equal(collectMisses(10.8).length,1);assert.equal(run.targets[1].state,2);assert.equal(run.combo,0);assert.equal(run.done,2);assert.equal(collectMisses(10.8),null);run.demo=true;assert.equal(collectMisses(12),null);assert.equal(run.targets[2].state,0);run=null;`);
+assert.equal(collectMisses(10.05),null);assert.equal(run.missIndex,1,'settled hits do not cause redundant future wakeups');assert.equal(collectMisses(10.6),null);assert.equal(run.missIndex,1);assert.equal(collectMisses(10.8).length,1);assert.equal(run.targets[1].state,2);assert.equal(run.combo,0);assert.equal(run.done,2);assert.equal(collectMisses(10.8),null);run.demo=true;assert.equal(collectMisses(12),null);assert.equal(run.targets[2].state,0);run=null;`);
 const delay=()=>{assert.equal(timers.size,1);return [...timers.values()][0].delay};
 const tick=()=>{assert.equal(timers.size,1);const [id,{f}]=[...timers.entries()][0];timers.delete(id);f()};
 run('wakePadPoll()');assert.equal(delay(),0);tick();assert.equal(timers.size,0,'home must have no repeating pad timer');
@@ -124,7 +124,13 @@ assert.equal(testWake(.1),0,'count-in transition stays frame driven');
 playWakeTimer=setTimeout(()=>{},40);requestPlayFrame();assert.equal(playWakeTimer,0);assert(raf);requestPlayFrame();
 `);
 assert.equal(timers.size,0);assert.equal(callbacks.size,1);run('cancelPlayWake()');assert.equal(callbacks.size,0);assert.equal(run('raf'),0);
-console.log('PASS: deadline-based play scheduler, input wake, HUD, miss, pad release, count-in, and cancel.');
+run(`let clockReads=0;function audioAt(t){clockReads++;return t/1000+10}run={targets:[{timeBeat:10,state:0}],missIndex:0,start:10,beats:30,p:.5,offset:0,maxCorrection:0,window:.09,clockStamp:NaN,clockTime:NaN};
+assert.equal(frameAudioAt(run,1000),11);assert.equal(clockReads,1);
+assert.equal(frameAudioAt(run,1050),11.05);assert.equal(clockReads,1);
+assert.equal(frameAudioAt(run,1100),11.1);assert.equal(clockReads,2);
+run.targets[0].timeBeat=2;assert.equal(frameAudioAt(run,1125),11.125);assert.equal(clockReads,3,'imminent miss must refresh actual audio clock');
+run=null;`);
+console.log('PASS: deadline-based play scheduler, input wake, HUD, miss, exact audio checks, pad release, count-in, and cancel.');
 
 ctx.performance={now:()=>10000};run('let inputStats=[];');
 run(block('const inputStatsPool','function percentile'));

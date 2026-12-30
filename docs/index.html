@@ -675,7 +675,7 @@ let starting=false;
 function setPadMode(mode){const pad=$('pad');pad.dataset.mode=mode;pad.disabled=mode==='loading';$('padSymbol').textContent=mode==='ready'?'▶':mode==='loading'?'…':'◉';$('padLabel').textContent=mode==='ready'?'START':mode==='loading'?'LOADING…':'TAP!';pad.setAttribute('aria-label',mode==='ready'?'ゲーム開始':mode==='loading'?'音声を準備中':'打撃');}
 let musicSource=null,fadingMusic=null;function stop(){if(fadingMusic){try{fadingMusic.stop()}catch{}fadingMusic=null}starting=false;setPadMode('ready');resetStrike();if(cal)cancelCal();generation++;cancelPlayWake();for(const n of sources){try{n.stop()}catch{}}sources=[];if(run?.grooveBus){try{run.grooveBus.disconnect()}catch{}}run=null;if(scoreGeometry){const g=scoreGeometry;if(stopScoreMotion(g)&&Number.isFinite(g.lastStripX))g.strip.style.transform=scoreTransform(g.lastStripX)}$('pad').classList.remove('strike');pendingVisual=null;clearJudgments();lastFrameTime=0;slowFrames=0;lightUntil=0;lastBurst=0;clearTimeout(perfectFeedback.timer);$('scene').classList.remove('perfectPulse');$('pad').classList.remove('perfectPad');$('perfectRing').replaceChildren();$('judgment').style.opacity='1';$('judgment').textContent='READY?';$('timingDelta').textContent='';$('padScreen').classList.remove('counting');$('countOverlay').hidden=true;fever();$('demo').disabled=false;document.querySelectorAll('[data-stage]').forEach((e,j)=>e.disabled=false);$('status').textContent='停止中';$('points').textContent='0';$('combo').textContent='0';$('rank').textContent='—';$('progress').value=0;document.body.classList.remove('playing');if($('playhead'))$('playhead').hidden=true;$('scene').classList.remove('good','fever');$('feverLabel').hidden=true;document.querySelectorAll('.dancer').forEach(e=>e.style.transform='none');suspendPadPoll();requestIdleAudio()}
 async function start(demo){if(cal||screen==='cal'||starting)return;stop();showScreen('play');starting=true;cancelIdleAudio();setPadMode('loading');let gen=generation;$('status').textContent='音声を準備中…';$('demo').disabled=true;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)throw Error('Web Audio非対応');if(!ac){ac=new A({latencyHint:'interactive'});master=ac.createGain();master.gain.value=0;master.connect(ac.destination);applyMasterLevel()}await ac.resume();if(gen!==generation){requestIdleAudio();return}if($('audioEngine').value==='legacy'&&tapWorklet){try{tapWorklet.disconnect();tapWorklet.port.close()}catch{}tapWorklet=null;workletReady=false;sharedQueue=null}if(ac.state!=='running')throw Error('音声の開始が許可されません');if(!noise){noise=ac.createBuffer(1,Math.ceil(ac.sampleRate*.18),ac.sampleRate);let d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}prepareTapSample();await prepareComboChimes();if(gen!==generation)return;inputStats.length=0;const st=stages[stage],p=60/st.bpm;let rendered=null;activeEngine='直接発音';renderMode='復旧モード（キャッシュ・Workletなし）';if($('audioEngine').value!=='legacy'){$('status').textContent='低遅延音声を準備中…';activeEngine=await chooseStrikeEngine($('audioEngine').value);sharedOverflow=0;if(gen!==generation)return;/* The strike engine is independent of the recorded accompaniment. */if(gen!==generation)return}let recorded=null;if(!st.buffer){$('status').textContent='収録済み楽器音源を読み込み中…';recorded=await loadRecordedBacking(st);if(gen!==generation)return}// Finish any required engraving before reserving the audio-clock start/count-in.
-const scoreWidth=$('score').clientWidth||Math.max(220,window.innerWidth-26);if(!scorePool||scorePool.st!==st||scorePool.bars!==st.bars||scorePool.width!==scoreWidth||scorePool.run!==null)draw();const t=ac.currentTime+.18+4*p;run={start:t,p,demo,swing:swingRatio(st),targets:notesFor(st),missIndex:0,done:0,maxCorrection:maxCorrection(),lastStatus:'',lastProgress:0,lastDance:0,points:0,combo:0,maxCombo:0,extra:0,offset:setManualTimingOffset($('offset').value)/1000,window:Math.min(.09,p*.12)};wakePadPoll();if(recorded){startRecordedBacking(recorded,t,p,st,demo);renderMode='FluidSynth収録音源（'+recorded.source+'）'}else if(st.buffer){arrange(t,p,st,demo);renderMode='原曲バッファ'}else throw Error('収録済み伴奏がありません');starting=false;setPadMode('tap');document.body.classList.add('playing');window.scrollTo(0,0);document.querySelectorAll('[data-stage]').forEach(e=>e.disabled=true);$('results').classList.add('hide');$('points').textContent='0';$('combo').textContent='0';$('rank').textContent='—';$('progress').value=0;draw();frame()}catch(e){if(gen===generation){stop();$('status').textContent='開始エラー: '+e.message}}}
+const scoreWidth=$('score').clientWidth||Math.max(220,window.innerWidth-26);if(!scorePool||scorePool.st!==st||scorePool.bars!==st.bars||scorePool.width!==scoreWidth||scorePool.run!==null)draw();const t=ac.currentTime+.18+4*p;run={start:t,p,demo,beats:totalBeats(st),clockStamp:NaN,clockTime:NaN,swing:swingRatio(st),targets:notesFor(st),missIndex:0,done:0,maxCorrection:maxCorrection(),lastStatus:'',lastProgress:0,lastDance:0,points:0,combo:0,maxCombo:0,extra:0,offset:setManualTimingOffset($('offset').value)/1000,window:Math.min(.09,p*.12)};wakePadPoll();if(recorded){startRecordedBacking(recorded,t,p,st,demo);renderMode='FluidSynth収録音源（'+recorded.source+'）'}else if(st.buffer){arrange(t,p,st,demo);renderMode='原曲バッファ'}else throw Error('収録済み伴奏がありません');starting=false;setPadMode('tap');document.body.classList.add('playing');window.scrollTo(0,0);document.querySelectorAll('[data-stage]').forEach(e=>e.disabled=true);$('results').classList.add('hide');$('points').textContent='0';$('combo').textContent='0';$('rank').textContent='—';$('progress').value=0;draw();frame()}catch(e){if(gen===generation){stop();$('status').textContent='開始エラー: '+e.message}}}
 const reducedFx=matchMedia('(prefers-reduced-motion: reduce)');
 const fxPools=new Map();let lastBurst=0,slowFrames=0,lastFrameTime=0,lightUntil=0;
 function burst(n=9,target='particles'){if(reducedFx.matches)return;if(latencyPriority&&target==='particles')return;const now=performance.now(),playing=target==='particles';if(playing&&now-lastBurst<65)return;if(playing)lastBurst=now;const root=$(target),limit=playing?(now<lightUntil?12:24):48;let pool=fxPools.get(target);if(!pool){pool=[];fxPools.set(target,pool);const fragment=document.createDocumentFragment();for(let i=0;i<(playing?24:48);i++){const el=document.createElement('i');el.className='spark';el.style.left=(35+Math.random()*30)+'%';el.style.top=(35+Math.random()*30)+'%';el.style.setProperty('--x',((Math.random()-.5)*240)+'px');el.style.setProperty('--y',(-30-Math.random()*100)+'px');el.style.setProperty('--c',['#ffcb42','#ff694f','#20cbbb','#56b6ff','#ffffff'][i%5]);el.style.opacity='0';fragment.append(el);pool.push({el,until:0})}root.append(fragment)}let used=0;for(const slot of pool){if(used>=Math.min(n,limit))break;if(slot.until>now)continue;slot.until=now+420;slot.el.animate([{transform:'translate(0,0) rotate(0)',opacity:1},{transform:'translate('+slot.el.style.getPropertyValue('--x')+','+slot.el.style.getPropertyValue('--y')+') rotate(180deg)',opacity:0}],{duration:400,easing:'ease-out'});used++}}
@@ -684,7 +684,7 @@ function perfectFeedback(){const scene=$('scene'),pad=$('pad');pad.classList.add
 function makeAccentSample(rate){const a=new Float32Array(Math.ceil(.045*rate));let phase=0;for(let i=0;i<a.length;i++){const t=i/rate;phase+=2*Math.PI*(1700*Math.pow(760/1700,Math.min(1,t/.045)))/rate;a[i]=Math.sin(phase)*.09*Math.min(1,t/.003)*Math.exp(-t*100)*Math.min(1,(a.length-i)/(rate*.005))}return a}
 let directAccent=null;function perfectAudio(){if(!$('accentEnabled').checked||!tapLevel)return;if(activeEngine==='直接発音'&&directAccent&&ac?.state==='running'){const n=ac.createBufferSource();n.buffer=directAccent;n.connect(master);n.start(0);n.onended=()=>{n.disconnect();const i=sources.indexOf(n);if(i>=0)sources.splice(i,1)};add(n);return}if(isWorklet()&&tapLevel>.05){sendStrike(2);return}if(ac&&ac.state==='running'){const t=ac.currentTime+.006;/* short unpitched-like metallic attack, independent of the song's key */const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(1700,t);o.frequency.exponentialRampToValueAtTime(760,t+.045);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.07,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+.075);o.connect(g).connect(master);o.start(t);o.stop(t+.08);o.onended=()=>{o.disconnect();g.disconnect();const i=sources.indexOf(o);if(i>=0)sources.splice(i,1)};add(o);}}
 function setHudText(el,value){const text=String(value);if(el.textContent!==text)el.textContent=text}
-function flash(text,good){const j=$('judgment'),parts=text.match(/^(.*) ([+-]?\d+ms)$/);setHudText(j,parts?parts[1]:text);setHudText($('timingDelta'),parts&&!text.startsWith('PERFECT')?(parseFloat(parts[2])<0?'◀ はやい':'おそい ▶'):'');if(j.style.opacity!=='1')j.style.opacity='1';lastFlash=performance.now();$('scene').classList.toggle('good',good);restartPop(j);const grade=text.startsWith('PERFECT')?'perfect':text.startsWith('GREAT')?'great':text.startsWith('GOOD')?'good':text.startsWith('OK')?'ok':'miss';if(j.dataset.grade!==grade)j.dataset.grade=grade;if(good&&!text.startsWith('PERFECT'))burst(run&&run.combo>=12?10:5)}
+function flash(text,good){const j=$('judgment');if(latencyPriority&&text==='MISS'&&j.textContent==='MISS'&&j.style.opacity==='1'&&j.dataset.grade==='miss'){lastFlash=performance.now();return}const parts=text.match(/^(.*) ([+-]?\d+ms)$/);setHudText(j,parts?parts[1]:text);setHudText($('timingDelta'),parts&&!text.startsWith('PERFECT')?(parseFloat(parts[2])<0?'◀ はやい':'おそい ▶'):'');if(j.style.opacity!=='1')j.style.opacity='1';lastFlash=performance.now();$('scene').classList.toggle('good',good);restartPop(j);const grade=text.startsWith('PERFECT')?'perfect':text.startsWith('GREAT')?'great':text.startsWith('GOOD')?'good':text.startsWith('OK')?'ok':'miss';if(j.dataset.grade!==grade)j.dataset.grade=grade;if(good&&!text.startsWith('PERFECT'))burst(run&&run.combo>=12?10:5)}
 function updateGrooveAudio(){if(run?.grooveBus){const on=!run.demo&&run.combo>=12,gain=on?Math.min(.9,.4+run.combo/100):0;if(run.lastGroove!==gain){run.lastGroove=gain;run.grooveBus.gain.setTargetAtTime(gain,ac.currentTime,.08)}}}
 function fever(){const on=!!run&&!run.demo&&run.combo>=12;$('scene').classList.toggle('fever',on);const label=$('feverLabel');if(label.hidden===on)label.hidden=!on;const pct=run?Math.min(100,Math.round(run.combo/12*100)):0,fill=$('hypeFill');
  if(latencyPriority){if(fill.style.width!=='100%')fill.style.width='100%';const transform='scaleX('+(pct/100)+')';if(fill.style.transform!==transform)fill.style.transform=transform}else{if(fill.style.transform)fill.style.transform='';const width=pct+'%';if(fill.style.width!==width)fill.style.width=width}
@@ -694,13 +694,15 @@ function fever(){const on=!!run&&!run.demo&&run.combo>=12;$('scene').classList.t
 }
 function countDisplay(b){const phase=b<0?Math.max(1,Math.min(4,Math.ceil(-b))):b<.45?0:-1;if(run&&run.countPhase===phase)return;if(run)run.countPhase=phase;const count=$('countOverlay'),num=$('countBig');count.classList.toggle('go',b>=0);$('padScreen').classList.toggle('counting',b<0);if(b<0){count.hidden=false;const value=String(Math.max(1,Math.min(4,Math.ceil(-b))));if(num.textContent!==value){num.textContent=value;restartPop(num)}$('countCaption').textContent=run?.swing>.5?'SWING · GET READY':'GET READY';}else if(b<.45){count.hidden=false;if(num.textContent!=='GO!'){num.textContent='GO!';restartPop(num)}$('countCaption').textContent=run?.swing>.5?'SWING · LET’S PLAY':'LET’S PLAY';}else count.hidden=true;}
 function victorySound(rate){if(!$('accentEnabled').checked||!ac||ac.state!=='running'||rate<.65)return;const t=ac.currentTime+.06,notes=rate>=.95?[72,76,79,84,88]:[67,72,76,79];notes.forEach((n,i)=>tone(t+i*.085,n,.085,i===notes.length-1?.34:.15,'triangle'));for(const n of [60,64,67,72])tone(t+notes.length*.085,n,.04,.38,'triangle');}
-function update(){if(!run)return;fever();setHudText($('points'),run.points);setHudText($('combo'),run.combo);if(run.combo)restartPop($('combo'));const done=run.done;if(done)setHudText($('rank'),rank(run.points/(done*1000+run.extra*1000)))}
+function currentHudGrade(r){return r.done?rank(r.points/(r.done*1000+r.extra*1000)):'—'}
+function hudNeedsUpdate(r){return r.hudPoints!==r.points||r.hudCombo!==r.combo||r.hudGrade!==currentHudGrade(r)}
+function update(){if(!run)return;const r=run;if(r.hudCombo!==r.combo){r.hudCombo=r.combo;fever();setHudText($('combo'),r.combo);if(r.combo)restartPop($('combo'))}if(r.hudPoints!==r.points){r.hudPoints=r.points;setHudText($('points'),r.points)}const grade=currentHudGrade(r);if(r.hudGrade!==grade){r.hudGrade=grade;setHudText($('rank'),grade)}}
 function rank(v){return v>=.95?'S':v>=.8?'A':v>=.65?'B':v>=.45?'C':'D'}
 // Scheduling/judgment uses the audio clock; rendering consumes the resulting state.
 function collectMisses(now){
  missedScratch.length=0;if(run.demo)return null;
  const cutoff=(now-run.offset-run.maxCorrection-run.start-run.window-.045)/run.p;
- while(run.missIndex<run.targets.length&&run.targets[run.missIndex].timeBeat<cutoff){const n=run.targets[run.missIndex++];if(!n.state){n.state=2;run.done++;run.combo=0;missedScratch.push(n)}}
+ while(run.missIndex<run.targets.length){const n=run.targets[run.missIndex];if(n.state){run.missIndex++;continue}if(n.timeBeat>=cutoff)break;run.missIndex++;n.state=2;run.done++;run.combo=0;missedScratch.push(n)}
  return missedScratch.length?missedScratch:null;
 }
 const missedScratch=[];
@@ -716,33 +718,43 @@ function requestPlayFrame(){
 function playWakeDelay(r,b,stamp,now,beats,g){
  if(!latencyPriority||r.demo||!g?.motion||g.motion.run!==r||b<.45||b>=beats||r.hudDirty||pendingVisual||visualQueue.length||document.hidden)return 0;
  // Absolute upper bound preserves clock resync and a generous window-preload margin.
- const interval=Math.min(80,r.p*200),lead=25;let due=stamp+interval;
+ const interval=150,lead=8;let due=stamp+interval;
  if(r.strikeUntil)due=Math.min(due,r.strikeUntil);
  if(r.perfectUntil)due=Math.min(due,r.perfectUntil);
  if(lastFlash+400>stamp)due=Math.min(due,lastFlash+400);
  due=Math.min(due,r.lastProgress+125);
- // Start requesting every vsync before the first unsettled timing deadline.
+ // Wake once close to the first unsettled timing deadline. Hits wake immediately.
  const n=r.targets[r.missIndex];if(n)due=Math.min(due,stamp+1000*(r.start+n.timeBeat*r.p+r.offset+r.maxCorrection+r.window+.045-now));
  const bar=barIndexAt(g.map.starts,b);due=Math.min(due,stamp+(g.map.starts[bar+1]-b)*r.p*1000);
  // A tile is renewed before the next bar enters the visible area, never at the clip edge.
  if(g.last<g.st.bars.length-1){const right=g.width-g.anchor;due=Math.min(due,stamp+(g.map.starts[g.last]-right/(g.w*g.glyphScale)-b)*r.p*1000)}
  const delay=due-stamp-lead;return delay>=8?delay:0;
 }
+function wakePlayFrame(){playWakeTimer=0;requestPlayFrame()}
 function schedulePlayFrame(b,stamp,now,beats){
- const delay=playWakeDelay(run,b,stamp,now,beats,scoreGeometry);if(delay>0&&!raf){playWakeTimer=setTimeout(()=>{playWakeTimer=0;requestPlayFrame()},delay)}else requestPlayFrame();
+ const delay=playWakeDelay(run,b,stamp,now,beats,scoreGeometry);if(delay>0&&!raf){playWakeTimer=setTimeout(wakePlayFrame,delay)}else requestPlayFrame();
+}
+function frameAudioAt(r,stamp){
+ // Interpolate only the visual scheduling clock. Every actual input continues to
+ // call audioAt(eventTime). Refresh immediately before a miss or song end.
+ let now=r.clockTime+(stamp-r.clockStamp)/1000;
+ const n=r.targets[r.missIndex];
+ const nearMiss=n&&!n.state&&now>=r.start+n.timeBeat*r.p+r.offset+r.maxCorrection+r.window+.045-.012;
+ if(!latencyPriority||r.demo||!Number.isFinite(now)||stamp<r.clockStamp||stamp-r.clockStamp>=100||nearMiss||now>=r.start+r.beats*r.p-.05){now=audioAt(stamp);r.clockStamp=stamp;r.clockTime=now}
+ return now;
 }
 function frame(){
  if(!run)return;
  raf=0;
  const stamp=performance.now();if(!latencyPriority&&lastFrameTime&&stamp-lastFrameTime>27){if(++slowFrames>=3){lightUntil=stamp+2500;slowFrames=0}}else slowFrames=Math.max(0,slowFrames-1);
- lastFrameTime=stamp;const now=audioAt(stamp),b=(now-run.start)/run.p,comboBeforeMiss=run.combo,missed=collectMisses(now);
+ lastFrameTime=stamp;const now=frameAudioAt(run,stamp),b=(now-run.start)/run.p,comboBeforeMiss=run.combo,missed=collectMisses(now);
  renderPlayFrame(b,stamp,missed,comboBeforeMiss);
- const beats=totalBeats(stages[stage]);if(b>=beats+Math.max(.6,(run.window+Math.max(0,run.offset)+run.maxCorrection+.045)/run.p+.1)){finish();return}
+ const beats=run.beats;if(b>=beats+Math.max(.6,(run.window+Math.max(0,run.offset)+run.maxCorrection+.045)/run.p+.1)){finish();return}
  schedulePlayFrame(b,stamp,now,beats);
 }
 function renderPlayFrame(b,stamp,missed,comboBeforeMiss){
  const ui=playFrameUI??={pad:$('pad'),scene:$('scene'),status:$('status'),judgment:$('judgment'),progress:$('progress'),timing:$('timingDelta'),comboBanner:$('comboBanner'),dancers:document.querySelectorAll('.dancer'),windows:document.querySelectorAll('.window')};
- const {pad,scene,status,judgment,progress,timing,comboBanner,dancers,windows}=ui,st=stages[stage],beats=totalBeats(st);
+ const {pad,scene,status,judgment,progress,timing,comboBanner,dancers,windows}=ui,st=stages[stage],beats=run.beats;
  scrollScore(Math.max(0,b),b<beats,stamp,b);countDisplay(b);
  if(pendingVisual){run.strikeUntil=pendingVisual+75;pad.classList.add('strike');pendingVisual=null}
  if(run.strikeUntil&&stamp>=run.strikeUntil){run.strikeUntil=0;pad.classList.remove('strike')}
@@ -761,7 +773,7 @@ function renderPlayFrame(b,stamp,missed,comboBeforeMiss){
  const hitFrame=hasHits||!!missed;
  // Immediate hit/miss ink, pad, grade, tap and groove audio are not deferred.
  // Ancillary counters share the next idle render pass instead of the hit's paint burst.
- if(hitFrame){if(latencyPriority){updateGrooveAudio();if(!run.hudDirty){run.hudDirty=true;run.hudDirtySince=stamp}}else update()}
+ if(hitFrame){if(latencyPriority){updateGrooveAudio();if(!run.hudDirty&&hudNeedsUpdate(run)){run.hudDirty=true;run.hudDirtySince=stamp}}else update()}
  let hudFrame=false;
  if(latencyPriority&&run.hudDirty&&(!hitFrame||stamp-run.hudDirtySince>=34)){run.hudDirty=false;update();hudFrame=true}
  const statusKey=b<0?-Math.max(1,Math.min(4,Math.ceil(-b))):Math.min(st.bars.length,barAt(st,b)+1);
