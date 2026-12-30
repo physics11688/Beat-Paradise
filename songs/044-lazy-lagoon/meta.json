@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 44,
+  "title": "Lazy Lagoon",
+  "genre": "reggae",
+  "label": "レゲエ",
+  "icon": "🌴",
+  "bpm": 86,
+  "key": "A major",
+  "lead": "trumpet",
+  "seconds": 119,
+  "caption": "Sunny roots reggae with one-drop drums, an offbeat guitar skank, organ bubble and a round melodic bassline, at 86 BPM in A major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Magic Room"
+ },
+ "seed": 4434,
+ "try_": 2,
+ "generate_seconds": 5113,
+ "report": {
+  "file": "ai-ace-lazy-lagoon.mp3",
+  "bpm": 87,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -1.199,
+  "salience": 2.27,
+  "salience_median": 1.08,
+  "duration": 124.62071,
+  "peak": 0.82224,
+  "empty_bars": 5,
+  "charts": {
+   "Lazy Lagoon Easy": 75,
+   "Lazy Lagoon Normal": 106,
+   "Lazy Lagoon": 213
+  },
+  "tempo_wander_ms": 1.64,
+  "pulse": 3.98
+ }
+}
