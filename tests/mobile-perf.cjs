@@ -6,7 +6,7 @@ const script=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</scrip
 new vm.Script(script);
 const block=(a,b)=>{const x=script.indexOf(a),y=script.indexOf(b,x+1);assert(x>=0&&y>x,a);return script.slice(x,y)};
 class Node {
- constructor(){this.style={};this.attrs={};this.children=[];this.isConnected=true;this.dataset={};this.checked=true}
+ constructor(){this.style={};this.attrs={};this.children=[];this.isConnected=true;this.dataset={};this.checked=true;this.textContent=''}
  getAttribute(k){return this.attrs[k]??null}
  removeAttribute(k){delete this.attrs[k]}
  setAttribute(k,v){this.attrs[k]=String(v)}
@@ -19,7 +19,7 @@ class Node {
 }
 const el=new Map(),$=id=>{if(!el.has(id))el.set(id,new Node());return el.get(id)};
 const score=$('score');Object.defineProperty(score,'innerHTML',{set(s){this._html=s;for(const id of ['scoreStrip','playhead','scoreStaff','scoreContent','scoreBarLines','scoreNotes'])el.set(id,new Node())},get(){return this._html}});
-let createdNodes=0;const listeners={},window={innerWidth:360,addEventListener:(name,cb)=>listeners[name]=cb},document={hidden:false,createElementNS:()=>{createdNodes++;return new Node()},addEventListener:(name,cb)=>listeners[name]=cb};
+let createdNodes=0;const listeners={},window={innerWidth:360,devicePixelRatio:2,addEventListener:(name,cb)=>listeners[name]=cb},document={hidden:false,createElementNS:()=>{createdNodes++;return new Node()},addEventListener:(name,cb)=>listeners[name]=cb};
 let timers=new Map(),timerId=0;const navigator={getGamepads:()=>ctx.devices};const events=[];
 const fakeSetTimeout=(f,delay)=>{let id=++timerId;timers.set(id,{f,delay});return id},fakeClearTimeout=id=>timers.delete(id);
 const ctx=vm.createContext({assert,console,$,window,document,nodeCount:()=>createdNodes,navigator,setTimeout:fakeSetTimeout,clearTimeout:fakeClearTimeout,devices:[],events,reducedFx:{matches:true},safeGet:()=>null,safeSet:()=>{},hit:(...a)=>events.push(a),validTime:t=>t});
@@ -32,11 +32,11 @@ run('for(const st of stages)packedCharts.get(st).cache=null');
 console.log('PASS: 100 authored charts and every level exactly match lazy parser');
 const inkStats=run(`(()=>{let original=0,compact=0,notes=0,bars=0;const count=s=>(s.match(/<(?:g|path|text|ellipse|rect|circle)\\b/g)||[]).length,keys=s=>[...s.matchAll(/data-beat="([^"]+)"/g)].map(m=>m[1]).join(',');for(stage=0;stage<stages.length;stage++){const st=stages[stage];for(const lev of Object.keys(st.levels)){st.bars=st.levels[lev];const layout=scoreViewportLayout(390,st);for(let i=0;i<st.bars.length;i++){const x=scoreX(layout.map.starts[i],layout.w),bar=st.bars[i],pos=layout.map.bars[i].positions,a=rhythmGlyphs(bar,x,i,layout.w,pos),b=rhythmGlyphs(bar,x,i,layout.w,pos,true);assert.equal(keys(a),keys(b));original+=count(a);compact+=count(b);notes+=(a.match(/class="head"/g)||[]).length;bars++}}}return {original,compact,notes,bars}})()`);assert(inkStats.compact<inkStats.original);console.log('COMPACT_INK '+JSON.stringify(inkStats));
 const geometry=run(`(()=>{
- const widths=[320,360,430,768,1440],levels=['auto','easy','normal','hard'];let checked=0,peakBars=0,peakRatio=0,phoneOld=0,phoneNew=0,phoneTotal=0;
+ const widths=[320,360,430,768,1440],levels=['auto','easy','normal','hard'];let checked=0,peakBars=0,peakRatio=0,phoneOld=0,phoneNew=0,phoneTotal=0,fullLayouts=0,boundedLayouts=0;
  for(stage=0;stage<stages.length;stage++)for(const level of levels){
   const st=stages[stage];st.bars=st.levels[level];run=null;
   for(const width of widths){
-   $('score').clientWidth=width;draw();const g=scoreGeometry,beats=totalBeats(st),before=nodeCount();
+   $('score').clientWidth=width;draw();const g=scoreGeometry,beats=totalBeats(st),before=nodeCount();if(g.pool.full){fullLayouts++;assert.equal(g.mounted.size,st.bars.length)}else boundedLayouts++;
    // All beats in both directions; forward and backward sweeps exercise hysteresis and remounting.
    const positions=[];for(let b=0;b<=beats;b+=1)positions.push(b);positions.push(beats);for(let b=beats;b>=0;b-=4)positions.push(b);
    let max=0;
@@ -45,7 +45,7 @@ const geometry=run(`(()=>{
     const range=scoreVisibleRange(b,g),left=scoreX(b,g.w)-g.anchor/g.glyphScale,right=left+width/g.glyphScale;
     assert(g.first<=range.first&&g.last>=range.last,'visible bar absent: '+stage+' '+level+' '+width+' '+b);
     assert(g.tileStart<=Math.max(0,left)+1e-7,'left crop');assert(g.tileEnd>=Math.min(g.total,right)-1e-7,'right crop');
-    assert.equal(g.mounted.size,g.last-g.first+1);
+    assert.equal(g.mounted.size,g.last-g.first+1);if(g.pool.full){assert.equal(g.tileStart,0);assert.equal(g.mounted.size,st.bars.length);assert.equal(g.windowMinBeat,-Infinity);assert.equal(g.windowMaxBeat,Infinity)}
     assert.equal(g.lines.size,g.mounted.size+1);assert.equal(nodeCount(),before,'DOM allocation during scroll');assert.equal(g.content.attrs.transform,'translate('+(-g.tileStart)+' 0)');assert.equal(g.pool.entries.length,st.bars.length);
     const translate=Number(g.strip.style.transform.match(/translate3d\\(([-.\\d]+)px/)[1]);
     assert(Math.abs(translate+ (scoreX(b,g.w)-g.tileStart)*g.glyphScale-g.anchor)<1e-7,'world position mismatch');
@@ -63,17 +63,19 @@ const geometry=run(`(()=>{
    }
   }
  }
- return {charts:stages.length*levels.length,widths,positions:checked,peakBars,peakRatio,phoneOld,phoneNew,phoneTotal};
+ return {charts:stages.length*levels.length,widths,positions:checked,peakBars,peakRatio,phoneOld,phoneNew,phoneTotal,fullLayouts,boundedLayouts};
 })()`);
 console.log('Geometry:',geometry);
 run(`stage=0;$('score').clientWidth=360;run=null;draw();const prepared=scoreGeometry.pool,countBeforeRun=nodeCount();run={targets:notesFor(stages[stage])};draw();assert.equal(scoreGeometry.pool,prepared,'preview pool must be reused on start');assert.equal(nodeCount(),countBeforeRun);
 const first=run.targets[0];first.state=1;first.error=8;mark(first,false);assert.equal(scoreMarks.get(first.beat).err.textContent,'◎');
-scoreViewBeat=totalBeats(stages[stage]);positionScore();assert(!scoreMarks.has(first.beat));
+scoreViewBeat=totalBeats(stages[stage]);positionScore();assert.equal(scoreMarks.has(first.beat),scoreGeometry.pool.full);
 scoreViewBeat=0;positionScore();assert.equal(scoreMarks.get(first.beat).err.textContent,'◎');
 first.state=2;draw(true);assert.equal(scoreMarks.get(first.beat).err.textContent,'×');
 $('score').clientWidth=430;draw(true);assert.equal(scoreMarks.get(first.beat).err.textContent,'×');
 const sameWidthPool=scoreGeometry.pool,sameStrip=scoreGeometry.strip;run=null;draw();assert.equal(scoreGeometry.pool,sameWidthPool);assert.equal(scoreGeometry.strip,sameStrip);assert.equal(scoreMarks.get(first.beat).err.textContent,'');
-const countBeforeRetry=nodeCount();run={targets:notesFor(stages[stage])};draw();assert.equal(scoreGeometry.pool,sameWidthPool);assert.equal(nodeCount(),countBeforeRetry);assert.equal(scoreMarks.get(first.beat).err.textContent,'');
+// Highly scaled display falls back to existing bounded score; DPR change invalidates pool.
+window.devicePixelRatio=16;draw();assert(!scoreGeometry.pool.full);window.devicePixelRatio=2;draw();assert(scoreGeometry.pool.full);
+const countBeforeRetry=nodeCount();const retryPool=scoreGeometry.pool;run={targets:notesFor(stages[stage])};draw();assert.equal(scoreGeometry.pool,retryPool);assert.equal(nodeCount(),countBeforeRetry);assert.equal(scoreMarks.get(first.beat).err.textContent,'');
 run={demo:false,start:10,p:.5,offset:.02,maxCorrection:.04,window:.07,combo:5,done:1,missIndex:0,targets:[{timeBeat:0,state:1},{timeBeat:1,state:0},{timeBeat:2,state:0}]};
 assert.equal(collectMisses(10.05),null);assert.equal(run.missIndex,1,'settled hits do not cause redundant future wakeups');assert.equal(collectMisses(10.6),null);assert.equal(run.missIndex,1);assert.equal(collectMisses(10.8).length,1);assert.equal(run.targets[1].state,2);assert.equal(run.combo,0);assert.equal(run.done,2);assert.equal(collectMisses(10.8),null);run.demo=true;assert.equal(collectMisses(12),null);assert.equal(run.targets[2].state,0);run=null;`);
 const delay=()=>{assert.equal(timers.size,1);return [...timers.values()][0].delay};

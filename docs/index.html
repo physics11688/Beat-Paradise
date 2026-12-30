@@ -417,8 +417,8 @@ function rhythmGlyphs(bar,base,barIndex,w,positions,compact=false){
 const SCORE_OVERSCAN=1,SVG_NS='http://www.w3.org/2000/svg';
 let scoreGeometry=null,scoreViewBeat=0,scoreViewVisible=false,scorePool=null;const scoreMarks=new Map();
 function prepareScorePool(st,layout,total){
- const {w,glyphScale,width,map}=layout;
- if(scorePool&&scorePool.st===st&&scorePool.bars===st.bars&&scorePool.w===w&&scorePool.width===width&&scorePool.glyphScale===glyphScale&&(scorePool.run===run||scorePool.run===null)){scorePool.run=run;return scorePool}
+ const {w,glyphScale,width,map}=layout,dpr=Math.max(1,window.devicePixelRatio||1);
+ if(scorePool&&scorePool.st===st&&scorePool.bars===st.bars&&scorePool.w===w&&scorePool.width===width&&scorePool.dpr===dpr&&scorePool.glyphScale===glyphScale&&(scorePool.run===run||scorePool.run===null)){scorePool.run=run;return scorePool}
  const bars=st.bars,entries=[],lines=[],lineX=[],endBar=bars.length-1;
  for(let i=0;i<=bars.length;i++){
   const x=scoreBarlineX(st,i,w,map),line=document.createElementNS(SVG_NS,'path');
@@ -444,7 +444,12 @@ function prepareScorePool(st,layout,total){
   const x=first===0?0:Math.max(0,lineX[first]-64),end=last===endBar?total:Math.min(total,lineX[last+1]+64);
   span=Math.max(span,end-x);
  }
- scorePool={st,bars,w,width,glyphScale,layout,run,entries,lines,lineX,span};return scorePool;
+ // A full, already-connected strip allows a single compositor animation.
+ // Keep the existing bounded renderer as a safe fallback for very long or
+ // high-DPI charts, where the full surface would be excessive.
+ const full=total*glyphScale*dpr<=32768&&total*glyphScale*SCORE_HEIGHT*dpr*dpr<=8_500_000;
+ if(full)span=total;
+ scorePool={st,bars,w,width,glyphScale,layout,run,entries,lines,lineX,span,full,dpr};return scorePool;
 }
 function resetScoreInk(pool){
  for(const entry of pool.entries)for(const [,r] of entry.marks){
@@ -458,7 +463,7 @@ function draw(preserve=false){
  const st=stages[stage],viewport=$('score'),width=viewport.clientWidth||Math.max(220,window.innerWidth-26),g=scoreGeometry;
  // Preserve the live SVG tree across preview/start/stop/retry of the same chart.
  // Merely bind the new authoritative targets and reset old judgment ink.
- if(g&&g.strip.isConnected&&g.st===st&&g.pool.bars===st.bars&&g.width===width){
+ if(g&&g.strip.isConnected&&g.st===st&&g.pool.bars===st.bars&&g.width===width&&g.pool.dpr===Math.max(1,window.devicePixelRatio||1)){
   if(g.pool.run!==run){resetScoreInk(g.pool);g.pool.run=run;g.targets.clear();if(run)for(const n of run.targets)g.targets.set(n.beat,n)}
   g.lastStripX=NaN;positionScore();if(run)for(const entry of g.mounted.values())for(const [key] of entry.marks){const n=g.targets.get(key);if(n?.state)mark(n,false)}return;
  }
@@ -478,7 +483,7 @@ function mountScoreWindow(b,g){
  const {st,map,w,glyphScale,pool,total}=g,endBar=st.bars.length-1;
  // Fast path: the viewport stays inside the existing safe window.
  if(g.first>=0&&b>=g.windowMinBeat&&b<g.windowMaxBeat)return;
- const {first:visibleFirst,last:visibleLast}=scoreVisibleRange(b,g);
+ const {first:visibleFirst,last:visibleLast}=pool.full?{first:0,last:endBar}:scoreVisibleRange(b,g);
  const first=Math.max(0,visibleFirst-SCORE_OVERSCAN),last=Math.min(endBar,visibleLast+SCORE_OVERSCAN);
  if(first===g.first&&last===g.last)return;
  for(const [i,m] of g.mounted){if(i<first||i>last){m.node.remove();for(const key of m.keys)scoreMarks.delete(key);g.mounted.delete(i)}}
@@ -519,7 +524,7 @@ function syncScoreMotion(g,stamp,rawBeat){
 }
 function positionScore(stamp=null,rawBeat=null){if(!scoreGeometry)return;const g=scoreGeometry,{strip,head,anchor,glyphScale,w,map}=g,b=Math.max(0,Math.min(totalBeats(g.st),scoreViewBeat)),x=scoreX(b,w)*glyphScale;mountScoreWindow(b,g);const tx=anchor-x+g.tileStart*glyphScale;const moving=Number.isFinite(stamp)?syncScoreMotion(g,stamp,rawBeat):!!(g.motion&&g.motion.run===run&&g.motion.tile===g.tileStart&&latencyPriority);
  if(moving)g.lastStripX=tx;else{const stopped=stopScoreMotion(g);if(stopped||g.lastStripX!==tx){g.lastStripX=tx;strip.style.transform=scoreTransform(tx)}}const left=map.identity?Math.round(anchor*1000)/1000:Math.round((anchor+(scoreNotationX(b,w,map)*glyphScale-x))*1000)/1000,hidden=!run||!scoreViewVisible||!g.cursor.checked;if(g.headX!==left){g.headX=left;head.style.transform='translate3d('+left+'px,0,0)'}if(head.hidden!==hidden)head.hidden=hidden}
-function refreshScoreGeometry(){const viewport=$('score');if(!viewport.clientWidth)return;if(!scoreGeometry||!scoreGeometry.strip.isConnected||scoreGeometry.st!==stages[stage]||scoreGeometry.pool.bars!==stages[stage].bars||Math.abs(scoreGeometry.width-viewport.clientWidth)>.5){draw(true);if(run)requestPlayFrame()}else positionScore()}
+function refreshScoreGeometry(){const viewport=$('score');if(!viewport.clientWidth)return;if(!scoreGeometry||!scoreGeometry.strip.isConnected||scoreGeometry.st!==stages[stage]||scoreGeometry.pool.bars!==stages[stage].bars||Math.abs(scoreGeometry.width-viewport.clientWidth)>.5||scoreGeometry.pool.dpr!==Math.max(1,window.devicePixelRatio||1)){draw(true);if(run)requestPlayFrame()}else positionScore()}
 function scrollScore(beat,visible,stamp=null,rawBeat=null){scoreViewBeat=beat;scoreViewVisible=visible;if(!scoreGeometry||!scoreGeometry.strip.isConnected)refreshScoreGeometry();else positionScore(stamp,rawBeat)}
 function mark(n,animate=true){if(!n.state)return;const g=scoreMarks.get(n.beat);if(!g||!g.head||!g.err)return;const a=Math.abs(n.error),color=n.state===2?'#c44262':a<=10?'#d18b00':a<=25?'#00a383':a<=45?'#e06d00':'#8a7f99',symbol=n.state===2?'×':a<=10?'◎':a<=25?'○':a<=45?'△':'・';
  if(g.color!==color||g.symbol!==symbol){g.color=color;g.symbol=symbol;g.head.setAttribute('fill',color);const e=g.err;e.setAttribute('fill',color);e.setAttribute('font-size','14');e.setAttribute('font-weight','700');e.textContent=symbol;}if(n.state===1&&a<=45&&!reducedFx.matches&&!latencyPriority){if(animate)hitRing(g.head,color,a<=10);return {head:g.head,color,big:a<=10}}}function hitRing(h,color,big){const sc=$('score'),head=$('playhead');if(!sc||!head)return;let r=sc.querySelector('.hitRing');if(!r){r=document.createElement('i');r.className='hitRing';sc.append(r)}r.style.left=(scoreGeometry?.headX??0)+'px';r.style.borderColor=color;r.getAnimations().forEach(a=>a.cancel());r.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(-50%,-50%) scale('+(big?1.5:1.15)+')',opacity:0}],{duration:big?300:240,easing:'ease-out'})}let comboChimeBuffers=null;

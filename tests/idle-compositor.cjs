@@ -36,17 +36,17 @@ async function inspect(browser,name){
  await wait(250);
  const natural=await page.evaluate(async()=>{
    const duration=15000,start=Date.now(),p=performance.now(),gaps=new Float64Array(5000);
-   let running=true,count=0,last=0,rafId=0,gameWake=0;const originalFrame=frame;frame=function(...a){gameWake++;return originalFrame(...a)};
+   const initialAnimation=scoreGeometry.motion?.animation,full=!!scoreGeometry.pool.full;let running=true,count=0,last=0,rafId=0,gameWake=0;const originalFrame=frame;frame=function(...a){gameWake++;return originalFrame(...a)};
    const probe=()=>{if(!running)return;const t=performance.now();if(last&&count<gaps.length)gaps[count++]=t-last;last=t;rafId=requestAnimationFrame(probe)};rafId=requestAnimationFrame(probe);
    await new Promise(r=>setTimeout(r,duration));running=false;cancelAnimationFrame(rafId);
    const end=Date.now(),elapsed=performance.now()-p,now=audioAt(performance.now()),cutoff=(now-run.offset-run.maxCorrection-run.start-run.window-.045-.075)/run.p;
    const late=run.targets.filter(n=>n.timeBeat<cutoff&&n.state!==2).length;
-   return {start,end,elapsed,gameWake,gaps:Array.from(gaps.subarray(0,count)),missed:run.targets.filter(n=>n.state===2).length,lateMisses:late,points:run.points,extra:run.extra};
+   if(full&&initialAnimation!==scoreGeometry.motion?.animation)throw Error('Full strip restarted its animation during playback');return {full,singleAnimation:initialAnimation===scoreGeometry.motion?.animation,start,end,elapsed,gameWake,gaps:Array.from(gaps.subarray(0,count)),missed:run.targets.filter(n=>n.state===2).length,lateMisses:late,points:run.points,extra:run.extra};
  });
  await cdp.send('Page.stopScreencast');
  const changed=[];let priorHash=null,frameCount=0;for(const f of frames){if(f.t<natural.start+30||f.t>natural.end-30)continue;frameCount++;const png=PNG.sync.read(Buffer.from(f.data,'base64')),sx=png.width/crop.vw,sy=png.height/crop.vh,x=Math.max(0,Math.floor(crop.x*sx)),y=Math.max(0,Math.floor(crop.y*sy)),w=Math.min(png.width-x,Math.floor(crop.w*sx)),h=Math.min(png.height-y,Math.floor(crop.h*sy));assert(w>0&&h>0);const hash=crypto.createHash('sha256');for(let j=y;j<y+h;j++)hash.update(png.data.subarray((j*png.width+x)*4,(j*png.width+x+w)*4));const digest=hash.digest('hex');if(digest!==priorHash){changed.push(f.t);priorHash=digest}}
  const visibleGaps=changed.slice(1).map((t,i)=>t-changed[i]);
- const naturalSummary={elapsed: natural.elapsed,gameWake:natural.gameWake,callback:summary(natural.gaps),captureFrames:frameCount,distinctChanges:changed.length,visible:summary(visibleGaps),missed:natural.missed,lateMisses:natural.lateMisses,points:natural.points,extra:natural.extra};
+ const naturalSummary={full:natural.full,singleAnimation:natural.singleAnimation,elapsed: natural.elapsed,gameWake:natural.gameWake,callback:summary(natural.gaps),captureFrames:frameCount,distinctChanges:changed.length,visible:summary(visibleGaps),missed:natural.missed,lateMisses:natural.lateMisses,points:natural.points,extra:natural.extra};
  assert.equal(natural.lateMisses,0);assert.equal(natural.points,0);assert.equal(natural.extra,0);assert(natural.gaps.length>500);assert(changed.length>300,'insufficient captured score images');
  if(name==='candidate')assert(natural.gameWake<natural.gaps.length*.9,'idle JS wakes were not reduced');
  // Test natural tail after the result/stop transition, including a subsequent start.
