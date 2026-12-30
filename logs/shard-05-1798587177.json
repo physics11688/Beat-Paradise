@@ -1,0 +1,15 @@
+[
+ {
+  "id": 40,
+  "seed": 4033,
+  "result": "rejected",
+  "reason": "score has bars that do not add up: [('Ins', 2), ('Ins', 4), ('Ins', 6), ('Ins', 8)]"
+ },
+ {
+  "id": 40,
+  "seed": 4034,
+  "result": "made",
+  "minutes": 40.3,
+  "tempo_wander_ms": 1.87
+ }
+]
