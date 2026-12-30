@@ -6,7 +6,7 @@ const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
 const cases=['control','adaptive'];
-const STALL="if(lastFrameTime&&stamp-lastFrameTime>=50&&!(lastFrameTime<run.recoverUntil))run.recoverUntil=stamp+40;const recovering=stamp<run.recoverUntil;";
+const STALL="if(lastFrameTime&&stamp-lastFrameTime>=50&&!(lastFrameTime<run.recoverUntil)){run.recoverFrom=lastFrameTime;run.recoverUntil=stamp+40;}const recovering=stamp<run.recoverUntil;";
 const original = fs.readFileSync('docs/index.html', 'utf8');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
@@ -17,6 +17,7 @@ function fixture(name) {
   let html=replaceOnce(original, STALL, "");
   html=replaceOnce(html,'if(!run.demo&&!recovering){const cutoff=', 'if(!run.demo){const cutoff=');
   html=replaceOnce(html,'if(!recovering&&b>=totalBeats(stages[stage])+Math.max(', 'if(b>=totalBeats(stages[stage])+Math.max(');
+  html=replaceOnce(html,'stamp=arrival<run.recoverUntil&&Number.isFinite(eventTime)&&eventTime>=run.recoverFrom&&eventTime<=arrival&&arrival-eventTime<320?eventTime:validTime(eventTime),combined=false','stamp=validTime(eventTime),combined=false');
   return html;
 }
 if (process.argv.includes('--validate')) {
