@@ -1,0 +1,77 @@
+name: Compact SVG score full-song comparison
+on:
+  push:
+    branches: [codex/mobile-perf-compact-svg-20261230]
+    paths:
+      - '.github/workflows/codex-mobile-perf-benchmark.yml'
+      - 'tests/mobile-perf-browser.cjs'
+      - 'docs/index.html'
+permissions:
+  contents: read
+jobs:
+  compare:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - cpu: 8
+            reverse: 0
+          - cpu: 8
+            reverse: 1
+          - cpu: 4
+            reverse: 0
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tests/mobile-perf-browser.cjs
+            tests/mobile-perf.cjs
+            docs/index.html
+          sparse-checkout-cone-mode: false
+          fetch-depth: 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Geometry and state regression
+        run: node tests/mobile-perf.cjs
+      - name: Retrieve exact baseline and candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p bench-input
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/${{ github.repository }}/contents/docs/index.html?ref=14b804923184e11cee1e1b19f4bb166935301498" > bench-input/zero_fx.html
+          cp docs/index.html bench-input/compact.html
+          test "$(wc -c < bench-input/zero_fx.html)" -gt 1000000
+      - name: Install Playwright client
+        run: npm install --no-save --no-package-lock playwright-core@1.51.1
+      - name: Select Chromium
+        run: |
+          chrome=$(command -v google-chrome || command -v chromium || true)
+          if [ -n "$chrome" ]; then
+            echo "CHROME_BIN=$chrome" >> "$GITHUB_ENV"
+            "$chrome" --version
+          else
+            npx playwright-core install --with-deps chromium
+          fi
+      - name: Full-song CPU-throttled playback comparison
+        env:
+          BENCH_CPU: ${{ matrix.cpu }}
+          BENCH_MS: 78000
+          BENCH_REVERSE: ${{ matrix.reverse }}
+          BENCH_TRIALS: 1
+        run: |
+          set -o pipefail
+          node tests/mobile-perf-browser.cjs | tee mobile-perf-console.log
+        shell: bash
+      - name: Publish results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-perf-compact-svg-cpu-${{ matrix.cpu }}-order-${{ matrix.reverse }}
+          path: |
+            mobile-perf-results.json
+            mobile-perf-console.log
+            score-*.png
+          if-no-files-found: warn
