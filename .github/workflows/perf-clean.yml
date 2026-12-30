@@ -1,7 +1,7 @@
 name: Clean v0.73 frame diagnosis
 on:
   push:
-    branches: ['codex/perf-layout-alloc-52709645510']
+    branches: ['codex/layout-52746990088']
     paths: ['docs/index.html', 'tests/perf-clean.cjs', '.github/workflows/perf-clean.yml']
   workflow_dispatch:
 permissions:
@@ -14,14 +14,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: T-hits-0, song: Turbo Quest, cpu: 8, input: hits, order: 'control layout alloc both'}
-          - {id: T-hits-1, song: Turbo Quest, cpu: 8, input: hits, order: 'both alloc layout control'}
-          - {id: T-none-0, song: Turbo Quest, cpu: 8, input: none, order: 'control layout alloc both'}
-          - {id: T-none-1, song: Turbo Quest, cpu: 8, input: none, order: 'both alloc layout control'}
-          - {id: E-hits-0, song: Electric Signal, cpu: 8, input: hits, order: 'control layout alloc both'}
-          - {id: E-hits-1, song: Electric Signal, cpu: 8, input: hits, order: 'both alloc layout control'}
-          - {id: E-none-0, song: Electric Signal, cpu: 8, input: none, order: 'control layout alloc both'}
-          - {id: E-none-1, song: Electric Signal, cpu: 8, input: none, order: 'both alloc layout control'}
+          - {id: T-hits-0, song: Turbo Quest, cpu: 8, input: hits, order: 'control reuse score-motion combo'}
+          - {id: T-hits-1, song: Turbo Quest, cpu: 8, input: hits, order: 'combo score-motion reuse control'}
+          - {id: T-none-0, song: Turbo Quest, cpu: 8, input: none, order: 'control reuse score-motion combo'}
+          - {id: T-none-1, song: Turbo Quest, cpu: 8, input: none, order: 'combo score-motion reuse control'}
+          - {id: E-hits-0, song: Electric Signal, cpu: 8, input: hits, order: 'control reuse score-motion combo'}
+          - {id: E-hits-1, song: Electric Signal, cpu: 8, input: hits, order: 'combo score-motion reuse control'}
+          - {id: E-none-0, song: Electric Signal, cpu: 8, input: none, order: 'control reuse score-motion combo'}
+          - {id: E-none-1, song: Electric Signal, cpu: 8, input: none, order: 'combo score-motion reuse control'}
+          - {id: ripple, song: Turbo Quest, cpu: 8, input: hits, order: 'control ripple ripple control'}
+          - {id: ripple-e, song: Electric Signal, cpu: 8, input: hits, order: 'ripple control control ripple'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,8 +64,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: trace-none, song: Turbo Quest, cpu: 8, input: none, order: 'control both'}
-          - {id: trace-hits, song: Turbo Quest, cpu: 8, input: hits, order: 'both control'}
+          - {id: trace-electric, song: Electric Signal, cpu: 8, input: none, order: 'combo control'}
+          - {id: trace-none, song: Turbo Quest, cpu: 8, input: none, order: 'control combo'}
+          - {id: trace-hits, song: Turbo Quest, cpu: 8, input: hits, order: 'combo control'}
     steps:
       - uses: actions/checkout@v4
         with:
