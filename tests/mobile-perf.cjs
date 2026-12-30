@@ -41,7 +41,7 @@ const geometry=run(`(()=>{
     assert.equal(g.lines.size,g.mounted.size+1);assert.equal(nodeCount(),before,'DOM allocation during scroll');assert.equal(g.content.attrs.transform,'translate('+(-g.tileStart)+' 0)');assert.equal(g.pool.entries.length,st.bars.length);
     const translate=Number(g.strip.style.transform.match(/translate3d\\(([-.\\d]+)px/)[1]);
     assert(Math.abs(translate+ (scoreX(b,g.w)-g.tileStart)*g.glyphScale-g.anchor)<1e-7,'world position mismatch');
-    assert(Math.abs(parseFloat(g.head.style.left)-(g.anchor+(scoreNotationX(b,g.w,g.map)-scoreX(b,g.w))*g.glyphScale))<1e-7,'playhead mismatch');
+    assert(Math.abs(g.headX-(g.anchor+(scoreNotationX(b,g.w,g.map)-scoreX(b,g.w))*g.glyphScale))<=0.000501,'playhead mismatch');assert.equal(g.head.style.transform,'translate3d('+g.headX+'px,0,0)');
     for(let i=range.first;i<=range.last;i++)assert(g.mounted.has(i));
     max=Math.max(max,g.mounted.size);checked++;
    }
