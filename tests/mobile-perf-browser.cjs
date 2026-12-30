@@ -75,7 +75,7 @@ async function main() {
       applyLevel('hard');
       const idx=stages.findIndex(s=>s.title===title);
       if(idx<0)throw Error('benchmark chart missing');
-      const m=window.__bench={on:false,frame:[],gap:[],scroll:[],hit:[],arrival:[],probe:[],mount:[],draw:[],last:0,lastHit:0,lastMount:0,longGaps:[],hudLag:[],visualLag:[],markPending:new WeakMap(),polls:0,events:0};
+      const m=window.__bench={on:false,frame:[],gap:[],scroll:[],hit:[],arrival:[],probe:[],mount:[],draw:[],last:0,lastHit:0,lastMount:0,longGaps:[],hudLag:[],visualLag:[],markPending:new WeakMap(),newSources:0,polls:0,events:0};
       const origDraw=draw;draw=function(...a){const t=performance.now(),out=origDraw(...a);m.draw.push(performance.now()-t);return out;};
       setStage(idx);showScreen('play');draw();
       const origFrame=frame;frame=function(){if(!m.on)return origFrame();const t=performance.now(),out=origFrame();m.frame.push(performance.now()-t);return out;};
@@ -90,6 +90,7 @@ async function main() {
      await page.waitForFunction(()=>!!run&&!!ac,{},{timeout:20000});
      await page.waitForFunction(()=>run&&audioAt(performance.now())>=run.start+.05,{},{timeout:20000});
      if(name==='compact')assert(await page.evaluate(()=>comboChimeBuffers?.byBase.size===3),'missing pre-rendered chimes');
+     const preparation=await page.evaluate(()=>{const create=ac.createBufferSource.bind(ac),m=window.__bench;ac.createBufferSource=()=>{if(m.on)m.newSources++;return create()};const p=typeof transientAudioPool==='undefined'?null:transientAudioPool;return {reserved:p?Object.values(p).reduce((n,x)=>n+x.nodes.length,0):0}});
      const before=metricMap(await cdp.send('Performance.getMetrics'));
      const domBefore=await cdp.send('Memory.getDOMCounters');
      const data=await page.evaluate(async ms=>{
@@ -106,15 +107,15 @@ async function main() {
       const tasks=due.map(t=>setTimeout(()=>{if(run!==r)return;m.events++;m.arrival.push(Math.max(0,performance.now()-t));hit('touch',t)},Math.max(0,t-performance.now())));
       await new Promise(resolve=>setTimeout(resolve,Math.max(0,end-performance.now())));
       m.on=false;cancelAnimationFrame(probeRaf);m.gap=Array.from(gaps.subarray(0,count));for(const timer of tasks)clearTimeout(timer);
-      return {completed:run!==r,tiled:!!scoreGeometry.tiled,tileCount:scoreGeometry.tileCount||0,marks:scoreMarks.size,frame:m.frame,gap:m.gap,longGaps:m.longGaps,scroll:m.scroll,hit:m.hit,arrival:m.arrival,hudLag:m.hudLag,visualLag:m.visualLag,probe:m.probe,mount:m.mount,draw:m.draw,pool:{entries:scoreGeometry.pool.entries.size??scoreGeometry.pool.entries.length,peak:scoreGeometry.pool.peakEntries??scoreGeometry.pool.entries.length,idle:scoreGeometry.pool.idle??0,fallback:scoreGeometry.pool.fallback??0,builds:scoreGeometry.pool.builds??scoreGeometry.pool.entries.length},polls:m.polls,events:m.events,expected:due.length,elapsed:performance.now()-start,done:r.done,points:r.points,extra:r.extra,svg:document.getElementById('scoreStrip').querySelectorAll('*').length};
+      return {completed:run!==r,tiled:!!scoreGeometry.tiled,tileCount:scoreGeometry.tileCount||0,marks:scoreMarks.size,frame:m.frame,gap:m.gap,longGaps:m.longGaps,scroll:m.scroll,hit:m.hit,arrival:m.arrival,hudLag:m.hudLag,visualLag:m.visualLag,probe:m.probe,mount:m.mount,draw:m.draw,pool:{entries:scoreGeometry.pool.entries.size??scoreGeometry.pool.entries.length,peak:scoreGeometry.pool.peakEntries??scoreGeometry.pool.entries.length,idle:scoreGeometry.pool.idle??0,fallback:scoreGeometry.pool.fallback??0,builds:scoreGeometry.pool.builds??scoreGeometry.pool.entries.length},polls:m.polls,newSources:m.newSources,events:m.events,expected:due.length,elapsed:performance.now()-start,done:r.done,points:r.points,extra:r.extra,svg:document.getElementById('scoreStrip').querySelectorAll('*').length};
      },measureMs);
      const after=metricMap(await cdp.send('Performance.getMetrics'));
      const domAfter=await cdp.send('Memory.getDOMCounters');
      assert.equal(errors.length,0,name+': '+errors.join('; '));
      assert(data.gap.length>100,'insufficient frames: '+name);
-     assert.equal(data.events,data.expected,'missing simulated inputs: '+name);assert.equal(data.points,data.events*1000,'score mismatch: '+name);assert.equal(data.extra,0);assert(data.visualLag.length>=data.events-1,'missing visual mark delivery');assert.equal(data.polls,0,'disconnected gamepad should not poll during play');assert.equal(data.completed,true,'full song did not complete: '+name);
+     assert.equal(data.events,data.expected,'missing simulated inputs: '+name);assert.equal(data.points,data.events*1000,'score mismatch: '+name);assert.equal(data.extra,0);assert(data.visualLag.length>=data.events-1,'missing visual mark delivery');assert.equal(data.polls,0,'disconnected gamepad should not poll during play');if(name==='compact'){assert(preparation.reserved>0,'missing audio reservation');assert.equal(data.newSources,0,'unexpected buffer-source creation during normal chart playback')}assert.equal(data.completed,true,'full song did not complete: '+name);
      const elapsed=data.elapsed, over25=data.gap.filter(x=>x>25).length;
-     const result={name,attempt:attempt+1,setup,completed:data.completed,tiled:data.tiled,tileCount:data.tileCount,marks:data.marks,elapsed:round(elapsed),frame:summarize(data.frame),gap:summarize(data.gap),scroll:summarize(data.scroll),hit:summarize(data.hit),delivery:summarize(data.arrival),hudLag:summarize(data.hudLag),visualLag:summarize(data.visualLag),probe:summarize(data.probe),mount:summarize(data.mount),draw:summarize(data.draw),pool:data.pool,domBefore,domAfter,over25,longGaps:data.longGaps.slice(0,25),over25PerSecond:round(over25*1000/elapsed),over50:data.gap.filter(x=>x>50).length,polls:data.polls,expected:data.expected,events:data.events,done:data.done,points:data.points,extra:data.extra,svgEnd:data.svg};
+     const result={name,attempt:attempt+1,setup,completed:data.completed,tiled:data.tiled,tileCount:data.tileCount,marks:data.marks,elapsed:round(elapsed),frame:summarize(data.frame),gap:summarize(data.gap),scroll:summarize(data.scroll),hit:summarize(data.hit),delivery:summarize(data.arrival),hudLag:summarize(data.hudLag),visualLag:summarize(data.visualLag),probe:summarize(data.probe),mount:summarize(data.mount),draw:summarize(data.draw),pool:data.pool,domBefore,domAfter,over25,longGaps:data.longGaps.slice(0,25),over25PerSecond:round(over25*1000/elapsed),over50:data.gap.filter(x=>x>50).length,polls:data.polls,newSources:data.newSources,reserved:preparation.reserved,expected:data.expected,events:data.events,done:data.done,points:data.points,extra:data.extra,svgEnd:data.svg};
      result.heapBefore=before.JSHeapUsedSize;result.heapAfter=after.JSHeapUsedSize;for (const k of ['TaskDuration','ScriptDuration','LayoutDuration','RecalcStyleDuration','LayoutCount','RecalcStyleCount'])result[k]=round((after[k]-before[k])*(k.endsWith('Duration')?1000:1));
      results.push(result);console.log('TRIAL '+JSON.stringify(result));
     }finally{await context.close()}

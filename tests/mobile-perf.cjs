@@ -122,3 +122,14 @@ playWakeTimer=setTimeout(()=>{},40);requestPlayFrame();assert.equal(playWakeTime
 `);
 assert.equal(timers.size,0);assert.equal(callbacks.size,1);run('cancelPlayWake()');assert.equal(callbacks.size,0);assert.equal(run('raf'),0);
 console.log('PASS: deadline-based play scheduler, input wake, HUD, miss, pad release, count-in, and cancel.');
+
+run(`let activeEngine='直接発音',tapSample={sampleRate:48000},directAccent={sampleRate:48000},createdAudio=0;
+ac.state='running';ac.createBufferSource=()=>{createdAudio++;return {buffer:null,connect(bus){this.bus=bus},start(t){this.t=t},disconnect(){this.bus=null}}};
+const bus={};prepareTransientPool(2,false);const reserved=createdAudio;assert(reserved>100);
+startTransient('tap',tapSample,bus,0);startTransient('accent',directAccent,bus,0);startTransient('combo',tapSample,bus,1.25);
+assert.equal(createdAudio,reserved);assert.equal(activeSoundNodes.size,3);assert.equal(sources[2].t,1.25);assert.equal(sources[0].buffer,tapSample);assert.equal(sources[1].buffer,directAccent);
+for(const source of [...sources])source.onended({currentTarget:source});assert.equal(activeSoundNodes.size,0);assert.equal(sources.length,0);
+cancelIdleAudio();transientAudioPool.tap.next=transientAudioPool.tap.nodes.length;startTransient('tap',tapSample,bus,0);assert.equal(createdAudio,reserved+1,'reservation overflow keeps direct playback');sources[0].onended({currentTarget:sources[0]});cancelIdleAudio();
+prepareTransientPool(2,true);assert.equal(transientAudioPool,null);
+`);
+console.log('PASS: pre-reserved one-shot audio nodes, unchanged buffer/start time, ended cleanup and overflow.');
