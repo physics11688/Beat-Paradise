@@ -1,7 +1,7 @@
-name: Zero frame gap target comparison
+name: Extended zero frame gap verification
 on:
   push:
-    branches: [codex/mobile-perf-zero-bench-20261230]
+    branches: [codex/mobile-perf-zero-long-20261230]
     paths:
       - '.github/workflows/codex-mobile-perf-benchmark.yml'
       - 'tests/mobile-perf-browser.cjs'
@@ -24,12 +24,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Retrieve only the two app HTML files
+      - name: Retrieve the optimized app HTML file
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p bench-input
-          for item in 'safe 235f134f012e85d103321c2e7982fc3b752b9c40' 'zero_fx 14b804923184e11cee1e1b19f4bb166935301498'; do
+          for item in 'zero_fx 14b804923184e11cee1e1b19f4bb166935301498'; do
             read -r name rev <<< "$item"
             gh api -H 'Accept: application/vnd.github.raw+json' "repos/${{ github.repository }}/contents/docs/index.html?ref=$rev" > "bench-input/$name.html"
             test "$(wc -c < "bench-input/$name.html")" -gt 1000000
@@ -48,13 +48,15 @@ jobs:
       - name: CPU-throttled playback comparison
         env:
           BENCH_CPU: ${{ matrix.cpu }}
+          BENCH_MS: 75500
+          BENCH_TRIALS: 1
         run: node tests/mobile-perf-browser.cjs | tee mobile-perf-console.log
         shell: bash
       - name: Publish results
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-perf-zero-cpu-${{ matrix.cpu }}
+          name: mobile-perf-zero-long-cpu-${{ matrix.cpu }}
           path: |
             mobile-perf-results.json
             mobile-perf-console.log
