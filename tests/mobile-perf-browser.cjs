@@ -7,7 +7,7 @@ const fs = require('node:fs');
 const http = require('node:http');
 const path = require('node:path');
 
-const configs = ['zero_fx'];
+const configs = process.env.BENCH_REVERSE==='1'?['tiled','zero_fx']:['zero_fx','tiled'];
 const dir = path.resolve('bench-input');
 const measureMs = Number(process.env.BENCH_MS || 18000);
 const trials = Number(process.env.BENCH_TRIALS || 3);
@@ -16,18 +16,43 @@ const q = (a, n) => { if (!a.length) return null; const sorted = a.slice().sort(
 const round = n => Number.isFinite(n) ? Math.round(n*100)/100 : null;
 const summarize = a => ({ count:a.length, p50:round(q(a,.50)), p95:round(q(a,.95)), p99:round(q(a,.99)), max:round(q(a,1)), sum:round(a.reduce((x,y)=>x+y,0)) });
 const server = http.createServer((req,res)=>{
-  const m = /^\/(zero_fx)\/index\.html$/.exec(req.url);
+  const m = /^\/(zero_fx|tiled)\/index\.html$/.exec(req.url);
   if (!m) {res.writeHead(404);res.end();return;}
   res.writeHead(200, {'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'});
   res.end(fs.readFileSync(path.join(dir,m[1]+'.html')));
 });
 const metricMap = r => Object.fromEntries(r.metrics.map(x=>[x.name,x.value]));
+async function auditTiles(browser,port){
+ const context=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,serviceWorkers:'block'});
+ const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:')?r.continue():r.abort());
+ try{
+  await page.goto('http://127.0.0.1:'+port+'/tiled/index.html',{waitUntil:'domcontentloaded'});
+  await page.evaluate(()=>{applyLevel('hard');setStage(stages.findIndex(s=>s.title==='Electric Signal'));showScreen('play');});
+  let max=0,count=0,tiles=0;
+  for(const beat of [0,3.75,8.25,15.5,32.25,63.75,96.5,127.5,158.5]){
+   const values=[];
+   for(const mode of [false,true]){
+    const v=await page.evaluate(({mode,beat})=>{
+     draw(false,mode);scoreViewBeat=beat;positionScore();const rect=$('score').getBoundingClientRect();
+     const notes=[...scoreMarks].map(([beat,m])=>{const rr=m.head.getBoundingClientRect();return {beat,x:rr.x-rect.x,y:rr.y-rect.y,w:rr.width,h:rr.height}}).filter(n=>n.x+n.w/2>=1&&n.x+n.w/2<=rect.width-1).sort((a,b)=>a.beat-b.beat);
+     return {notes,tiled:scoreGeometry.tiled,tiles:scoreGeometry.tileCount,head:scoreGeometry.headX,width:rect.width,marks:scoreMarks.size};
+    },{mode,beat});values.push(v);
+    if([0,15.5,63.75,158.5].includes(beat))await page.locator('#score').screenshot({path:'score-'+beat+'-'+mode+'.png'});
+   }
+   const [a,c]=values;assert.equal(c.tiled,true);assert.equal(a.notes.length,c.notes.length,'visible note count mismatch at '+beat);
+   for(let i=0;i<a.notes.length;i++){const n=a.notes[i],k=c.notes[i];assert.equal(n.beat,k.beat);for(const key of ['x','y','w','h'])max=Math.max(max,Math.abs(n[key]-k[key]));count++}
+   tiles=c.tiles;assert.equal(a.head,c.head);
+  }
+  assert(max<.05,'visual geometry mismatch '+max);assert.equal(errors.length,0,errors.join('; '));console.log('VISUAL '+JSON.stringify({visibleNotesCompared:count,maxCssPixelDiff:max,tiles}));
+ }finally{await context.close()}
+}
 async function main() {
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const browser = await chromium.launch({executablePath:process.env.CHROME_BIN || undefined, headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--mute-audio','--autoplay-policy=no-user-gesture-required']});
  console.log('Browser:',browser.version(),'CPU throttle:',rate,'duration:',measureMs,'repeats:',trials);
  const results=[];
  try {
+  await auditTiles(browser,server.address().port);
   for (let attempt=0;attempt<trials;attempt++) {
    // Rotate order: each build runs once in each position.
    for (let i=0;i<configs.length;i++) {
@@ -51,7 +76,7 @@ async function main() {
       const m=window.__bench={on:false,frame:[],gap:[],scroll:[],hit:[],arrival:[],probe:[],mount:[],draw:[],last:0,lastHit:0,lastMount:0,longGaps:[],polls:0,events:0};
       const origDraw=draw;draw=function(...a){const t=performance.now(),out=origDraw(...a);m.draw.push(performance.now()-t);return out;};
       setStage(idx);showScreen('play');draw();
-      const origFrame=frame;frame=function(){if(!m.on)return origFrame(); const t=performance.now();if(m.last){const gap=t-m.last;m.gap.push(gap);if(gap>25)m.longGaps.push({gap,priorFrame:m.frame.at(-1),hitAge:m.lastHit?t-m.lastHit:null,mountAge:m.lastMount?t-m.lastMount:null});}m.last=t;const out=origFrame();m.frame.push(performance.now()-t);return out;};
+      const origFrame=frame;frame=function(){if(!m.on)return origFrame(); const t=performance.now();if(m.last){const gap=t-m.last;m.gap.push(gap);if(gap>25)m.longGaps.push({gap,at:t-m.measureStart,priorFrame:m.frame.at(-1),hitAge:m.lastHit?t-m.lastHit:null,mountAge:m.lastMount?t-m.lastMount:null});}m.last=t;const out=origFrame();m.frame.push(performance.now()-t);return out;};
       const origScroll=scrollScore;scrollScore=function(...a){if(!m.on)return origScroll(...a);const t=performance.now(),first=scoreGeometry?.first,last=scoreGeometry?.last,out=origScroll(...a),dt=performance.now()-t;m.scroll.push(dt);if(first!==scoreGeometry?.first||last!==scoreGeometry?.last){m.mount.push(dt);m.lastMount=performance.now();}return out;};
       const origHit=hit;hit=function(...a){if(!m.on)return origHit(...a);const t=performance.now(),out=origHit(...a);m.hit.push(performance.now()-t);m.lastHit=performance.now();return out;};
       const origPoll=pollPads;pollPads=function(){if(m.on)m.polls++;return origPoll();};
@@ -65,22 +90,22 @@ async function main() {
      const data=await page.evaluate(async ms=>{
       const m=window.__bench,r=run,start=performance.now(),audioStart=audioAt(start),end=start+ms;
       const due=r.targets.map(n=>start+(r.start+n.timeBeat*r.p+r.offset+correction('touch')/1000-audioStart)*1000).filter(t=>t>=start+30&&t<=end-100);
-      m.on=true;
+      m.measureStart=start;m.on=true;
       let nextProbe=start+29,probeTimer;const probe=()=>{const now=performance.now();while(nextProbe<=now&&nextProbe<end){m.probe.push(now-nextProbe);nextProbe+=29}if(nextProbe<end)probeTimer=setTimeout(probe,Math.max(0,nextProbe-performance.now()))};probeTimer=setTimeout(probe,29);
       // Schedule at identical chart timings. Use intended event timestamp so delivery
       // slippage is measured separately from the game's correction/math.
       const tasks=due.map(t=>setTimeout(()=>{if(run!==r)return;m.events++;m.arrival.push(Math.max(0,performance.now()-t));hit('touch',t)},Math.max(0,t-performance.now())));
       await new Promise(resolve=>setTimeout(resolve,Math.max(0,end-performance.now())));
       m.on=false;clearTimeout(probeTimer);for(const timer of tasks)clearTimeout(timer);
-      return {frame:m.frame,gap:m.gap,longGaps:m.longGaps,scroll:m.scroll,hit:m.hit,arrival:m.arrival,probe:m.probe,mount:m.mount,draw:m.draw,pool:{entries:scoreGeometry.pool.entries.size??scoreGeometry.pool.entries.length,peak:scoreGeometry.pool.peakEntries??scoreGeometry.pool.entries.length,idle:scoreGeometry.pool.idle??0,fallback:scoreGeometry.pool.fallback??0,builds:scoreGeometry.pool.builds??scoreGeometry.pool.entries.length},polls:m.polls,events:m.events,expected:due.length,elapsed:performance.now()-start,done:r.done,points:r.points,extra:r.extra,svg:document.getElementById('scoreStrip').querySelectorAll('*').length};
+      return {completed:run!==r,tiled:!!scoreGeometry.tiled,tileCount:scoreGeometry.tileCount||0,marks:scoreMarks.size,frame:m.frame,gap:m.gap,longGaps:m.longGaps,scroll:m.scroll,hit:m.hit,arrival:m.arrival,probe:m.probe,mount:m.mount,draw:m.draw,pool:{entries:scoreGeometry.pool.entries.size??scoreGeometry.pool.entries.length,peak:scoreGeometry.pool.peakEntries??scoreGeometry.pool.entries.length,idle:scoreGeometry.pool.idle??0,fallback:scoreGeometry.pool.fallback??0,builds:scoreGeometry.pool.builds??scoreGeometry.pool.entries.length},polls:m.polls,events:m.events,expected:due.length,elapsed:performance.now()-start,done:r.done,points:r.points,extra:r.extra,svg:document.getElementById('scoreStrip').querySelectorAll('*').length};
      },measureMs);
      const after=metricMap(await cdp.send('Performance.getMetrics'));
      const domAfter=await cdp.send('Memory.getDOMCounters');
      assert.equal(errors.length,0,name+': '+errors.join('; '));
      assert(data.gap.length>100,'insufficient frames: '+name);
-     assert.equal(data.events,data.expected,'missing simulated inputs: '+name);
+     assert.equal(data.events,data.expected,'missing simulated inputs: '+name);assert.equal(data.points,data.events*1000,'score mismatch: '+name);assert.equal(data.extra,0);assert.equal(data.completed,true,'full song did not complete: '+name);if(name==='tiled'){assert.equal(data.tiled,true);assert.equal(data.mount.length,0,'unexpected tile mount during play');}
      const elapsed=data.elapsed, over25=data.gap.filter(x=>x>25).length;
-     const result={name,attempt:attempt+1,setup,elapsed:round(elapsed),frame:summarize(data.frame),gap:summarize(data.gap),scroll:summarize(data.scroll),hit:summarize(data.hit),delivery:summarize(data.arrival),probe:summarize(data.probe),mount:summarize(data.mount),draw:summarize(data.draw),pool:data.pool,domBefore,domAfter,over25,longGaps:data.longGaps,over25PerSecond:round(over25*1000/elapsed),over50:data.gap.filter(x=>x>50).length,polls:data.polls,expected:data.expected,events:data.events,done:data.done,points:data.points,extra:data.extra,svgEnd:data.svg};
+     const result={name,attempt:attempt+1,setup,completed:data.completed,tiled:data.tiled,tileCount:data.tileCount,marks:data.marks,elapsed:round(elapsed),frame:summarize(data.frame),gap:summarize(data.gap),scroll:summarize(data.scroll),hit:summarize(data.hit),delivery:summarize(data.arrival),probe:summarize(data.probe),mount:summarize(data.mount),draw:summarize(data.draw),pool:data.pool,domBefore,domAfter,over25,longGaps:data.longGaps,over25PerSecond:round(over25*1000/elapsed),over50:data.gap.filter(x=>x>50).length,polls:data.polls,expected:data.expected,events:data.events,done:data.done,points:data.points,extra:data.extra,svgEnd:data.svg};
      for (const k of ['TaskDuration','ScriptDuration','LayoutDuration','RecalcStyleDuration','LayoutCount','RecalcStyleCount'])result[k]=round((after[k]-before[k])*(k.endsWith('Duration')?1000:1));
      results.push(result);console.log('TRIAL '+JSON.stringify(result));
     }finally{await context.close()}
