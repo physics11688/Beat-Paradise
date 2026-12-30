@@ -124,7 +124,7 @@ assert.equal(timers.size,0);assert.equal(callbacks.size,1);run('cancelPlayWake()
 console.log('PASS: deadline-based play scheduler, input wake, HUD, miss, pad release, count-in, and cancel.');
 
 run(`let activeEngine='直接発音',tapSample={sampleRate:48000},directAccent={sampleRate:48000},createdAudio=0;
-ac.state='running';ac.createBufferSource=()=>{createdAudio++;return {buffer:null,connect(bus){this.bus=bus},start(t){this.t=t},disconnect(){this.bus=null}}};
+sources=[];ac.state='running';ac.createBufferSource=()=>{createdAudio++;return {buffer:null,connect(bus){this.bus=bus},start(t){this.t=t},disconnect(){this.bus=null}}};
 const bus={};prepareTransientPool(2,false);const reserved=createdAudio;assert(reserved>100);
 startTransient('tap',tapSample,bus,0);startTransient('accent',directAccent,bus,0);startTransient('combo',tapSample,bus,1.25);
 assert.equal(createdAudio,reserved);assert.equal(activeSoundNodes.size,3);assert.equal(sources[2].t,1.25);assert.equal(sources[0].buffer,tapSample);assert.equal(sources[1].buffer,directAccent);
