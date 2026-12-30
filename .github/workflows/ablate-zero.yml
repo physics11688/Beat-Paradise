@@ -1,0 +1,69 @@
+name: Gameplay cause isolation
+on:
+  push:
+    branches: ['codex/ablate-zero-20261230']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        mode: [marks, hud, audio, score, none]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/index.html
+            tests/zero-ablation.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: |
+          ABLATION=control node tests/zero-ablation.cjs
+          ABLATION=$MODE node tests/zero-ablation.cjs
+          ABLATION=$MODE PROFILE=trace node tests/zero-ablation.cjs
+        env:
+          MODE: ${{ matrix.mode }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ablation-${{ matrix.mode }}
+          path: ablation-*.json
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [trace, heap]
+        mode: [control, none]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/index.html
+            tests/zero-ablation.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node tests/zero-ablation.cjs
+        env:
+          ABLATION: ${{matrix.mode}}
+          PROFILE: ${{matrix.profile}}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profile-${{matrix.mode}}-${{matrix.profile}}
+          path: ablation-*.json
