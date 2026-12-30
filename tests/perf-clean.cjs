@@ -5,7 +5,7 @@ const http = require('node:http');
 const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
-const cases = ['control', 'head-transform', 'head-fixed', 'score-motion', 'scene-off', 'score-off', 'marks-off', 'hud-off'];
+const cases = ['layout','alloc','both','control', 'head-transform', 'head-fixed', 'score-motion', 'scene-off', 'score-off', 'marks-off', 'hud-off'];
 const original = fs.readFileSync('docs/index.html', 'utf8');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
@@ -58,7 +58,28 @@ function fixture(name) {
     html = replaceOnce(html,'function flash(text,good){','function flash(text,good){return;');
     html = replaceOnce(html,'function perfectFeedback(){','function perfectFeedback(){return;');
     html = replaceOnce(html,'function update(){if(!run)return;','function update(){return;if(!run)return;');
-  } else assert.equal(name, 'control');
+  } else assert(['layout','alloc','both','control'].includes(name));
+  if (name === 'layout' || name === 'both') {
+    for(const e of ['el','r']) {
+      html=replaceOnce(html,e+'.getAnimations().forEach(a=>a.cancel());',e+'._bpAnim?.cancel();');
+      const k=html.indexOf(e+'._bpAnim?.cancel();'), j=html.indexOf(e+'.animate([',k);
+      assert(j>k && j-k<300);
+      html=html.slice(0,j)+e+'._bpAnim='+html.slice(j);
+    }
+    for(const [id,v] of [['combo','run.combo'],['points','run.points'],['hypeText',"on?'FEVER!':pct+'%'"],['rank','rank(run.points/(done*1000+run.extra*1000))']]){
+      const key="$('"+id+"').textContent="+v;
+      html=replaceOnce(html,key,"writeHud('"+id+"',"+v+")");
+    }
+    html=replaceOnce(html,'function update(){if(!run)return;', "function writeHud(id,value){const el=$(id);if(el.textContent!==String(value))el.textContent=value}function update(){if(!run)return;");
+  }
+  if(name==='alloc'||name==='both'){
+    const a=html.indexOf("document.querySelectorAll('.dancer').forEach",html.indexOf('function frame(){'));
+    const b=html.indexOf('}if(performance.now()-lastFlash>400)',a);
+    assert(a>0 && b>a && b-a<500);
+    html=html.slice(0,a)+`const dancers=run.cachedDancers??=document.querySelectorAll('.dancer'),y='translateY('+(-bounce-(stamp-lastFlash<130&&$('scene').classList.contains('good')?6:0))+'px) rotate(';for(let i=0;i<dancers.length;i++)dancers[i].style.transform=y+Math.sin(b*Math.PI+i)*(run.combo>=12?12:6)+'deg)'`+html.slice(b);
+    html=replaceOnce(html,'const status=b<0?', 'const barKey=b<0?-Math.max(1,Math.min(4,Math.ceil(-b))):barAt(stages[stage],b);if(run.cachedBar!==barKey){run.cachedBar=barKey;const status=b<0?');
+    html=replaceOnce(html,"$('status').textContent=status}if(b<0)", "$('status').textContent=status}}if(b<0)");
+  }
   return html;
 }
 if (process.argv.includes('--validate')) {

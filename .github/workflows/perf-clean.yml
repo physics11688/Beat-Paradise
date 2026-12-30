@@ -1,7 +1,7 @@
 name: Clean v0.73 frame diagnosis
 on:
   push:
-    branches: ['codex/perf-clean-20261230']
+    branches: ['codex/perf-layout-alloc-52709645510']
     paths: ['docs/index.html', 'tests/perf-clean.cjs', '.github/workflows/perf-clean.yml']
   workflow_dispatch:
 permissions:
@@ -9,15 +9,19 @@ permissions:
 jobs:
   compare:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 16
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {id: electric-none-marks, song: Electric Signal, cpu: 8, input: none, order: 'control marks-off marks-off control'}
-          - {id: electric-hits-marks, song: Electric Signal, cpu: 8, input: hits, order: 'marks-off control control marks-off'}
-          - {id: electric-hits-hud, song: Electric Signal, cpu: 8, input: hits, order: 'control hud-off hud-off control'}
-          - {id: turbo-hits-marks, song: Turbo Quest, cpu: 8, input: hits, order: 'marks-off control control marks-off'}
+          - {id: T-hits-0, song: Turbo Quest, cpu: 8, input: hits, order: 'control layout alloc both'}
+          - {id: T-hits-1, song: Turbo Quest, cpu: 8, input: hits, order: 'both alloc layout control'}
+          - {id: T-none-0, song: Turbo Quest, cpu: 8, input: none, order: 'control layout alloc both'}
+          - {id: T-none-1, song: Turbo Quest, cpu: 8, input: none, order: 'both alloc layout control'}
+          - {id: E-hits-0, song: Electric Signal, cpu: 8, input: hits, order: 'control layout alloc both'}
+          - {id: E-hits-1, song: Electric Signal, cpu: 8, input: hits, order: 'both alloc layout control'}
+          - {id: E-none-0, song: Electric Signal, cpu: 8, input: none, order: 'control layout alloc both'}
+          - {id: E-none-1, song: Electric Signal, cpu: 8, input: none, order: 'both alloc layout control'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,13 +57,13 @@ jobs:
 
   trace:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 16
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {id: turbo-none-trace, song: Turbo Quest, cpu: 8, input: none, order: 'control score-motion'}
-          - {id: turbo-hits-trace, song: Turbo Quest, cpu: 8, input: hits, order: 'score-motion control'}
+          - {id: trace-none, song: Turbo Quest, cpu: 8, input: none, order: 'control both'}
+          - {id: trace-hits, song: Turbo Quest, cpu: 8, input: hits, order: 'both control'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -93,37 +97,3 @@ jobs:
         with:
           name: trace-${{ matrix.id }}
           path: perf-*.json
-
-  sync:
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    strategy:
-      fail-fast: false
-      matrix:
-        name: [control, score-motion]
-        song: [Turbo Quest, Electric Signal]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            docs/index.html
-            tests/perf-clean.cjs
-            docs/audio/manifest.json
-            docs/audio/sync.mp3
-            docs/audio/ai-ace-electric-signal-s1e40.mp3
-            docs/audio/ai-ace-turbo-quest-s1e32.mp3
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: |
-          node tests/perf-clean.cjs --validate
-          npm install --no-save --no-package-lock playwright-core@1.51.1
-          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
-      - run: node tests/perf-clean.cjs
-        env:
-          PERF_CASE: ${{ matrix.name }}
-          PERF_SYNC: 1
-          PERF_REAL_AUDIO: 1
-          PERF_CPU: 1
-          PERF_SONG: ${{ matrix.song }}
