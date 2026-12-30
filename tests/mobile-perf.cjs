@@ -122,3 +122,11 @@ playWakeTimer=setTimeout(()=>{},40);requestPlayFrame();assert.equal(playWakeTime
 `);
 assert.equal(timers.size,0);assert.equal(callbacks.size,1);run('cancelPlayWake()');assert.equal(callbacks.size,0);assert.equal(run('raf'),0);
 console.log('PASS: deadline-based play scheduler, input wake, HUD, miss, pad release, count-in, and cancel.');
+
+ctx.performance={now:()=>10000};run('let inputStats=[];');
+run(block('const inputStatsPool','function percentile'));
+run(`for(let i=0;i<600;i++)recordInputStat(i+.5,i,'keyboard');assert.equal(inputStats.length,512);assert.equal(inputStats[0].stamp,88);assert.equal(inputStats.at(-1).stamp,599);assert.equal(new Set(inputStats).size,512);assert.equal(inputStats[0].delay,.5);
+inputStats.length=0;recordInputStat(4,2,'touch');assert.equal(inputStats.length,1);assert.equal(inputStats[0].source,'touch');assert.equal(inputStats[0].stamp,2);
+const note={beat:1};queueJudgment('PERFECT +0ms',true,note,true,true);const firstSlot=visualQueue[0];assert.equal(firstSlot.n,note);assert(firstSlot.perfect);clearJudgments();assert.equal(firstSlot.n,null);assert.equal(visualQueue.length,0);
+queueJudgment('EXTRA',false);assert.equal(visualQueue[0],firstSlot);assert.equal(firstSlot.n,null);assert.equal(firstSlot.milestone,false);assert.equal(firstSlot.perfect,false);for(let i=0;i<70;i++)queueJudgment('EXTRA',false);assert.equal(visualQueue.length,71);clearJudgments();assert.equal(visualQueue.length,0);`);
+console.log('PASS: bounded reusable diagnostic objects, correct ring ordering, reusable judgment slots, overflow and clearing.');
