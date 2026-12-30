@@ -36,3 +36,54 @@ Run: https://github.com/physics11688/Beat-Paradise/actions/runs/52706875315
 
 This is an attribution test, not a proof of zero dropped display frames on
 physical devices. No explicit browser GC timing control is assumed.
+
+## Cursor invariant (local verification)
+
+Current `scoreSpacing` explicitly assigns each position to its corresponding
+time. Therefore `scoreNotationBeat` is the identity map (up to floating point
+roundoff), and `anchor + scoreNotationX*glyphScale - scoreX*glyphScale` is the
+fixed anchor. Checked 100 songs, original plus four difficulty settings,
+five viewport widths (220/320/390/768/1100), 5,469,700 positions at 1/16-beat
+steps: maximum deviation 1.8189894035458565e-12 px, no invalid coordinates.
+The fixed-cursor test case sets `left` once during `draw` and removes its
+per-frame recomputation; hit rings continue using the same `head.style.left`.
+If nonlinear notation spacing is reintroduced, restore or revise this
+assumption (the geometry test must fail).
+
+## First clean experiment — run 52708033051
+
+All seven jobs, 28 full-song trials completed. Every synthetic hit scored
+1000 (240/240 Electric Signal, 183/183 Turbo Quest); all targets judged, no
+extra hits. No zero-gap trial. These are same-runner ABBA/BAAB comparisons;
+runner-to-runner variability is substantial. Do not pool different controls.
+
+| Condition | Baseline gaps, each trial | Intervention gaps, each trial | Baseline task sum (s) | Intervention task sum (s) |
+| --- | ---: | ---: | ---: | ---: |
+| Electric no input 8×, scene-off | 9, 8 | 14, 5 | 69.40 | 63.98 |
+| Electric no input 8×, head-transform | 155, 239 | 139, 229 | 116.60 | 117.30 |
+| Electric hits 4×, head-transform | 9, 5 | 5, 1 | 66.59 | 64.54 |
+| Turbo hits 8×, head-transform | 186, 187 | 77, 186 | 47.83 | 41.83 |
+| Electric no input 8×, score-off | 65, 50 | 36, 29 | 106.74 | 64.57 |
+| Electric hits 8×, scene-off | 403, 355 | 338, 336 | 115.98 | 104.76 |
+| Electric hits 8×, head-transform | 188, 239 | 168, 262 | 95.37 | 96.95 |
+
+Score scrolling is the largest measured no-input load in this experiment.
+Removing dancer movement cut layout counts substantially, but not no-input
+gap counts. Moving the playhead to a compositor layer was inconsistent; not
+adopted. Score-off/scene-off are not release candidates.
+
+Run: https://github.com/physics11688/Beat-Paradise/actions/runs/52708033051
+
+## Next isolated tests
+
+- **head-fixed:** set cursor position at geometry construction; no new
+  production state or subsystem. No changes to scoring or note geometry.
+- **score-motion:** one linear Web Animation per visible score strip, started
+  at the audio-derived position, drift corrected above 8 ms. Cancel on redraw
+  and stop. No extra worker, timer loop, or virtualized renderer. Test-only
+  substitution; no product change.
+- Compare each independently to exact unchanged base; do not combine until
+  repeatable gains are established. Dedicated sync tests sample computed
+  score transform against the audio clock, before/after resizing, and check
+  cursor position and animation cancellation on stop. Silent audio backing
+  remains a limitation; physical audio/display sync is not established.

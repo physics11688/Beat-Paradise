@@ -14,13 +14,12 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: electric-none-head, song: Electric Signal, cpu: 8, input: none, order: 'control head-transform head-transform control'}
-          - {id: electric-none-scene, song: Electric Signal, cpu: 8, input: none, order: 'scene-off control control scene-off'}
-          - {id: electric-none-score, song: Electric Signal, cpu: 8, input: none, order: 'control score-off score-off control'}
-          - {id: electric-hits-head, song: Electric Signal, cpu: 8, input: hits, order: 'head-transform control control head-transform'}
-          - {id: electric-hits-scene, song: Electric Signal, cpu: 8, input: hits, order: 'control scene-off scene-off control'}
-          - {id: electric-hits-4, song: Electric Signal, cpu: 4, input: hits, order: 'control head-transform head-transform control'}
-          - {id: turbo-hits-head, song: Turbo Quest, cpu: 8, input: hits, order: 'head-transform control control head-transform'}
+          - {id: electric-none-motion, song: Electric Signal, cpu: 8, input: none, order: 'control score-motion score-motion control'}
+          - {id: electric-hits-motion, song: Electric Signal, cpu: 8, input: hits, order: 'score-motion control control score-motion'}
+          - {id: turbo-hits-motion, song: Turbo Quest, cpu: 8, input: hits, order: 'control score-motion score-motion control'}
+          - {id: electric-hits-motion-4, song: Electric Signal, cpu: 4, input: hits, order: 'score-motion control control score-motion'}
+          - {id: electric-none-fixed, song: Electric Signal, cpu: 8, input: none, order: 'head-fixed control control head-fixed'}
+          - {id: electric-hits-fixed, song: Electric Signal, cpu: 8, input: hits, order: 'control head-fixed head-fixed control'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,3 +52,31 @@ jobs:
         with:
           name: perf-${{ matrix.id }}
           path: perf-*.json
+
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [control, score-motion, head-fixed]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/index.html
+            tests/perf-clean.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          node tests/perf-clean.cjs --validate
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node tests/perf-clean.cjs
+        env:
+          PERF_CASE: ${{ matrix.name }}
+          PERF_SYNC: 1
+          PERF_CPU: 1
+          PERF_SONG: Turbo Quest

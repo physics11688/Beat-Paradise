@@ -5,7 +5,7 @@ const http = require('node:http');
 const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
-const cases = ['control', 'head-transform', 'scene-off', 'score-off'];
+const cases = ['control', 'head-transform', 'head-fixed', 'score-motion', 'scene-off', 'score-off'];
 const original = fs.readFileSync('docs/index.html', 'utf8');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
@@ -17,6 +17,32 @@ function fixture(name) {
     html = replaceOnce(html, '#score #playhead{position:absolute;', '#score #playhead{position:absolute;left:0;will-change:transform;');
     html = replaceOnce(html, 'if(head.style.left!==left)head.style.left=left;', "scoreGeometry.headX=left;const transform='translate3d('+left+',0,0)';if(head.style.transform!==transform)head.style.transform=transform;");
     html = replaceOnce(html, 'r.style.left=head.style.left;', "r.style.left=scoreGeometry?.headX||'0px';");
+  } else if (name === 'head-fixed') {
+    // The current notation map has positions[k] === times[k], so the
+    // playhead is stationary. Place it only when the geometry is rebuilt.
+    html = replaceOnce(html, "scoreGeometry={...layout,strip:$('scoreStrip'),head:$('playhead')};indexScoreMarks();", "scoreGeometry={...layout,strip:$('scoreStrip'),head:$('playhead')};scoreGeometry.head.style.left=layout.anchor+'px';indexScoreMarks();");
+    html = replaceOnce(html, 'const {strip,head,anchor,glyphScale,w,map}=scoreGeometry;', 'const {strip,head,anchor,glyphScale,w}=scoreGeometry;');
+    html = replaceOnce(html, "const left=(anchor+(scoreNotationX(b,w,map)*glyphScale-x))+'px',hidden=", 'const hidden=');
+    html = replaceOnce(html, 'if(head.style.left!==left)head.style.left=left;', '');
+  } else if (name === 'score-motion') {
+    // Replace many JS transform writes with one linear composited animation.
+    // Audio remains authoritative, and a seek corrects any drift over 8ms.
+    html = replaceOnce(html, "function draw(preserve=false){const oldBeat", "function draw(preserve=false){if(scoreGeometry?.motion)scoreGeometry.motion.cancel();const oldBeat");
+    html = replaceOnce(html, "strip.style.transform='translate3d('+(anchor-x)+'px,0,0)';", `
+      const g=scoreGeometry,total=totalBeats(stages[stage]),elapsed=b*(run?.p||0)*1000;
+      if(run&&scoreViewVisible&&b>0&&b<total){
+        if(!g.motion){
+          g.motion=strip.animate([
+            {transform:'translate3d('+(anchor-scoreX(0,w)*glyphScale)+'px,0,0)'},
+            {transform:'translate3d('+(anchor-scoreX(total,w)*glyphScale)+'px,0,0)'}
+          ],{duration:total*run.p*1000,easing:'linear',fill:'both'});
+          g.motion.currentTime=elapsed;
+        }else if(Math.abs(g.motion.currentTime-elapsed)>8)g.motion.currentTime=elapsed;
+      }else{
+        if(g.motion){g.motion.cancel();g.motion=null}
+        strip.style.transform='translate3d('+(anchor-x)+'px,0,0)';
+      }`);
+    html = replaceOnce(html, "run=null;$('pad').classList.remove('strike');", "run=null;if(scoreGeometry?.motion)positionScore();$('pad').classList.remove('strike');");
   } else if (name === 'scene-off') {
     const start = html.indexOf('const bounce=b>=0?');
     const end = html.indexOf('if(performance.now()-lastFlash>400)', start);
@@ -35,6 +61,33 @@ if (process.argv.includes('--validate')) {
     new vm.Script(scripts[0][1]);
     console.log(name + ' OK');
   }
+  // Check the fixed-cursor invariant on every shipped chart and width.
+  // Extract only the existing chart declarations and pure score geometry.
+  const start = original.indexOf('const stages=');
+  const end = original.indexOf('];',start)+2;
+  const from = original.indexOf('function swingRatio(');
+  const to = original.indexOf('// A score token',from);
+  assert(start>=0 && end>start && from>end && to>from);
+  const check = new Function(original.slice(start,end)+'\n'+original.slice(from,to)+`
+    let charts=0, samples=0, maxError=0;
+    for(const st of stages)for(const bars of Object.values({original:st.bars,...st.levels})){
+      const song={...st,bars}, map=scoreSpacing(song);
+      charts++;
+      for(const bar of map.bars)for(let k=0;k<bar.times.length;k++)
+        if(bar.times[k]!==bar.positions[k])throw Error('Nonlinear score map');
+      for(const width of [220,320,390,768,1100]){
+        const l=scoreViewportLayout(width,song), total=totalBeats(song);
+        for(let b=0;b<=total;b+=1/16){
+          const x=scoreX(b,l.w)*l.glyphScale,y=scoreNotationX(b,l.w,map)*l.glyphScale;
+          if(!Number.isFinite(x)||!Number.isFinite(y)||!Number.isFinite(l.anchor))throw Error('Invalid score geometry');
+          maxError=Math.max(maxError,Math.abs(y-x)); samples++;
+        }
+      }
+    }
+    return {songs:stages.length,charts,samples,maxError};
+  `)();
+  assert(check.maxError<1e-8);
+  console.log('CURSOR '+JSON.stringify(check));
   process.exit(0);
 }
 
@@ -87,6 +140,40 @@ async function main() {
     await page.waitForFunction(i => screen === 'play' && stage === i, stageId);
     await page.locator('#pad').tap();
     await page.waitForFunction(() => run && ac.state === 'running', null, {timeout:20000});
+
+    if (process.env.PERF_SYNC === '1') {
+      // Dedicated geometry/sync probe; computed style reads are never made
+      // during the independent frame-gap benchmark.
+      await page.waitForFunction(() => run && audioAt(performance.now()) > run.start+.15);
+      const sample = () => page.evaluate(async () => {
+        const rows=[];
+        for(let i=0;i<24;i++){
+          await new Promise(r=>requestAnimationFrame(r));
+          const g=scoreGeometry,r=run,stamp=performance.now();
+          const beat=Math.max(0,Math.min(totalBeats(stages[stage]),(audioAt(stamp)-r.start)/r.p));
+          const expected=g.anchor-scoreX(beat,g.w)*g.glyphScale;
+          const actual=new DOMMatrixReadOnly(getComputedStyle(g.strip).transform).m41;
+          const phaseMs=Math.abs(actual-expected)*r.p*1000/g.beatPx;
+          const cursorError=Math.abs(parseFloat(getComputedStyle(g.head).left)-g.anchor);
+          rows.push({phaseMs,cursorError,width:g.width});
+        }
+        return rows;
+      });
+      const beforeResize=await sample();
+      await page.setViewportSize({width:430,height:844});
+      await page.waitForFunction(()=>scoreGeometry && Math.abs(scoreGeometry.width-$('score').clientWidth)<.5);
+      const afterResize=await sample();
+      await page.locator('#stop').tap();
+      const stopped=await page.evaluate(()=>!run && !$('scoreStrip').getAnimations().some(a=>a.playState==='running'));
+      const rows=[...beforeResize,...afterResize];
+      const sync={name,song,maxPhaseMs:Math.max(...rows.map(r=>r.phaseMs)),maxCursorError:Math.max(...rows.map(r=>r.cursorError)),widths:[...new Set(rows.map(r=>r.width))],stopped,errors};
+      console.log('SYNC '+JSON.stringify(sync));
+      assert.deepEqual(errors,[]);
+      assert(stopped && sync.widths.length>1);
+      assert(sync.maxPhaseMs<=25,'Score position deviates from audio clock: '+sync.maxPhaseMs);
+      assert(sync.maxCursorError<=.05,'Cursor geometry changed');
+      return;
+    }
 
     const heapBefore = await cdp.send('Runtime.getHeapUsage');
     const domBefore = await cdp.send('Memory.getDOMCounters');
