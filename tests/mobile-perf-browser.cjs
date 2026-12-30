@@ -75,13 +75,14 @@ async function main() {
       applyLevel('hard');
       const idx=stages.findIndex(s=>s.title===title);
       if(idx<0)throw Error('benchmark chart missing');
-      const m=window.__bench={on:false,frame:[],gap:[],scroll:[],hit:[],arrival:[],probe:[],mount:[],draw:[],last:0,lastHit:0,lastMount:0,longGaps:[],polls:0,events:0};
+      const m=window.__bench={on:false,frame:[],gap:[],scroll:[],hit:[],arrival:[],probe:[],mount:[],draw:[],last:0,lastHit:0,lastMount:0,longGaps:[],hudLag:[],polls:0,events:0};
       const origDraw=draw;draw=function(...a){const t=performance.now(),out=origDraw(...a);m.draw.push(performance.now()-t);return out;};
       setStage(idx);showScreen('play');draw();
       const origFrame=frame;frame=function(){if(!m.on)return origFrame(); const t=performance.now();if(m.last){const gap=t-m.last;m.gap.push(gap);if(gap>25)m.longGaps.push({gap,at:t-m.measureStart,priorFrame:m.frame.at(-1),hitAge:m.lastHit?t-m.lastHit:null,mountAge:m.lastMount?t-m.lastMount:null});}m.last=t;const out=origFrame();m.frame.push(performance.now()-t);return out;};
       const origScroll=scrollScore;scrollScore=function(...a){if(!m.on)return origScroll(...a);const t=performance.now(),first=scoreGeometry?.first,last=scoreGeometry?.last,out=origScroll(...a),dt=performance.now()-t;m.scroll.push(dt);if(first!==scoreGeometry?.first||last!==scoreGeometry?.last){m.mount.push(dt);m.lastMount=performance.now();}return out;};
       const origHit=hit;hit=function(...a){if(!m.on)return origHit(...a);const t=performance.now(),out=origHit(...a);m.hit.push(performance.now()-t);m.lastHit=performance.now();return out;};
       const origPoll=pollPads;pollPads=function(){if(m.on)m.polls++;return origPoll();};
+      const origUpdate=update;update=function(){if(m.on&&run&&Number.isFinite(run.hudDirtySince))m.hudLag.push(performance.now()-run.hudDirtySince);return origUpdate();};
       return {title:stages[idx].title,bpm:stages[idx].bpm,bars:stages[idx].bars.length,targets:notesFor(stages[idx]).length,svg:document.getElementById('scoreStrip').querySelectorAll('*').length,draws:m.draw.slice(),latencyPriority:typeof latencyPriority==='undefined'?null:latencyPriority};
      },benchSong);
      await page.locator('#pad').tap();
@@ -100,7 +101,7 @@ async function main() {
       const tasks=due.map(t=>setTimeout(()=>{if(run!==r)return;m.events++;m.arrival.push(Math.max(0,performance.now()-t));hit('touch',t)},Math.max(0,t-performance.now())));
       await new Promise(resolve=>setTimeout(resolve,Math.max(0,end-performance.now())));
       m.on=false;clearTimeout(probeTimer);for(const timer of tasks)clearTimeout(timer);
-      return {completed:run!==r,tiled:!!scoreGeometry.tiled,tileCount:scoreGeometry.tileCount||0,marks:scoreMarks.size,frame:m.frame,gap:m.gap,longGaps:m.longGaps,scroll:m.scroll,hit:m.hit,arrival:m.arrival,probe:m.probe,mount:m.mount,draw:m.draw,pool:{entries:scoreGeometry.pool.entries.size??scoreGeometry.pool.entries.length,peak:scoreGeometry.pool.peakEntries??scoreGeometry.pool.entries.length,idle:scoreGeometry.pool.idle??0,fallback:scoreGeometry.pool.fallback??0,builds:scoreGeometry.pool.builds??scoreGeometry.pool.entries.length},polls:m.polls,events:m.events,expected:due.length,elapsed:performance.now()-start,done:r.done,points:r.points,extra:r.extra,svg:document.getElementById('scoreStrip').querySelectorAll('*').length};
+      return {completed:run!==r,tiled:!!scoreGeometry.tiled,tileCount:scoreGeometry.tileCount||0,marks:scoreMarks.size,frame:m.frame,gap:m.gap,longGaps:m.longGaps,scroll:m.scroll,hit:m.hit,arrival:m.arrival,hudLag:m.hudLag,probe:m.probe,mount:m.mount,draw:m.draw,pool:{entries:scoreGeometry.pool.entries.size??scoreGeometry.pool.entries.length,peak:scoreGeometry.pool.peakEntries??scoreGeometry.pool.entries.length,idle:scoreGeometry.pool.idle??0,fallback:scoreGeometry.pool.fallback??0,builds:scoreGeometry.pool.builds??scoreGeometry.pool.entries.length},polls:m.polls,events:m.events,expected:due.length,elapsed:performance.now()-start,done:r.done,points:r.points,extra:r.extra,svg:document.getElementById('scoreStrip').querySelectorAll('*').length};
      },measureMs);
      const after=metricMap(await cdp.send('Performance.getMetrics'));
      const domAfter=await cdp.send('Memory.getDOMCounters');
@@ -108,7 +109,7 @@ async function main() {
      assert(data.gap.length>100,'insufficient frames: '+name);
      assert.equal(data.events,data.expected,'missing simulated inputs: '+name);assert.equal(data.points,data.events*1000,'score mismatch: '+name);assert.equal(data.extra,0);assert.equal(data.completed,true,'full song did not complete: '+name);
      const elapsed=data.elapsed, over25=data.gap.filter(x=>x>25).length;
-     const result={name,attempt:attempt+1,setup,completed:data.completed,tiled:data.tiled,tileCount:data.tileCount,marks:data.marks,elapsed:round(elapsed),frame:summarize(data.frame),gap:summarize(data.gap),scroll:summarize(data.scroll),hit:summarize(data.hit),delivery:summarize(data.arrival),probe:summarize(data.probe),mount:summarize(data.mount),draw:summarize(data.draw),pool:data.pool,domBefore,domAfter,over25,longGaps:data.longGaps.slice(0,25),over25PerSecond:round(over25*1000/elapsed),over50:data.gap.filter(x=>x>50).length,polls:data.polls,expected:data.expected,events:data.events,done:data.done,points:data.points,extra:data.extra,svgEnd:data.svg};
+     const result={name,attempt:attempt+1,setup,completed:data.completed,tiled:data.tiled,tileCount:data.tileCount,marks:data.marks,elapsed:round(elapsed),frame:summarize(data.frame),gap:summarize(data.gap),scroll:summarize(data.scroll),hit:summarize(data.hit),delivery:summarize(data.arrival),hudLag:summarize(data.hudLag),probe:summarize(data.probe),mount:summarize(data.mount),draw:summarize(data.draw),pool:data.pool,domBefore,domAfter,over25,longGaps:data.longGaps.slice(0,25),over25PerSecond:round(over25*1000/elapsed),over50:data.gap.filter(x=>x>50).length,polls:data.polls,expected:data.expected,events:data.events,done:data.done,points:data.points,extra:data.extra,svgEnd:data.svg};
      result.heapBefore=before.JSHeapUsedSize;result.heapAfter=after.JSHeapUsedSize;for (const k of ['TaskDuration','ScriptDuration','LayoutDuration','RecalcStyleDuration','LayoutCount','RecalcStyleCount'])result[k]=round((after[k]-before[k])*(k.endsWith('Duration')?1000:1));
      results.push(result);console.log('TRIAL '+JSON.stringify(result));
     }finally{await context.close()}

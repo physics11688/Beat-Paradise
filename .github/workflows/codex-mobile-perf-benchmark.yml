@@ -1,7 +1,7 @@
-name: Compositor-only pad feedback full-song comparison
+name: Stagger ancillary HUD paint away from input frames
 on:
   push:
-    branches: [codex/mobile-perf-pad-compositor-20261230]
+    branches: [codex/mobile-perf-stagger-hud-20261230]
     paths:
       - '.github/workflows/codex-mobile-perf-benchmark.yml'
       - 'tests/mobile-perf-browser.cjs'
@@ -84,7 +84,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-perf-pad-compositor-${{ matrix.slug }}-cpu-${{ matrix.cpu }}-order-${{ matrix.reverse }}
+          name: mobile-perf-stagger-hud-${{ matrix.slug }}-cpu-${{ matrix.cpu }}-order-${{ matrix.reverse }}
           path: |
             mobile-perf-results.json
             mobile-perf-console.log
