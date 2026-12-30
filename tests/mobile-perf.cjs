@@ -129,6 +129,7 @@ assert.equal(frameAudioAt(run,1000),11);assert.equal(clockReads,1);
 assert.equal(frameAudioAt(run,1050),11.05);assert.equal(clockReads,1);
 assert.equal(frameAudioAt(run,1100),11.1);assert.equal(clockReads,2);
 run.targets[0].timeBeat=2;assert.equal(frameAudioAt(run,1125),11.125);assert.equal(clockReads,3,'imminent miss must refresh actual audio clock');
+run.targets[0].timeBeat=10;run.lastInputStamp=1130;assert.equal(frameAudioAt(run,1150),11.15);assert.equal(clockReads,4,'active input keeps exact clock reads');
 run=null;`);
 console.log('PASS: deadline-based play scheduler, input wake, HUD, miss, exact audio checks, pad release, count-in, and cancel.');
 
