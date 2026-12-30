@@ -9,18 +9,18 @@ class Node {
  constructor(){this.style={};this.attrs={};this.children=[];this.isConnected=true;this.dataset={};this.checked=true}
  setAttribute(k,v){this.attrs[k]=String(v)}
  append(n){this.insertBefore(n,null)}
- insertBefore(n,next){n.parent=this;const i=next?this.children.indexOf(next):this.children.length;assert(i>=0);this.children.splice(i,0,n)}
- remove(){const i=this.parent.children.indexOf(this);assert(i>=0);this.parent.children.splice(i,1)}
+ insertBefore(n,next){if(n.parent){const old=n.parent.children.indexOf(n);if(old>=0)n.parent.children.splice(old,1)}n.parent=this;const i=next?this.children.indexOf(next):this.children.length;assert(i>=0);this.children.splice(i,0,n)}
+ remove(){const i=this.parent.children.indexOf(this);assert(i>=0);this.parent.children.splice(i,1);this.parent=null}
  set innerHTML(s){this._html=s;this.marks=[...s.matchAll(/data-beat="([^"]+)"/g)].map(m=>{const n=new Node();n.dataset.beat=m[1];n.head=new Node();n.err=new Node();n.querySelector=sel=>sel==='.head'?n.head:n.err;return n})}
  get innerHTML(){return this._html||''}
  querySelectorAll(){return this.marks||[]}
 }
 const el=new Map(),$=id=>{if(!el.has(id))el.set(id,new Node());return el.get(id)};
-const score=$('score');Object.defineProperty(score,'innerHTML',{set(s){this._html=s;for(const id of ['scoreStrip','playhead','scoreStaff','scoreBarLines','scoreNotes'])el.set(id,new Node())},get(){return this._html}});
-const listeners={},window={innerWidth:360,addEventListener:(name,cb)=>listeners[name]=cb},document={hidden:false,createElementNS:()=>new Node(),addEventListener:(name,cb)=>listeners[name]=cb};
+const score=$('score');Object.defineProperty(score,'innerHTML',{set(s){this._html=s;for(const id of ['scoreStrip','playhead','scoreStaff','scoreContent','scoreBarLines','scoreNotes'])el.set(id,new Node())},get(){return this._html}});
+let createdNodes=0;const listeners={},window={innerWidth:360,addEventListener:(name,cb)=>listeners[name]=cb},document={hidden:false,createElementNS:()=>{createdNodes++;return new Node()},addEventListener:(name,cb)=>listeners[name]=cb};
 let timers=new Map(),timerId=0;const navigator={getGamepads:()=>ctx.devices};const events=[];
 const fakeSetTimeout=(f,delay)=>{let id=++timerId;timers.set(id,{f,delay});return id},fakeClearTimeout=id=>timers.delete(id);
-const ctx=vm.createContext({assert,console,$,window,document,navigator,setTimeout:fakeSetTimeout,clearTimeout:fakeClearTimeout,devices:[],events,reducedFx:{matches:true},safeGet:()=>null,safeSet:()=>{},hit:(...a)=>events.push(a),validTime:t=>t});
+const ctx=vm.createContext({assert,console,$,window,document,nodeCount:()=>createdNodes,navigator,setTimeout:fakeSetTimeout,clearTimeout:fakeClearTimeout,devices:[],events,reducedFx:{matches:true},safeGet:()=>null,safeSet:()=>{},hit:(...a)=>events.push(a),validTime:t=>t});
 vm.runInContext(block('const stages=','let stage=')+'\nlet stage=0,run=null,cal=null;\n'+block('function swingRatio','function refreshScoreGeometry')+'\n'+block('function mark(n,','function hitRing(')+'\n'+block('function collectMisses','let playFrameUI=')+'\n'+block('let padLatency=','function padPollDelay')+block('function padPollDelay','function suspendPadPoll')+block('function suspendPadPoll',"window.addEventListener('pageshow'")+ "window.addEventListener('pageshow',()=>{padSuspended=false;padStates.clear();wakePadPoll()});",ctx);
 const run=code=>vm.runInContext(code,ctx);
 const geometry=run(`(()=>{
@@ -28,7 +28,7 @@ const geometry=run(`(()=>{
  for(stage=0;stage<stages.length;stage++)for(const level of levels){
   const st=stages[stage];st.bars=st.levels[level];run=null;
   for(const width of widths){
-   $('score').clientWidth=width;draw();const g=scoreGeometry,beats=totalBeats(st);
+   $('score').clientWidth=width;draw();const g=scoreGeometry,beats=totalBeats(st),before=nodeCount();
    // All beats in both directions; forward and backward sweeps exercise hysteresis and remounting.
    const positions=[];for(let b=0;b<=beats;b+=1)positions.push(b);positions.push(beats);for(let b=beats;b>=0;b-=4)positions.push(b);
    let max=0;
@@ -38,7 +38,7 @@ const geometry=run(`(()=>{
     assert(g.first<=range.first&&g.last>=range.last,'visible bar absent: '+stage+' '+level+' '+width+' '+b);
     assert(g.tileStart<=Math.max(0,left)+1e-7,'left crop');assert(g.tileEnd>=Math.min(g.total,right)-1e-7,'right crop');
     assert.equal(g.mounted.size,g.last-g.first+1);
-    assert.equal(g.lines.size,g.mounted.size+1);
+    assert.equal(g.lines.size,g.mounted.size+1);assert.equal(nodeCount(),before,'DOM allocation during scroll');assert.equal(g.content.attrs.transform,'translate('+(-g.tileStart)+' 0)');assert.equal(g.pool.entries.length,st.bars.length);
     const translate=Number(g.strip.style.transform.match(/translate3d\\(([-.\\d]+)px/)[1]);
     assert(Math.abs(translate+ (scoreX(b,g.w)-g.tileStart)*g.glyphScale-g.anchor)<1e-7,'world position mismatch');
     assert(Math.abs(parseFloat(g.head.style.left)-(g.anchor+(scoreNotationX(b,g.w,g.map)-scoreX(b,g.w))*g.glyphScale))<1e-7,'playhead mismatch');
@@ -58,12 +58,13 @@ const geometry=run(`(()=>{
  return {charts:stages.length*levels.length,widths,positions:checked,peakBars,peakRatio,phoneOld,phoneNew,phoneTotal};
 })()`);
 console.log('Geometry:',geometry);
-run(`stage=0;$('score').clientWidth=360;run={targets:notesFor(stages[stage])};draw();
+run(`stage=0;$('score').clientWidth=360;run=null;draw();const prepared=scoreGeometry.pool,countBeforeRun=nodeCount();run={targets:notesFor(stages[stage])};draw();assert.equal(scoreGeometry.pool,prepared,'preview pool must be reused on start');assert.equal(nodeCount(),countBeforeRun);
 const first=run.targets[0];first.state=1;first.error=8;mark(first,false);assert.equal(scoreMarks.get(first.beat).err.textContent,'◎');
 scoreViewBeat=totalBeats(stages[stage]);positionScore();assert(!scoreMarks.has(first.beat));
 scoreViewBeat=0;positionScore();assert.equal(scoreMarks.get(first.beat).err.textContent,'◎');
 first.state=2;draw(true);assert.equal(scoreMarks.get(first.beat).err.textContent,'×');
 $('score').clientWidth=430;draw(true);assert.equal(scoreMarks.get(first.beat).err.textContent,'×');
+run=null;draw();assert.notEqual(scoreGeometry.pool,prepared);assert.equal(scoreMarks.get(first.beat).err.textContent,undefined);
 run={demo:false,start:10,p:.5,offset:.02,maxCorrection:.04,window:.07,combo:5,done:1,missIndex:0,targets:[{timeBeat:0,state:1},{timeBeat:1,state:0},{timeBeat:2,state:0}]};
 assert.equal(collectMisses(10.6),null);assert.equal(run.missIndex,1);assert.equal(collectMisses(10.8).length,1);assert.equal(run.targets[1].state,2);assert.equal(run.combo,0);assert.equal(run.done,2);assert.equal(collectMisses(10.8),null);run.demo=true;assert.equal(collectMisses(12),null);assert.equal(run.targets[2].state,0);run=null;`);
 const delay=()=>{assert.equal(timers.size,1);return [...timers.values()][0].delay};
