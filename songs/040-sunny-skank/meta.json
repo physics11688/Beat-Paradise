@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 40,
+  "title": "Sunny Skank",
+  "genre": "ska",
+  "label": "スカ",
+  "icon": "⚡",
+  "bpm": 144,
+  "key": "C major",
+  "lead": "horn section",
+  "seconds": 72,
+  "caption": "Bouncy two-tone ska with a brisk offbeat guitar skank, Hammond organ, punchy horns and fast straight drums, at 144 BPM in C major, 4/4. A clear, memorable horn section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Midnight Club"
+ },
+ "seed": 4034,
+ "try_": 2,
+ "generate_seconds": 2420,
+ "report": {
+  "file": "ai-ace-sunny-skank.mp3",
+  "bpm": 145,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -0.763,
+  "salience": 1.72,
+  "salience_median": 0.75,
+  "duration": 77.1724,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Sunny Skank Easy": 97,
+   "Sunny Skank Normal": 146,
+   "Sunny Skank": 212
+  },
+  "tempo_wander_ms": 1.87,
+  "pulse": 3.29
+ }
+}

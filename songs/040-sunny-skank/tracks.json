@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Sunny Skank Easy",
+  "bpm": 145,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-sunny-skank.mp3",
+  "peak": 0.82224,
+  "duration": 77.1724
+ },
+ {
+  "title": "Sunny Skank Normal",
+  "bpm": 145,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-sunny-skank.mp3",
+  "peak": 0.82224,
+  "duration": 77.1724
+ },
+ {
+  "title": "Sunny Skank",
+  "bpm": 145,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-sunny-skank.mp3",
+  "peak": 0.82224,
+  "duration": 77.1724
+ }
+]
