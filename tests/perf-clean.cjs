@@ -5,19 +5,54 @@ const http = require('node:http');
 const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
-const cases=['gc','ink','arrival','stamp'];
+const cases=['gc','window'];
 const original = fs.readFileSync('docs/index.html', 'utf8');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
   return html.replace(from, to);
 }
+function applyWindow(html){
+  const start=html.indexOf('for(let i=0;i<=bars.length;i++){let x=scoreBarlineX');
+  const end=html.indexOf("s+='</g></svg>';",start);
+  assert(start>0 && end>start && end-start<700);
+  html=html.slice(0,start)+"s+='</g><g fill=\"#262330\">';"+html.slice(end);
+  const code=`
+function updateBarWindow(g,b){
+ const {song:st,map,w,anchor,width,beatPx,strip}=g,bars=st.bars;
+ const first=Math.max(0,barAt(st,b-anchor/beatPx)-1);
+ const last=Math.min(bars.length-1,barAt(st,b+(width-anchor)/beatPx)+1);
+ if(g.first===first&&g.last===last)return;
+ g.first=first;g.last=last;
+ const root=strip.lastElementChild,live=g.live??=new Map();
+ for(const [i,entry] of live)if(i<first||i>last){
+   for(const key of entry.keys)scoreMarks.delete(key);
+   entry.node.remove();live.delete(i);
+ }
+ for(let j=first;j<=last;j++){
+   if(live.has(j))continue;
+   const node=document.createElementNS('http://www.w3.org/2000/svg','g'),keys=[];
+   const x=scoreX(map.starts[j],w);
+   const line=i=>'<path stroke="#262330" stroke-width="1" data-barline="'+i+'" d="M'+scoreBarlineX(st,i,w,map)+' 42V74"/>';
+   node.innerHTML=line(j)+(j===bars.length-1?line(j+1):'')+swingMark(st,j,x)+meterMark(st,j,x)+rhythmGlyphs(bars[j],x,j,w,map.bars[j].positions);
+   node.querySelectorAll('[data-beat]').forEach(n=>{
+     const key=Number(n.dataset.beat);keys.push(key);
+     scoreMarks.set(key,{head:n.querySelector('.head'),err:n.querySelector('.err')});
+   });
+   root.insertBefore(node,live.get(j+1)?.node||null);live.set(j,{node,keys});
+ }
+ const stats=window.barStats??={max:0,total:bars.length,changes:0,end:0};
+ stats.max=Math.max(stats.max,live.size);stats.changes++;stats.end=Math.max(stats.end,last+1);
+}
+`;
+  html=replaceOnce(html,'function positionScore(){',code+'function positionScore(){');
+  html=replaceOnce(html,"strip.style.transform='translate3d('","updateBarWindow(scoreGeometry,b);strip.style.transform='translate3d('");
+  html=replaceOnce(html,'const g=scoreMarks.get(n.beat);if(!g||!g.head||!g.err)return;', "const g=scoreMarks.get(n.beat);if(!g||!g.head||!g.err){if(run&&Math.abs(n.timeBeat-scoreViewBeat)<1)window.unpainted=(window.unpainted||0)+1;return}");
+  return moving?applyWindow(html):html;
+}
 function fixture(name) {
+  const moving=name==="window";
   if(name==='main')return fs.readFileSync('baseline/docs/index.html','utf8');
   let html = original;
-  if(name==='ink'){
-    html=replaceOnce(html,'text-anchor="middle">×</text></g>', 'text-anchor="middle">◎</text></g>');
-    html=replaceOnce(html,"if(n.state===2)return;e.setAttribute('fill',color);e.setAttribute('font-size','14');e.setAttribute('font-weight','700');e.textContent=n.state===2?'×':a<=10?'◎':a<=25?'○':a<=45?'△':'・';","if(n.state===2){e.textContent='×';return}e.setAttribute('fill',color);if(a>10)e.textContent=a<=25?'○':a<=45?'△':'・';");
-  }
   if(name==='layers'){
     html=replaceOnce(html,'#score{position:relative;overflow:hidden;height:110px}', '#score{position:relative;overflow:hidden;height:110px;contain:layout paint}body.playing #scene,body.playing #score,body.playing #pad,body.playing #judgment,body.playing .dancer{will-change:transform}');
   }
@@ -192,7 +227,7 @@ async function main() {
       traceDone=new Promise(r=>cdp.once('Tracing.tracingComplete',r));
       await cdp.send('Tracing.start',{categories:'toplevel,devtools.timeline,disabled-by-default-devtools.timeline.frame,v8,disabled-by-default-v8.gc,blink.user_timing',options:'record-as-much-as-possible',transferMode:'ReturnAsStream'});
     }
-    const result = await page.evaluate(async ({input,tracing,delay,stabilize,skew}) => {
+    const result = await page.evaluate(async ({input,tracing,delay,stabilize}) => {
       const originalClock=audioAt;
       let measuring=false,used,stamp;
       audioAt=function(t){const a=originalClock(t);if(measuring){used=a;stamp=t}return a};
@@ -230,8 +265,8 @@ async function main() {
           events++;
           maxDelivery = Math.max(maxDelivery, performance.now()-t);
           const arrival=performance.now();measuring=true;
-          hit('touch',t+skew);measuring=false;
-          timing.push([arrival-t,stamp-(t+skew),1000*(used-target[i]),1000*(used-stamp/1000-offset0),1000*(used-stamp/1000-late)]);
+          hit('touch',t);measuring=false;
+          timing.push([arrival-t,stamp-t,1000*(used-target[i]),1000*(used-stamp/1000-offset0),1000*(used-stamp/1000-late)]);
         }
       }, Math.max(0,t+delay-performance.now())));
       try {
@@ -269,10 +304,10 @@ async function main() {
       const maxAbs=i=>Math.max(0,...timing.map(a=>Math.abs(a[i])));
       const off=i=>timing.filter(a=>Math.abs(a[i])>10).length;
       const clock={initial:early.performanceTime,change:(late-offset0)*1000,sub:maxAbs(1),err:maxAbs(2),off:off(2),earlyOff:off(3),lateOff:off(4),lateMax:maxAbs(4),miss:r.targets.filter(n=>n.state===2).length,wrong:r.targets.filter(n=>n.state===1&&Math.abs(n.error)>10).length,disagree:r.targets.filter((n,i)=>n.state===1&&Math.abs(n.error-timing[i]?.[2])>.01).length};
-      return {clock,timing,peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
+      return {bars:window.barStats,unpainted:window.unpainted||0,clock,timing,peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
         activeFrames:active.length,events,expected:due.length,done:r.done,targets:r.targets.length,
         points:r.points,extra:r.extra,completed,maxDelivery,probeLeadMs:firstBeat-start,songMs:lastBeat-firstBeat};
-    }, {input,tracing,delay:name==='arrival'||name==='stamp'?35:0,stabilize:false,skew:name==='stamp'?15:0});
+    }, {input,tracing,delay,stabilize:name==='stable'});
     let traceSummary=null;
     if(tracing){
       await cdp.send('Tracing.end');
@@ -320,16 +355,17 @@ async function main() {
     const metrics = Object.fromEntries(['TaskDuration','ScriptDuration','LayoutDuration','LayoutCount','RecalcStyleDuration','RecalcStyleCount'].map(k => [k,after[k]-before[k]]));
     const heapAfter = await cdp.send('Runtime.getHeapUsage');
     const domAfter = await cdp.send('Memory.getDOMCounters');
-    console.log('SUMMARY '+JSON.stringify({clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
+    console.log('SUMMARY '+JSON.stringify({bars:result.bars,unpainted:result.unpainted,clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
     const out = {name,delay,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
     fs.writeFileSync('perf-'+name+'-'+trial+'.json',JSON.stringify(out,null,2));
     console.log('PERF '+JSON.stringify(out));
     assert.deepEqual(errors, []);
     assert(result.peaks.length===3 && Math.max(...result.peaks)>0.001);
+    if(name==="window"){assert(result.bars.end===result.bars.total&&result.bars.max<result.bars.total);assert.equal(result.unpainted,0)}
     assert(result.count > 1000 && result.completed);
     assert.equal(result.events, result.expected);
     assert.equal(result.expected, input === 'hits' ? result.targets : 0);
-    if(name==='stamp'){assert.equal(result.clock.wrong,result.events);assert.equal(result.points,800*result.events);assert.equal(result.extra,0);return}
+    if(delay && name==='control'){assert(result.extra>0);return}
     assert.equal(result.points, result.events*1000);
     assert.equal(result.extra,0);
     assert.equal(result.done,result.targets);
