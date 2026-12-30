@@ -36,7 +36,7 @@ async function auditRaster(browser,port){
     const start=performance.now();await prepareScoreRaster(scorePool,generation);const prep=performance.now()-start;
     if(!scorePool.raster){const pool=scorePool,dpr=window.devicePixelRatio,total=scoreX(totalBeats(pool.st),pool.w)+Math.max(800,pool.width/pool.glyphScale),estimatedBytes=Math.ceil(total*pool.glyphScale*dpr)*Math.ceil(SCORE_HEIGHT*dpr)*4;return {fallback:true,estimatedBytes,raster:false,prep}}
     const {element,tiles,bytes}=scorePool.raster;
-    let pixels=0;for(const c of element.children){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i])pixels++}
+    let pixels=0;for(const c of scorePool.raster.canvases){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i])pixels++}
     draw();let max=0,compared=0;
     for(let i=0;i<beats.length;i++){scoreViewBeat=beats[i];positionScore();const after=capture();if(after.length!==before[i].length)throw Error('note count mismatch');
      for(let j=0;j<after.length;j++){if(after[j].beat!==before[i][j].beat)throw Error('note beat mismatch');for(const key of ['x','y','w','h'])max=Math.max(max,Math.abs(after[j][key]-before[i][j][key]));compared++}
@@ -44,9 +44,9 @@ async function auditRaster(browser,port){
     scoreViewBeat=0;positionScore();const [beat,refs]=scoreMarks.entries().next().value;
     const beforeOpacity=getComputedStyle(refs.head).opacity;mark({beat,state:1,error:0},false);
     const afterOpacity=getComputedStyle(refs.head).opacity;if(refs.err.textContent!=='◎')throw Error('mark missing');
-    return {tiles,bytes,prep,pixels,compared,max,beforeOpacity,afterOpacity,raster:!!scoreGeometry.raster};
+    return {tiles,bytes,prep,pixels,compared,max,beforeOpacity,afterOpacity,raster:!!scoreGeometry.raster,connected:element.children.length,maxConnected:Math.ceil(scoreGeometry.width/scorePool.raster.tileCss)+3};
    });
-   if(result.fallback){assert(result.estimatedBytes>64*1024*1024,'unexpected raster fallback '+JSON.stringify(result));console.log('VISUAL_FALLBACK '+JSON.stringify({viewport,...result}));continue}assert(result.raster);assert(result.pixels>0);assert(result.tiles>1);assert(result.bytes<=64*1024*1024);assert(result.max<.05);assert.equal(result.beforeOpacity,'0');assert.equal(result.afterOpacity,'1');
+   if(result.fallback){assert(result.estimatedBytes>64*1024*1024,'unexpected raster fallback '+JSON.stringify(result));console.log('VISUAL_FALLBACK '+JSON.stringify({viewport,...result}));continue}assert(result.raster);assert(result.connected<=result.maxConnected);assert(result.connected<result.tiles);assert(result.pixels>0);assert(result.tiles>1);assert(result.bytes<=64*1024*1024);assert(result.max<.05);assert.equal(result.beforeOpacity,'0');assert.equal(result.afterOpacity,'1');
    assert.equal(errors.length,0,errors.join('; '));console.log('VISUAL '+JSON.stringify({viewport,...result}));
    await page.locator('#score').screenshot({path:'score-raster-'+viewport.dpr+'.png'});
   }finally{await context.close()}

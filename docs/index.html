@@ -389,7 +389,7 @@ async function prepareScoreRaster(pool,gen){
  const total=scoreX(totalBeats(pool.st),pool.w)+Math.max(800,pool.width/glyphScale);
  const pxTotal=Math.ceil(total*glyphScale*dpr),pxHeight=Math.ceil(SCORE_HEIGHT*dpr);
  if(!Number.isFinite(pxTotal)||pxTotal<=0||pxHeight>2048||pxTotal*pxHeight*4>SCORE_RASTER_LIMIT)return;
- const layer=document.createElement('div');layer.id='scoreRaster';layer.setAttribute('aria-hidden','true');layer.style.width=(pxTotal/dpr)+'px';
+ const layer=document.createElement('div'),canvases=[],tileCss=SCORE_RASTER_TILE_PX/dpr;layer.id='scoreRaster';layer.setAttribute('aria-hidden','true');layer.style.width=((Math.ceil(pool.width/tileCss)+3)*tileCss)+'px';
  const ink=pool.entries.map(m=>m.node.innerHTML.replace(/<text\b[^>]*>[\s\S]*?<\/text>/g,''));
  const lineX=pool.lineX,scale=glyphScale*dpr;
  try{
@@ -406,10 +406,23 @@ async function prepareScoreRaster(pool,gen){
    if(gen!==generation||pool!==scorePool||!latencyPriority)return;
    const canvas=document.createElement('canvas');canvas.width=count;canvas.height=pxHeight;
    const ctx=canvas.getContext('2d');if(!ctx)throw Error('canvas unavailable');ctx.drawImage(img,0,0,count,pxHeight);
-   canvas.style.left=(start/dpr)+'px';canvas.style.width=(count/dpr)+'px';layer.append(canvas);
+   canvas.style.width=(count/dpr)+'px';canvases.push(canvas);
   }
-  if(gen===generation&&pool===scorePool)pool.raster={element:layer,tiles:layer.children.length,bytes:pxTotal*pxHeight*4};
+  if(gen===generation&&pool===scorePool)pool.raster={element:layer,tiles:canvases.length,canvases,tileCss,bytes:pxTotal*pxHeight*4,mounted:new Map(),first:-1,last:-1,origin:0};
  }catch(e){console.warn('Score raster unavailable; retaining SVG',e)}
+}
+// The static raster, like the live SVG, has a bounded connected window.
+// All canvas pixels are ready before play; only neighboring tiles enter/leave the DOM.
+function positionRaster(g,x){
+ const r=g.raster,t=r.tileCss,left=x-g.anchor,right=left+g.width,end=r.tiles-1;
+ const first=Math.max(0,Math.min(end,Math.floor(left/t)-1)),last=Math.max(first,Math.min(end,Math.floor(right/t)+1));
+ if(first!==r.first||last!==r.last){
+  const origin=first*t;
+  for(const [i,c] of r.mounted)if(i<first||i>last){c.remove();r.mounted.delete(i)}
+  for(let i=first;i<=last;i++){const c=r.canvases[i];if(!r.mounted.has(i)){r.element.append(c);r.mounted.set(i,c)}const pos=((i-first)*t)+'px';if(c.style.left!==pos)c.style.left=pos}
+  r.first=first;r.last=last;r.origin=origin;
+ }
+ const tx=g.anchor-x+r.origin;if(g.lastRasterX!==tx){g.lastRasterX=tx;r.element.style.transform='translate3d('+tx+'px,0,0)'}
 }
 function draw(preserve=false){
  const oldBeat=scoreViewBeat,oldVisible=scoreViewVisible;scoreViewBeat=preserve?oldBeat:0;scoreViewVisible=preserve?oldVisible:false;scoreMarks.clear();
@@ -447,7 +460,7 @@ function mountScoreWindow(b,g){
  g.first=first;g.last=last;g.tileStart=first===0?0:Math.max(0,pool.lineX[first]-64);g.tileEnd=Math.min(total,g.tileStart+pool.span);
  g.content.setAttribute('transform','translate('+(-g.tileStart)+' 0)');
 }
-function positionScore(){if(!scoreGeometry)return;const g=scoreGeometry,{strip,head,anchor,glyphScale,w,map}=g,b=Math.max(0,Math.min(totalBeats(g.st),scoreViewBeat)),x=scoreX(b,w)*glyphScale;mountScoreWindow(b,g);const tx=anchor-x+g.tileStart*glyphScale;if(g.lastStripX!==tx){g.lastStripX=tx;strip.style.transform='translate3d('+tx+'px,0,0)'}if(g.raster){const rasterX=anchor-x;if(g.lastRasterX!==rasterX){g.lastRasterX=rasterX;g.raster.element.style.transform='translate3d('+rasterX+'px,0,0)'}}const left=Math.round((anchor+(scoreNotationX(b,w,map)*glyphScale-x))*1000)/1000,hidden=!run||!scoreViewVisible||!g.cursor.checked;if(g.headX!==left){g.headX=left;head.style.transform='translate3d('+left+'px,0,0)'}if(head.hidden!==hidden)head.hidden=hidden}
+function positionScore(){if(!scoreGeometry)return;const g=scoreGeometry,{strip,head,anchor,glyphScale,w,map}=g,b=Math.max(0,Math.min(totalBeats(g.st),scoreViewBeat)),x=scoreX(b,w)*glyphScale;mountScoreWindow(b,g);const tx=anchor-x+g.tileStart*glyphScale;if(g.lastStripX!==tx){g.lastStripX=tx;strip.style.transform='translate3d('+tx+'px,0,0)'}if(g.raster)positionRaster(g,x);const left=Math.round((anchor+(scoreNotationX(b,w,map)*glyphScale-x))*1000)/1000,hidden=!run||!scoreViewVisible||!g.cursor.checked;if(g.headX!==left){g.headX=left;head.style.transform='translate3d('+left+'px,0,0)'}if(head.hidden!==hidden)head.hidden=hidden}
 function refreshScoreGeometry(){const viewport=$('score');if(!viewport.clientWidth)return;if(!scoreGeometry||!scoreGeometry.strip.isConnected||scoreGeometry.st!==stages[stage]||scoreGeometry.pool.bars!==stages[stage].bars||Math.abs(scoreGeometry.width-viewport.clientWidth)>.5)draw(true);else positionScore()}
 function scrollScore(beat,visible){scoreViewBeat=beat;scoreViewVisible=visible;if(!scoreGeometry||!scoreGeometry.strip.isConnected)refreshScoreGeometry();else positionScore()}
 function mark(n,animate=true){if(!n.state)return;const g=scoreMarks.get(n.beat);if(!g||!g.head||!g.err)return;const a=Math.abs(n.error),color=n.state===2?'#c44262':a<=10?'#d18b00':a<=25?'#00a383':a<=45?'#e06d00':'#8a7f99';g.head.setAttribute('fill',color);g.head.setAttribute('data-score-mark','1');const e=g.err;e.setAttribute('fill',color);e.setAttribute('font-size','14');e.setAttribute('font-weight','700');e.textContent=n.state===2?'×':a<=10?'◎':a<=25?'○':a<=45?'△':'・';if(n.state===1&&a<=45&&!reducedFx.matches&&!latencyPriority){if(animate)hitRing(g.head,color,a<=10);return {head:g.head,color,big:a<=10}}}function hitRing(h,color,big){const sc=$('score'),head=$('playhead');if(!sc||!head)return;let r=sc.querySelector('.hitRing');if(!r){r=document.createElement('i');r.className='hitRing';sc.append(r)}r.style.left=(scoreGeometry?.headX??0)+'px';r.style.borderColor=color;r.getAnimations().forEach(a=>a.cancel());r.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(-50%,-50%) scale('+(big?1.5:1.15)+')',opacity:0}],{duration:big?300:240,easing:'ease-out'})}function comboChime(c){if(!$('accentEnabled').checked||!ac||ac.state!=='running')return;const t=ac.currentTime+.02,base=c>=50?79:c>=30?76:72;[0,4,7,12].forEach((d,i)=>tone(t+i*.055,base+d,.07,i===3?.3:.12,'triangle'))}
