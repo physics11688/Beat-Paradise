@@ -1,7 +1,7 @@
 name: Clean v0.73 frame diagnosis
 on:
   push:
-    branches: ['codex/layout-52746990088']
+    branches: ['codex/stall-guard-52755286268']
     paths: ['docs/index.html', 'tests/perf-clean.cjs', '.github/workflows/perf-clean.yml']
   workflow_dispatch:
 permissions:
@@ -14,16 +14,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: T-hits-0, song: Turbo Quest, cpu: 8, input: hits, order: 'control ripple pool all'}
-          - {id: T-hits-1, song: Turbo Quest, cpu: 8, input: hits, order: 'all pool ripple control'}
-          - {id: T-none-0, song: Turbo Quest, cpu: 8, input: none, order: 'control all'}
-          - {id: T-none-1, song: Turbo Quest, cpu: 8, input: none, order: 'all control'}
-          - {id: E-hits-0, song: Electric Signal, cpu: 8, input: hits, order: 'control ripple pool all'}
-          - {id: E-hits-1, song: Electric Signal, cpu: 8, input: hits, order: 'all pool ripple control'}
-          - {id: E-none-0, song: Electric Signal, cpu: 8, input: none, order: 'control all'}
-          - {id: E-none-1, song: Electric Signal, cpu: 8, input: none, order: 'all control'}
-          - {id: delay-175, song: Turbo Quest, cpu: 8, input: hits, delay: 175, order: 'control guard all'}
-          - {id: delay-220, song: Turbo Quest, cpu: 8, input: hits, delay: 220, order: 'control guard all'}
+          - {id: hits-0, song: Turbo Quest, cpu: 8, input: hits, delay: 0, order: 'control adaptive'}
+          - {id: hits-175, song: Turbo Quest, cpu: 8, input: hits, delay: 175, order: 'control adaptive'}
+          - {id: hits-220, song: Turbo Quest, cpu: 8, input: hits, delay: 220, order: 'control adaptive'}
+          - {id: none, song: Turbo Quest, cpu: 8, input: none, order: 'adaptive control'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -56,49 +50,4 @@ jobs:
         if: always()
         with:
           name: perf-${{ matrix.id }}
-          path: perf-*.json
-
-  trace:
-    runs-on: ubuntu-latest
-    timeout-minutes: 16
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - {id: trace-electric, song: Electric Signal, cpu: 8, input: none, order: 'all control'}
-          - {id: trace-electric-hits, song: Electric Signal, cpu: 8, input: hits, order: 'control all'}
-          - {id: trace-none, song: Turbo Quest, cpu: 8, input: none, order: 'control all'}
-          - {id: trace-hits, song: Turbo Quest, cpu: 8, input: hits, order: 'all control'}
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          sparse-checkout: |
-            docs/index.html
-            tests/perf-clean.cjs
-          sparse-checkout-cone-mode: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: |
-          node tests/perf-clean.cjs --validate
-          npm install --no-save --no-package-lock playwright-core@1.51.1
-          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
-      - run: |
-          i=0
-          status=0
-          for name in $ORDER; do
-            i=$((i+1))
-            PERF_CASE=$name PERF_TRIAL=$i node tests/perf-clean.cjs || status=1
-          done
-          exit "$status"
-        env:
-          PERF_TRACE: 1
-          PERF_CPU: ${{ matrix.cpu }}
-          PERF_SONG: ${{ matrix.song }}
-          PERF_INPUT: ${{ matrix.input }}
-          ORDER: ${{ matrix.order }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: trace-${{ matrix.id }}
           path: perf-*.json

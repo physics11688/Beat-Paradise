@@ -5,35 +5,18 @@ const http = require('node:http');
 const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
-const cases=['control','ripple','pool','guard','all'];
+const cases=['control','adaptive'];
+const STALL="if(lastFrameTime&&stamp-lastFrameTime>=50&&!(lastFrameTime<run.recoverUntil))run.recoverUntil=stamp+40;const recovering=stamp<run.recoverUntil;";
 const original = fs.readFileSync('docs/index.html', 'utf8');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
   return html.replace(from, to);
 }
 function fixture(name) {
-  let html = original;
-  if(['ripple','pool','all'].includes(name)){
-    html=replaceOnce(html,'ring.getAnimations().forEach(a=>a.cancel());ring.animate(', 'ring._bpAnim?.cancel();ring._bpAnim=ring.animate(');
-  }
-  if(['pool','all'].includes(name)){
-    // Avoid rebuilding keyframes, animations and arrays at every tap.
-    for(const [id,key] of [['ring','1'],['el','big'],['r','big']]){
-      const token=id+'._bpAnim='+id+'.animate(';
-      const pos=html.indexOf(token);assert(pos>0);
-      html=replaceOnce(html,token,'if('+id+'._bpAnim&&'+id+'._variant==='+key+'){'+id+'._bpAnim.play()}else '+token);
-      const end=html.indexOf("easing:'ease-out'})",pos)+19;
-      assert(html.slice(end-2,end)==='})');
-      html=html.slice(0,end)+';'+id+'._variant='+key+';'+html.slice(end);
-    }
-    html=replaceOnce(html,'const batch=visualQueue.splice(0);','const batch=visualQueue;');
-    html=replaceOnce(html,'const item=batch.at(-1);','const item=batch.at(-1);batch.length=0;');
-    html=replaceOnce(html,'let list=[];try{list=Array.from(navigator.getGamepads?.()||[]).filter(Boolean)}catch{}', 'let pads;try{pads=navigator.getGamepads?.()}catch{}if(!pads?.some(Boolean)&&!padStates.size&&padLastStatus){padLoop=setTimeout(pollPads,4);return}const list=pads?pads.filter(Boolean):[];');
-  }
-  if(['guard','all'].includes(name)){
-    html=replaceOnce(html,'run.start-run.window-.045','run.start-run.window-.250');
-    html=replaceOnce(html,'run.maxCorrection+.045','run.maxCorrection+.250');
-  }
+  if(name==='adaptive')return original;
+  let html=replaceOnce(original, STALL, "");
+  html=replaceOnce(html,'if(!run.demo&&!recovering){const cutoff=', 'if(!run.demo){const cutoff=');
+  html=replaceOnce(html,'if(!recovering&&b>=totalBeats(stages[stage])+Math.max(', 'if(b>=totalBeats(stages[stage])+Math.max(');
   return html;
 }
 if (process.argv.includes('--validate')) {
@@ -196,13 +179,25 @@ async function main() {
       const samples = new Float64Array(Math.ceil((lastBeat-start+5000)/4));
       const timestamps = new Float64Array(samples.length);
       let count=0, last=0, probe=0, events=0, maxDelivery=0, completed=false;
+      let induced=0;
+      const stalls=delay?due.filter((t,i)=>i%24===5&&t<lastBeat-1000):[];
+      const blockers=stalls.map(t=>setTimeout(()=>{
+        const until=t+delay;induced++;
+        while(performance.now()<until){}
+      },Math.max(0,t-8-performance.now())));
       const timers = due.map(t => setTimeout(() => {
+        function deliver(){
         if (run === r) {
           events++;
           maxDelivery = Math.max(maxDelivery, performance.now()-t);
           hit('touch',t);
         }
-      }, Math.max(0,t+delay-performance.now())));
+        }
+        if(stalls.some(s=>t>=s&&t<s+delay)){
+          // Deliver queued taps after the game has run its first resumed frame.
+          requestAnimationFrame(()=>setTimeout(deliver,0));
+        }else deliver();
+      }, Math.max(0,t-performance.now())));
       try {
         await new Promise((resolve,reject) => {
           const watchdog = setTimeout(() => reject(Error('Song did not finish')), lastBeat-start+10000);
@@ -221,7 +216,7 @@ async function main() {
         });
       } finally {
         cancelAnimationFrame(probe);
-        for (const timer of timers) clearTimeout(timer);
+        for (const timer of [...timers,...blockers]) clearTimeout(timer);
       }
       if(tracing)performance.mark('PERF_CLEAN_END');
       const long=[], countIn=[], active=[];
@@ -234,7 +229,7 @@ async function main() {
         if(gap>25) long.push({gap,at:t-firstBeat});
         if(t<=lastBeat) active.push(gap);
       }
-      return {count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
+      return {induced,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
         activeFrames:active.length,events,expected:due.length,done:r.done,targets:r.targets.length,
         points:r.points,extra:r.extra,completed,maxDelivery,probeLeadMs:firstBeat-start,songMs:lastBeat-firstBeat};
     }, {input,tracing,delay});
@@ -287,6 +282,7 @@ async function main() {
     assert(result.count > 1000 && result.completed);
     assert.equal(result.events, result.expected);
     assert.equal(result.expected, input === 'hits' ? result.targets : 0);
+    if(delay)assert(result.induced>0);
     if(delay && name==='control'){assert(result.extra>0);return}
     assert.equal(result.points, result.events*1000);
     assert.equal(result.extra,0);
