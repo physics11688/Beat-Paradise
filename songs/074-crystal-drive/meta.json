@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 74,
+  "title": "Crystal Drive",
+  "genre": "fusion",
+  "label": "フュージョン",
+  "icon": "🎸",
+  "bpm": 132,
+  "key": "D major",
+  "lead": "electric guitar",
+  "seconds": 78,
+  "caption": "Upbeat 1980s Japanese fusion with a soaring lead guitar, synth brass, busy electric bass and crisp straight drums, at 132 BPM in D major, 4/4. A clear, memorable electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Liberty Cadence"
+ },
+ "seed": 7433,
+ "try_": 1,
+ "generate_seconds": 3350,
+ "report": {
+  "file": "ai-ace-crystal-drive.mp3",
+  "bpm": 133,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -1.096,
+  "salience": 2.6,
+  "salience_median": 0.98,
+  "duration": 83.594,
+  "peak": 0.8414,
+  "empty_bars": 4,
+  "charts": {
+   "Crystal Drive Easy": 75,
+   "Crystal Drive Normal": 131,
+   "Crystal Drive": 177
+  },
+  "tempo_wander_ms": 1.53,
+  "pulse": 1.99
+ }
+}
