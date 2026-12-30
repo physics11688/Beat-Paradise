@@ -1,0 +1,37 @@
+{
+ "song": {
+  "id": 35,
+  "title": "Blue Horizon",
+  "genre": "fusion",
+  "label": "フュージョン",
+  "icon": "🎸",
+  "bpm": 124,
+  "key": "E-flat major",
+  "lead": "lead synthesizer and electric guitar in unison",
+  "seconds": 83,
+  "caption": "Bright Japanese jazz fusion with a catchy unison synth-and-guitar melody, slap bass, electric piano and tight straight-eighth drums, at 124 BPM in E-flat major, 4/4. A clear, memorable lead synthesizer and electric guitar in unison plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals.",
+  "was": "Velvet Beat"
+ },
+ "seed": 3533,
+ "try_": 1,
+ "generate_seconds": 3158,
+ "report": {
+  "file": "ai-ace-blue-horizon.mp3",
+  "bpm": 123,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -1.171,
+  "salience": 3.13,
+  "salience_median": 0.96,
+  "duration": 87.95121,
+  "peak": 0.8414,
+  "empty_bars": 1,
+  "charts": {
+   "Blue Horizon Easy": 75,
+   "Blue Horizon Normal": 118,
+   "Blue Horizon": 187
+  },
+  "tempo_wander_ms": 2.65,
+  "pulse": 4.07
+ }
+}

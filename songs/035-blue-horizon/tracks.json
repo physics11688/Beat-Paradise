@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Blue Horizon Easy",
+  "bpm": 123,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-blue-horizon.mp3",
+  "peak": 0.8414,
+  "duration": 87.95121
+ },
+ {
+  "title": "Blue Horizon Normal",
+  "bpm": 123,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-blue-horizon.mp3",
+  "peak": 0.8414,
+  "duration": 87.95121
+ },
+ {
+  "title": "Blue Horizon",
+  "bpm": 123,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-blue-horizon.mp3",
+  "peak": 0.8414,
+  "duration": 87.95121
+ }
+]
