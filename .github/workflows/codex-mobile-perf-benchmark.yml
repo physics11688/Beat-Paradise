@@ -1,7 +1,7 @@
-name: Compact SVG score full-song comparison
+name: Lazy catalog and compact SVG full-song comparison
 on:
   push:
-    branches: [codex/mobile-perf-compact-svg-20261230]
+    branches: [codex/mobile-perf-lazy-catalog-20261230]
     paths:
       - '.github/workflows/codex-mobile-perf-benchmark.yml'
       - 'tests/mobile-perf-browser.cjs'
@@ -69,7 +69,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: mobile-perf-compact-svg-cpu-${{ matrix.cpu }}-order-${{ matrix.reverse }}
+          name: mobile-perf-lazy-catalog-cpu-${{ matrix.cpu }}-order-${{ matrix.reverse }}
           path: |
             mobile-perf-results.json
             mobile-perf-console.log
