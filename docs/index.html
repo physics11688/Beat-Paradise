@@ -346,43 +346,67 @@ function rhythmGlyphs(bar,base,barIndex,w,positions){
  if(Math.abs(beat-4)>1e-8)throw Error('4/4小節の音価が不正: '+beat);
  return out.join('');
 }
-// Keep engraving in world coordinates, but mount only a rolling window of bars.
+// Prepared score nodes: one chart cache, fixed SVG surface, rolling connected window.
 const SCORE_OVERSCAN=2,SVG_NS='http://www.w3.org/2000/svg';
-let scoreGeometry=null,scoreViewBeat=0,scoreViewVisible=false;const scoreMarks=new Map();
+let scoreGeometry=null,scoreViewBeat=0,scoreViewVisible=false,scorePool=null;const scoreMarks=new Map();
+function prepareScorePool(st,layout,total){
+ const {w,glyphScale,width,map}=layout;
+ if(scorePool&&scorePool.st===st&&scorePool.bars===st.bars&&scorePool.w===w&&scorePool.width===width&&scorePool.glyphScale===glyphScale&&(scorePool.run===run||scorePool.run===null)){scorePool.run=run;return scorePool}
+ const bars=st.bars,entries=[],lines=[],lineX=[],endBar=bars.length-1;
+ for(let i=0;i<=bars.length;i++){
+  const x=scoreBarlineX(st,i,w,map),line=document.createElementNS(SVG_NS,'path');
+  line.setAttribute('data-barline',i);line.setAttribute('d','M'+x+' 42V74');lines.push(line);lineX.push(x);
+ }
+ for(let i=0;i<bars.length;i++){
+  const node=document.createElementNS(SVG_NS,'g'),base=scoreX(map.starts[i],w);
+  node.setAttribute('data-score-bar',i);node.innerHTML=swingMark(st,i,base)+meterMark(st,i,base)+rhythmGlyphs(bars[i],base,i,w,map.bars[i].positions);
+  const keys=[],marks=[];node.querySelectorAll('[data-beat]').forEach(n=>{const key=Number(n.dataset.beat);keys.push(key);marks.push([key,{head:n.querySelector('.head'),err:n.querySelector('.err')}])});
+  entries.push({node,keys,marks});
+ }
+ // Bound the surface for every possible window, including the final staff tail.
+ // Keeping its dimensions constant avoids resize/reallocation at measure changes.
+ let span=0;
+ for(let i=0;i<bars.length;i++){
+  const visibleLast=barIndexAt(map.starts,map.starts[i+1]+width/(glyphScale*w));
+  const first=Math.max(0,i-SCORE_OVERSCAN),last=Math.min(endBar,visibleLast+SCORE_OVERSCAN);
+  const x=first===0?0:Math.max(0,lineX[first]-64),end=last===endBar?total:Math.min(total,lineX[last+1]+64);
+  span=Math.max(span,end-x);
+ }
+ scorePool={st,bars,w,width,glyphScale,run,entries,lines,lineX,span};return scorePool;
+}
 function draw(preserve=false){
  const oldBeat=scoreViewBeat,oldVisible=scoreViewVisible;scoreViewBeat=preserve?oldBeat:0;scoreViewVisible=preserve?oldVisible:false;scoreMarks.clear();
- const st=stages[stage],viewport=$('score'),layout=scoreViewportLayout(viewport.clientWidth||Math.max(220,window.innerWidth-26),st),{w,glyphScale,viewHeight,viewY}=layout,total=scoreX(totalBeats(st),w)+Math.max(800,layout.width/glyphScale);
- const s='<svg id="scoreStrip" height="'+SCORE_HEIGHT+'" role="img" aria-label="連続スクロール打楽器譜"><g stroke="#262330" stroke-width="1"><g id="scoreStaff"></g><g id="scoreBarLines"></g></g><g id="scoreNotes" fill="#262330"></g></svg>';
+ const st=stages[stage],viewport=$('score'),layout=scoreViewportLayout(viewport.clientWidth||Math.max(220,window.innerWidth-26),st),{w,glyphScale,viewHeight,viewY}=layout,total=scoreX(totalBeats(st),w)+Math.max(800,layout.width/glyphScale),pool=prepareScorePool(st,layout,total);
+ const span=pool.span;let staff='';for(let y=42;y<=74;y+=8)staff+='<path d="M0 '+y+'H'+span+'"/>';
+ const s='<svg id="scoreStrip" width="'+(span*glyphScale)+'" height="'+SCORE_HEIGHT+'" viewBox="0 '+viewY+' '+span+' '+viewHeight+'" role="img" aria-label="連続スクロール打楽器譜"><g id="scoreStaff" stroke="#262330" stroke-width="1">'+staff+'</g><g id="scoreContent"><g id="scoreBarLines" stroke="#262330" stroke-width="1"></g><g id="scoreNotes" fill="#262330"></g></g></svg>';
  viewport.innerHTML=s+'<div class="clef"><svg viewBox="'+((49-49/glyphScale)/2)+' '+viewY+' '+(49/glyphScale)+' '+viewHeight+'"><g stroke="#262330">'+[42,50,58,66,74].map(y=>'<path d="M-200 '+y+'H249"/>').join('')+'</g><g fill="#262330"><rect x="8" y="48" width="4" height="20"/><rect x="16" y="48" width="4" height="20"/><text x="27" y="56" font-size="19" font-weight="bold">4</text><text x="27" y="75" font-size="19" font-weight="bold">4</text></g></svg></div><div id="playhead" hidden></div><span class="hint">先の音符を読もう →</span>';
- scoreGeometry={...layout,st,total,strip:$('scoreStrip'),head:$('playhead'),staff:$('scoreStaff'),barLines:$('scoreBarLines'),notes:$('scoreNotes'),cursor:$('cursorOn'),mounted:new Map(),lines:new Map(),targets:new Map(run?.targets.map(n=>[n.beat,n])||[]),first:-1,last:-1,tileStart:0,tileEnd:0};
+ scoreGeometry={...layout,st,total,pool,strip:$('scoreStrip'),head:$('playhead'),content:$('scoreContent'),staff:$('scoreStaff'),barLines:$('scoreBarLines'),notes:$('scoreNotes'),cursor:$('cursorOn'),mounted:new Map(),lines:new Map(),targets:new Map(run?.targets.map(n=>[n.beat,n])||[]),first:-1,last:-1,tileStart:0,tileEnd:0};
  positionScore();
 }
 function scoreVisibleRange(b,g){
- const {w,anchor,glyphScale,width,map,st}=g,left=scoreX(b,w)-anchor/glyphScale,right=left+width/glyphScale;
- const first=barIndexAt(map.starts,(left-scoreX(0,w))/w),last=barIndexAt(map.starts,(right-scoreX(0,w))/w);
- return {first,last};
+ const {w,anchor,glyphScale,width,map}=g,left=scoreX(b,w)-anchor/glyphScale,right=left+width/glyphScale;
+ const first=barIndexAt(map.starts,(left-scoreX(0,w))/w),last=barIndexAt(map.starts,(right-scoreX(0,w))/w);return {first,last};
 }
 function mountScoreWindow(b,g){
- const {st,map,w,glyphScale,viewY,viewHeight,total}=g,{first:visibleFirst,last:visibleLast}=scoreVisibleRange(b,g),endBar=st.bars.length-1;
- // One extra bar of hysteresis avoids DOM churn around every bar boundary.
- if(g.first>=0&&(g.first===0||visibleFirst>g.first)&&(g.last===endBar||visibleLast<g.last))return;
+ const {st,map,w,glyphScale,pool,total}=g,endBar=st.bars.length-1;
+ // Fast path: the viewport stays inside the existing safe window.
+ const leftBeat=b-g.anchor/(glyphScale*w),rightBeat=leftBeat+g.width/(glyphScale*w);
+ if(g.first>=0&&(g.first===0||leftBeat>=map.starts[g.first+1])&&(g.last===endBar||rightBeat<map.starts[g.last]))return;
+ const {first:visibleFirst,last:visibleLast}=scoreVisibleRange(b,g);
  const first=Math.max(0,visibleFirst-SCORE_OVERSCAN),last=Math.min(endBar,visibleLast+SCORE_OVERSCAN);
  if(first===g.first&&last===g.last)return;
  for(const [i,m] of g.mounted){if(i<first||i>last){m.node.remove();for(const key of m.keys)scoreMarks.delete(key);g.mounted.delete(i)}}
  for(const [i,line] of g.lines){if(i<first||i>last+1){line.remove();g.lines.delete(i)}}
- for(let i=first;i<=last+1;i++){if(g.lines.has(i))continue;const line=document.createElementNS(SVG_NS,'path');line.setAttribute('data-barline',i);line.setAttribute('d','M'+scoreBarlineX(st,i,w,map)+' 42V74');g.barLines.append(line);g.lines.set(i,line)}
- for(let i=first;i<=last;i++){
+ for(let i=first;i<=last+1;i++){if(g.lines.has(i))continue;const line=pool.lines[i];g.barLines.append(line);g.lines.set(i,line)}
+ // Insert back-to-front; the next cached node is the correct sibling even for reverse scrolling.
+ for(let i=last;i>=first;i--){
   if(g.mounted.has(i))continue;
-  const node=document.createElementNS(SVG_NS,'g'),base=scoreX(map.starts[i],w);
-  node.setAttribute('data-score-bar',i);node.innerHTML=swingMark(st,i,base)+meterMark(st,i,base)+rhythmGlyphs(st.bars[i],base,i,w,map.bars[i].positions);
-  // Keep DOM order consistent when scrolling backwards as well as forwards.
-  const next=[...g.mounted.keys()].filter(k=>k>i).sort((a,b)=>a-b)[0];g.notes.insertBefore(node,next===undefined?null:g.mounted.get(next).node);
-  const keys=[];node.querySelectorAll('[data-beat]').forEach(n=>{const key=Number(n.dataset.beat);keys.push(key);scoreMarks.set(key,{head:n.querySelector('.head'),err:n.querySelector('.err')});const target=g.targets.get(key);if(target?.state)mark(target,false)});
-  g.mounted.set(i,{node,keys});
+  const m=pool.entries[i],next=g.mounted.get(i+1)?.node||null;g.notes.insertBefore(m.node,next);
+  for(const [key,refs] of m.marks){scoreMarks.set(key,refs);const target=g.targets.get(key);if(target?.state)mark(target,false)}
+  g.mounted.set(i,m);
  }
- g.first=first;g.last=last;g.tileStart=first===0?0:Math.max(0,scoreBarlineX(st,first,w,map)-64);g.tileEnd=last===endBar?total:Math.min(total,scoreBarlineX(st,last+1,w,map)+64);
- const span=g.tileEnd-g.tileStart;g.strip.setAttribute('width',span*glyphScale);g.strip.setAttribute('viewBox',g.tileStart+' '+viewY+' '+span+' '+viewHeight);
- let staff='';for(let y=42;y<=74;y+=8)staff+='<path d="M'+g.tileStart+' '+y+'H'+g.tileEnd+'"/>';g.staff.innerHTML=staff;
+ g.first=first;g.last=last;g.tileStart=first===0?0:Math.max(0,pool.lineX[first]-64);g.tileEnd=Math.min(total,g.tileStart+pool.span);
+ g.content.setAttribute('transform','translate('+(-g.tileStart)+' 0)');
 }
 function positionScore(){if(!scoreGeometry)return;const g=scoreGeometry,{strip,head,anchor,glyphScale,w,map}=g,b=Math.max(0,Math.min(totalBeats(g.st),scoreViewBeat)),x=scoreX(b,w)*glyphScale;mountScoreWindow(b,g);const transform='translate3d('+(anchor-x+g.tileStart*glyphScale)+'px,0,0)';if(strip.style.transform!==transform)strip.style.transform=transform;const left=(anchor+(scoreNotationX(b,w,map)*glyphScale-x))+'px',hidden=!run||!scoreViewVisible||!g.cursor.checked;if(head.style.left!==left)head.style.left=left;if(head.hidden!==hidden)head.hidden=hidden}
 function refreshScoreGeometry(){const viewport=$('score');if(!viewport.clientWidth)return;if(!scoreGeometry||!scoreGeometry.strip.isConnected||Math.abs(scoreGeometry.width-viewport.clientWidth)>.5)draw(true);else positionScore()}
