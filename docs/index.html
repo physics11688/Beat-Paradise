@@ -416,6 +416,63 @@ function rhythmGlyphs(bar,base,barIndex,w,positions,compact=false){
 // Prepared score nodes: one chart cache, fixed SVG surface, rolling connected window.
 const SCORE_OVERSCAN=1,SVG_NS='http://www.w3.org/2000/svg';
 let scoreGeometry=null,scoreViewBeat=0,scoreViewVisible=false,scorePool=null;const scoreMarks=new Map();
+// Compile trusted engraving markup into plain descriptors. Only the small
+// rolling window owns actual SVG nodes; every slot is allocated before play.
+const SCORE_SLOT_TAGS=['g','path','text','ellipse','circle','rect'];
+function compileScoreBar(markup){
+ const parts=[],counts=Object.create(null),stack=[],marks=[],groups=new Map();
+ const tokens=/<\/?([a-z][\w-]*)([^>]*)>|([^<]+)/gi,attributes=/([\w:-]+)="([^"]*)"/g;let m,cursor=0;
+ while((m=tokens.exec(markup))!==null){
+  if(m.index!==cursor)throw Error('Unsupported score markup');cursor=tokens.lastIndex;
+  if(m[3]!==undefined){const p=parts[stack[stack.length-1]];if(!p||p.tag!=='text')throw Error('Unexpected score text');p.text+=m[3];continue}
+  if(m[0][1]==='/'){const i=stack.pop();if(i===undefined||parts[i].tag!==m[1])throw Error('Unbalanced score glyph');continue}
+  const tag=m[1];if(!SCORE_SLOT_TAGS.includes(tag))throw Error('Unexpected score glyph '+tag);
+  const attrs=Object.create(null),names=[];attributes.lastIndex=0;let pair;while((pair=attributes.exec(m[2]))!==null){attrs[pair[1]]=pair[2];names.push(pair[1])}
+  const index=parts.length,parent=stack.length?stack[stack.length-1]:-1,ordinal=counts[tag]||0;counts[tag]=ordinal+1;parts.push({tag,ordinal,parent,attrs,names,text:''});
+  if(attrs['data-beat']!==undefined){const mark={key:Number(attrs['data-beat']),head:-1,err:-1};groups.set(index,mark);marks.push(mark)}
+  const mark=groups.get(parent);if(mark){if(attrs.class==='head')mark.head=index;if(attrs.class==='err')mark.err=index}
+  if(!m[2].endsWith('/'))stack.push(index);
+ }
+ if(cursor!==markup.length||stack.length||marks.some(m=>m.head<0||m.err<0))throw Error('Incomplete score glyph descriptor');
+ return {parts,counts,marks};
+}
+function makeScoreSlot(counts,maxMarks){
+ const node=document.createElementNS(SVG_NS,'g'),records=Object.create(null);
+ for(const tag of SCORE_SLOT_TAGS){const list=[];for(let i=0;i<(counts[tag]||0);i++){const n=document.createElementNS(SVG_NS,tag),text=tag==='text'?document.createTextNode(''):null;if(text)n.append(text);list.push({node:n,text,attrs:null,names:[]})}records[tag]=list}
+ const pairs=Array.from({length:maxMarks},()=>[0,{head:null,err:null,baseFill:null,color:null,symbol:null}]);
+ return {node,records,live:[],refs:[],pairs,keys:[],marks:[],barIndex:-1,inUse:false,used:0};
+}
+function scoreGradeText(n,value){const t=n.firstChild;if(t&&t.nodeType===3){if(t.data!==value)t.data=value}else if(n.textContent!==value)n.textContent=value}
+function resetScoreSlotInk(slot){
+ for(const [,r] of slot.marks){if(r.color===null)continue;if(r.baseFill===null)r.head.removeAttribute('fill');else r.head.setAttribute('fill',r.baseFill);r.err.removeAttribute('fill');r.err.setAttribute('font-size','10');r.err.removeAttribute('font-weight');scoreGradeText(r.err,'');r.color=null;r.symbol=null}
+}
+function configureScoreSlot(slot,entry,i){
+ resetScoreSlotInk(slot);
+ for(const record of slot.live)record.node.remove();
+ slot.live.length=0;slot.refs.length=0;slot.keys.length=0;slot.marks.length=0;
+ slot.node.setAttribute('data-score-bar',i);
+ for(let j=0;j<entry.parts.length;j++){
+  const p=entry.parts[j],r=slot.records[p.tag][p.ordinal],n=r.node,old=r.attrs;
+  for(const k of r.names)if(!Object.hasOwn(p.attrs,k))n.removeAttribute(k);
+  for(const k of p.names)if(!old||old[k]!==p.attrs[k])n.setAttribute(k,p.attrs[k]);
+  r.attrs=p.attrs;r.names=p.names;if(r.text&&r.text.data!==p.text)r.text.data=p.text;
+  (p.parent<0?slot.node:slot.refs[p.parent]).append(n);slot.refs[j]=n;slot.live.push(r);
+ }
+ for(let j=0;j<entry.marks.length;j++){
+  const def=entry.marks[j],pair=slot.pairs[j],r=pair[1];pair[0]=def.key;r.head=slot.refs[def.head];r.err=slot.refs[def.err];r.baseFill=entry.parts[def.head].attrs.fill??null;r.color=null;r.symbol=null;slot.keys.push(def.key);slot.marks.push(pair);
+ }
+ slot.barIndex=i;
+}
+function preparedScoreSlot(pool,i){
+ let slot=pool.byBar.get(i);
+ if(!slot){for(const x of pool.slots)if(!x.inUse&&(!slot||x.barIndex===-1||x.used<slot.used)){slot=x;if(x.barIndex===-1)break}if(!slot)throw Error('Score slot capacity exceeded');if(slot.barIndex>=0)pool.byBar.delete(slot.barIndex);configureScoreSlot(slot,pool.entries[i],i);pool.byBar.set(i,slot)}
+ slot.used=++pool.serial;return slot;
+}
+function scheduleScoreSlotPrefetch(g){
+ if(!run||document.hidden||typeof requestIdleCallback!=='function'||!latencyPriority||g.prefetch)return;
+ const i=g.last+1;if(i>=g.pool.entries.length||g.pool.byBar.has(i))return;
+ g.prefetch=requestIdleCallback(deadline=>{g.prefetch=0;if(scoreGeometry!==g||!run||document.hidden||g.last+1!==i||g.pool.byBar.has(i))return;if(deadline.timeRemaining()>=5)preparedScoreSlot(g.pool,i)});
+}
 function prepareScorePool(st,layout,total){
  const {w,glyphScale,width,map}=layout;
  if(scorePool&&scorePool.st===st&&scorePool.bars===st.bars&&scorePool.w===w&&scorePool.width===width&&scorePool.glyphScale===glyphScale&&(scorePool.run===run||scorePool.run===null)){scorePool.run=run;return scorePool}
@@ -424,35 +481,26 @@ function prepareScorePool(st,layout,total){
   const x=scoreBarlineX(st,i,w,map),line=document.createElementNS(SVG_NS,'path');
   line.setAttribute('data-barline',i);line.setAttribute('d','M'+x+' 42V74');lines.push(line);lineX.push(x);
  }
- // Parse one SVG fragment, not one temporary parsing document per measure.
- const fragment=document.createElementNS(SVG_NS,'g'),markup=[];
+ // Build plain descriptors and determine the worst-case per-slot capacity.
+ const counts=Object.create(null);let maxMarks=0;
  for(let i=0;i<bars.length;i++){
-  const base=scoreX(map.starts[i],w);
-  markup.push('<g data-score-bar="'+i+'">'+swingMark(st,i,base)+meterMark(st,i,base)+rhythmGlyphs(bars[i],base,i,w,map.bars[i].positions,true)+'</g>');
+  const base=scoreX(map.starts[i],w),entry=compileScoreBar(swingMark(st,i,base)+meterMark(st,i,base)+rhythmGlyphs(bars[i],base,i,w,map.bars[i].positions,true));
+  entries.push(entry);for(const tag of SCORE_SLOT_TAGS)counts[tag]=Math.max(counts[tag]||0,entry.counts[tag]||0);maxMarks=Math.max(maxMarks,entry.marks.length);
  }
- fragment.innerHTML=markup.join('');
- for(const node of Array.from(fragment.children)){
-  const keys=[],marks=[];node.querySelectorAll('[data-beat]').forEach(n=>{const key=Number(n.dataset.beat),head=n.querySelector('.head'),err=n.querySelector('.err');keys.push(key);marks.push([key,{head,err,baseFill:head?.getAttribute('fill')??null,color:null,symbol:null}])});
-  entries.push({node,keys,marks});node.remove();
- }
+
  // Bound the surface for every possible window, including the final staff tail.
  // Keeping its dimensions constant avoids resize/reallocation at measure changes.
- let span=0;
+ let span=0,maxWindow=0;
  for(let i=0;i<bars.length;i++){
   const visibleLast=barIndexAt(map.starts,map.starts[i+1]+width/(glyphScale*w));
   const first=Math.max(0,i-SCORE_OVERSCAN),last=Math.min(endBar,visibleLast+SCORE_OVERSCAN);
   const x=first===0?0:Math.max(0,lineX[first]-64),end=last===endBar?total:Math.min(total,lineX[last+1]+64);
-  span=Math.max(span,end-x);
+  span=Math.max(span,end-x);maxWindow=Math.max(maxWindow,last-first+1);
  }
- scorePool={st,bars,w,width,glyphScale,layout,run,entries,lines,lineX,span};return scorePool;
+ const slots=Array.from({length:Math.min(bars.length,maxWindow+2)},()=>makeScoreSlot(counts,maxMarks));
+ scorePool={st,bars,w,width,glyphScale,layout,run,entries,lines,lineX,span,slots,byBar:new Map(),serial:0};return scorePool;
 }
-function resetScoreInk(pool){
- for(const entry of pool.entries)for(const [,r] of entry.marks){
-  if(r.color===null)continue;
-  if(r.baseFill===null)r.head.removeAttribute('fill');else r.head.setAttribute('fill',r.baseFill);
-  r.err.removeAttribute('fill');r.err.setAttribute('font-size','10');r.err.removeAttribute('font-weight');r.err.textContent='';r.color=null;r.symbol=null;
- }
-}
+function resetScoreInk(pool){for(const slot of pool.slots)resetScoreSlotInk(slot)}
 function draw(preserve=false){
  if(scoreGeometry)stopScoreMotion(scoreGeometry);const oldBeat=scoreViewBeat,oldVisible=scoreViewVisible;scoreViewBeat=preserve?oldBeat:0;scoreViewVisible=preserve?oldVisible:false;
  const st=stages[stage],viewport=$('score'),width=viewport.clientWidth||Math.max(220,window.innerWidth-26),g=scoreGeometry;
@@ -464,6 +512,7 @@ function draw(preserve=false){
  }
  scoreMarks.clear();
  const layout=scorePool&&scorePool.st===st&&scorePool.bars===st.bars&&scorePool.width===width?scorePool.layout:scoreViewportLayout(width,st),{w,glyphScale,viewHeight,viewY}=layout,total=scoreX(totalBeats(st),w)+Math.max(800,layout.width/glyphScale),pool=prepareScorePool(st,layout,total);
+ for(const slot of pool.slots)slot.inUse=false;
  const span=pool.span;let staff='';for(let y=42;y<=74;y+=8)staff+='<path d="M0 '+y+'H'+(width/glyphScale)+'"/>';
  const s='<svg id="scoreStrip" width="'+(span*glyphScale)+'" height="'+SCORE_HEIGHT+'" viewBox="0 '+viewY+' '+span+' '+viewHeight+'" role="img" aria-label="連続スクロール打楽器譜"><g id="scoreStaff"></g><g id="scoreContent"><g id="scoreBarLines" stroke="#262330" stroke-width="1"></g><g id="scoreNotes" fill="#262330"></g></g></svg>';
  viewport.innerHTML='<svg id="scoreFixedStaff" viewBox="0 '+viewY+' '+(width/glyphScale)+' '+viewHeight+'" aria-hidden="true"><g stroke="#262330" stroke-width="1">'+staff+'</g></svg>'+s+'<div class="clef"><svg viewBox="'+((49-49/glyphScale)/2)+' '+viewY+' '+(49/glyphScale)+' '+viewHeight+'"><g stroke="#262330">'+[42,50,58,66,74].map(y=>'<path d="M-200 '+y+'H249"/>').join('')+'</g><g fill="#262330"><rect x="8" y="48" width="4" height="20"/><rect x="16" y="48" width="4" height="20"/><text x="27" y="56" font-size="19" font-weight="bold">4</text><text x="27" y="75" font-size="19" font-weight="bold">4</text></g></svg></div><div id="playhead" hidden></div><span class="hint">先の音符を読もう →</span>';
@@ -481,19 +530,21 @@ function mountScoreWindow(b,g){
  const {first:visibleFirst,last:visibleLast}=scoreVisibleRange(b,g);
  const first=Math.max(0,visibleFirst-SCORE_OVERSCAN),last=Math.min(endBar,visibleLast+SCORE_OVERSCAN);
  if(first===g.first&&last===g.last)return;
- for(const [i,m] of g.mounted){if(i<first||i>last){m.node.remove();for(const key of m.keys)scoreMarks.delete(key);g.mounted.delete(i)}}
+ const initial=g.first<0;
+ for(const [i,m] of g.mounted){if(i<first||i>last){m.node.remove();for(const key of m.keys)scoreMarks.delete(key);g.mounted.delete(i);m.inUse=false}}
  for(const [i,line] of g.lines){if(i<first||i>last+1){line.remove();g.lines.delete(i)}}
  for(let i=first;i<=last+1;i++){if(g.lines.has(i))continue;const line=pool.lines[i];g.barLines.append(line);g.lines.set(i,line)}
  // Insert back-to-front; the next cached node is the correct sibling even for reverse scrolling.
  for(let i=last;i>=first;i--){
   if(g.mounted.has(i))continue;
-  const m=pool.entries[i],next=g.mounted.get(i+1)?.node||null;g.notes.insertBefore(m.node,next);
+  const m=preparedScoreSlot(pool,i),next=g.mounted.get(i+1)?.node||null;m.inUse=true;g.notes.insertBefore(m.node,next);
   for(const [key,refs] of m.marks){scoreMarks.set(key,refs);const target=g.targets.get(key);if(target?.state)mark(target,false)}
   g.mounted.set(i,m);
  }
  const px=w*glyphScale;g.windowMinBeat=first===0?-Infinity:map.starts[first+1]+g.anchor/px;g.windowMaxBeat=last===endBar?Infinity:map.starts[last]-(g.width-g.anchor)/px;
  g.first=first;g.last=last;g.tileStart=first===0?0:Math.max(0,pool.lineX[first]-64);g.tileEnd=Math.min(total,g.tileStart+pool.span);
  g.content.setAttribute('transform','translate('+(-g.tileStart)+' 0)');
+ if(initial&&!run)for(let i=last+1;i<=Math.min(endBar,last+2);i++)preparedScoreSlot(pool,i);
 }
 // Only the scrolling transform runs on the compositor. Scoring and notation still use audioAt().
 function stopScoreMotion(g){if(g.motion){g.motion.animation.cancel();g.motion=null;return true}return false}
@@ -518,11 +569,11 @@ function syncScoreMotion(g,stamp,rawBeat){
  }catch{stopScoreMotion(g);g.lastStripX=NaN;return false}
 }
 function positionScore(stamp=null,rawBeat=null){if(!scoreGeometry)return;const g=scoreGeometry,{strip,head,anchor,glyphScale,w,map}=g,b=Math.max(0,Math.min(totalBeats(g.st),scoreViewBeat)),x=scoreX(b,w)*glyphScale;mountScoreWindow(b,g);const tx=anchor-x+g.tileStart*glyphScale;const moving=Number.isFinite(stamp)?syncScoreMotion(g,stamp,rawBeat):!!(g.motion&&g.motion.run===run&&g.motion.tile===g.tileStart&&latencyPriority);
- if(moving)g.lastStripX=tx;else{const stopped=stopScoreMotion(g);if(stopped||g.lastStripX!==tx){g.lastStripX=tx;strip.style.transform=scoreTransform(tx)}}const left=map.identity?Math.round(anchor*1000)/1000:Math.round((anchor+(scoreNotationX(b,w,map)*glyphScale-x))*1000)/1000,hidden=!run||!scoreViewVisible||!g.cursor.checked;if(g.headX!==left){g.headX=left;head.style.transform='translate3d('+left+'px,0,0)'}if(head.hidden!==hidden)head.hidden=hidden}
+ if(moving)g.lastStripX=tx;else{const stopped=stopScoreMotion(g);if(stopped||g.lastStripX!==tx){g.lastStripX=tx;strip.style.transform=scoreTransform(tx)}}const left=map.identity?Math.round(anchor*1000)/1000:Math.round((anchor+(scoreNotationX(b,w,map)*glyphScale-x))*1000)/1000,hidden=!run||!scoreViewVisible||!g.cursor.checked;if(g.headX!==left){g.headX=left;head.style.transform='translate3d('+left+'px,0,0)'}if(head.hidden!==hidden)head.hidden=hidden;scheduleScoreSlotPrefetch(g)}
 function refreshScoreGeometry(){const viewport=$('score');if(!viewport.clientWidth)return;if(!scoreGeometry||!scoreGeometry.strip.isConnected||scoreGeometry.st!==stages[stage]||scoreGeometry.pool.bars!==stages[stage].bars||Math.abs(scoreGeometry.width-viewport.clientWidth)>.5){draw(true);if(run)requestPlayFrame()}else positionScore()}
 function scrollScore(beat,visible,stamp=null,rawBeat=null){scoreViewBeat=beat;scoreViewVisible=visible;if(!scoreGeometry||!scoreGeometry.strip.isConnected)refreshScoreGeometry();else positionScore(stamp,rawBeat)}
 function mark(n,animate=true){if(!n.state)return;const g=scoreMarks.get(n.beat);if(!g||!g.head||!g.err)return;const a=Math.abs(n.error),color=n.state===2?'#c44262':a<=10?'#d18b00':a<=25?'#00a383':a<=45?'#e06d00':'#8a7f99',symbol=n.state===2?'×':a<=10?'◎':a<=25?'○':a<=45?'△':'・';
- if(g.color!==color||g.symbol!==symbol){g.color=color;g.symbol=symbol;g.head.setAttribute('fill',color);const e=g.err;e.setAttribute('fill',color);e.setAttribute('font-size','14');e.setAttribute('font-weight','700');e.textContent=symbol;}if(n.state===1&&a<=45&&!reducedFx.matches&&!latencyPriority){if(animate)hitRing(g.head,color,a<=10);return {head:g.head,color,big:a<=10}}}function hitRing(h,color,big){const sc=$('score'),head=$('playhead');if(!sc||!head)return;let r=sc.querySelector('.hitRing');if(!r){r=document.createElement('i');r.className='hitRing';sc.append(r)}r.style.left=(scoreGeometry?.headX??0)+'px';r.style.borderColor=color;r.getAnimations().forEach(a=>a.cancel());r.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(-50%,-50%) scale('+(big?1.5:1.15)+')',opacity:0}],{duration:big?300:240,easing:'ease-out'})}let comboChimeBuffers=null;
+ if(g.color!==color||g.symbol!==symbol){g.color=color;g.symbol=symbol;g.head.setAttribute('fill',color);const e=g.err;e.setAttribute('fill',color);e.setAttribute('font-size','14');e.setAttribute('font-weight','700');scoreGradeText(e,symbol);}if(n.state===1&&a<=45&&!reducedFx.matches&&!latencyPriority){if(animate)hitRing(g.head,color,a<=10);return {head:g.head,color,big:a<=10}}}function hitRing(h,color,big){const sc=$('score'),head=$('playhead');if(!sc||!head)return;let r=sc.querySelector('.hitRing');if(!r){r=document.createElement('i');r.className='hitRing';sc.append(r)}r.style.left=(scoreGeometry?.headX??0)+'px';r.style.borderColor=color;r.getAnimations().forEach(a=>a.cancel());r.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:'translate(-50%,-50%) scale('+(big?1.5:1.15)+')',opacity:0}],{duration:big?300:240,easing:'ease-out'})}let comboChimeBuffers=null;
 async function makeComboChime(rate,base){
  const O=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!O)return null;
  const off=new O(1,Math.ceil(.476*rate),rate);

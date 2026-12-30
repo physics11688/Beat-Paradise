@@ -6,20 +6,23 @@ const script=html.slice(html.lastIndexOf('<script>')+8,html.lastIndexOf('</scrip
 new vm.Script(script);
 const block=(a,b)=>{const x=script.indexOf(a),y=script.indexOf(b,x+1);assert(x>=0&&y>x,a);return script.slice(x,y)};
 class Node {
- constructor(){this.style={};this.attrs={};this.children=[];this.isConnected=true;this.dataset={};this.checked=true}
+ constructor(){this.style={};this.attrs={};this.children=[];this.isConnected=true;this.dataset={};this.checked=true;this.nodeType=1}
+ get firstChild(){return this.children[0]||null}
+ get textContent(){return this.children.length?this.children.map(n=>n.nodeType===3?n.data:n.textContent||'').join(''):this._text}
+ set textContent(v){this._text=String(v);this.children=[]}
  getAttribute(k){return this.attrs[k]??null}
  removeAttribute(k){delete this.attrs[k]}
  setAttribute(k,v){this.attrs[k]=String(v)}
  append(n){this.insertBefore(n,null)}
  insertBefore(n,next){if(n.parent){const old=n.parent.children.indexOf(n);if(old>=0)n.parent.children.splice(old,1)}n.parent=this;const i=next?this.children.indexOf(next):this.children.length;assert(i>=0);this.children.splice(i,0,n)}
- remove(){const i=this.parent.children.indexOf(this);assert(i>=0);this.parent.children.splice(i,1);this.parent=null}
+ remove(){if(!this.parent)return;const i=this.parent.children.indexOf(this);assert(i>=0);this.parent.children.splice(i,1);this.parent=null}
  set innerHTML(s){this._html=s;const parts=s.split(/<g data-score-bar="(\d+)">/);if(parts.length>1){this.children=[];for(let i=1;i<parts.length;i+=2){const n=new Node();n.setAttribute('data-score-bar',parts[i]);n.innerHTML=parts[i+1];this.append(n)}return}this.marks=[...s.matchAll(/data-beat="([^"]+)"/g)].map(m=>{const n=new Node();n.dataset.beat=m[1];n.head=new Node();n.err=new Node();n.querySelector=sel=>sel==='.head'?n.head:n.err;return n})}
  get innerHTML(){return this._html||''}
  querySelectorAll(){return this.marks||[]}
 }
 const el=new Map(),$=id=>{if(!el.has(id))el.set(id,new Node());return el.get(id)};
 const score=$('score');Object.defineProperty(score,'innerHTML',{set(s){this._html=s;for(const id of ['scoreStrip','playhead','scoreStaff','scoreContent','scoreBarLines','scoreNotes'])el.set(id,new Node())},get(){return this._html}});
-let createdNodes=0;const listeners={},window={innerWidth:360,addEventListener:(name,cb)=>listeners[name]=cb},document={hidden:false,createElementNS:()=>{createdNodes++;return new Node()},addEventListener:(name,cb)=>listeners[name]=cb};
+let createdNodes=0;const listeners={},window={innerWidth:360,addEventListener:(name,cb)=>listeners[name]=cb},document={hidden:false,createElementNS:()=>{createdNodes++;return new Node()},createTextNode:t=>{createdNodes++;return {nodeType:3,data:t,parent:null}},addEventListener:(name,cb)=>listeners[name]=cb};
 let timers=new Map(),timerId=0;const navigator={getGamepads:()=>ctx.devices};const events=[];
 const fakeSetTimeout=(f,delay)=>{let id=++timerId;timers.set(id,{f,delay});return id},fakeClearTimeout=id=>timers.delete(id);
 const ctx=vm.createContext({assert,console,$,window,document,nodeCount:()=>createdNodes,navigator,setTimeout:fakeSetTimeout,clearTimeout:fakeClearTimeout,devices:[],events,reducedFx:{matches:true},safeGet:()=>null,safeSet:()=>{},hit:(...a)=>events.push(a),validTime:t=>t});
@@ -46,7 +49,7 @@ const geometry=run(`(()=>{
     assert(g.first<=range.first&&g.last>=range.last,'visible bar absent: '+stage+' '+level+' '+width+' '+b);
     assert(g.tileStart<=Math.max(0,left)+1e-7,'left crop');assert(g.tileEnd>=Math.min(g.total,right)-1e-7,'right crop');
     assert.equal(g.mounted.size,g.last-g.first+1);
-    assert.equal(g.lines.size,g.mounted.size+1);assert.equal(nodeCount(),before,'DOM allocation during scroll');assert.equal(g.content.attrs.transform,'translate('+(-g.tileStart)+' 0)');assert.equal(g.pool.entries.length,st.bars.length);
+    assert.equal(g.lines.size,g.mounted.size+1);assert.equal(nodeCount(),before,'DOM allocation during scroll');assert.equal(g.content.attrs.transform,'translate('+(-g.tileStart)+' 0)');assert.equal(g.pool.entries.length,st.bars.length);assert(g.pool.slots.length>=g.mounted.size);assert(g.pool.slots.length<=Math.min(st.bars.length,Math.ceil(g.width/(g.w*g.glyphScale*4))+6),'slot bound');
     const translate=Number(g.strip.style.transform.match(/translate3d\\(([-.\\d]+)px/)[1]);
     assert(Math.abs(translate+ (scoreX(b,g.w)-g.tileStart)*g.glyphScale-g.anchor)<1e-7,'world position mismatch');
     assert(Math.abs(g.headX-(g.anchor+(scoreNotationX(b,g.w,g.map)-scoreX(b,g.w))*g.glyphScale))<=0.000501,'playhead mismatch');assert.equal(g.head.style.transform,'translate3d('+g.headX+'px,0,0)');

@@ -1,0 +1,121 @@
+name: Bounded reusable score slots / frame and pixel tests
+on:
+  push:
+    branches: ['codex/score-slot-zero-20261230']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: electric-menu, song: Electric Signal, cpu: 8, ms: 78000, input: hits, nav: menu, order: 'baseline candidate'}
+          - {id: electric-menu-b, song: Electric Signal, cpu: 8, ms: 78000, input: hits, nav: menu, order: 'candidate baseline'}
+          - {id: none-menu, song: Electric Signal, cpu: 8, ms: 78000, input: none, nav: menu, order: 'candidate baseline'}
+          - {id: none-direct, song: Electric Signal, cpu: 8, ms: 78000, input: none, nav: direct, order: 'baseline candidate'}
+          - {id: electric-direct, song: Electric Signal, cpu: 8, ms: 78000, input: hits, nav: direct, order: 'candidate baseline'}
+          - {id: electric4, song: Electric Signal, cpu: 4, ms: 78000, input: hits, nav: menu, order: 'baseline candidate'}
+          - {id: turbo-menu, song: Turbo Quest, cpu: 8, ms: 36000, input: hits, nav: menu, order: 'baseline candidate'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          sparse-checkout: |
+            docs/index.html
+            tests/zero-compact.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p bench-input
+          git show 2f799d5b8ad4805c0d490f27f5aa6fb5c12225fd:docs/index.html > bench-input/zero_fx.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: |
+          for build in $ORDER; do
+            LEAN_BUILD=$build node tests/zero-compact.cjs
+            mv lean-zero.json $build-zero.json
+          done
+        env:
+          LEAN_CPU: ${{ matrix.cpu }}
+          LEAN_SONG: ${{ matrix.song }}
+          LEAN_MS: ${{ matrix.ms }}
+          LEAN_INPUT: ${{ matrix.input }}
+          ORDER: ${{ matrix.order }}
+          MENU_NAV: ${{ matrix.nav }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pair-${{ matrix.id }}
+          path: '*-zero.json'
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: none-direct, mode: none, nav: direct, order: 'baseline candidate'}
+          - {id: none-menu, mode: none, nav: menu, order: 'candidate baseline'}
+          - {id: hits-menu, mode: control, nav: menu, order: 'baseline candidate'}
+          - {id: hits-direct, mode: control, nav: direct, order: 'candidate baseline'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          sparse-checkout: |
+            docs/index.html
+            tests/zero-compact-trace.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          mkdir -p bench-input
+          git show 2f799d5b8ad4805c0d490f27f5aa6fb5c12225fd:docs/index.html > bench-input/zero_fx.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: |
+          for build in $ORDER; do
+            TRACE_BUILD=$build node tests/zero-compact-trace.cjs
+            mv ablation-${ABLATION}-trace.json $build-trace.json
+          done
+        env:
+          ABLATION: ${{ matrix.mode }}
+          MENU_NAV: ${{ matrix.nav }}
+          ORDER: ${{ matrix.order }}
+          PROFILE: trace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: profile-${{ matrix.id }}
+          path: '*-trace.json'
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 4
+          sparse-checkout: |
+            docs/index.html
+            tests/mobile-perf.cjs
+            tests/idle-compositor.cjs
+            tests/score-pixel-diff.cjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tests/mobile-perf.cjs
+      - run: |
+          mkdir -p bench-input
+          git show 2f799d5b8ad4805c0d490f27f5aa6fb5c12225fd:docs/index.html > bench-input/zero_fx.html
+          npm install --no-save --no-package-lock playwright-core@1.51.1 pngjs@7.0.0
+          echo "CHROME_BIN=$(command -v google-chrome)" >> "$GITHUB_ENV"
+      - run: node tests/score-pixel-diff.cjs
+      - run: node tests/idle-compositor.cjs
