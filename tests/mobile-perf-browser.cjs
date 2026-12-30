@@ -23,7 +23,7 @@ const server = http.createServer((req,res)=>{
 });
 const metricMap = r => Object.fromEntries(r.metrics.map(x=>[x.name,x.value]));
 async function auditRaster(browser,port){
- for(const viewport of [{width:390,height:844,dpr:2},{width:430,height:932,dpr:3}]){
+ for(const viewport of [{width:390,height:844,dpr:2},{width:390,height:844,dpr:3},{width:430,height:932,dpr:3}]){
   const context=await browser.newContext({viewport:{width:viewport.width,height:viewport.height},deviceScaleFactor:viewport.dpr,isMobile:true,hasTouch:true,serviceWorkers:'block'});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.route('**/*',r=>r.request().url().startsWith('http://127.0.0.1:')?r.continue():r.abort());
   try{
@@ -34,7 +34,7 @@ async function auditRaster(browser,port){
     const capture=()=>{const rect=$('score').getBoundingClientRect();return [...scoreMarks].map(([beat,m])=>{const rr=m.head.getBoundingClientRect();return {beat,x:rr.x-rect.x,y:rr.y-rect.y,w:rr.width,h:rr.height}}).filter(n=>n.x+n.w/2>=1&&n.x+n.w/2<=rect.width-1).sort((a,b)=>a.beat-b.beat)};
     const before=beats.map(beat=>{scoreViewBeat=beat;positionScore();return capture()});
     const start=performance.now();await prepareScoreRaster(scorePool,generation);const prep=performance.now()-start;
-    if(!scorePool.raster)throw Error('raster audit fallback');
+    if(!scorePool.raster){const pool=scorePool,dpr=window.devicePixelRatio,total=scoreX(totalBeats(pool.st),pool.w)+Math.max(800,pool.width/pool.glyphScale),estimatedBytes=Math.ceil(total*pool.glyphScale*dpr)*Math.ceil(SCORE_HEIGHT*dpr)*4;return {fallback:true,estimatedBytes,raster:false,prep}}
     const {element,tiles,bytes}=scorePool.raster;
     let pixels=0;for(const c of element.children){const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;for(let i=3;i<d.length;i+=4)if(d[i])pixels++}
     draw();let max=0,compared=0;
@@ -46,7 +46,7 @@ async function auditRaster(browser,port){
     const afterOpacity=getComputedStyle(refs.head).opacity;if(refs.err.textContent!=='◎')throw Error('mark missing');
     return {tiles,bytes,prep,pixels,compared,max,beforeOpacity,afterOpacity,raster:!!scoreGeometry.raster};
    });
-   assert(result.raster);assert(result.pixels>0);assert(result.tiles>1);assert(result.bytes<=48*1024*1024);assert(result.max<.05);assert.equal(result.beforeOpacity,'0');assert.equal(result.afterOpacity,'1');
+   if(result.fallback){assert(result.estimatedBytes>64*1024*1024,'unexpected raster fallback '+JSON.stringify(result));console.log('VISUAL_FALLBACK '+JSON.stringify({viewport,...result}));continue}assert(result.raster);assert(result.pixels>0);assert(result.tiles>1);assert(result.bytes<=64*1024*1024);assert(result.max<.05);assert.equal(result.beforeOpacity,'0');assert.equal(result.afterOpacity,'1');
    assert.equal(errors.length,0,errors.join('; '));console.log('VISUAL '+JSON.stringify({viewport,...result}));
    await page.locator('#score').screenshot({path:'score-raster-'+viewport.dpr+'.png'});
   }finally{await context.close()}

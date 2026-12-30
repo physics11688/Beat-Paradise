@@ -382,7 +382,7 @@ function prepareScorePool(st,layout,total){
 }
 // The renderer is optional: exact same SVG geometry and judgment path on fallback.
 // Limit canvas RAM and tile dimensions; never allocate or decode tiles while playing.
-const SCORE_RASTER_LIMIT=48*1024*1024,SCORE_RASTER_TILE_PX=1024;
+const SCORE_RASTER_LIMIT=64*1024*1024,SCORE_RASTER_TILE_PX=1024;
 async function prepareScoreRaster(pool,gen){
  if(!latencyPriority||!pool||pool.raster||typeof Image==='undefined')return;
  const {glyphScale,viewY,viewHeight}=pool.layout,dpr=Math.max(1,window.devicePixelRatio||1);
