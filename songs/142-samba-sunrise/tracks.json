@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Samba Sunrise Easy",
+  "bpm": 96,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-samba-sunrise.mp3",
+  "peak": 0.85114,
+  "duration": 111.0
+ },
+ {
+  "title": "Samba Sunrise Normal",
+  "bpm": 96,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-samba-sunrise.mp3",
+  "peak": 0.85114,
+  "duration": 111.0
+ },
+ {
+  "title": "Samba Sunrise",
+  "bpm": 96,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-samba-sunrise.mp3",
+  "peak": 0.85114,
+  "duration": 111.0
+ }
+]

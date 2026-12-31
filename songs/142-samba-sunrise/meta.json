@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 142,
+  "title": "Samba Sunrise",
+  "genre": "samba",
+  "label": "サンバ",
+  "icon": "🌴",
+  "bpm": 96,
+  "key": "E-flat major",
+  "lead": "trumpet",
+  "seconds": 107,
+  "caption": "Gentle samba with cavaquinho, pandeiro, soft surdo and an acoustic guitar melody, at 96 BPM in E-flat major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 14236,
+ "try_": 1,
+ "generate_seconds": 3344,
+ "report": {
+  "file": "ai-ace-samba-sunrise.mp3",
+  "bpm": 96,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -0.51,
+  "salience": 1.13,
+  "salience_median": 0.67,
+  "duration": 111.0,
+  "peak": 0.85114,
+  "empty_bars": 0,
+  "charts": {
+   "Samba Sunrise Easy": 92,
+   "Samba Sunrise Normal": 112,
+   "Samba Sunrise": 197
+  },
+  "tempo_wander_ms": 3.23,
+  "pulse": 2.47
+ }
+}
