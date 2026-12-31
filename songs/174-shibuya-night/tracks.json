@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Shibuya Night Easy",
+  "bpm": 111,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-shibuya-night.mp3",
+  "peak": 0.82224,
+  "duration": 96.81079
+ },
+ {
+  "title": "Shibuya Night Normal",
+  "bpm": 111,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-shibuya-night.mp3",
+  "peak": 0.82224,
+  "duration": 96.81079
+ },
+ {
+  "title": "Shibuya Night",
+  "bpm": 111,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-shibuya-night.mp3",
+  "peak": 0.82224,
+  "duration": 96.81079
+ }
+]

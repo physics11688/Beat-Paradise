@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 174,
+  "title": "Shibuya Night",
+  "genre": "citypop",
+  "label": "シティポップ",
+  "icon": "🌃",
+  "bpm": 112,
+  "key": "E-flat major",
+  "lead": "electric guitar",
+  "seconds": 92,
+  "caption": "Glossy eighties city pop with funky guitar, slap bass, sax hook and gated drums, at 112 BPM in E-flat major, 4/4. A clear, memorable electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 17448,
+ "try_": 1,
+ "generate_seconds": 2997,
+ "report": {
+  "file": "ai-ace-shibuya-night.mp3",
+  "bpm": 111,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -0.486,
+  "salience": 2.26,
+  "salience_median": 0.98,
+  "duration": 96.81079,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Shibuya Night Easy": 74,
+   "Shibuya Night Normal": 141,
+   "Shibuya Night": 205
+  },
+  "tempo_wander_ms": 2.15,
+  "pulse": 2.39
+ }
+}
