@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 141,
+  "title": "Circuit Fusion",
+  "genre": "fusion",
+  "label": "フュージョン",
+  "icon": "🎸",
+  "bpm": 126,
+  "key": "A major",
+  "lead": "lead synthesizer and electric guitar in unison",
+  "seconds": 82,
+  "caption": "Techno-flavoured fusion with tight sequenced synths, slap bass and precise drums, at 126 BPM in A major, 4/4. A clear, memorable lead synthesizer and electric guitar in unison plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 14136,
+ "try_": 1,
+ "generate_seconds": 2894,
+ "report": {
+  "file": "ai-ace-circuit-fusion.mp3",
+  "bpm": 126,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.026,
+  "salience": 3.04,
+  "salience_median": 1.47,
+  "duration": 86.0,
+  "peak": 0.8414,
+  "empty_bars": 3,
+  "charts": {
+   "Circuit Fusion Easy": 78,
+   "Circuit Fusion Normal": 102,
+   "Circuit Fusion": 178
+  },
+  "tempo_wander_ms": 0.81,
+  "pulse": 3.45
+ }
+}

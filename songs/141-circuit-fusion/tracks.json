@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Circuit Fusion Easy",
+  "bpm": 126,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-circuit-fusion.mp3",
+  "peak": 0.8414,
+  "duration": 86.0
+ },
+ {
+  "title": "Circuit Fusion Normal",
+  "bpm": 126,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-circuit-fusion.mp3",
+  "peak": 0.8414,
+  "duration": 86.0
+ },
+ {
+  "title": "Circuit Fusion",
+  "bpm": 126,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-circuit-fusion.mp3",
+  "peak": 0.8414,
+  "duration": 86.0
+ }
+]
