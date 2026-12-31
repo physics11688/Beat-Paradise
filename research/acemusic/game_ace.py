@@ -398,7 +398,7 @@ def vary_runs(taps, starts, strength, step, ok=None):
     for t in taps:
         by.setdefault(bar_of(starts, t), []).append(t)
     rel = lambda b: tuple(round(t - starts[b], 3) for t in sorted(by.get(b, [])))  # noqa: E731
-    out, prev, run = [], None, 0
+    out, prev, run, out_bar = [], None, 0, []
     for b in range(len(starts) - 1):
         ts = sorted(by.get(b, []))
         pat = rel(b)
@@ -414,6 +414,12 @@ def vary_runs(taps, starts, strength, step, ok=None):
                 if free:
                     ts = sorted(ts + [max(free, key=strength)])
             prev = None  # the varied bar starts a new run
+        size = starts[b + 1] - starts[b]
+        quarters = lambda x, s0: len(x) >= 3 and sorted(x) == [s0 + k for k in range(int(size))]  # noqa: E731
+        if b and quarters(ts, starts[b]) and quarters(out_bar, starts[b - 1]):
+            ts.remove(min(ts[1:], key=strength))  # never two bars of plain quarter notes in a row
+            prev = None
+        out_bar = ts
         out += ts
     return out
 
