@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 123,
+  "title": "Rude Boy Run",
+  "genre": "ska",
+  "label": "スカ",
+  "icon": "⚡",
+  "bpm": 140,
+  "key": "E major",
+  "lead": "trombone",
+  "seconds": 74,
+  "caption": "Classic two-tone ska with a choppy organ, offbeat guitar and punchy brass hits, at 140 BPM in E major, 4/4. A clear, memorable trombone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 12337,
+ "try_": 2,
+ "generate_seconds": 2217,
+ "report": {
+  "file": "ai-ace-rude-boy-run.mp3",
+  "bpm": 140,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -0.007,
+  "salience": 1.57,
+  "salience_median": 1.03,
+  "duration": 79.71429,
+  "peak": 0.81283,
+  "empty_bars": 2,
+  "charts": {
+   "Rude Boy Run Easy": 95,
+   "Rude Boy Run Normal": 136,
+   "Rude Boy Run": 168
+  },
+  "tempo_wander_ms": 1.01,
+  "pulse": 4.27
+ }
+}

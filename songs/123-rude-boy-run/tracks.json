@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Rude Boy Run Easy",
+  "bpm": 140,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-rude-boy-run.mp3",
+  "peak": 0.81283,
+  "duration": 79.71429
+ },
+ {
+  "title": "Rude Boy Run Normal",
+  "bpm": 140,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-rude-boy-run.mp3",
+  "peak": 0.81283,
+  "duration": 79.71429
+ },
+ {
+  "title": "Rude Boy Run",
+  "bpm": 140,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-rude-boy-run.mp3",
+  "peak": 0.81283,
+  "duration": 79.71429
+ }
+]
