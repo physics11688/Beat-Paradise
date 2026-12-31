@@ -554,6 +554,23 @@ DEMO_STEP = (
     "visualQueue.push({text:'PERFECT',good:true,n,milestone:r.combo>=10&&r.combo%10===0,perfect:true})}}"
 )
 
+DOTTED = (
+    ("d===.75?13:0", "(d===.75||d===1.5||d===3)?13:0"),
+    ("[.25,.5,.75,1,2,4].includes(dur)", "[.25,.5,.75,1,1.5,2,3,4].includes(dur)"),
+    ("dur===2?'2分':'全'", "dur===1.5?'付点4分':dur===2?'2分':dur===3?'付点2分':'全'"),
+    ("(dur===.75?'<circle cx=\"'+(x+11)+'\" cy=\"58\" r=\"1.7\"/>':'')",
+     "(dur===.75||dur===1.5||dur===3?'<circle cx=\"'+(x+11)+'\" cy=\"58\" r=\"1.7\"/>':'')"),
+)
+
+
+def dotted_notes(html):
+    """The score draws dotted quarter and dotted half notes (with their dot) as well."""
+    for a, b in DOTTED:
+        if b not in html:
+            assert html.count(a) == 1, a
+            html = html.replace(a, b)
+    return html
+
 
 def demo_play(html):
     """お手本: the demo plays every note the way a player would: the tap sound on time (scheduled
@@ -707,7 +724,7 @@ def main():
     html = new_song_filter(simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))))
     html_path.write_text(html, encoding="utf-8")
     album_perf(html_path)
-    html_path.write_text(demo_play(html_path.read_text(encoding="utf-8")), encoding="utf-8")
+    html_path.write_text(dotted_notes(demo_play(html_path.read_text(encoding="utf-8"))), encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
                      indent=1))

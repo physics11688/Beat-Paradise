@@ -137,16 +137,35 @@ def tap_bars(taps, n, grid=.5):
             raise ValueError(f"tap {t} is off the {'eighth' if grid == .5 else 'sixteenth'}-note grid")
         i = bar_of(starts, t)
         by_bar[i].append(t - starts[i])
-    bars = []
+    bars, carry = [], 0.
     for i, ts in enumerate(by_bar):
         size = starts[i + 1] - starts[i]
         row, cur = [], 0.
+        if carry:  # a note tied over the bar line from the bar before
+            row.append([carry, 1, 0, 1]); cur = carry
+        carry = 0.
+        nb = next((by_bar[j][0] + starts[j] - starts[i] for j in range(i + 1, len(by_bar)) if by_bar[j]), None)
         for k, t in enumerate(ts):
             row += _rests(cur, t)
             nxt = ts[k + 1] if k + 1 < len(ts) else size
+            if t % 1 == .5 and nxt - t >= 1.5 and not (t + 1.5 <= size and (t + 1.5 <= 2 or t >= 2)) \
+                    and t + 1.5 <= size:  # off-beat eighth held over the middle of the bar: tie
+                row += [[.5, 1, 0, 0], [1, 1, 0, 1]]; cur = t + 1.5
+                continue
+            if k + 1 == len(ts) and t == size - .5 and nb is not None and nb - size >= 1 and i + 1 < len(by_bar):
+                row.append([.5, 1, 0, 0]); cur = size; carry = 1.  # held over the bar line
+                continue
             gap, to_beat = nxt - t, 1 - t % 1
-            if t % 1 == 0 and gap >= 1:
+            if t % 1 == 0 and gap >= 3 and t + 3 <= size and t <= 1:
+                v = 3                            # dotted half
+            elif t % 2 == 0 and gap >= 2 and t + 2 <= size:
+                v = 2                            # half, on beats 1 and 3
+            elif t % .5 == 0 and gap >= 1.5 and t + 1.5 <= size and (t % 1 == 0 or t + 1.5 <= 2 or t >= 2):
+                v = 1.5                          # dotted quarter (an off-beat one stays inside its half bar)
+            elif t % 1 == 0 and gap >= 1:
                 v = 1
+            elif t % 1 == 0 and gap >= .75:
+                v = .75                          # dotted eighth before a sixteenth
             elif t % .5 == 0 and gap >= .5:
                 v = .5
             elif t % .5 and gap >= to_beat:  # a sixteenth after the eighth: hold it to the beat
@@ -486,6 +505,29 @@ def percussion_taps(starts, drums, ok, bpm, straight=True):
     return out
 
 
+def dot_rhythms(taps, starts, strength, ok, sixteenths):
+    """Dotted rhythms where the music has them. Beat, beat becomes dotted quarter, eighth (taps on
+    t and t+1.5 instead of t and t+1) when the music hits harder on the off-beat than on the
+    beat; with sixteenths, eighth, eighth becomes dotted eighth, sixteenth the same way. At most
+    two changes a bar, never on beat 1."""
+    out, by = [], {}
+    for t in taps:
+        by.setdefault(bar_of(starts, t), []).append(t)
+    for b in range(len(starts) - 1):
+        ts, end, n = set(by.get(b, [])), starts[b + 1], 0
+        for t in sorted(ts):
+            if n >= 2:
+                break
+            for a, c in ((1., 1.5), (.5, .75)) if sixteenths else ((1., 1.5),):
+                x, y = t + a, t + c
+                if t % a == 0 and x in ts and y < end and y not in ts and not any(t < u < x for u in ts) \
+                        and (x + .5 >= end or x + .5 in ts or a == .5) and ok(y) and strength(y) >= 1.1 * strength(x):
+                    ts.discard(x); ts.add(y); n += 1
+                    break
+        out += sorted(ts)
+    return out
+
+
 def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, straight=True):
     """Charts for the levels; `n` is a bar count (4/4) or a list of bar starts. With `drums` (the
     full-mix attacks) Hard is made denser and a パーカス (perc) chart is added."""
@@ -496,6 +538,10 @@ def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, s
         if drums is not None:
             taps["hard"] = _densify_hard(taps["hard"], starts, drums, ok, bpm)
             taps["perc"] = percussion_taps(starts, drums, ok, bpm, straight)
+        for k in ("easy", "normal", "hard", "perc"):
+            if k in taps:
+                st = drums if k in ("hard", "perc") and drums else strength
+                taps[k] = dot_rhythms(taps[k], starts, st, ok, k in ("hard", "perc") and straight and 15 / bpm >= .075)
         for k, step in (("easy", 1), ("normal", .5), ("hard", .5), ("perc", .25 if straight else .5)):
             if k in taps:
                 taps[k] = vary_runs(taps[k], starts, drums if k == "perc" and drums else strength, step, audible)
