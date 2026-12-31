@@ -22,7 +22,9 @@ sys.path.insert(0, str(HERE.parent / "jpop"))
 from game_song import onsets  # noqa: E402
 from abc_score import parse  # noqa: E402
 sys.path.insert(0, str(HERE))
-from game_ace import level_charts, audible_beats, lead_rest_bars, trim_audio, onset_curve, swing_ratio  # noqa: E402
+from game_ace import level_charts, audible_beats, lead_rest_bars, trim_audio, onset_curve, swing_ratio, curve_strength, audio_taps  # noqa: E402
+import os  # noqa: E402
+ONSETS = Path(os.environ.get("ACE_ONSETS", HERE / "onsets"))  # harmonic_onsets.py output
 
 
 def density(stage):
@@ -575,6 +577,11 @@ def main():
         if catalog.get(meta["song"]["id"], title) != title:
             continue  # an earlier song in a place the catalog has given to a new one
         was = meta["song"].get("was", title)  # a new song in another song's catalog place
+        if was not in by_title and meta["song"]["id"] > 100:  # a new song beyond the first catalog
+            stages.append(dict(title=was, genre=meta["song"]["genre"], icon=meta["song"]["icon"]))
+            by_title[was] = len(stages) - 1
+            man["tracks"].append(dict(title=was, file=""))
+            tracks[was] = len(man["tracks"]) - 1
         if was not in by_title or was not in tracks:
             missing.append(title)
             continue
@@ -596,8 +603,16 @@ def main():
         taps = [t / half for t in onsets(new[2])]  # new[2]: the melody onsets
         taps = [t for t in taps if starts[0] <= t < starts[-1] and t % .25 == 0]
         strength = onset_curve(folder / tr["file"], bpm, start=zero)
+        cache = ONSETS / f"{title}.npy"
+        if not cache.exists():
+            raise SystemExit(f"no harmonic onsets for {title}: run harmonic_onsets.py (ACE_ONSETS={ONSETS})")
+        harm = curve_strength(np.load(cache), bpm, start=zero)
         swing = swing_ratio(strength, starts[-1])  # where the music's off-beat eighths fall
-        charts = level_charts(taps, starts, bpm, audible_beats(folder / tr["file"], bpm, start=zero), strength)
+        if swing > .5:  # swung: the off-beat eighth sounds late, and there are no sixteenths
+            h0 = harm
+            harm = lambda t, h0=h0, sw=swing: (h0(t // 1 + sw) if t % 1 == .5 else 0. if t % .5 else h0(t))  # noqa: E731
+        taps = audio_taps(harm, starts)  # the charts follow the recording, not ACE's score
+        charts = level_charts(taps, starts, bpm, audible_beats(folder / tr["file"], bpm, start=zero), harm)
         lead = lead_rest_bars(charts)  # whole bars of rest at the start are cut, with their audio
         p = 60 / bpm
         tail = tr["duration"] - zero - starts[-1] * p  # music the mp3 holds after its last bar
@@ -625,7 +640,7 @@ def main():
         old_file = man["tracks"][tracks[was]]["file"]
         man["tracks"][tracks[was]] = dict(title=title, bpm=tr["bpm"], bars=tr["bars"], swing=swing, file=tr["file"],
                                             peak=tr["peak"], duration=tr["duration"])
-        if not any(t["file"] == old_file for t in man["tracks"]):
+        if old_file and not any(t["file"] == old_file for t in man["tracks"]):
             (dest / "audio" / old_file).unlink(missing_ok=True)
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))

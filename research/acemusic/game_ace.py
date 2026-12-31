@@ -187,6 +187,41 @@ def onset_curve(audio, bpm, start=0., rate=22050, n_fft=1024, hop=128):
     return strength
 
 
+def curve_strength(env, bpm, start=0., rate=22050, hop=128):
+    """Like onset_curve's strength, from a saved curve (harmonic_onsets.py): the strongest value
+    within 25 ms of a time given in beats."""
+    env = np.asarray(env, np.float32)
+    p, w = 60 / bpm, max(1, int(round(.025 * rate / hop)))
+
+    def strength(beat):
+        i = int(round((start + beat * p) * rate / hop))
+        if i + w < 0 or i - w >= len(env):
+            return 0.
+        return float(env[max(0, i - w):i + w + 1].max())
+    return strength
+
+
+def audio_taps(harm, starts, floor=.3, share=.45):
+    """Tap times (beats, on the sixteenth grid) from the recording itself: where the pitched
+    instruments (melody and chords, `harm` from curve_strength) start notes. A sixteenth is a tap
+    when it is a peak (at least as strong as the sixteenths on either side) and hits at least
+    `share` of the bar's strongest attack and `floor` overall. A bar with music but no such peak
+    gets its strongest sixteenth. ACE's own score is not used: it can sit half a beat or a few
+    beats off the recording, while the beat grid (sync_fit) is measured on the recording."""
+    taps = []
+    for i in range(len(starts) - 1):
+        a, b = starts[i], starts[i + 1]
+        grid = [a + k * .25 for k in range(int(round((b - a) * 4)))]
+        v = {t: harm(t) for t in grid}
+        top = max(v.values(), default=0.)
+        if top < floor:
+            continue
+        cut = max(floor, share * top)
+        bar = [t for t in grid if v[t] >= cut and v[t] >= harm(t - .25) and v[t] >= harm(t + .25)]
+        taps += bar or [max(grid, key=v.get)]
+    return taps
+
+
 def swing_ratio(strength, beats):
     """Where the off-beat eighth falls in the beat (0.5 straight, about 0.6-0.67 swung), from the
     music's attacks folded over `beats` beats. Returns 0.5 unless a swung place (up to 0.70) hits
