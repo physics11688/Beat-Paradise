@@ -390,17 +390,20 @@ def lead_rest_bars(charts):
     return k
 
 
-def trim_audio(src, dst, seconds, fade_at=None, fade=0.):
+def trim_audio(src, dst, seconds, fade_at=None, fade=0., min_len=0.):
     """Copy an mp3 without its first `seconds`, or with `-seconds` of silence added in front when
     negative (re-encoded at the game's bitrate). Decoding honours the encoder delay, so the cut is
-    exact. With `fade_at`, the copy fades out over `fade` seconds from there and ends with the fade."""
+    exact. With `fade_at`, the copy fades out over `fade` seconds from there and ends with the fade.
+    `min_len` pads the end with silence, so the copy never ends before the chart does."""
     if seconds >= 0:
         cmd, af = ["-ss", f"{seconds:.6f}", "-i", str(src)], ["afade=t=in:d=0.005"]
     else:
         cmd, af = ["-i", str(src)], [f"adelay={-seconds * 1000:.3f}:all=1"]
     if fade_at is not None:
         af.append(f"afade=t=out:st={fade_at:.4f}:d={fade:.4f}:curve=qsin")
-        cmd += ["-t", f"{fade_at + fade:.4f}"]
+    if min_len:
+        af.append(f"apad=whole_dur={min_len:.4f}")
+        cmd += ["-t", f"{max(fade_at + fade, min_len):.4f}"]
     subprocess.run(["ffmpeg", "-v", "error", "-y"] + cmd + ["-af", ",".join(af), "-c:a", "libmp3lame", "-b:a", "192k",
                     str(dst)], check=True)
     dur, peak = probe(dst)

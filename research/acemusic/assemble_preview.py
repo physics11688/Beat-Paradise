@@ -690,9 +690,10 @@ def main():
         tail = tr["duration"] - zero - starts[-1] * p  # music the mp3 holds after its last bar
         end, fade_at, fade = song_end(score, b0, starts, first, lead, p, tail, half)
         charts = {k: v[lead:end] for k, v in charts.items()}
-        name = tr["file"].replace(".mp3", f"-s{lead + 1}e{end}.mp3")  # a new name: the game caches by name
+        name = tr["file"].replace(".mp3", f"-s{lead + 1}e{end}o{round(zero * 1000)}.mp3")  # a new name: the game caches by name
         dur, peak = trim_audio(folder / tr["file"], dest / "audio" / name, zero + starts[lead] * p,
-                               fade_at=fade_at - starts[lead] * p, fade=fade)
+                               fade_at=fade_at - starts[lead] * p, fade=fade,
+                               min_len=(starts[end] - starts[lead]) * p + .3)
         tr = dict(tr, file=name, bars=end - lead, duration=dur, peak=peak)
         if any(abs(starts[i + 1] - starts[i] - 4) > 1e-9 for i in range(lead, end)):
             meters.append(title)
