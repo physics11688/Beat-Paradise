@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Moonlit Avenue Easy",
+  "bpm": 106,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-moonlit-avenue.mp3",
+  "peak": 0.82224,
+  "duration": 103.3585
+ },
+ {
+  "title": "Moonlit Avenue Normal",
+  "bpm": 106,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-moonlit-avenue.mp3",
+  "peak": 0.82224,
+  "duration": 103.3585
+ },
+ {
+  "title": "Moonlit Avenue",
+  "bpm": 106,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-moonlit-avenue.mp3",
+  "peak": 0.82224,
+  "duration": 103.3585
+ }
+]

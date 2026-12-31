@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 160,
+  "title": "Moonlit Avenue",
+  "genre": "citypop",
+  "label": "シティポップ",
+  "icon": "🌃",
+  "bpm": 104,
+  "key": "B-flat major",
+  "lead": "synth brass",
+  "seconds": 99,
+  "caption": "Smooth city pop with electric piano, slap bass, clean funky guitar and a warm synth pad, at 104 BPM in B-flat major, 4/4. A clear, memorable synth brass plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 16048,
+ "try_": 1,
+ "generate_seconds": 4244,
+ "report": {
+  "file": "ai-ace-moonlit-avenue.mp3",
+  "bpm": 106,
+  "bars": 43,
+  "start_bar": 1,
+  "offset": 0.207,
+  "salience": 4.62,
+  "salience_median": 1.24,
+  "duration": 103.3585,
+  "peak": 0.82224,
+  "empty_bars": 1,
+  "charts": {
+   "Moonlit Avenue Easy": 92,
+   "Moonlit Avenue Normal": 148,
+   "Moonlit Avenue": 256
+  },
+  "tempo_wander_ms": 1.16,
+  "pulse": 5.01
+ }
+}
