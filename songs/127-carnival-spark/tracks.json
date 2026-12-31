@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Carnival Spark Easy",
+  "bpm": 110,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-carnival-spark.mp3",
+  "peak": 0.86099,
+  "duration": 95.4545
+ },
+ {
+  "title": "Carnival Spark Normal",
+  "bpm": 110,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-carnival-spark.mp3",
+  "peak": 0.86099,
+  "duration": 95.4545
+ },
+ {
+  "title": "Carnival Spark",
+  "bpm": 110,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-carnival-spark.mp3",
+  "peak": 0.86099,
+  "duration": 95.4545
+ }
+]

@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 127,
+  "title": "Carnival Spark",
+  "genre": "samba",
+  "label": "サンバ",
+  "icon": "🌴",
+  "bpm": 112,
+  "key": "D major",
+  "lead": "brass section",
+  "seconds": 92,
+  "caption": "Festive samba-reggae with heavy surdos, timbal hits and a bright brass melody, at 112 BPM in D major, 4/4. A clear, memorable brass section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 12736,
+ "try_": 1,
+ "generate_seconds": 2793,
+ "report": {
+  "file": "ai-ace-carnival-spark.mp3",
+  "bpm": 110,
+  "bars": 41,
+  "start_bar": 1,
+  "offset": 1.246,
+  "salience": 1.57,
+  "salience_median": 0.77,
+  "duration": 95.4545,
+  "peak": 0.86099,
+  "empty_bars": 1,
+  "charts": {
+   "Carnival Spark Easy": 122,
+   "Carnival Spark Normal": 150,
+   "Carnival Spark": 235
+  },
+  "tempo_wander_ms": 1.16,
+  "pulse": 3.04
+ }
+}
