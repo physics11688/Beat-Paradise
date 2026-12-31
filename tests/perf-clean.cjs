@@ -70,7 +70,7 @@ if (process.argv.includes('--validate')) {
 
 const {chromium} = require('playwright-core');
 const name = 'album';
-const input = 'hits';
+const input = process.env.MODE.endsWith('none') ? 'none' : 'hits';
 const cpu = Number(process.env.PERF_CPU || 1);
 const index=Number(process.env.TRACK);
 const track=JSON.parse(fs.readFileSync('docs/audio/manifest.json','utf8')).tracks[index];
