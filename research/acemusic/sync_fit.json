@@ -61,7 +61,7 @@
  },
  "Skyline Station": {
   "bpm": 112.5439,
-  "zero_ms": -93.36
+  "zero_ms": 173.203
  },
  "Summer Ride": {
   "bpm": 100.0002,
@@ -185,7 +185,7 @@
  },
  "Coral Bounce": {
   "bpm": 120.0,
-  "zero_ms": 7.28
+  "zero_ms": 257.28
  },
  "Mango Bay": {
   "bpm": 105.0999,
@@ -197,7 +197,7 @@
  },
  "Palm Island": {
   "bpm": 102.176,
-  "zero_ms": -39.905
+  "zero_ms": 253.706
  },
  "Coconut Market": {
   "bpm": 123.0087,
@@ -205,11 +205,11 @@
  },
  "Ocean Coast": {
   "bpm": 102.0532,
-  "zero_ms": 35.197
+  "zero_ms": -258.767
  },
  "Salsa Dance": {
   "bpm": 120.0212,
-  "zero_ms": 10.13
+  "zero_ms": 260.086
  },
  "Breeze Beach": {
   "bpm": 102.3244,
@@ -393,7 +393,7 @@
  },
  "Rainbow Run": {
   "bpm": 210.4843,
-  "zero_ms": -26.4
+  "zero_ms": 116.128
  },
  "Secret Dungeon": {
   "bpm": 137.0504,
@@ -425,7 +425,7 @@
  },
  "Sunset Highway": {
   "bpm": 107.3806,
-  "zero_ms": -59.485
+  "zero_ms": 219.895
  },
  "Pop Rocket": {
   "bpm": 134.9951,
@@ -441,7 +441,7 @@
  },
  "Glass City": {
   "bpm": 103.658,
-  "zero_ms": -8.63
+  "zero_ms": -205.431
  },
  "Strut Machine": {
   "bpm": 111.0018,
@@ -453,7 +453,7 @@
  },
  "Rooftop Cypher": {
   "bpm": 91.9987,
-  "zero_ms": 286.042
+  "zero_ms": -40.05
  },
  "Sunny Skank": {
   "bpm": 145.2986,
@@ -465,11 +465,11 @@
  },
  "Fiesta Road": {
   "bpm": 100.1184,
-  "zero_ms": 75.81
+  "zero_ms": -223.835
  },
  "Crystal Drive": {
   "bpm": 133.4856,
-  "zero_ms": -70.5
+  "zero_ms": 154.243
  },
  "Paper Planes": {
   "bpm": 108.1353,
@@ -561,7 +561,7 @@
  },
  "Coconut Radio": {
   "bpm": 89.1387,
-  "zero_ms": 48.285
+  "zero_ms": 505.999
  },
  "Block Party": {
   "bpm": 102.0,
@@ -653,7 +653,7 @@
  },
  "Groove Garage": {
   "bpm": 101.4823,
-  "zero_ms": -68.07
+  "zero_ms": 227.548
  },
  "Mountain Echo": {
   "bpm": 119.9996,
