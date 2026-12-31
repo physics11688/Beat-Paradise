@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Brass Avenue Easy",
+  "bpm": 120,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-brass-avenue.mp3",
+  "peak": 0.81283,
+  "duration": 92.0
+ },
+ {
+  "title": "Brass Avenue Normal",
+  "bpm": 120,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-brass-avenue.mp3",
+  "peak": 0.81283,
+  "duration": 92.0
+ },
+ {
+  "title": "Brass Avenue",
+  "bpm": 120,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-brass-avenue.mp3",
+  "peak": 0.81283,
+  "duration": 92.0
+ }
+]

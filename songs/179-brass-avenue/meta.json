@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 179,
+  "title": "Brass Avenue",
+  "genre": "march",
+  "label": "マーチ",
+  "icon": "🎺",
+  "bpm": 120,
+  "key": "E major",
+  "lead": "trumpets",
+  "seconds": 86,
+  "caption": "Joyful marching band tune with snare cadence, trumpets, trombones and a tuba bass, at 120 BPM in E major, 4/4. A clear, memorable trumpets plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 17948,
+ "try_": 1,
+ "generate_seconds": 1855,
+ "report": {
+  "file": "ai-ace-brass-avenue.mp3",
+  "bpm": 120,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -0.88,
+  "salience": 2.64,
+  "salience_median": 1.44,
+  "duration": 92.0,
+  "peak": 0.81283,
+  "empty_bars": 1,
+  "charts": {
+   "Brass Avenue Easy": 135,
+   "Brass Avenue Normal": 165,
+   "Brass Avenue": 215
+  },
+  "tempo_wander_ms": 3.22,
+  "pulse": 2.38
+ }
+}
