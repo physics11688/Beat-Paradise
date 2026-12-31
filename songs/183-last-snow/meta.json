@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 183,
+  "title": "Last Snow",
+  "genre": "ballad",
+  "label": "バラード",
+  "icon": "🌙",
+  "bpm": 76,
+  "key": "A minor",
+  "lead": "acoustic guitar",
+  "seconds": 135,
+  "caption": "Gentle winter ballad with piano, music box, soft strings and a steady soft beat, at 76 BPM in A minor, 4/4. A clear, memorable acoustic guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 18348,
+ "try_": 1,
+ "generate_seconds": 3893,
+ "report": {
+  "file": "ai-ace-last-snow.mp3",
+  "bpm": 76,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.16,
+  "salience": 3.47,
+  "salience_median": 0.84,
+  "duration": 138.6316,
+  "peak": 0.8414,
+  "empty_bars": 4,
+  "charts": {
+   "Last Snow Easy": 96,
+   "Last Snow Normal": 121,
+   "Last Snow": 150
+  },
+  "tempo_wander_ms": 1.09,
+  "pulse": 4.7
+ }
+}

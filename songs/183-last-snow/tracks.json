@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Last Snow Easy",
+  "bpm": 76,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-last-snow.mp3",
+  "peak": 0.8414,
+  "duration": 138.6316
+ },
+ {
+  "title": "Last Snow Normal",
+  "bpm": 76,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-last-snow.mp3",
+  "peak": 0.8414,
+  "duration": 138.6316
+ },
+ {
+  "title": "Last Snow",
+  "bpm": 76,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-last-snow.mp3",
+  "peak": 0.8414,
+  "duration": 138.6316
+ }
+]
