@@ -480,8 +480,8 @@
   "zero_ms": 7.33
  },
  "Brick Lane Groove": {
-  "bpm": 103.2785,
-  "zero_ms": 4.035
+  "bpm": 103.277,
+  "zero_ms": 0.155
  },
  "Red Signal": {
   "bpm": 158.1809,
@@ -512,12 +512,12 @@
   "zero_ms": -44.83
  },
  "Prism Road": {
-  "bpm": 133.5875,
-  "zero_ms": -113.345
+  "bpm": 133.5681,
+  "zero_ms": -114.375
  },
  "Copacabana Run": {
-  "bpm": 106.4167,
-  "zero_ms": -5.95
+  "bpm": 106.4166,
+  "zero_ms": -4.745
  },
  "Rio Window": {
   "bpm": 128.0137,
@@ -560,8 +560,8 @@
   "zero_ms": 4.47
  },
  "Coconut Radio": {
-  "bpm": 89.1374,
-  "zero_ms": 50.83
+  "bpm": 89.1387,
+  "zero_ms": 48.285
  },
  "Block Party": {
   "bpm": 102.0,
@@ -628,16 +628,16 @@
   "zero_ms": 0.78
  },
  "Samba Sunrise": {
-  "bpm": 95.2854,
-  "zero_ms": 42.67
+  "bpm": 95.2897,
+  "zero_ms": 43.83
  },
  "Blue Hammock": {
   "bpm": 133.0013,
   "zero_ms": 4.78
  },
  "Drum Corps": {
-  "bpm": 120.0316,
-  "zero_ms": 7.13
+  "bpm": 120.0134,
+  "zero_ms": -2.26
  },
  "Paper Moon": {
   "bpm": 67.999,
