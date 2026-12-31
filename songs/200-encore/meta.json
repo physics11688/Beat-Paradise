@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 200,
+  "title": "Encore",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 130,
+  "key": "B-flat major",
+  "lead": "oboe",
+  "seconds": 80,
+  "caption": "Euphoric pop finale with big drums, bright synths, piano chords and a joyful lead, at 130 BPM in B-flat major, 4/4. A clear, memorable oboe plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 20051,
+ "try_": 1,
+ "generate_seconds": 2635,
+ "report": {
+  "file": "ai-ace-encore.mp3",
+  "bpm": 130,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.481,
+  "salience": 3.02,
+  "salience_median": 1.11,
+  "duration": 83.5385,
+  "peak": 0.82224,
+  "empty_bars": 2,
+  "charts": {
+   "Encore Easy": 85,
+   "Encore Normal": 160,
+   "Encore": 191
+  },
+  "tempo_wander_ms": 0.65,
+  "pulse": 3.46
+ }
+}

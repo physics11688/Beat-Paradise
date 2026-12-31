@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Encore Easy",
+  "bpm": 130,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-encore.mp3",
+  "peak": 0.82224,
+  "duration": 83.5385
+ },
+ {
+  "title": "Encore Normal",
+  "bpm": 130,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-encore.mp3",
+  "peak": 0.82224,
+  "duration": 83.5385
+ },
+ {
+  "title": "Encore",
+  "bpm": 130,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-encore.mp3",
+  "peak": 0.82224,
+  "duration": 83.5385
+ }
+]
