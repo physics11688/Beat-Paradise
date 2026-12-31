@@ -1,0 +1,28 @@
+[
+ {
+  "id": 131,
+  "seed": 13136,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 1.90 vs 1.41)"
+ },
+ {
+  "id": 131,
+  "seed": 13137,
+  "result": "made",
+  "minutes": 54.8,
+  "tempo_wander_ms": 0.71
+ },
+ {
+  "id": 139,
+  "seed": 13936,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 1.73 vs 1.27)"
+ },
+ {
+  "id": 139,
+  "seed": 13937,
+  "result": "made",
+  "minutes": 88.6,
+  "tempo_wander_ms": 0.4
+ }
+]
