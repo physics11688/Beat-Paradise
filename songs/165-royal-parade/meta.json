@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 165,
+  "title": "Royal Parade",
+  "genre": "march",
+  "label": "マーチ",
+  "icon": "🎺",
+  "bpm": 112,
+  "key": "A major",
+  "lead": "horns",
+  "seconds": 92,
+  "caption": "Proud concert march with snare drum, brass fanfares, piccolo and a steady bass drum, at 112 BPM in A major, 4/4. A clear, memorable horns plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 16549,
+ "try_": 2,
+ "generate_seconds": 3707,
+ "report": {
+  "file": "ai-ace-royal-parade.mp3",
+  "bpm": 110,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -1.062,
+  "salience": 2.29,
+  "salience_median": 1.23,
+  "duration": 97.6364,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Royal Parade Easy": 138,
+   "Royal Parade Normal": 182,
+   "Royal Parade": 227
+  },
+  "tempo_wander_ms": 72.24,
+  "pulse": 1.93
+ }
+}

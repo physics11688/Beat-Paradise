@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Royal Parade Easy",
+  "bpm": 110,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-royal-parade.mp3",
+  "peak": 0.82224,
+  "duration": 97.6364
+ },
+ {
+  "title": "Royal Parade Normal",
+  "bpm": 110,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-royal-parade.mp3",
+  "peak": 0.82224,
+  "duration": 97.6364
+ },
+ {
+  "title": "Royal Parade",
+  "bpm": 110,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-royal-parade.mp3",
+  "peak": 0.82224,
+  "duration": 97.6364
+ }
+]
