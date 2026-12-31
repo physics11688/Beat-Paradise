@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 161,
+  "title": "Digital Bloom",
+  "genre": "electro",
+  "label": "エレクトロ",
+  "icon": "🤖",
+  "bpm": 124,
+  "key": "C major",
+  "lead": "pluck synth",
+  "seconds": 83,
+  "caption": "Melodic future house with a bouncy bass, plucked chords and a shimmering lead synth, at 124 BPM in C major, 4/4. A clear, memorable pluck synth plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 16148,
+ "try_": 1,
+ "generate_seconds": 3833,
+ "report": {
+  "file": "ai-ace-digital-bloom.mp3",
+  "bpm": 125,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.06,
+  "salience": 5.08,
+  "salience_median": 2.06,
+  "duration": 86.64,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Digital Bloom Easy": 82,
+   "Digital Bloom Normal": 135,
+   "Digital Bloom": 232
+  },
+  "tempo_wander_ms": 0.54,
+  "pulse": 5.19
+ }
+}

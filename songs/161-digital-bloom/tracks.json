@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Digital Bloom Easy",
+  "bpm": 125,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-digital-bloom.mp3",
+  "peak": 0.8414,
+  "duration": 86.64
+ },
+ {
+  "title": "Digital Bloom Normal",
+  "bpm": 125,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-digital-bloom.mp3",
+  "peak": 0.8414,
+  "duration": 86.64
+ },
+ {
+  "title": "Digital Bloom",
+  "bpm": 125,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-digital-bloom.mp3",
+  "peak": 0.8414,
+  "duration": 86.64
+ }
+]
