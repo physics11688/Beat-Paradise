@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Flag Parade Easy",
+  "bpm": 115,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-flag-parade.mp3",
+  "peak": 0.82224,
+  "duration": 93.65221
+ },
+ {
+  "title": "Flag Parade Normal",
+  "bpm": 115,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-flag-parade.mp3",
+  "peak": 0.82224,
+  "duration": 93.65221
+ },
+ {
+  "title": "Flag Parade",
+  "bpm": 115,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-flag-parade.mp3",
+  "peak": 0.82224,
+  "duration": 93.65221
+ }
+]
