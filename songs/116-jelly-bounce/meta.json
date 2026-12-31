@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 116,
+  "title": "Jelly Bounce",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 124,
+  "key": "G major",
+  "lead": "violin",
+  "seconds": 83,
+  "caption": "Bubbly kawaii pop with toy piano, squeaky synths, claps and a bouncing four-on-the-floor, at 124 BPM in G major, 4/4. A clear, memorable violin plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 11636,
+ "try_": 1,
+ "generate_seconds": 1956,
+ "report": {
+  "file": "ai-ace-jelly-bounce.mp3",
+  "bpm": 125,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -0.95,
+  "salience": 4.05,
+  "salience_median": 1.46,
+  "duration": 88.56,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Jelly Bounce Easy": 106,
+   "Jelly Bounce Normal": 161,
+   "Jelly Bounce": 239
+  },
+  "tempo_wander_ms": 1.09,
+  "pulse": 3.48
+ }
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Jelly Bounce Easy",
+  "bpm": 125,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-jelly-bounce.mp3",
+  "peak": 0.81283,
+  "duration": 88.56
+ },
+ {
+  "title": "Jelly Bounce Normal",
+  "bpm": 125,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-jelly-bounce.mp3",
+  "peak": 0.81283,
+  "duration": 88.56
+ },
+ {
+  "title": "Jelly Bounce",
+  "bpm": 125,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-jelly-bounce.mp3",
+  "peak": 0.81283,
+  "duration": 88.56
+ }
+]
