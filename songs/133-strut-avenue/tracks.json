@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Strut Avenue Easy",
+  "bpm": 110,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-strut-avenue.mp3",
+  "peak": 0.83176,
+  "duration": 99.81821
+ },
+ {
+  "title": "Strut Avenue Normal",
+  "bpm": 110,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-strut-avenue.mp3",
+  "peak": 0.83176,
+  "duration": 99.81821
+ },
+ {
+  "title": "Strut Avenue",
+  "bpm": 110,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-strut-avenue.mp3",
+  "peak": 0.83176,
+  "duration": 99.81821
+ }
+]
