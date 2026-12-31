@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Sunday Dub Easy",
+  "bpm": 76,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-sunday-dub.mp3",
+  "peak": 0.8414,
+  "duration": 138.6316
+ },
+ {
+  "title": "Sunday Dub Normal",
+  "bpm": 76,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-sunday-dub.mp3",
+  "peak": 0.8414,
+  "duration": 138.6316
+ },
+ {
+  "title": "Sunday Dub",
+  "bpm": 76,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-sunday-dub.mp3",
+  "peak": 0.8414,
+  "duration": 138.6316
+ }
+]

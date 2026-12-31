@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 109,
+  "title": "Sunday Dub",
+  "genre": "reggae",
+  "label": "レゲエ",
+  "icon": "🌴",
+  "bpm": 76,
+  "key": "A major",
+  "lead": "melodica",
+  "seconds": 135,
+  "caption": "Dubby roots reggae with a deep bass, rimshot one-drop, organ skank and echoing melodica, at 76 BPM in A major, 4/4. A clear, memorable melodica plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 10936,
+ "try_": 1,
+ "generate_seconds": 4075,
+ "report": {
+  "file": "ai-ace-sunday-dub.mp3",
+  "bpm": 76,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -0.569,
+  "salience": 3.82,
+  "salience_median": 1.08,
+  "duration": 138.6316,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Sunday Dub Easy": 126,
+   "Sunday Dub Normal": 169,
+   "Sunday Dub": 248
+  },
+  "tempo_wander_ms": 1.61,
+  "pulse": 7.22
+ }
+}
