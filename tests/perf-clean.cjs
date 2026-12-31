@@ -16,6 +16,17 @@ function fixture(name){
   html=replaceOnce(html,'g.first=first;g.last=last;', 'const began=performance.now();g.first=first;g.last=last;');
   html=replaceOnce(html,'live.set(j,{node,keys});\n }','live.set(j,{node,keys});\n }\n'+" const stats=window.barStats??={max:0,total:bars.length,changes:0,end:0};\n stats.max=Math.max(stats.max,live.size);stats.changes++;stats.end=Math.max(stats.end,last+1);"+'; (window.swaps??=[]).push([began,performance.now()]);');
   html=replaceOnce(html,'if(!g||!g.head||!g.err)return;',"if(!g||!g.head||!g.err){if(run&&Math.abs(n.timeBeat-scoreViewBeat)<1)window.unpainted=(window.unpainted||0)+1;return}");
+  if(['early','ready'].includes(process.env.MODE)){
+    html=replaceOnce(html,'recorded=await loadRecordedBacking(st);if(gen!==generation)return','recorded=await loadRecordedBacking(st);if(gen!==generation)return;await new Promise(done=>setTimeout(done,'+(process.env.MODE==='early'?8000:20500)+'));if(gen!==generation)return');
+  }
+  if(process.env.MODE==='light'){
+    html=replaceOnce(html,'function pollPads(){let pads;', "function pollPads(){if(run&&!padStates.size&&!learning){padLoop=setTimeout(pollPads,250);return}let pads;");
+    html=replaceOnce(html,'function pollPads(){', "window.addEventListener('gamepadconnected',()=>{clearTimeout(padLoop);pollPads(true)});function pollPads(force=false){");
+    html=replaceOnce(html,'if(run&&!padStates.size&&!learning)', 'if(!force&&run&&!padStates.size&&!learning)');
+    html=replaceOnce(html,"run.lastDance=stamp;document.querySelectorAll('.dancer').forEach", "run.lastDance=stamp;(run.cachedDancers??=document.querySelectorAll('.dancer')).forEach");
+    html=replaceOnce(html,'const status=b<0?', 'const barKey=b<0?-Math.max(1,Math.min(4,Math.ceil(-b))):barAt(stages[stage],b);if(run.cachedBar!==barKey){run.cachedBar=barKey;const status=b<0?');
+    html=replaceOnce(html,"$('status').textContent=status}if(b<0)", "$('status').textContent=status}}if(b<0)");
+  }
   return html;
 }
 if (process.argv.includes('--validate')) {
@@ -95,7 +106,7 @@ async function main() {
     const read=k=>Number(fs.readFileSync('/proc/pressure/'+k,'utf8').match(/total=(\d+)/)[1]);
     host.push([Date.now(),read('cpu'),read('io'),read('memory')]);
   },100);pressure.unref();
-  if(mode==='launch')await pause(8500);
+  
   const launched=Date.now();
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_BIN || undefined, headless: true, ignoreDefaultArgs:['--mute-audio'],
@@ -123,11 +134,11 @@ async function main() {
     assert(stageId >= 0);
     await page.locator('[data-stage="' + stageId + '"]').tap();
     await page.waitForFunction(i => screen === 'play' && stage === i, stageId);
-    if(mode==='menu')await pause(8500);
-    if(mode==='settle')await pause(21000);
+    
+    
     const tapAt=Date.now();
     await page.locator('#pad').tap();
-    await page.waitForFunction(() => run && ac.state === 'running', null, {timeout:20000});
+    await page.waitForFunction(() => run && ac.state === 'running', null, {timeout:45000});
 
     const startupMs=Date.now()-tapAt;
     const audio = await page.evaluate(() => ({
@@ -259,7 +270,7 @@ async function main() {
       const intervals=a=>(a||[]).filter(x=>x[1]>firstBeat).map(([t,u])=>[t-firstBeat,u-t]);
       const swaps=intervals(window.swaps),preps=intervals(window.preps);
       const during=long.filter(g=>g.at<=lastBeat-firstBeat);
-      return {inSong:during.length,maxInSong:active.reduce((a,b)=>Math.max(a,b),0),over50:during.filter(g=>g.gap>=50).length,swaps,preps,bars:window.barStats,unpainted:window.unpainted||0,clock,timing,peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
+      return {epoch:performance.timeOrigin+firstBeat,inSong:during.length,maxInSong:active.reduce((a,b)=>Math.max(a,b),0),over50:during.filter(g=>g.gap>=50).length,swaps,preps,bars:window.barStats,unpainted:window.unpainted||0,clock,timing,peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
         activeFrames:active.length,events,expected:due.length,done:r.done,targets:r.targets.length,
         points:r.points,extra:r.extra,completed,maxDelivery,probeLeadMs:firstBeat-start,songMs:lastBeat-firstBeat};
     }, {input,tracing,delay,stabilize:name==='stable'});
@@ -323,7 +334,7 @@ async function main() {
       const a=host.filter(h=>h[0]<start).at(-1),b=host.find(h=>h[0]>end);
       return [Math.round(g.at),+g.gap.toFixed(1),Math.max(0,...beat.map(h=>h[1])),...(a&&b?[1,2,3].map(i=>Math.round((b[i]-a[i])/1000)):[])];
     });
-    console.log('DIAG '+JSON.stringify({index,mode,epoch,origin,launched,tapAt,signal,stalls:stalls.slice(0,40).map(([t,d])=>[Math.round(t-epoch),d]),peaks:result.peaks,points:result.points,extra:result.extra,events:result.events,max:result.maxInSong,delivery:result.maxDelivery,details:traceSummary?.details,loss:traceSummary?.dataLoss}));
+    console.log('DIAG '+JSON.stringify({index,mode,epoch,origin,launched,tapAt,starts:traceSummary?.durations,swapLong:hits(result.swaps),signal,stalls:stalls.slice(0,40).map(([t,d])=>[Math.round(t-epoch),d]),peaks:result.peaks,points:result.points,extra:result.extra,events:result.events,max:result.maxInSong,delivery:result.maxDelivery,details:traceSummary?.details,loss:traceSummary?.dataLoss}));
     const out = {name,delay,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
     fs.writeFileSync('perf-'+name+'-'+trial+'.json',JSON.stringify(out,null,2));
     console.log('PERF '+JSON.stringify(out));

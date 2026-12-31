@@ -1,4 +1,4 @@
-name: Recorded playback timing isolation
+name: Preload and low-allocation audio replay
 on:
   push:
     branches: ['codex/stall-clock-52874346832']
@@ -18,64 +18,64 @@ jobs:
             mode: base
             tracks: '3'
             audio: docs/audio/ai-ace-sunshine-station-s1e32.mp3
-          - id: 3-launch
-            mode: launch
+          - id: 3-early
+            mode: early
             tracks: '3'
             audio: docs/audio/ai-ace-sunshine-station-s1e32.mp3
-          - id: 3-menu
-            mode: menu
+          - id: 3-light
+            mode: light
             tracks: '3'
             audio: docs/audio/ai-ace-sunshine-station-s1e32.mp3
-          - id: 3-settle
-            mode: settle
+          - id: 3-ready
+            mode: ready
             tracks: '3'
             audio: docs/audio/ai-ace-sunshine-station-s1e32.mp3
           - id: 6-base
             mode: base
             tracks: '6'
             audio: docs/audio/ai-ace-island-bounce-s1e32.mp3
-          - id: 6-launch
-            mode: launch
+          - id: 6-early
+            mode: early
             tracks: '6'
             audio: docs/audio/ai-ace-island-bounce-s1e32.mp3
-          - id: 6-menu
-            mode: menu
+          - id: 6-light
+            mode: light
             tracks: '6'
             audio: docs/audio/ai-ace-island-bounce-s1e32.mp3
-          - id: 6-settle
-            mode: settle
+          - id: 6-ready
+            mode: ready
             tracks: '6'
             audio: docs/audio/ai-ace-island-bounce-s1e32.mp3
           - id: 13-base
             mode: base
             tracks: '13'
             audio: docs/audio/ai-ace-candy-garden-s2e30.mp3
-          - id: 13-launch
-            mode: launch
+          - id: 13-early
+            mode: early
             tracks: '13'
             audio: docs/audio/ai-ace-candy-garden-s2e30.mp3
-          - id: 13-menu
-            mode: menu
+          - id: 13-light
+            mode: light
             tracks: '13'
             audio: docs/audio/ai-ace-candy-garden-s2e30.mp3
-          - id: 13-settle
-            mode: settle
+          - id: 13-ready
+            mode: ready
             tracks: '13'
             audio: docs/audio/ai-ace-candy-garden-s2e30.mp3
           - id: 19-base
             mode: base
             tracks: '19'
             audio: docs/audio/ai-ace-dream-road-s1e30.mp3
-          - id: 19-launch
-            mode: launch
+          - id: 19-early
+            mode: early
             tracks: '19'
             audio: docs/audio/ai-ace-dream-road-s1e30.mp3
-          - id: 19-menu
-            mode: menu
+          - id: 19-light
+            mode: light
             tracks: '19'
             audio: docs/audio/ai-ace-dream-road-s1e30.mp3
-          - id: 19-settle
-            mode: settle
+          - id: 19-ready
+            mode: ready
             tracks: '19'
             audio: docs/audio/ai-ace-dream-road-s1e30.mp3
     steps:
