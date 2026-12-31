@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 131,
+  "title": "Lemon Soda",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 132,
+  "key": "E major",
+  "lead": "oboe",
+  "seconds": 78,
+  "caption": "Fizzy summer pop with bright guitars, a punchy bass and snappy drums with handclaps, at 132 BPM in E major, 4/4. A clear, memorable oboe plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 13137,
+ "try_": 2,
+ "generate_seconds": 3287,
+ "report": {
+  "file": "ai-ace-lemon-soda.mp3",
+  "bpm": 134,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": 0.023,
+  "salience": 2.92,
+  "salience_median": 1.16,
+  "duration": 83.0149,
+  "peak": 0.80353,
+  "empty_bars": 7,
+  "charts": {
+   "Lemon Soda Easy": 97,
+   "Lemon Soda Normal": 143,
+   "Lemon Soda": 195
+  },
+  "tempo_wander_ms": 0.71,
+  "pulse": 4.05
+ }
+}

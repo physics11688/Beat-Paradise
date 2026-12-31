@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Lemon Soda Easy",
+  "bpm": 134,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-lemon-soda.mp3",
+  "peak": 0.80353,
+  "duration": 83.0149
+ },
+ {
+  "title": "Lemon Soda Normal",
+  "bpm": 134,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-lemon-soda.mp3",
+  "peak": 0.80353,
+  "duration": 83.0149
+ },
+ {
+  "title": "Lemon Soda",
+  "bpm": 134,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-lemon-soda.mp3",
+  "peak": 0.80353,
+  "duration": 83.0149
+ }
+]
