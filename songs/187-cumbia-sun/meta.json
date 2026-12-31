@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 187,
+  "title": "Cumbia Sun",
+  "genre": "latin",
+  "label": "ラテン",
+  "icon": "🌴",
+  "bpm": 92,
+  "key": "E major",
+  "lead": "trumpet",
+  "seconds": 112,
+  "caption": "Sunny cumbia with accordion, guiro, congas and a bouncing bass, at 92 BPM in E major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 18749,
+ "try_": 2,
+ "generate_seconds": 4877,
+ "report": {
+  "file": "ai-ace-cumbia-sun.mp3",
+  "bpm": 92,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -0.502,
+  "salience": 1.98,
+  "salience_median": 0.91,
+  "duration": 115.56521,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Cumbia Sun Easy": 95,
+   "Cumbia Sun Normal": 149,
+   "Cumbia Sun": 279
+  },
+  "tempo_wander_ms": 14.76,
+  "pulse": 2.3
+ }
+}

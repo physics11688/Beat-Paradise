@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Cumbia Sun Easy",
+  "bpm": 92,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-cumbia-sun.mp3",
+  "peak": 0.82224,
+  "duration": 115.56521
+ },
+ {
+  "title": "Cumbia Sun Normal",
+  "bpm": 92,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-cumbia-sun.mp3",
+  "peak": 0.82224,
+  "duration": 115.56521
+ },
+ {
+  "title": "Cumbia Sun",
+  "bpm": 92,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-cumbia-sun.mp3",
+  "peak": 0.82224,
+  "duration": 115.56521
+ }
+]
