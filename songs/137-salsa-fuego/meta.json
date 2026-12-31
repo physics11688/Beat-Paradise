@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 137,
+  "title": "Salsa Fuego",
+  "genre": "latin",
+  "label": "ラテン",
+  "icon": "🌴",
+  "bpm": 180,
+  "key": "D minor",
+  "lead": "trumpet",
+  "seconds": 58,
+  "caption": "Fiery salsa dura with a trombone section, piano montuno, cowbell and fast congas, at 180 BPM in D minor, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 13736,
+ "try_": 1,
+ "generate_seconds": 2211,
+ "report": {
+  "file": "ai-ace-salsa-fuego.mp3",
+  "bpm": 185,
+  "bars": 44,
+  "start_bar": 0,
+  "offset": -0.011,
+  "salience": 2.83,
+  "salience_median": 1.08,
+  "duration": 63.0811,
+  "peak": 0.81283,
+  "empty_bars": 3,
+  "charts": {
+   "Salsa Fuego Easy": 75,
+   "Salsa Fuego Normal": 155,
+   "Salsa Fuego": 184
+  },
+  "tempo_wander_ms": 2.46,
+  "pulse": 2.72
+ }
+}

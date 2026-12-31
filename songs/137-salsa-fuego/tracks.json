@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Salsa Fuego Easy",
+  "bpm": 185,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-salsa-fuego.mp3",
+  "peak": 0.81283,
+  "duration": 63.0811
+ },
+ {
+  "title": "Salsa Fuego Normal",
+  "bpm": 185,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-salsa-fuego.mp3",
+  "peak": 0.81283,
+  "duration": 63.0811
+ },
+ {
+  "title": "Salsa Fuego",
+  "bpm": 185,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-salsa-fuego.mp3",
+  "peak": 0.81283,
+  "duration": 63.0811
+ }
+]
