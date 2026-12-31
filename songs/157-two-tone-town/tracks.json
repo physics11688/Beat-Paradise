@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Two Tone Town Easy",
+  "bpm": 150,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-two-tone-town.mp3",
+  "peak": 0.82224,
+  "duration": 74.8
+ },
+ {
+  "title": "Two Tone Town Normal",
+  "bpm": 150,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-two-tone-town.mp3",
+  "peak": 0.82224,
+  "duration": 74.8
+ },
+ {
+  "title": "Two Tone Town",
+  "bpm": 150,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-two-tone-town.mp3",
+  "peak": 0.82224,
+  "duration": 74.8
+ }
+]

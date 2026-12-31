@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 157,
+  "title": "Two Tone Town",
+  "genre": "ska",
+  "label": "スカ",
+  "icon": "⚡",
+  "bpm": 150,
+  "key": "A major",
+  "lead": "trumpet",
+  "seconds": 69,
+  "caption": "Upbeat two-tone ska with offbeat guitar chops, a walking bass, organ stabs and bright trumpets, at 150 BPM in A major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 15739,
+ "try_": 1,
+ "generate_seconds": 2076,
+ "report": {
+  "file": "ai-ace-two-tone-town.mp3",
+  "bpm": 150,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -0.64,
+  "salience": 1.28,
+  "salience_median": 0.77,
+  "duration": 74.8,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Two Tone Town Easy": 116,
+   "Two Tone Town Normal": 175,
+   "Two Tone Town": 218
+  },
+  "tempo_wander_ms": 0.9,
+  "pulse": 5.67
+ }
+}
