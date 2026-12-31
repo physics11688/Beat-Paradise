@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Velvet Bossa Easy",
+  "bpm": 127,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-velvet-bossa.mp3",
+  "peak": 0.83176,
+  "duration": 85.3701
+ },
+ {
+  "title": "Velvet Bossa Normal",
+  "bpm": 127,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-velvet-bossa.mp3",
+  "peak": 0.83176,
+  "duration": 85.3701
+ },
+ {
+  "title": "Velvet Bossa",
+  "bpm": 127,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-velvet-bossa.mp3",
+  "peak": 0.83176,
+  "duration": 85.3701
+ }
+]
