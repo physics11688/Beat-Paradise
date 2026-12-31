@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 148,
+  "title": "Groove Garage",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🪩",
+  "bpm": 116,
+  "key": "G major",
+  "lead": "brass section",
+  "seconds": 89,
+  "caption": "Garage funk with a fuzzy bass, wah guitar, Wurlitzer and a heavy backbeat, at 116 BPM in G major, 4/4. A clear, memorable brass section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 14836,
+ "try_": 1,
+ "generate_seconds": 2075,
+ "report": {
+  "file": "ai-ace-groove-garage.mp3",
+  "bpm": 101,
+  "bars": 37,
+  "start_bar": 0,
+  "offset": -0.202,
+  "salience": 1.38,
+  "salience_median": 0.62,
+  "duration": 93.92079,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Groove Garage Easy": 84,
+   "Groove Garage Normal": 140,
+   "Groove Garage": 192
+  },
+  "tempo_wander_ms": 1.47,
+  "pulse": 5.48
+ }
+}
