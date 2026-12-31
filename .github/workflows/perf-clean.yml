@@ -1,8 +1,5 @@
 name: Recorded playback - all built-in charts
 on:
-  push:
-    branches: ['codex/album-52871245815']
-    paths: ['docs/index.html','tests/perf-clean.cjs','.github/workflows/perf-clean.yml']
   workflow_dispatch:
 permissions:
   contents: read
