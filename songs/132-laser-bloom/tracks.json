@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Laser Bloom Easy",
+  "bpm": 122,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-laser-bloom.mp3",
+  "peak": 0.83176,
+  "duration": 88.623
+ },
+ {
+  "title": "Laser Bloom Normal",
+  "bpm": 122,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-laser-bloom.mp3",
+  "peak": 0.83176,
+  "duration": 88.623
+ },
+ {
+  "title": "Laser Bloom",
+  "bpm": 122,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-laser-bloom.mp3",
+  "peak": 0.83176,
+  "duration": 88.623
+ }
+]

@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 132,
+  "title": "Laser Bloom",
+  "genre": "electro",
+  "label": "エレクトロ",
+  "icon": "🤖",
+  "bpm": 122,
+  "key": "G major",
+  "lead": "vocoder-free saw lead",
+  "seconds": 85,
+  "caption": "Funky electro-pop with a talkbox-free synth bass, filtered disco chords and crisp claps, at 122 BPM in G major, 4/4. A clear, memorable vocoder-free saw lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 13236,
+ "try_": 1,
+ "generate_seconds": 2715,
+ "report": {
+  "file": "ai-ace-laser-bloom.mp3",
+  "bpm": 122,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.022,
+  "salience": 3.07,
+  "salience_median": 1.32,
+  "duration": 88.623,
+  "peak": 0.83176,
+  "empty_bars": 0,
+  "charts": {
+   "Laser Bloom Easy": 70,
+   "Laser Bloom Normal": 130,
+   "Laser Bloom": 193
+  },
+  "tempo_wander_ms": 0.64,
+  "pulse": 4.77
+ }
+}
