@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 192,
+  "title": "Bubble Pop",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 128,
+  "key": "B-flat major",
+  "lead": "clarinet",
+  "seconds": 81,
+  "caption": "Playful bubblegum pop with synth bells, handclaps and a bouncy bass, at 128 BPM in B-flat major, 4/4. A clear, memorable clarinet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 19248,
+ "try_": 1,
+ "generate_seconds": 2362,
+ "report": {
+  "file": "ai-ace-bubble-pop.mp3",
+  "bpm": 130,
+  "bars": 44,
+  "start_bar": 0,
+  "offset": -1.54,
+  "salience": 5.66,
+  "salience_median": 1.01,
+  "duration": 87.23079,
+  "peak": 0.82224,
+  "empty_bars": 1,
+  "charts": {
+   "Bubble Pop Easy": 143,
+   "Bubble Pop Normal": 188,
+   "Bubble Pop": 216
+  },
+  "tempo_wander_ms": 1.86,
+  "pulse": 3.3
+ }
+}
