@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Samba Express Easy",
+  "bpm": 106,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-samba-express.mp3",
+  "peak": 0.82224,
+  "duration": 98.83021
+ },
+ {
+  "title": "Samba Express Normal",
+  "bpm": 106,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-samba-express.mp3",
+  "peak": 0.82224,
+  "duration": 98.83021
+ },
+ {
+  "title": "Samba Express",
+  "bpm": 106,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-samba-express.mp3",
+  "peak": 0.82224,
+  "duration": 98.83021
+ }
+]

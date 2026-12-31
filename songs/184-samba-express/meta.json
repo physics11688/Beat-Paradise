@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 184,
+  "title": "Samba Express",
+  "genre": "samba",
+  "label": "サンバ",
+  "icon": "🌴",
+  "bpm": 108,
+  "key": "B-flat major",
+  "lead": "trumpet",
+  "seconds": 95,
+  "caption": "Fast samba with cavaquinho, pandeiro, surdo and a cheerful flute melody, at 108 BPM in B-flat major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 18448,
+ "try_": 1,
+ "generate_seconds": 2972,
+ "report": {
+  "file": "ai-ace-samba-express.mp3",
+  "bpm": 106,
+  "bars": 41,
+  "start_bar": 0,
+  "offset": -0.759,
+  "salience": 5.24,
+  "salience_median": 1.44,
+  "duration": 98.83021,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Samba Express Easy": 64,
+   "Samba Express Normal": 84,
+   "Samba Express": 167
+  },
+  "tempo_wander_ms": 1.37,
+  "pulse": 2.82
+ }
+}
