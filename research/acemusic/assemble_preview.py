@@ -27,6 +27,22 @@ import os  # noqa: E402
 ONSETS = Path(os.environ.get("ACE_ONSETS", HERE / "onsets"))  # harmonic_onsets.py output
 
 
+GENRE_OLD = "for(const g of ['pop','rock','funk','latin','electro','march','ballad','chiptune','hiphop','jazz','bossa','samba','ska','fusion','bigband','orchestra','citypop','celtic','custom']){$('songGenre').add(new Option(g==='custom'?'My Music':g.toUpperCase(),g))}"
+GENRE_NEW = ("$('songGenre').add(new Option('🆕 新曲','__new'));"
+             "for(const g of [...new Set(stages.map(s=>s.genre||'funk'))].sort()){$('songGenre').add(new Option(g==='custom'?'My Music':g.toUpperCase(),g))}")
+MATCH_OLD = "const match=(!genre||genre===(st.genre||'funk'))"
+MATCH_NEW = "const match=(!genre||(genre==='__new'?!!st.isNew:genre===(st.genre||'funk')))"
+
+
+def new_song_filter(html):
+    """Genre menu: a 新曲 entry, and only the genres that have songs."""
+    for a, b in ((GENRE_OLD, GENRE_NEW), (MATCH_OLD, MATCH_NEW)):
+        if b not in html:
+            assert html.count(a) == 1, a[:40]
+            html = html.replace(a, b)
+    return html
+
+
 def density(stage):
     if not stage.get("bars"):
         return 0
@@ -632,7 +648,8 @@ def main():
         pick = dict(new[0], bars=charts[level])
         stage = dict(title=title, genre=old.get("genre", pick["genre"]), icon=old.get("icon", pick["icon"]),
                      desc=pick["desc"].rsplit(" · ", 1)[0].replace("AI作曲（ACE Music）· ", "").replace("AI作曲（ACE Music）", ""), bpm=bpm, bars=pick["bars"],
-                     levels=dict(auto=charts[level], **charts), **({"swing": swing} if swing > .5 else {}))
+                     levels=dict(auto=charts[level], **charts), **({"swing": swing} if swing > .5 else {}),
+                     **({"isNew": 1} if meta["song"]["id"] > 100 else {}))
         if swing > .5 and stage["genre"] not in SWING_ALWAYS:
             sb = [j - lead for j in swing_bars(strength, starts, swing) if lead <= j < end]
             if len(sb) < end - lead:
@@ -650,7 +667,7 @@ def main():
     stages = level_by_place([stages[i] for i in order])
     html = reorder_records(html, order, "v74")
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
-    html = simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio")))))))))))))
+    html = new_song_filter(simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))))
     html_path.write_text(html, encoding="utf-8")
     album_perf(html_path)
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
