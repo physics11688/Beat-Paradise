@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Salsa Moon Easy",
+  "bpm": 97,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-salsa-moon.mp3",
+  "peak": 0.82224,
+  "duration": 112.39179
+ },
+ {
+  "title": "Salsa Moon Normal",
+  "bpm": 97,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-salsa-moon.mp3",
+  "peak": 0.82224,
+  "duration": 112.39179
+ },
+ {
+  "title": "Salsa Moon",
+  "bpm": 97,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-salsa-moon.mp3",
+  "peak": 0.82224,
+  "duration": 112.39179
+ }
+]
