@@ -388,11 +388,44 @@ def trim_audio(src, dst, seconds, fade_at=None, fade=0.):
     return round(dur, 5), round(peak, 5)
 
 
+def vary_runs(taps, starts, strength, step, ok=None):
+    """No bar repeats the bar before it more than once: in a run of identical bars every second
+    one changes where the music allows. A busy bar (three taps or more) drops its weakest tap
+    after the first; a light one gains the strongest free time on the `step` grid (1 = beats,
+    .5 = eighths). The music decides, so the change answers what the song does there."""
+    ok = ok or (lambda t: True)
+    by = {}
+    for t in taps:
+        by.setdefault(bar_of(starts, t), []).append(t)
+    rel = lambda b: tuple(round(t - starts[b], 3) for t in sorted(by.get(b, [])))  # noqa: E731
+    out, prev, run = [], None, 0
+    for b in range(len(starts) - 1):
+        ts = sorted(by.get(b, []))
+        pat = rel(b)
+        run = run + 1 if pat == prev and pat else 0
+        prev = pat
+        if run % 2 == 1:  # the second, fourth... identical bar in a row
+            s0, size = starts[b], starts[b + 1] - starts[b]
+            if len(ts) >= 3:
+                ts.remove(min(ts[1:], key=strength))
+            else:
+                free = [s0 + k * step for k in range(int(round(size / step)))
+                        if s0 + k * step not in ts and ok(s0 + k * step)]
+                if free:
+                    ts = sorted(ts + [max(free, key=strength)])
+            prev = None  # the varied bar starts a new run
+        out += ts
+    return out
+
+
 def level_charts(melody_taps, n, bpm, audible=None, strength=None):
     """Charts for the three levels; `n` is a bar count (4/4) or a list of bar starts."""
     starts = bar_starts(n)
-    return {k: tap_bars(v, starts, .25 if k == "hard" else .5)
-            for k, v in level_taps(melody_taps, bpm, audible, strength, starts).items()}
+    taps = level_taps(melody_taps, bpm, audible, strength, starts)
+    if strength is not None:
+        for k, step in (("easy", 1), ("normal", .5), ("hard", .5)):
+            taps[k] = vary_runs(taps[k], starts, strength, step, audible)
+    return {k: tap_bars(v, starts, .25 if k == "hard" else .5) for k, v in taps.items()}
 
 
 ACE_TAIL = 6.  # seconds of the song kept after the last charted bar, for its own ending
