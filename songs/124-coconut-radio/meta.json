@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 124,
+  "title": "Coconut Radio",
+  "genre": "reggae",
+  "label": "レゲエ",
+  "icon": "🌴",
+  "bpm": 92,
+  "key": "G major",
+  "lead": "trumpet",
+  "seconds": 112,
+  "caption": "Upbeat lovers rock reggae with a bubbling organ, steppers kick and a sweet guitar melody, at 92 BPM in G major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 12436,
+ "try_": 1,
+ "generate_seconds": 4855,
+ "report": {
+  "file": "ai-ace-coconut-radio.mp3",
+  "bpm": 89,
+  "bars": 41,
+  "start_bar": 0,
+  "offset": -1.362,
+  "salience": 3.9,
+  "salience_median": 1.28,
+  "duration": 116.56179,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Coconut Radio Easy": 118,
+   "Coconut Radio Normal": 151,
+   "Coconut Radio": 265
+  },
+  "tempo_wander_ms": 0.91,
+  "pulse": 7.27
+ }
+}

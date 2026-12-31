@@ -1,0 +1,101 @@
+X:1
+T:
+M:2/4
+L:1/32
+Q:1/4=89
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:G
+% intro
+V: Vocal
+Z2|"G"z16|"G"z16|
+V: Ins
+Z|z8d2e2g4|g4z4g4z4|g2g2g2g4a2b4|
+V: Vocal
+"D"z16|"D"z16|"Em"z16|"Em"z16|
+V: Ins
+f4z4f4z4|f2f2f2f4g2a4|g4e4e8-|e8z6B2|
+V: Vocal
+"C"z16|"D"z16|"G"z16|"G"z16|
+V: Ins
+c2c2c4c4d4|B6A8z2|g4z4g4z4|g2g2g2g4a2b4|
+V: Vocal
+"D"z16|"D"z16|"Em"z16|"Em"z16|
+V: Ins
+f4z4f4z4|f2f2f2f4g2a4|g4e4e8-|e8z6B2|
+V: Vocal
+"C"z16|"D"z16|
+V: Ins
+c2c2c4c4d4|B6A8z2|
+% interlude
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+G4G4D4G4|G4G4B4G4|D4F4A4F4|D4F4F4F4|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"D"z16|
+V: Ins
+E4G4B4G4|E4G4B4G4|C4E4G4E4|D2D2D2D2F2F2A4|
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+G,4B,4D4B,4|G,2G,2B,2G,2B,4B,4|D4F4A4F4|D2D2F2D2F4A4|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"D"z16|
+V: Ins
+E4E4B,4E4|E2E2G2E2G4B4|C4E4G4E4|D2D2D2D2F2F2A4|
+V: Vocal
+"Em"z16|"Em"z16|"Bm"z16|"Bm"z16|
+V: Ins
+E8G8|B8e8|d16-|d8z8|
+V: Vocal
+"C"z16|"C"z16|"D"z16|"D"z16|
+V: Ins
+c16-|c16|d4d4d4d4|d8d2e2g4|
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+g8g4z4|g2g2g2g4a2b4|f4z4f4z4|f2f2f2f4g2a4|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"D"z16|
+V: Ins
+g4e4e8-|e8z6B2|c2c2c4c4d4|B6A8z2|
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+g4z4g4z4|g2g2g2g4a2b4|f4z4f4z4|f2f2f2f4g2a4|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"D"z16|
+V: Ins
+g4e4e8-|e8z6B2|c2c2c4c4d4|B6A8z2|
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+z8B8-|B8B2A2G2E2|G2A12-A2-|A2z6B2A2G2E2|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"D"z16|
+V: Ins
+G2E12-E2-|E8-E2z4B,2|C2C2C4C4D4|B,6A,8z2|
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+B,4G4D4B,4|G,2G,2B,2G,2B,4G,4|A,4F4D4A,4|D2D2F2D2F4A4|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"D"z16|
+V: Ins
+E4G4E4B,4|E2E2G2E2G4B,4|C4E4C4C4|D2D2F2D2F2F2A4|
+% outro
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+G8D4z4|G,2G,2B,2G,2B,4G,4|D4F4A4F4|D2D2F2D2F4A4|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"D"z16|
+V: Ins
+E4G4B4G4|E2E2G2E2G4B,4|C4E4G4E4|D2D2F2D2F2F2A4|
+V: Vocal
+Z|
+V: Ins
+Z|
+
+</abc

@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Coconut Radio Easy",
+  "bpm": 89,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-coconut-radio.mp3",
+  "peak": 0.8414,
+  "duration": 116.56179
+ },
+ {
+  "title": "Coconut Radio Normal",
+  "bpm": 89,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-coconut-radio.mp3",
+  "peak": 0.8414,
+  "duration": 116.56179
+ },
+ {
+  "title": "Coconut Radio",
+  "bpm": 89,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-coconut-radio.mp3",
+  "peak": 0.8414,
+  "duration": 116.56179
+ }
+]
