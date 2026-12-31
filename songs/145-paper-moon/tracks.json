@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Paper Moon Easy",
+  "bpm": 68,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-paper-moon.mp3",
+  "peak": 0.83176,
+  "duration": 154.23529
+ },
+ {
+  "title": "Paper Moon Normal",
+  "bpm": 68,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-paper-moon.mp3",
+  "peak": 0.83176,
+  "duration": 154.23529
+ },
+ {
+  "title": "Paper Moon",
+  "bpm": 68,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-paper-moon.mp3",
+  "peak": 0.83176,
+  "duration": 154.23529
+ }
+]
