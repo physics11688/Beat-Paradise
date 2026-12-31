@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Victory Lap Easy",
+  "bpm": 124,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-victory-lap.mp3",
+  "peak": 0.8414,
+  "duration": 87.29029
+ },
+ {
+  "title": "Victory Lap Normal",
+  "bpm": 124,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-victory-lap.mp3",
+  "peak": 0.8414,
+  "duration": 87.29029
+ },
+ {
+  "title": "Victory Lap",
+  "bpm": 124,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-victory-lap.mp3",
+  "peak": 0.8414,
+  "duration": 87.29029
+ }
+]

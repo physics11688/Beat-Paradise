@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 129,
+  "title": "Victory Lap",
+  "genre": "march",
+  "label": "マーチ",
+  "icon": "🎺",
+  "bpm": 124,
+  "key": "C major",
+  "lead": "trumpets",
+  "seconds": 83,
+  "caption": "Heroic sports-fanfare march with trumpets, snare cadence and bass drum hits on every beat, at 124 BPM in C major, 4/4. A clear, memorable trumpets plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 12936,
+ "try_": 1,
+ "generate_seconds": 1926,
+ "report": {
+  "file": "ai-ace-victory-lap.mp3",
+  "bpm": 124,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.322,
+  "salience": 2.37,
+  "salience_median": 0.99,
+  "duration": 87.29029,
+  "peak": 0.8414,
+  "empty_bars": 2,
+  "charts": {
+   "Victory Lap Easy": 123,
+   "Victory Lap Normal": 149,
+   "Victory Lap": 201
+  },
+  "tempo_wander_ms": 0.87,
+  "pulse": 3.79
+ }
+}
