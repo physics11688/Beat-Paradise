@@ -60,8 +60,8 @@
   "zero_ms": 52.795
  },
  "Skyline Station": {
-  "bpm": 112.5439,
-  "zero_ms": 173.203
+  "bpm": 112.5411,
+  "zero_ms": 170.903
  },
  "Summer Ride": {
   "bpm": 100.0002,
@@ -196,20 +196,20 @@
   "zero_ms": -30.405
  },
  "Palm Island": {
-  "bpm": 102.176,
-  "zero_ms": 253.706
+  "bpm": 102.1748,
+  "zero_ms": 255.846
  },
  "Coconut Market": {
   "bpm": 123.0087,
   "zero_ms": 65.192
  },
  "Ocean Coast": {
-  "bpm": 102.0532,
-  "zero_ms": -258.767
+  "bpm": 102.0504,
+  "zero_ms": -263.717
  },
  "Salsa Dance": {
-  "bpm": 120.0212,
-  "zero_ms": 260.086
+  "bpm": 120.0065,
+  "zero_ms": 239.651
  },
  "Breeze Beach": {
   "bpm": 102.3244,
@@ -440,8 +440,8 @@
   "zero_ms": -3.195
  },
  "Glass City": {
-  "bpm": 103.658,
-  "zero_ms": -205.431
+  "bpm": 103.6558,
+  "zero_ms": -182.096
  },
  "Strut Machine": {
   "bpm": 111.0018,
@@ -464,12 +464,12 @@
   "zero_ms": -11.63
  },
  "Fiesta Road": {
-  "bpm": 100.1184,
-  "zero_ms": -223.835
+  "bpm": 100.1198,
+  "zero_ms": -227.3
  },
  "Crystal Drive": {
-  "bpm": 133.4856,
-  "zero_ms": 154.243
+  "bpm": 133.4851,
+  "zero_ms": 152.613
  },
  "Paper Planes": {
   "bpm": 108.1353,
@@ -561,7 +561,7 @@
  },
  "Coconut Radio": {
   "bpm": 89.1387,
-  "zero_ms": 505.999
+  "zero_ms": 48.285
  },
  "Block Party": {
   "bpm": 102.0,
@@ -652,8 +652,8 @@
   "zero_ms": 3.09
  },
  "Groove Garage": {
-  "bpm": 101.4823,
-  "zero_ms": 227.548
+  "bpm": 101.4836,
+  "zero_ms": 227.138
  },
  "Mountain Echo": {
   "bpm": 119.9996,
