@@ -13,6 +13,22 @@ function replaceOnce(html, from, to) {
 }
 function fixture(name){
   let html=original;
+  const variant=process.env.PHASE;
+  if(variant==='lazy'||variant==='quiet'){
+    const a=html.indexOf('const stages=')+13,b=html.indexOf('];',a)+1;
+    const raw=JSON.parse(html.slice(a,b));
+    const packed=raw.map(({bars,levels,...meta})=>({...meta,chartText:JSON.stringify(levels)}));
+    assert(raw.every((st,i)=>JSON.stringify(st.levels)===packed[i].chartText));
+    const decl=JSON.stringify(packed)+';let activeLevel="auto";for(const st of stages){Object.defineProperty(st,"bars",{get(){if(!this.levels){this.levels=JSON.parse(this.chartText);delete this.chartText}return this.levels[activeLevel]||this.levels.auto}})}';
+    html=html.slice(0,a)+decl+html.slice(b);
+    html=replaceOnce(html,'function applyLevel(l){for(const s of stages)if(s.levels)s.bars=s.levels[l]||s.levels.auto}', 'function applyLevel(l){activeLevel=l;for(const s of stages)if(!Object.getOwnPropertyDescriptor(s,"bars")?.get&&s.levels)s.bars=s.levels[l]||s.levels.auto}');
+  }
+  if(variant==='quiet'){
+    html=replaceOnce(html,"run.lastDance=stamp;document.querySelectorAll('.dancer').forEach","run.lastDance=stamp;(run.dancers??=document.querySelectorAll('.dancer')).forEach");
+    html=replaceOnce(html,'const status=b<0?', 'const barKey=b<0?-Math.max(1,Math.min(4,Math.ceil(-b))):barAt(stages[stage],b);if(run.cachedBar!==barKey){run.cachedBar=barKey;const status=b<0?');
+    html=replaceOnce(html,"$('status').textContent=status}if(b<0)", "$('status').textContent=status}}if(b<0)");
+    html=replaceOnce(html,'function pollPads(){let pads;', "window.addEventListener('gamepadconnected',()=>{clearTimeout(padLoop);pollPads(true)});function pollPads(force=false){if(!force&&run&&!padStates.size&&!learning){padLoop=setTimeout(pollPads,250);return}let pads;");
+  }
   html=replaceOnce(html,'g.first=first;g.last=last;', 'const began=performance.now();g.first=first;g.last=last;');
   html=replaceOnce(html,'live.set(j,{node,keys});\n }','live.set(j,{node,keys});\n }\n'+" const stats=window.barStats??={max:0,total:bars.length,changes:0,end:0};\n stats.max=Math.max(stats.max,live.size);stats.changes++;stats.end=Math.max(stats.end,last+1);"+'; (window.swaps??=[]).push([began,performance.now()]);');
   html=replaceOnce(html,'if(!g||!g.head||!g.err)return;',"if(!g||!g.head||!g.err){if(run&&Math.abs(n.timeBeat-scoreViewBeat)<1)window.unpainted=(window.unpainted||0)+1;return}");
@@ -113,6 +129,7 @@ async function main() {
     assert(stageId >= 0);
     await page.locator('[data-stage="' + stageId + '"]').tap();
     await page.waitForFunction(i => screen === 'play' && stage === i, stageId);
+    const expanded=await page.evaluate(()=>stages.filter(st=>st.levels).length);
     const tapAt=Date.now();
     await page.locator('#pad').tap();
     await page.waitForFunction(() => run && ac.state === 'running', null, {timeout:20000});
@@ -303,7 +320,7 @@ async function main() {
     const domAfter = await cdp.send('Memory.getDOMCounters');
     const costs=a=>+Math.max(0,...a.map(x=>x[1])).toFixed(2);
     const hits=a=>result.long.filter(g=>g.gap>=50&&a.some(([t,d])=>t<g.at&&t+d>g.at-g.gap)).length;
-    console.log('SUMMARY '+JSON.stringify({phase,version:browser.version(),dropTimes:result.long.filter(g=>g.at<=result.songMs).map(g=>[Math.round(g.at),+g.gap.toFixed(2)]),stageId,targets:result.targets,done:result.done,completed:result.completed,errors:errors.length,during:result.inSong,maxInSong:+result.maxInSong.toFixed(2),over50:result.over50,frames:result.activeFrames,songMs:result.songMs,startupMs,starts:traceSummary?.durations,jsHeap:heapBefore.usedSize,backing:heapBefore.backingStorageSize,swapMax:costs(result.swaps),prepMax:costs(result.preps),swapLong:hits(result.swaps),prepLong:hits(result.preps),prepCount:result.preps.length,bars:result.bars,unpainted:result.unpainted,clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
+    console.log('SUMMARY '+JSON.stringify({expanded,phase,version:browser.version(),dropTimes:result.long.filter(g=>g.at<=result.songMs).map(g=>[Math.round(g.at),+g.gap.toFixed(2)]),stageId,targets:result.targets,done:result.done,completed:result.completed,errors:errors.length,during:result.inSong,maxInSong:+result.maxInSong.toFixed(2),over50:result.over50,frames:result.activeFrames,songMs:result.songMs,startupMs,starts:traceSummary?.durations,jsHeap:heapBefore.usedSize,backing:heapBefore.backingStorageSize,swapMax:costs(result.swaps),prepMax:costs(result.preps),swapLong:hits(result.swaps),prepLong:hits(result.preps),prepCount:result.preps.length,bars:result.bars,unpainted:result.unpainted,clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
     const out = {name,delay,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
     fs.writeFileSync('perf-'+phase+'-'+name+'-'+trial+'.json',JSON.stringify(out,null,2));
     console.log('PERF '+JSON.stringify(out));
