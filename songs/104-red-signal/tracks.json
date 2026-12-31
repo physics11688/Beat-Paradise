@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Red Signal Easy",
+  "bpm": 158,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-red-signal.mp3",
+  "peak": 0.83176,
+  "duration": 71.3165
+ },
+ {
+  "title": "Red Signal Normal",
+  "bpm": 158,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-red-signal.mp3",
+  "peak": 0.83176,
+  "duration": 71.3165
+ },
+ {
+  "title": "Red Signal",
+  "bpm": 158,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-red-signal.mp3",
+  "peak": 0.83176,
+  "duration": 71.3165
+ }
+]
