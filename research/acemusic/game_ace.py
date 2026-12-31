@@ -475,11 +475,13 @@ def _densify_hard(taps, starts, drums, ok, bpm):
 
 
 def percussion_taps(starts, drums, ok, bpm, straight=True):
-    """パーカス: a drummer's chart for sticks on a pad. Nearly every eighth is a hit, the band's
-    accents decide which eighths rest (the weakest one or two in a bar where the music leaves room),
-    sixteenth doubles land where the drums hit hard, and the last beat of every four-bar phrase is
-    a fill (four sixteenths; two eighths and a sixteenth pickup on swung or fast songs). The
-    `drums` attacks change from bar to bar, so the chart keeps changing with the song."""
+    """パーカス: a drummer's chart for sticks on a pad: busy, but it breathes like music.
+    The band's accents decide every bar: eighths where the band is quiet (under 40 % of the bar's
+    strongest attack) are rests, sixteenth doubles land where the drums hit hard. Each bar keeps at
+    least one rest, and the second bar of every four-bar phrase leaves a whole beat silent (its
+    weakest beat, not beat 1), so the phrase has a breath before it builds again. The last beat
+    of a phrase is a fill (four sixteenths, or two eighths on swung or fast songs), and beat 1
+    after it lands on the accent."""
     sixteenths = straight and 15 / bpm >= .075
     out = []
     for b in range(len(starts) - 1):
@@ -489,18 +491,21 @@ def percussion_taps(starts, drums, ok, bpm, straight=True):
             continue
         st = {t: drums(t) for t in eighths}
         top = max(st.values()) or 1.
-        keep = [t for t in eighths if st[t] >= .3 * top or t % 1 == 0]
-        weak = sorted((t for t in keep if t % 1 and t != s0), key=lambda t: st[t])
-        drop = [t for t in weak if st[t] < .5 * top][:2]
-        ts = set(keep) - set(drop)
+        ts = {t for t in eighths if t == s0 or st[t] >= .4 * top}
         if sixteenths:
-            dbl = sorted((t + .25 for t in eighths if t + .25 < s0 + size and ok(t + .25)
+            dbl = sorted((t + .25 for t in eighths if t in ts and t + .25 < s0 + size and ok(t + .25)
                           and drums(t + .25) >= .55 * top), key=lambda t: -drums(t))
-            ts |= set(dbl[:4])
-        if b % 4 == 3 and size >= 2:  # phrase-end fill
+            ts |= set(dbl[:3])
+        fill_bar = b % 4 == 3 and size >= 2
+        if b % 4 == 1 and size >= 3:  # a breath: the weakest beat (not beat 1) is silent
+            beat = min((s0 + k for k in range(1, int(size))), key=lambda t: drums(t) + drums(t + .5))
+            ts = {t for t in ts if not beat <= t < beat + 1}
+        elif not fill_bar and len(ts) >= 2 * size:  # never a bar without any rest
+            ts.discard(min((t for t in ts if t != s0), key=drums))
+        if fill_bar:
             last = s0 + size - 1
             fill = [last + k * .25 for k in range(4)] if sixteenths and 15 / bpm >= .09 else [last, last + .5]
-            ts |= {t for t in fill if ok(t)}
+            ts = {t for t in ts if t < last} | {t for t in fill if ok(t)}
         out += sorted(ts)
     return out
 
