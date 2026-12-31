@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Highway Flame Easy",
+  "bpm": 140,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-highway-flame.mp3",
+  "peak": 0.82224,
+  "duration": 79.71429
+ },
+ {
+  "title": "Highway Flame Normal",
+  "bpm": 140,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-highway-flame.mp3",
+  "peak": 0.82224,
+  "duration": 79.71429
+ },
+ {
+  "title": "Highway Flame",
+  "bpm": 140,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-highway-flame.mp3",
+  "peak": 0.82224,
+  "duration": 79.71429
+ }
+]
