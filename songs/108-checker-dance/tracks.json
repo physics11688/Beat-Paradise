@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Checker Dance Easy",
+  "bpm": 165,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-checker-dance.mp3",
+  "peak": 0.82224,
+  "duration": 70.0
+ },
+ {
+  "title": "Checker Dance Normal",
+  "bpm": 165,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-checker-dance.mp3",
+  "peak": 0.82224,
+  "duration": 70.0
+ },
+ {
+  "title": "Checker Dance",
+  "bpm": 165,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-checker-dance.mp3",
+  "peak": 0.82224,
+  "duration": 70.0
+ }
+]

@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 108,
+  "title": "Checker Dance",
+  "genre": "ska",
+  "label": "スカ",
+  "icon": "⚡",
+  "bpm": 160,
+  "key": "G major",
+  "lead": "trumpet",
+  "seconds": 65,
+  "caption": "Fast third-wave ska with an upstroke guitar skank, ripping trombone riffs and a busy walking bass, at 160 BPM in G major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 10836,
+ "try_": 1,
+ "generate_seconds": 2894,
+ "report": {
+  "file": "ai-ace-checker-dance.mp3",
+  "bpm": 165,
+  "bars": 44,
+  "start_bar": 0,
+  "offset": 0.004,
+  "salience": 2.55,
+  "salience_median": 1.0,
+  "duration": 70.0,
+  "peak": 0.82224,
+  "empty_bars": 1,
+  "charts": {
+   "Checker Dance Easy": 118,
+   "Checker Dance Normal": 158,
+   "Checker Dance": 189
+  },
+  "tempo_wander_ms": 0.81,
+  "pulse": 4.02
+ }
+}
