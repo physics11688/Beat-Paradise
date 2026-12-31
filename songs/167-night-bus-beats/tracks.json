@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Night Bus Beats Easy",
+  "bpm": 86,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-night-bus-beats.mp3",
+  "peak": 0.83176,
+  "duration": 123.20929
+ },
+ {
+  "title": "Night Bus Beats Normal",
+  "bpm": 86,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-night-bus-beats.mp3",
+  "peak": 0.83176,
+  "duration": 123.20929
+ },
+ {
+  "title": "Night Bus Beats",
+  "bpm": 86,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-night-bus-beats.mp3",
+  "peak": 0.83176,
+  "duration": 123.20929
+ }
+]

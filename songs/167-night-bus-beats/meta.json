@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 167,
+  "title": "Night Bus Beats",
+  "genre": "hiphop",
+  "label": "ヒップホップ",
+  "icon": "🎧",
+  "bpm": 86,
+  "key": "D major",
+  "lead": "flute",
+  "seconds": 119,
+  "caption": "Lo-fi hip hop instrumental with a laid-back drum loop, mellow piano and vinyl warmth, at 86 BPM in D major, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 16748,
+ "try_": 1,
+ "generate_seconds": 3891,
+ "report": {
+  "file": "ai-ace-night-bus-beats.mp3",
+  "bpm": 86,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -0.074,
+  "salience": 8.05,
+  "salience_median": 1.73,
+  "duration": 123.20929,
+  "peak": 0.83176,
+  "empty_bars": 0,
+  "charts": {
+   "Night Bus Beats Easy": 72,
+   "Night Bus Beats Normal": 146,
+   "Night Bus Beats": 203
+  },
+  "tempo_wander_ms": 1.84,
+  "pulse": 3.53
+ }
+}
