@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Dungeon Dash Easy",
+  "bpm": 165,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-dungeon-dash.mp3",
+  "peak": 0.83176,
+  "duration": 70.0
+ },
+ {
+  "title": "Dungeon Dash Normal",
+  "bpm": 165,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-dungeon-dash.mp3",
+  "peak": 0.83176,
+  "duration": 70.0
+ },
+ {
+  "title": "Dungeon Dash",
+  "bpm": 165,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-dungeon-dash.mp3",
+  "peak": 0.83176,
+  "duration": 70.0
+ }
+]
