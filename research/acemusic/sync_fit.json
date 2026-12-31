@@ -185,7 +185,7 @@
  },
  "Coral Bounce": {
   "bpm": 120.0,
-  "zero_ms": 257.28
+  "zero_ms": 7.28
  },
  "Mango Bay": {
   "bpm": 105.0999,
@@ -196,20 +196,20 @@
   "zero_ms": -30.405
  },
  "Palm Island": {
-  "bpm": 102.1748,
-  "zero_ms": 255.846
+  "bpm": 102.176,
+  "zero_ms": -39.905
  },
  "Coconut Market": {
   "bpm": 123.0087,
   "zero_ms": 65.192
  },
  "Ocean Coast": {
-  "bpm": 102.0504,
-  "zero_ms": -263.717
+  "bpm": 102.0532,
+  "zero_ms": 35.197
  },
  "Salsa Dance": {
-  "bpm": 120.0065,
-  "zero_ms": 239.651
+  "bpm": 120.0212,
+  "zero_ms": 10.13
  },
  "Breeze Beach": {
   "bpm": 102.3244,
@@ -464,8 +464,8 @@
   "zero_ms": -11.63
  },
  "Fiesta Road": {
-  "bpm": 100.1198,
-  "zero_ms": -227.3
+  "bpm": 100.1184,
+  "zero_ms": 75.81
  },
  "Crystal Drive": {
   "bpm": 133.4851,
@@ -613,7 +613,7 @@
  },
  "Salsa Fuego": {
   "bpm": 185.0669,
-  "zero_ms": 11.86
+  "zero_ms": 173.964
  },
  "Skank Express": {
   "bpm": 152.0669,
@@ -629,11 +629,11 @@
  },
  "Samba Sunrise": {
   "bpm": 95.2897,
-  "zero_ms": 43.83
+  "zero_ms": 358.659
  },
  "Blue Hammock": {
   "bpm": 133.0013,
-  "zero_ms": 4.78
+  "zero_ms": 230.342
  },
  "Drum Corps": {
   "bpm": 120.0134,
