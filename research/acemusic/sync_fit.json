@@ -20,8 +20,8 @@
   "zero_ms": -5.72
  },
  "Pocket Funk": {
-  "bpm": 102.9756,
-  "zero_ms": 1144.935
+  "bpm": 103.0,
+  "zero_ms": 1161.045
  },
  "Island Bounce": {
   "bpm": 109.9965,
@@ -628,8 +628,8 @@
   "zero_ms": 0.78
  },
  "Samba Sunrise": {
-  "bpm": 95.2897,
-  "zero_ms": 358.659
+  "bpm": 95.2808,
+  "zero_ms": 377.689
  },
  "Blue Hammock": {
   "bpm": 133.0013,
@@ -666,5 +666,205 @@
  "Island Steps": {
   "bpm": 84.9995,
   "zero_ms": 16.36
+ },
+ "Pocket Change": {
+  "bpm": 96.5286,
+  "zero_ms": -227.663
+ },
+ "Morning Toast": {
+  "bpm": 117.999,
+  "zero_ms": -0.45
+ },
+ "Dub Harbor": {
+  "bpm": 76.9909,
+  "zero_ms": 4.61
+ },
+ "Corner Cipher": {
+  "bpm": 90.0008,
+  "zero_ms": -19.965
+ },
+ "Velvet Bossa": {
+  "bpm": 127.256,
+  "zero_ms": 109.585
+ },
+ "Silver Rain": {
+  "bpm": 70.0001,
+  "zero_ms": -1.005
+ },
+ "Street Samba": {
+  "bpm": 100.0028,
+  "zero_ms": 25.76
+ },
+ "Two Tone Town": {
+  "bpm": 150.0032,
+  "zero_ms": -9.31
+ },
+ "Orbit Fusion": {
+  "bpm": 120.0,
+  "zero_ms": -5.13
+ },
+ "Tango Spark": {
+  "bpm": 109.0945,
+  "zero_ms": 55.68
+ },
+ "Moonlit Avenue": {
+  "bpm": 105.865,
+  "zero_ms": -49.64
+ },
+ "Digital Bloom": {
+  "bpm": 125.0,
+  "zero_ms": -38.96
+ },
+ "Quest Theme": {
+  "bpm": 140.0,
+  "zero_ms": 20.63
+ },
+ "Highway Flame": {
+  "bpm": 140.0014,
+  "zero_ms": -7.64
+ },
+ "Funk Factory": {
+  "bpm": 109.9519,
+  "zero_ms": -10.645
+ },
+ "Royal Parade": {
+  "bpm": 110.6495,
+  "zero_ms": -245.398
+ },
+ "Island Breeze": {
+  "bpm": 85.012,
+  "zero_ms": -6.195
+ },
+ "Night Bus Beats": {
+  "bpm": 86.1173,
+  "zero_ms": 74.86
+ },
+ "Sunday Bossa": {
+  "bpm": 120.1264,
+  "zero_ms": 40.51
+ },
+ "Paper Lanterns": {
+  "bpm": 69.0057,
+  "zero_ms": 10.755
+ },
+ "Carnival Drums": {
+  "bpm": 103.6862,
+  "zero_ms": -36.685
+ },
+ "Pocket Skank": {
+  "bpm": 137.0123,
+  "zero_ms": 5.06
+ },
+ "Neon Fusion": {
+  "bpm": 127.9907,
+  "zero_ms": -14.735
+ },
+ "Salsa Moon": {
+  "bpm": 96.5534,
+  "zero_ms": 14.075
+ },
+ "Shibuya Night": {
+  "bpm": 110.5458,
+  "zero_ms": -279.211
+ },
+ "Pulse Garden": {
+  "bpm": 128.0,
+  "zero_ms": 4.18
+ },
+ "Dungeon Dash": {
+  "bpm": 164.9746,
+  "zero_ms": 19.14
+ },
+ "Garage Anthem": {
+  "bpm": 133.0013,
+  "zero_ms": 3.28
+ },
+ "Sunrise Pop": {
+  "bpm": 123.9954,
+  "zero_ms": 4.27
+ },
+ "Brass Avenue": {
+  "bpm": 120.2364,
+  "zero_ms": -372.571
+ },
+ "Roots Station": {
+  "bpm": 79.9991,
+  "zero_ms": -13.945
+ },
+ "Skyline Flow": {
+  "bpm": 93.0033,
+  "zero_ms": 1272.697
+ },
+ "Coastal Bossa": {
+  "bpm": 131.9932,
+  "zero_ms": 10.845
+ },
+ "Last Snow": {
+  "bpm": 75.9987,
+  "zero_ms": 5.18
+ },
+ "Samba Express": {
+  "bpm": 105.9165,
+  "zero_ms": 2.99
+ },
+ "Checker Ska": {
+  "bpm": 144.1035,
+  "zero_ms": 35.4
+ },
+ "Lightwave": {
+  "bpm": 115.0,
+  "zero_ms": -11.91
+ },
+ "Cumbia Sun": {
+  "bpm": 92.0215,
+  "zero_ms": 46.44
+ },
+ "Marina Drive": {
+  "bpm": 106.0025,
+  "zero_ms": -3.9
+ },
+ "Starfield": {
+  "bpm": 130.0025,
+  "zero_ms": 9.41
+ },
+ "Pixel Hero": {
+  "bpm": 148.6443,
+  "zero_ms": -46.34
+ },
+ "Thunder Gate": {
+  "bpm": 146.778,
+  "zero_ms": -40.015
+ },
+ "Bubble Pop": {
+  "bpm": 130.0013,
+  "zero_ms": -37.215
+ },
+ "Funky Cruise": {
+  "bpm": 115.7603,
+  "zero_ms": -81.38
+ },
+ "Drum Major": {
+  "bpm": 112.9885,
+  "zero_ms": 7.74
+ },
+ "Firefly Night": {
+  "bpm": 100.0015,
+  "zero_ms": 6.1
+ },
+ "Backbeat Alley": {
+  "bpm": 125.5727,
+  "zero_ms": 794.789
+ },
+ "Circuit Breaker": {
+  "bpm": 136.0,
+  "zero_ms": 11.32
+ },
+ "Summit Rock": {
+  "bpm": 127.9976,
+  "zero_ms": 6.09
+ },
+ "Grand Finale": {
+  "bpm": 125.0019,
+  "zero_ms": 973.785
  }
 }
