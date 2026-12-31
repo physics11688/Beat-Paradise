@@ -1,0 +1,97 @@
+name: Verify corrected swing metadata and replay long frames
+on:
+  push:
+    branches: ['codex/album-52871245815']
+    paths: ['docs/index.html','tests/perf-clean.cjs','.github/workflows/album-retest.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  album:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 34
+            tracks: '34'
+            audio: |
+              docs/audio/ai-ace-velvet-beat-s1e37.mp3
+          - id: 37
+            tracks: '37'
+            audio: |
+              docs/audio/ai-ace-pocket-shuffle-s1e37.mp3
+          - id: 1
+            tracks: '1'
+            audio: |
+              docs/audio/ai-ace-offbeat-avenue-s2e32.mp3
+          - id: 2
+            tracks: '2'
+            audio: |
+              docs/audio/ai-ace-midnight-groove-s3e32.mp3
+          - id: 3
+            tracks: '3'
+            audio: |
+              docs/audio/ai-ace-sunshine-station-s1e32.mp3
+          - id: 4
+            tracks: '4'
+            audio: |
+              docs/audio/ai-ace-neon-highway-s1e32.mp3
+          - id: 5
+            tracks: '5'
+            audio: |
+              docs/audio/ai-ace-pocket-funk-s1e31.mp3
+          - id: 6
+            tracks: '6'
+            audio: |
+              docs/audio/ai-ace-island-bounce-s1e32.mp3
+          - id: 9
+            tracks: '9'
+            audio: |
+              docs/audio/ai-ace-moonlight-letters-s1e32.mp3
+          - id: 12
+            tracks: '12'
+            audio: |
+              docs/audio/ai-ace-golden-street-s1e32.mp3
+          - id: 13
+            tracks: '13'
+            audio: |
+              docs/audio/ai-ace-candy-garden-s2e30.mp3
+          - id: 17
+            tracks: '17'
+            audio: |
+              docs/audio/ai-ace-rainbow-steps-s2e30.mp3
+          - id: 19
+            tracks: '19'
+            audio: |
+              docs/audio/ai-ace-dream-road-s1e30.mp3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/index.html
+            docs/audio/manifest.json
+            docs/audio/sync.mp3
+            tests/perf-clean.cjs
+            ${{ matrix.audio }}
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright-core@1.51.1
+      - run: |
+          export CHROME_BIN="$(command -v google-chrome)"
+          status=0
+          for i in $TRACKS; do
+            echo "TRACK $i"
+            TRACK=$i node tests/perf-clean.cjs || status=1
+          done
+          exit "$status"
+        env:
+          TRACKS: ${{ matrix.tracks }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: album-${{ matrix.id }}
+          path: perf-*.json

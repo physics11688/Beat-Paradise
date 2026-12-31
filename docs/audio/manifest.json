@@ -309,13 +309,13 @@
       "duration": 54.384
     },
     {
-      "title": "Velvet Beat",
-      "bpm": 116.9727,
-      "bars": 37,
+      "title": "Blue Horizon",
+      "bpm": 122.8645,
+      "bars": 39,
       "swing": 0.5,
-      "file": "ai-ace-velvet-beat-s1e37.mp3",
-      "peak": 0.79433,
-      "duration": 80.184
+      "file": "ai-ace-blue-horizon-s1e39.mp3",
+      "peak": 0.82224,
+      "duration": 80.256
     },
     {
       "title": "Groovy Room",
@@ -336,13 +336,13 @@
       "duration": 71.4
     },
     {
-      "title": "Pocket Shuffle",
-      "bpm": 101.6841,
-      "bars": 37,
+      "title": "Rooftop Cypher",
+      "bpm": 91.9987,
+      "bars": 41,
       "swing": 0.5,
-      "file": "ai-ace-pocket-shuffle-s1e37.mp3",
+      "file": "ai-ace-rooftop-cypher-s1e41.mp3",
       "peak": 0.80353,
-      "duration": 92.232
+      "duration": 112.992
     },
     {
       "title": "Disco Avenue",
@@ -354,13 +354,13 @@
       "duration": 71.688
     },
     {
-      "title": "Midnight Club",
-      "bpm": 199.8554,
-      "bars": 32,
-      "swing": 0.64,
-      "file": "ai-ace-midnight-club-s1e32.mp3",
-      "peak": 0.80353,
-      "duration": 39.648
+      "title": "Sunny Skank",
+      "bpm": 145.2986,
+      "bars": 43,
+      "swing": 0.5,
+      "file": "ai-ace-sunny-skank-s1e43.mp3",
+      "peak": 0.79433,
+      "duration": 77.064
     },
     {
       "title": "Purple Machine",
@@ -390,13 +390,13 @@
       "duration": 96.744
     },
     {
-      "title": "Magic Room",
-      "bpm": 127.0223,
-      "bars": 47,
-      "swing": 0.63,
-      "file": "ai-ace-magic-room-s1e47.mp3",
-      "peak": 0.80353,
-      "duration": 94.848
+      "title": "Lazy Lagoon",
+      "bpm": 86.9977,
+      "bars": 29,
+      "swing": 0.5,
+      "file": "ai-ace-lazy-lagoon-s1e29.mp3",
+      "peak": 0.79433,
+      "duration": 85.2
     },
     {
       "title": "Urban Groove",
@@ -606,13 +606,13 @@
       "duration": 54.84
     },
     {
-      "title": "Royal Gate",
-      "bpm": 105.9982,
-      "bars": 42,
+      "title": "Fiesta Road",
+      "bpm": 100.1184,
+      "bars": 36,
       "swing": 0.5,
-      "file": "ai-ace-royal-gate-s1e42.mp3",
+      "file": "ai-ace-fiesta-road-s1e36.mp3",
       "peak": 0.80353,
-      "duration": 101.136
+      "duration": 92.328
     },
     {
       "title": "Copper March",
@@ -660,13 +660,13 @@
       "duration": 60.744
     },
     {
-      "title": "Liberty Cadence",
-      "bpm": 108.3013,
-      "bars": 31,
+      "title": "Crystal Drive",
+      "bpm": 133.4856,
+      "bars": 43,
       "swing": 0.5,
-      "file": "ai-ace-liberty-cadence-s2e32.mp3",
-      "peak": 0.79433,
-      "duration": 70.032
+      "file": "ai-ace-crystal-drive-s1e43.mp3",
+      "peak": 0.80353,
+      "duration": 83.352
     },
     {
       "title": "Golden Park",

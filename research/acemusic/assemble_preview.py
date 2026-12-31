@@ -13,7 +13,7 @@ menu (おすすめ / やさしい / ふつう / むずかしい) switches them. 
 Easy for the first third of the songs, Normal for the middle third, Hard for the last third.
 Songs that were not remade stay as they were. Preview only: never point DEST at the repository's docs/.
 """
-import json, re, shutil, sys
+import json, re, shutil, subprocess, sys
 import numpy as np
 from pathlib import Path
 
@@ -517,6 +517,19 @@ def reorder_records(html, order, tag):
     return html.replace(ORDER_ANCHOR, ORDER_ANCHOR + js)
 
 
+def album_perf(html_path):
+    """The performance work of branch codex/album-52871245815 (rolling score window, reused
+    animations, bounded backing check, stall grace in frame/hit; see CLAUDE.md), kept as a patch
+    on the built page. Its stages hunk (straight timing for the two jazz songs) is left out: those
+    songs were replaced. tests/perf-clean.cjs measures it."""
+    if "function updateBarWindow" in html_path.read_text(encoding="utf-8"):
+        return
+    r = subprocess.run(["patch", "-s", "-p2", "--no-backup-if-mismatch", str(html_path), str(HERE / "album_perf.patch")],
+                       capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit("album_perf.patch no longer applies; update it:\n" + r.stdout + r.stderr)
+
+
 def simple_settings(html):
     """One audio path, the fastest: no engine choice, no low-latency switch, no diagnostics."""
     if "$('audioEngine').value='legacy';" in html:
@@ -622,6 +635,7 @@ def main():
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
     html = simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio")))))))))))))
     html_path.write_text(html, encoding="utf-8")
+    album_perf(html_path)
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
                      indent=1))

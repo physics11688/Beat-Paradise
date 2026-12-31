@@ -446,5 +446,29 @@
  "Strut Machine": {
   "bpm": 111.0018,
   "zero_ms": -8.95
+ },
+ "Blue Horizon": {
+  "bpm": 122.8645,
+  "zero_ms": -45.095
+ },
+ "Rooftop Cypher": {
+  "bpm": 91.9987,
+  "zero_ms": -40.05
+ },
+ "Sunny Skank": {
+  "bpm": 145.2986,
+  "zero_ms": 83.695
+ },
+ "Lazy Lagoon": {
+  "bpm": 86.9977,
+  "zero_ms": -11.63
+ },
+ "Fiesta Road": {
+  "bpm": 100.1184,
+  "zero_ms": 75.81
+ },
+ "Crystal Drive": {
+  "bpm": 133.4856,
+  "zero_ms": -70.5
  }
 }
