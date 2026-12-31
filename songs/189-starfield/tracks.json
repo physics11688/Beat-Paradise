@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Starfield Easy",
+  "bpm": 130,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-starfield.mp3",
+  "peak": 0.83176,
+  "duration": 83.5385
+ },
+ {
+  "title": "Starfield Normal",
+  "bpm": 130,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-starfield.mp3",
+  "peak": 0.83176,
+  "duration": 83.5385
+ },
+ {
+  "title": "Starfield",
+  "bpm": 130,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-starfield.mp3",
+  "peak": 0.83176,
+  "duration": 83.5385
+ }
+]
