@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 195,
+  "title": "Firefly Night",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 100,
+  "key": "E major",
+  "lead": "violin",
+  "seconds": 103,
+  "caption": "Dreamy pop with soft synths, gentle guitar, a steady beat and a sweet melody, at 100 BPM in E major, 4/4. A clear, memorable violin plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 19548,
+ "try_": 1,
+ "generate_seconds": 3354,
+ "report": {
+  "file": "ai-ace-firefly-night.mp3",
+  "bpm": 100,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.44,
+  "salience": 5.25,
+  "salience_median": 1.36,
+  "duration": 106.8,
+  "peak": 0.83176,
+  "empty_bars": 1,
+  "charts": {
+   "Firefly Night Easy": 104,
+   "Firefly Night Normal": 132,
+   "Firefly Night": 181
+  },
+  "tempo_wander_ms": 0.93,
+  "pulse": 3.64
+ }
+}

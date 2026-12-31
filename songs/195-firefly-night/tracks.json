@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Firefly Night Easy",
+  "bpm": 100,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-firefly-night.mp3",
+  "peak": 0.83176,
+  "duration": 106.8
+ },
+ {
+  "title": "Firefly Night Normal",
+  "bpm": 100,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-firefly-night.mp3",
+  "peak": 0.83176,
+  "duration": 106.8
+ },
+ {
+  "title": "Firefly Night",
+  "bpm": 100,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-firefly-night.mp3",
+  "peak": 0.83176,
+  "duration": 106.8
+ }
+]
