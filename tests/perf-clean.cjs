@@ -5,8 +5,8 @@ const http = require('node:http');
 const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
-const cases=['window','blocks','lean'];
-const original = fs.readFileSync('docs/index.html', 'utf8');
+const cases=['album'];
+const original = fs.readFileSync('docs/index.html', 'utf8').replaceAll('\r\n','\n');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
   return html.replace(from, to);
@@ -16,16 +16,6 @@ function fixture(name){
   html=replaceOnce(html,'g.first=first;g.last=last;', 'const began=performance.now();g.first=first;g.last=last;');
   html=replaceOnce(html,'live.set(j,{node,keys});\n }','live.set(j,{node,keys});\n }\n'+" const stats=window.barStats??={max:0,total:bars.length,changes:0,end:0};\n stats.max=Math.max(stats.max,live.size);stats.changes++;stats.end=Math.max(stats.end,last+1);"+'; (window.swaps??=[]).push([began,performance.now()]);');
   html=replaceOnce(html,'if(!g||!g.head||!g.err)return;',"if(!g||!g.head||!g.err){if(run&&Math.abs(n.timeBeat-scoreViewBeat)<1)window.unpainted=(window.unpainted||0)+1;return}");
-  if(name!=='window'){
-    // Inspect every sample without exposing the decoded channel arrays to JS.
-    html=replaceOnce(html,"let peak=0;for(let ch=0;ch<buffer.numberOfChannels;ch++){const d=buffer.getChannelData(ch);for(let i=0;i<d.length;i++){if(!Number.isFinite(d[i]))throw Error('不正な音源');peak=Math.max(peak,Math.abs(d[i]))}}",
-      "let peak=0;const d=new Float32Array(16384);for(let ch=0;ch<buffer.numberOfChannels;ch++){for(let pos=0;pos<buffer.length;pos+=d.length){buffer.copyFromChannel(d,ch,pos);const size=Math.min(buffer.length-pos,d.length);for(let i=0;i<size;i++){if(!Number.isFinite(d[i]))throw Error('不正な音源');peak=Math.max(peak,Math.abs(d[i]))}}}");
-  }
-  if(name==='lean'){
-    html=replaceOnce(html,"function showScreen(name){screen=name;", "function showScreen(name){screen=name;if(name==='select'&&!$('songList').childElementCount)renderSongs();");
-    html=replaceOnce(html,"let gen=generation;$('status').textContent='音声を準備中…';","let gen=generation;$('songList').replaceChildren();$('status').textContent='音声を準備中…';");
-    html=replaceOnce(html,'recorded=await loadRecordedBacking(st);if(gen!==generation)return', "recorded=await loadRecordedBacking(st);if(gen!==generation)return;await new Promise(done=>{if(window.requestIdleCallback)requestIdleCallback(()=>done(),{timeout:120});else setTimeout(done,16)});if(gen!==generation)return");
-  }
   return html;
 }
 if (process.argv.includes('--validate')) {
@@ -68,12 +58,15 @@ if (process.argv.includes('--validate')) {
 }
 
 const {chromium} = require('playwright-core');
-const name = process.env.PERF_CASE || 'main';
-const input = process.env.PERF_INPUT || 'none';
-const cpu = Number(process.env.PERF_CPU || 8);
-const song = process.env.PERF_SONG || 'Electric Signal';
+const name = 'album';
+const input = 'hits';
+const cpu = Number(process.env.PERF_CPU || 1);
+const index=Number(process.env.TRACK);
+const track=JSON.parse(fs.readFileSync('docs/audio/manifest.json','utf8')).tracks[index];
+const song=track.title;
+assert(/^[a-zA-Z0-9_-]+\.mp3$/.test(track.file));
 const delay=Number(process.env.DELAY||0);
-const trial = Number(process.env.PERF_TRIAL || 1);
+const trial = index+1;
 const realAudio=true;
 assert(cases.includes(name));
 assert(['none', 'hits'].includes(input));
@@ -83,7 +76,7 @@ const server = http.createServer((req, res) => {
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     res.end(html); return;
   }
-  const files=['manifest.json','sync.mp3','ai-ace-electric-signal-s1e40.mp3','ai-ace-turbo-quest-s1e32.mp3'];
+  const files=['manifest.json','sync.mp3',track.file];
   const file=files.find(f=>req.url==='/audio/'+f);
   if(realAudio&&file){
     res.setHeader('Content-Type',file.endsWith('.json')?'application/json':'audio/mpeg');
@@ -129,7 +122,7 @@ async function main() {
       file:recordedCache?.file||null, decodeShift, mode:renderMode,
       contextState:ac.state, sourceDuration:musicSource?.buffer?.duration
     }));
-    if(realAudio)assert(audio.file && audio.sourceDuration>0 && Number.isFinite(audio.decodeShift));
+    if(realAudio)assert(audio.file===track.file && audio.sourceDuration>0 && Number.isFinite(audio.decodeShift));
     if (process.env.PERF_SYNC === '1') {
       // Dedicated geometry/sync probe; computed style reads are never made
       // during the independent frame-gap benchmark.
@@ -253,7 +246,8 @@ async function main() {
       const clock={initial:early.performanceTime,change:(late-offset0)*1000,sub:maxAbs(1),err:maxAbs(2),off:off(2),earlyOff:off(3),lateOff:off(4),lateMax:maxAbs(4),miss:r.targets.filter(n=>n.state===2).length,wrong:r.targets.filter(n=>n.state===1&&Math.abs(n.error)>10).length,disagree:r.targets.filter((n,i)=>n.state===1&&Math.abs(n.error-timing[i]?.[2])>.01).length};
       const intervals=a=>(a||[]).filter(x=>x[1]>firstBeat).map(([t,u])=>[t-firstBeat,u-t]);
       const swaps=intervals(window.swaps),preps=intervals(window.preps);
-      return {swaps,preps,bars:window.barStats,unpainted:window.unpainted||0,clock,timing,peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
+      const during=long.filter(g=>g.at<=lastBeat-firstBeat);
+      return {inSong:during.length,maxInSong:active.reduce((a,b)=>Math.max(a,b),0),over50:during.filter(g=>g.gap>=50).length,swaps,preps,bars:window.barStats,unpainted:window.unpainted||0,clock,timing,peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
         activeFrames:active.length,events,expected:due.length,done:r.done,targets:r.targets.length,
         points:r.points,extra:r.extra,completed,maxDelivery,probeLeadMs:firstBeat-start,songMs:lastBeat-firstBeat};
     }, {input,tracing,delay,stabilize:name==='stable'});
@@ -309,7 +303,7 @@ async function main() {
     const domAfter = await cdp.send('Memory.getDOMCounters');
     const costs=a=>+Math.max(0,...a.map(x=>x[1])).toFixed(2);
     const hits=a=>result.long.filter(g=>g.gap>=50&&a.some(([t,d])=>t<g.at&&t+d>g.at-g.gap)).length;
-    console.log('SUMMARY '+JSON.stringify({startupMs,starts:traceSummary?.durations,jsHeap:heapBefore.usedSize,backing:heapBefore.backingStorageSize,swapMax:costs(result.swaps),prepMax:costs(result.preps),swapLong:hits(result.swaps),prepLong:hits(result.preps),prepCount:result.preps.length,bars:result.bars,unpainted:result.unpainted,clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
+    console.log('SUMMARY '+JSON.stringify({stageId,targets:result.targets,done:result.done,completed:result.completed,errors:errors.length,during:result.inSong,maxInSong:+result.maxInSong.toFixed(2),over50:result.over50,frames:result.activeFrames,songMs:result.songMs,startupMs,starts:traceSummary?.durations,jsHeap:heapBefore.usedSize,backing:heapBefore.backingStorageSize,swapMax:costs(result.swaps),prepMax:costs(result.preps),swapLong:hits(result.swaps),prepLong:hits(result.preps),prepCount:result.preps.length,bars:result.bars,unpainted:result.unpainted,clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
     const out = {name,delay,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
     fs.writeFileSync('perf-'+name+'-'+trial+'.json',JSON.stringify(out,null,2));
     console.log('PERF '+JSON.stringify(out));

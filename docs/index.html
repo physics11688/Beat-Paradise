@@ -505,7 +505,7 @@ async function loadRecordedBacking(st){
  if(recordedCache?.file===row.file)return {buffer:recordedCache.buffer,source:'メモリ'};
  await measureDecodeShift();const response=await fetch('./audio/'+row.file,{cache:'force-cache'});if(!response.ok)throw Error('収録音源を取得できません');
  const buffer=await ac.decodeAudioData(await response.arrayBuffer());const expected=totalBeats(st)*60/st.bpm;if(buffer.duration<expected-.04||buffer.duration>expected+8)throw Error('収録音源の長さが譜面と一致しません');
- let peak=0;for(let ch=0;ch<buffer.numberOfChannels;ch++){const d=buffer.getChannelData(ch);for(let i=0;i<d.length;i++){if(!Number.isFinite(d[i]))throw Error('不正な音源');peak=Math.max(peak,Math.abs(d[i]))}}
+ let peak=0;const d=new Float32Array(16384);for(let ch=0;ch<buffer.numberOfChannels;ch++){for(let pos=0;pos<buffer.length;pos+=d.length){buffer.copyFromChannel(d,ch,pos);const size=Math.min(buffer.length-pos,d.length);for(let i=0;i<size;i++){if(!Number.isFinite(d[i]))throw Error('不正な音源');peak=Math.max(peak,Math.abs(d[i]))}}}
  if(peak>.95||peak<.002)throw Error('音源の振幅検査に失敗しました');recordedCache={file:row.file,buffer};return {buffer,source:'収録ファイル'}
 }
 function startRecordedBacking(recorded,t,p,st,demo){
