@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Rooftop Rhymes Easy",
+  "bpm": 92,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-rooftop-rhymes.mp3",
+  "peak": 0.82224,
+  "duration": 115.56521
+ },
+ {
+  "title": "Rooftop Rhymes Normal",
+  "bpm": 92,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-rooftop-rhymes.mp3",
+  "peak": 0.82224,
+  "duration": 115.56521
+ },
+ {
+  "title": "Rooftop Rhymes",
+  "bpm": 92,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-rooftop-rhymes.mp3",
+  "peak": 0.82224,
+  "duration": 115.56521
+ }
+]

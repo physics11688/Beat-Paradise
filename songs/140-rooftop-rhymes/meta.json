@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 140,
+  "title": "Rooftop Rhymes",
+  "genre": "hiphop",
+  "label": "ヒップホップ",
+  "icon": "🎧",
+  "bpm": 92,
+  "key": "G major",
+  "lead": "flute",
+  "seconds": 112,
+  "caption": "Bouncy jazz-rap instrumental with snappy drums, an upright bass line and vibraphone chords, at 92 BPM in G major, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 14036,
+ "try_": 1,
+ "generate_seconds": 4114,
+ "report": {
+  "file": "ai-ace-rooftop-rhymes.mp3",
+  "bpm": 92,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.017,
+  "salience": 3.2,
+  "salience_median": 0.87,
+  "duration": 115.56521,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Rooftop Rhymes Easy": 69,
+   "Rooftop Rhymes Normal": 101,
+   "Rooftop Rhymes": 157
+  },
+  "tempo_wander_ms": 1.44,
+  "pulse": 5.23
+ }
+}
