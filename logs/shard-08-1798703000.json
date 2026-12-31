@@ -1,0 +1,31 @@
+[
+ {
+  "id": 116,
+  "seed": 11636,
+  "result": "made",
+  "minutes": 32.6,
+  "tempo_wander_ms": 1.09
+ },
+ {
+  "id": 118,
+  "seed": 11836,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 1.63 vs 1.29)"
+ },
+ {
+  "id": 118,
+  "seed": 11837,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 3.08 vs 2.71)"
+ },
+ {
+  "id": 118,
+  "seed": 11838,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 2.12 vs 1.53)"
+ },
+ {
+  "id": 118,
+  "result": "failed"
+ }
+]
