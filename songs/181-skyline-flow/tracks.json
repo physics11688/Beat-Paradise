@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Skyline Flow Easy",
+  "bpm": 93,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-skyline-flow.mp3",
+  "peak": 0.83176,
+  "duration": 114.3871
+ },
+ {
+  "title": "Skyline Flow Normal",
+  "bpm": 93,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-skyline-flow.mp3",
+  "peak": 0.83176,
+  "duration": 114.3871
+ },
+ {
+  "title": "Skyline Flow",
+  "bpm": 93,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-skyline-flow.mp3",
+  "peak": 0.83176,
+  "duration": 114.3871
+ }
+]
