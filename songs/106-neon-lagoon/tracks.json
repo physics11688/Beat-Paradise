@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Neon Lagoon Easy",
+  "bpm": 102,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-neon-lagoon.mp3",
+  "peak": 0.80353,
+  "duration": 107.1765
+ },
+ {
+  "title": "Neon Lagoon Normal",
+  "bpm": 102,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-neon-lagoon.mp3",
+  "peak": 0.80353,
+  "duration": 107.1765
+ },
+ {
+  "title": "Neon Lagoon",
+  "bpm": 102,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-neon-lagoon.mp3",
+  "peak": 0.80353,
+  "duration": 107.1765
+ }
+]
