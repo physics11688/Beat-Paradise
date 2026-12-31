@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Marina Drive Easy",
+  "bpm": 106,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-marina-drive.mp3",
+  "peak": 0.81283,
+  "duration": 98.83021
+ },
+ {
+  "title": "Marina Drive Normal",
+  "bpm": 106,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-marina-drive.mp3",
+  "peak": 0.81283,
+  "duration": 98.83021
+ },
+ {
+  "title": "Marina Drive",
+  "bpm": 106,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-marina-drive.mp3",
+  "peak": 0.81283,
+  "duration": 98.83021
+ }
+]

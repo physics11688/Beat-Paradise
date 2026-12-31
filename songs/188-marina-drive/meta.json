@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 188,
+  "title": "Marina Drive",
+  "genre": "citypop",
+  "label": "シティポップ",
+  "icon": "🌃",
+  "bpm": 108,
+  "key": "G major",
+  "lead": "alto saxophone",
+  "seconds": 95,
+  "caption": "Breezy city pop with electric piano, funky guitar, slap bass and a bright synth lead, at 108 BPM in G major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 18848,
+ "try_": 1,
+ "generate_seconds": 4092,
+ "report": {
+  "file": "ai-ace-marina-drive.mp3",
+  "bpm": 106,
+  "bars": 41,
+  "start_bar": 1,
+  "offset": 1.292,
+  "salience": 2.41,
+  "salience_median": 1.16,
+  "duration": 98.83021,
+  "peak": 0.81283,
+  "empty_bars": 2,
+  "charts": {
+   "Marina Drive Easy": 85,
+   "Marina Drive Normal": 129,
+   "Marina Drive": 206
+  },
+  "tempo_wander_ms": 1.21,
+  "pulse": 3.14
+ }
+}
