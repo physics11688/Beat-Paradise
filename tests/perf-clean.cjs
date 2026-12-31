@@ -323,6 +323,15 @@ async function main() {
     assert.equal(result.points, result.events*1000);
     assert.equal(result.extra,0);
     assert.equal(result.done,result.targets);
+    const restored=await page.evaluate(i=>{
+      showScreen('select');
+      const button=document.querySelector('[data-stage="'+i+'"]');
+      if(!button || button.disabled)return false;
+      button.click();
+      return screen==='play' && stage===i && !!scoreGeometry?.strip?.isConnected;
+    },stageId);
+    assert(restored,'Song selection after play did not restore');
+    console.log('RESTORED '+name);
   } finally {
     await browser.close();
   }
