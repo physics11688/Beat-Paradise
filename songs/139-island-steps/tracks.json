@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Island Steps Easy",
+  "bpm": 85,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-island-steps.mp3",
+  "peak": 0.83176,
+  "duration": 127.41179
+ },
+ {
+  "title": "Island Steps Normal",
+  "bpm": 85,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-island-steps.mp3",
+  "peak": 0.83176,
+  "duration": 127.41179
+ },
+ {
+  "title": "Island Steps",
+  "bpm": 85,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-island-steps.mp3",
+  "peak": 0.83176,
+  "duration": 127.41179
+ }
+]

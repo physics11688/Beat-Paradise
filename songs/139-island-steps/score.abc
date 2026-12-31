@@ -1,0 +1,109 @@
+X:1
+T:
+M:2/4
+L:1/32
+Q:1/4=85
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:E
+% intro
+V: Vocal
+z12"E"z4|"E"z16|"B"z16|"C#m"z16|
+V: Ins
+Z|e4z4g2g2g2e2|f4f2f2d4e4-|e4z4e2e2e2e2|
+V: Vocal
+"A"z16|"E"z16|"B"z16|"A"z16|
+V: Ins
+a4a2a2g4g4-|g4z4g2g2g2g2|f4f2f2d4e4-|e4z4e2e2e2e2|
+V: Vocal
+"A"z16|"E"z16|"B"z16|"C#m"z16|
+V: Ins
+a4a2a2g4e4|E4z2E2G4B4|B,6B,2D4F4|C6C2E4G4|
+V: Vocal
+"A"z16|"E"z16|"B"z16|"A"z16|
+V: Ins
+A,6A,2C4E4|E4z2E2G4B4|B,6B,2D4F4|A,6A,2C4E4|
+V: Vocal
+"A"z16|
+V: Ins
+A,6A,2C4E4|
+% verse
+V: Vocal
+"E"z16|"B"z16|"C#m"z16|"A"z16|
+V: Ins
+E4z2E2G4B4|B,6B,2D4F4|C6C2E4G4|A,6A,2C4E4|
+V: Vocal
+"E"z16|"B"z16|"A"z16|"A"z16|
+V: Ins
+E4z2E2G4B4|F6F2D4F4|A,6A,2C4E4|A,6A,2C4E4|
+% interlude
+V: Vocal
+"C#m"z16|"C#m"z16|"B"z16|"B"z16|
+V: Ins
+e2e2e2e2e2e2e2e2|e2e2e2e2e4e4|d2d2d2d2d4d4|d4d4d4d4|
+V: Vocal
+"A"z16|"A"z16|"A"z16|"A"z16|
+V: Ins
+c2c2c2c2c4c4|c4c4c4c4|A6A6A4|z8B8|
+% chorus
+V: Vocal
+"E"z16|"B"z16|"C#m"z16|"A"z16|
+V: Ins
+e4z4g2g2g2e2|f4f2f2d4e4-|e4z4e2e2e2e2|a4a2a2g4g4-|
+V: Vocal
+"E"z16|"B"z16|"A"z16|"A"z16|
+V: Ins
+g4z4g2g2g2g2|f4f2f2d4e4-|e4z4e2e2e2e2|a4a2a2g4e4-|
+V: Vocal
+"E"z16|"B"z16|"C#m"z16|"A"z16|
+V: Ins
+e4z4g2g2g2e2|f4f2f2d4e4-|e4z4e2e2e2e2|a4a2a2g4g4-|
+V: Vocal
+"E"z16|"B"z16|"A"z16|"A"z16|
+V: Ins
+g4z4g2g2g2g2|f4f2f2d4e4-|e4z4e2e2e2e2|a4a2a2g4e4|
+% interlude
+V: Vocal
+"E"z16|"B"z16|"C#m"z16|"A"z16|
+V: Ins
+E6E2G4B4|B,6B,2D4F4|C6C2E4G4|A,6A,2C4E4|
+V: Vocal
+"E"z16|"B"z16|"A"z16|"A"z16|
+V: Ins
+E6E2G4B4|B,6B,2D4F4|A,6A,2C4E4|A,6A,2C4E4|
+V: Vocal
+"C#m"z16|"C#m"z16|"B"z16|"B"z16|
+V: Ins
+e2e2e2e2e2e2e2e2|e2e2e2e2e4e4|d2d2d2d2d4d4|d4d4d4d4|
+V: Vocal
+"A"z16|"A"z16|"A"z16|"A"z16|
+V: Ins
+c2c2c2c2c4c4|c4c4c4c4|A6A6A4|z8B8|
+% chorus
+V: Vocal
+"E"z16|"B"z16|"C#m"z16|"A"z16|
+V: Ins
+e4z4g2g2g2e2|f4f2f2d4e4-|e4z4e2e2e2e2|a4a2a2g4g4-|
+V: Vocal
+"E"z16|"B"z16|"A"z16|"A"z16|
+V: Ins
+g4z4g2g2g2g2|f4f2f2d4e4-|e4z4e2e2e2e2|a4a2a2g4e4|
+V: Vocal
+"E"z16|"B"z16|"C#m"z16|"A"z16|
+V: Ins
+z8g2g2g2e2|f4f2f2d4e4-|e4z4e2e2e2e2|a4a2a2g4g4-|
+V: Vocal
+"E"z16|"B"z16|"A"z16|"A"z16|
+V: Ins
+g4z4g2g2g2g2|f4f2f2d4e4-|e4z4e2e2e2e2|a4a2a2g4e4|
+% outro
+V: Vocal
+"E"z16|"B"z16|"C#m"z16|"A"z16|
+V: Ins
+E4z2E2G4B4|B,6B,2D4F4|C6C2E4G4|A,6A,2C4E4|
+V: Vocal
+Z|
+V: Ins
+Z|
+
+</abc
