@@ -65,7 +65,7 @@
  },
  "Summer Ride": {
   "bpm": 100.0002,
-  "zero_ms": -25.595
+  "zero_ms": 1174.403
  },
  "Rainbow Steps": {
   "bpm": 113.9901,
@@ -117,7 +117,7 @@
  },
  "Fire Rush": {
   "bpm": 108.747,
-  "zero_ms": -42.44
+  "zero_ms": 1061.039
  },
  "Storm Drive": {
   "bpm": 131.0508,
@@ -153,7 +153,7 @@
  },
  "Disco Avenue": {
   "bpm": 109.0263,
-  "zero_ms": 4.7
+  "zero_ms": 1105.352
  },
  "Midnight Club": {
   "bpm": 199.8554,
@@ -161,7 +161,7 @@
  },
  "Purple Machine": {
   "bpm": 108.0,
-  "zero_ms": 12.43
+  "zero_ms": 1123.541
  },
  "Lucky Walk": {
   "bpm": 190.2009,
@@ -285,7 +285,7 @@
  },
  "Victory Procession": {
   "bpm": 106.0036,
-  "zero_ms": 14.74
+  "zero_ms": 1146.777
  },
  "Parade Road": {
   "bpm": 129.0533,
@@ -385,7 +385,7 @@
  },
  "Bonus Game": {
   "bpm": 122.3466,
-  "zero_ms": -55.31
+  "zero_ms": 925.51
  },
  "Bit Zone": {
   "bpm": 207.9966,
@@ -565,7 +565,7 @@
  },
  "Block Party": {
   "bpm": 102.0,
-  "zero_ms": -8.91
+  "zero_ms": 1167.561
  },
  "Starlight Fusion": {
   "bpm": 135.0013,
