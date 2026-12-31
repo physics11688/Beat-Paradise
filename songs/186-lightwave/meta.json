@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 186,
+  "title": "Lightwave",
+  "genre": "fusion",
+  "label": "フュージョン",
+  "icon": "🎸",
+  "bpm": 116,
+  "key": "D minor",
+  "lead": "electric guitar",
+  "seconds": 89,
+  "caption": "Smooth fusion with a clean guitar lead, electric piano, groovy bass and tight drums, at 116 BPM in D minor, 4/4. A clear, memorable electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 18648,
+ "try_": 1,
+ "generate_seconds": 2863,
+ "report": {
+  "file": "ai-ace-lightwave.mp3",
+  "bpm": 115,
+  "bars": 41,
+  "start_bar": 1,
+  "offset": 1.103,
+  "salience": 3.67,
+  "salience_median": 1.2,
+  "duration": 91.56521,
+  "peak": 0.8414,
+  "empty_bars": 3,
+  "charts": {
+   "Lightwave Easy": 59,
+   "Lightwave Normal": 107,
+   "Lightwave": 168
+  },
+  "tempo_wander_ms": 0.58,
+  "pulse": 4.33
+ }
+}

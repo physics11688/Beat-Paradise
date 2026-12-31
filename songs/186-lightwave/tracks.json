@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Lightwave Easy",
+  "bpm": 115,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-lightwave.mp3",
+  "peak": 0.8414,
+  "duration": 91.56521
+ },
+ {
+  "title": "Lightwave Normal",
+  "bpm": 115,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-lightwave.mp3",
+  "peak": 0.8414,
+  "duration": 91.56521
+ },
+ {
+  "title": "Lightwave",
+  "bpm": 115,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-lightwave.mp3",
+  "peak": 0.8414,
+  "duration": 91.56521
+ }
+]
