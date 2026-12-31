@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 117,
+  "title": "Hyper Drive",
+  "genre": "electro",
+  "label": "エレクトロ",
+  "icon": "🤖",
+  "bpm": 140,
+  "key": "G minor",
+  "lead": "pluck synth",
+  "seconds": 74,
+  "caption": "Driving electro-trance with rolling bass, supersaw chords and a pounding kick, at 140 BPM in G minor, 4/4. A clear, memorable pluck synth plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 11736,
+ "try_": 1,
+ "generate_seconds": 1669,
+ "report": {
+  "file": "ai-ace-hyper-drive.mp3",
+  "bpm": 140,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -0.017,
+  "salience": 3.03,
+  "salience_median": 1.92,
+  "duration": 78.0,
+  "peak": 0.82224,
+  "empty_bars": 1,
+  "charts": {
+   "Hyper Drive Easy": 97,
+   "Hyper Drive Normal": 134,
+   "Hyper Drive": 224
+  },
+  "tempo_wander_ms": 0.97,
+  "pulse": 3.65
+ }
+}

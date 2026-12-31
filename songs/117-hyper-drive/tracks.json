@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Hyper Drive Easy",
+  "bpm": 140,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-hyper-drive.mp3",
+  "peak": 0.82224,
+  "duration": 78.0
+ },
+ {
+  "title": "Hyper Drive Normal",
+  "bpm": 140,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-hyper-drive.mp3",
+  "peak": 0.82224,
+  "duration": 78.0
+ },
+ {
+  "title": "Hyper Drive",
+  "bpm": 140,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-hyper-drive.mp3",
+  "peak": 0.82224,
+  "duration": 78.0
+ }
+]
