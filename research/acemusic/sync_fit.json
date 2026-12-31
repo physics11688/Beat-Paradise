@@ -472,24 +472,24 @@
   "zero_ms": -70.5
  },
  "Paper Planes": {
-  "bpm": 108.1664,
-  "zero_ms": 113.94
+  "bpm": 108.1353,
+  "zero_ms": 107.295
  },
  "Volt Runner": {
   "bpm": 128.0084,
   "zero_ms": 7.33
  },
  "Brick Lane Groove": {
-  "bpm": 103.2978,
-  "zero_ms": 9.42
+  "bpm": 103.2785,
+  "zero_ms": 4.035
  },
  "Red Signal": {
   "bpm": 158.1809,
   "zero_ms": 21.77
  },
  "Coin Rush": {
-  "bpm": 149.9951,
-  "zero_ms": 2.18
+  "bpm": 150.0015,
+  "zero_ms": 4.28
  },
  "Neon Lagoon": {
   "bpm": 101.8974,
@@ -508,16 +508,16 @@
   "zero_ms": 23.69
  },
  "Midnight Tape": {
-  "bpm": 88.0011,
-  "zero_ms": -43.26
+  "bpm": 87.9918,
+  "zero_ms": -44.83
  },
  "Prism Road": {
-  "bpm": 133.6519,
-  "zero_ms": -80.71
+  "bpm": 133.5875,
+  "zero_ms": -113.345
  },
  "Copacabana Run": {
-  "bpm": 106.4257,
-  "zero_ms": 1.59
+  "bpm": 106.4167,
+  "zero_ms": -5.95
  },
  "Rio Window": {
   "bpm": 128.0137,
@@ -528,16 +528,16 @@
   "zero_ms": 29.09
  },
  "Last Letter": {
-  "bpm": 72.0057,
-  "zero_ms": 12.21
+  "bpm": 72.0052,
+  "zero_ms": 12.805
  },
  "Jelly Bounce": {
   "bpm": 125.0,
   "zero_ms": 2.37
  },
  "Hyper Drive": {
-  "bpm": 140.0366,
-  "zero_ms": 24.42
+  "bpm": 140.0295,
+  "zero_ms": 23.54
  },
  "Iron Wings": {
   "bpm": 133.0039,
@@ -552,16 +552,16 @@
   "zero_ms": -7.05
  },
  "Cumbia Lights": {
-  "bpm": 95.0034,
-  "zero_ms": 30.57
+  "bpm": 95.0015,
+  "zero_ms": 30.98
  },
  "Rude Boy Run": {
   "bpm": 140.0139,
   "zero_ms": 4.47
  },
  "Coconut Radio": {
-  "bpm": 89.1551,
-  "zero_ms": 65.67
+  "bpm": 89.1374,
+  "zero_ms": 50.83
  },
  "Block Party": {
   "bpm": 102.0,
@@ -596,28 +596,28 @@
   "zero_ms": 12.73
  },
  "Strut Avenue": {
-  "bpm": 110.0,
-  "zero_ms": 15.96
+  "bpm": 110.0011,
+  "zero_ms": 18.66
  },
  "Thunder Road": {
   "bpm": 151.9934,
   "zero_ms": -33.59
  },
  "Boss Rush": {
-  "bpm": 164.7809,
-  "zero_ms": -19.81
+  "bpm": 164.784,
+  "zero_ms": -18.26
  },
  "Harbor Drive": {
-  "bpm": 104.0047,
-  "zero_ms": 2.28
+  "bpm": 103.9998,
+  "zero_ms": 0.325
  },
  "Salsa Fuego": {
   "bpm": 185.0669,
   "zero_ms": 11.86
  },
  "Skank Express": {
-  "bpm": 152.0608,
-  "zero_ms": 12.14
+  "bpm": 152.0669,
+  "zero_ms": 14.48
  },
  "Rooftop Rhymes": {
   "bpm": 92.0012,
@@ -628,39 +628,43 @@
   "zero_ms": 0.78
  },
  "Samba Sunrise": {
-  "bpm": 95.2836,
-  "zero_ms": 46.45
+  "bpm": 95.2854,
+  "zero_ms": 42.67
  },
  "Blue Hammock": {
   "bpm": 133.0013,
   "zero_ms": 4.78
  },
  "Drum Corps": {
-  "bpm": 120.0032,
-  "zero_ms": 20.43
+  "bpm": 120.0316,
+  "zero_ms": 7.13
  },
  "Paper Moon": {
-  "bpm": 68.0017,
-  "zero_ms": 6.02
+  "bpm": 67.999,
+  "zero_ms": 2.375
  },
  "Rocket Pop": {
-  "bpm": 144.0,
-  "zero_ms": -2.86
+  "bpm": 144.0058,
+  "zero_ms": -0.61
  },
  "Night Arcade": {
   "bpm": 100.0,
   "zero_ms": 3.09
  },
  "Groove Garage": {
-  "bpm": 101.4837,
-  "zero_ms": -65.97
+  "bpm": 101.4823,
+  "zero_ms": -68.07
  },
  "Mountain Echo": {
-  "bpm": 120.0,
-  "zero_ms": 10.28
+  "bpm": 119.9996,
+  "zero_ms": 11.38
  },
  "Final Stage": {
   "bpm": 171.9938,
   "zero_ms": 10.09
+ },
+ "Island Steps": {
+  "bpm": 84.9995,
+  "zero_ms": 16.36
  }
 }
