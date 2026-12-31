@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Funky Cruise Easy",
+  "bpm": 116,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-funky-cruise.mp3",
+  "peak": 0.83176,
+  "duration": 97.0345
+ },
+ {
+  "title": "Funky Cruise Normal",
+  "bpm": 116,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-funky-cruise.mp3",
+  "peak": 0.83176,
+  "duration": 97.0345
+ },
+ {
+  "title": "Funky Cruise",
+  "bpm": 116,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-funky-cruise.mp3",
+  "peak": 0.83176,
+  "duration": 97.0345
+ }
+]
