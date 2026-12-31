@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Tango Spark Easy",
+  "bpm": 109,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-tango-spark.mp3",
+  "peak": 0.82224,
+  "duration": 96.27521
+ },
+ {
+  "title": "Tango Spark Normal",
+  "bpm": 109,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-tango-spark.mp3",
+  "peak": 0.82224,
+  "duration": 96.27521
+ },
+ {
+  "title": "Tango Spark",
+  "bpm": 109,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-tango-spark.mp3",
+  "peak": 0.82224,
+  "duration": 96.27521
+ }
+]

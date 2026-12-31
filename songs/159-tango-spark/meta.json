@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 159,
+  "title": "Tango Spark",
+  "genre": "latin",
+  "label": "ラテン",
+  "icon": "🌴",
+  "bpm": 112,
+  "key": "D major",
+  "lead": "flute",
+  "seconds": 92,
+  "caption": "Modern latin pop with congas, timbales, a montuno piano and a punchy horn section, at 112 BPM in D major, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 15948,
+ "try_": 1,
+ "generate_seconds": 2856,
+ "report": {
+  "file": "ai-ace-tango-spark.mp3",
+  "bpm": 109,
+  "bars": 41,
+  "start_bar": 0,
+  "offset": -0.661,
+  "salience": 1.95,
+  "salience_median": 0.89,
+  "duration": 96.27521,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Tango Spark Easy": 61,
+   "Tango Spark Normal": 81,
+   "Tango Spark": 161
+  },
+  "tempo_wander_ms": 3.76,
+  "pulse": 3.79
+ }
+}
