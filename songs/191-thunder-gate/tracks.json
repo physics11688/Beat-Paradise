@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Thunder Gate Easy",
+  "bpm": 147,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-thunder-gate.mp3",
+  "peak": 0.82224,
+  "duration": 72.93879
+ },
+ {
+  "title": "Thunder Gate Normal",
+  "bpm": 147,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-thunder-gate.mp3",
+  "peak": 0.82224,
+  "duration": 72.93879
+ },
+ {
+  "title": "Thunder Gate",
+  "bpm": 147,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-thunder-gate.mp3",
+  "peak": 0.82224,
+  "duration": 72.93879
+ }
+]

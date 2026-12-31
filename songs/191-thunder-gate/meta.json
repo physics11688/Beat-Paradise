@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 191,
+  "title": "Thunder Gate",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 148,
+  "key": "D major",
+  "lead": "lead synthesizer",
+  "seconds": 70,
+  "caption": "Powerful arena rock with big guitar riffs, a driving bass and pounding drums, at 148 BPM in D major, 4/4. A clear, memorable lead synthesizer plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 19148,
+ "try_": 1,
+ "generate_seconds": 1521,
+ "report": {
+  "file": "ai-ace-thunder-gate.mp3",
+  "bpm": 147,
+  "bars": 41,
+  "start_bar": 1,
+  "offset": 1.257,
+  "salience": 2.96,
+  "salience_median": 1.57,
+  "duration": 72.93879,
+  "peak": 0.82224,
+  "empty_bars": 1,
+  "charts": {
+   "Thunder Gate Easy": 127,
+   "Thunder Gate Normal": 145,
+   "Thunder Gate": 225
+  },
+  "tempo_wander_ms": 2.39,
+  "pulse": 3.69
+ }
+}
