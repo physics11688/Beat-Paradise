@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Island Breeze Easy",
+  "bpm": 85,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-island-breeze.mp3",
+  "peak": 0.83176,
+  "duration": 127.41179
+ },
+ {
+  "title": "Island Breeze Normal",
+  "bpm": 85,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-island-breeze.mp3",
+  "peak": 0.83176,
+  "duration": 127.41179
+ },
+ {
+  "title": "Island Breeze",
+  "bpm": 85,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-island-breeze.mp3",
+  "peak": 0.83176,
+  "duration": 127.41179
+ }
+]

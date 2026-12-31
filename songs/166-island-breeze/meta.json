@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 166,
+  "title": "Island Breeze",
+  "genre": "reggae",
+  "label": "レゲエ",
+  "icon": "🌴",
+  "bpm": 84,
+  "key": "E-flat major",
+  "lead": "melodica",
+  "seconds": 122,
+  "caption": "Sunny lovers rock reggae with a gentle skank, warm bass, organ bubble and soft percussion, at 84 BPM in E-flat major, 4/4. A clear, memorable melodica plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 16648,
+ "try_": 1,
+ "generate_seconds": 2619,
+ "report": {
+  "file": "ai-ace-island-breeze.mp3",
+  "bpm": 85,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -1.237,
+  "salience": 3.4,
+  "salience_median": 1.22,
+  "duration": 127.41179,
+  "peak": 0.83176,
+  "empty_bars": 4,
+  "charts": {
+   "Island Breeze Easy": 98,
+   "Island Breeze Normal": 148,
+   "Island Breeze": 227
+  },
+  "tempo_wander_ms": 1.45,
+  "pulse": 4.14
+ }
+}
