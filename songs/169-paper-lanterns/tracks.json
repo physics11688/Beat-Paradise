@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Paper Lanterns Easy",
+  "bpm": 69,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-paper-lanterns.mp3",
+  "peak": 0.83176,
+  "duration": 152.087
+ },
+ {
+  "title": "Paper Lanterns Normal",
+  "bpm": 69,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-paper-lanterns.mp3",
+  "peak": 0.83176,
+  "duration": 152.087
+ },
+ {
+  "title": "Paper Lanterns",
+  "bpm": 69,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-paper-lanterns.mp3",
+  "peak": 0.83176,
+  "duration": 152.087
+ }
+]

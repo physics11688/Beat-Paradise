@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 169,
+  "title": "Paper Lanterns",
+  "genre": "ballad",
+  "label": "バラード",
+  "icon": "🌙",
+  "bpm": 68,
+  "key": "C major",
+  "lead": "oboe",
+  "seconds": 150,
+  "caption": "Warm acoustic ballad with fingerpicked guitar, soft piano and a slow steady heartbeat drum, at 68 BPM in C major, 4/4. A clear, memorable oboe plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 16950,
+ "try_": 3,
+ "generate_seconds": 4744,
+ "report": {
+  "file": "ai-ace-paper-lanterns.mp3",
+  "bpm": 69,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -2.284,
+  "salience": 2.87,
+  "salience_median": 0.83,
+  "duration": 152.087,
+  "peak": 0.83176,
+  "empty_bars": 3,
+  "charts": {
+   "Paper Lanterns Easy": 71,
+   "Paper Lanterns Normal": 90,
+   "Paper Lanterns": 100
+  },
+  "tempo_wander_ms": 3.82,
+  "pulse": 2.52
+ }
+}
