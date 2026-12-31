@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Summit Rock Easy",
+  "bpm": 128,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-summit-rock.mp3",
+  "peak": 0.83176,
+  "duration": 84.75
+ },
+ {
+  "title": "Summit Rock Normal",
+  "bpm": 128,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-summit-rock.mp3",
+  "peak": 0.83176,
+  "duration": 84.75
+ },
+ {
+  "title": "Summit Rock",
+  "bpm": 128,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-summit-rock.mp3",
+  "peak": 0.83176,
+  "duration": 84.75
+ }
+]
