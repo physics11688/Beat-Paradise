@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 134,
+  "title": "Thunder Road",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 148,
+  "key": "E-flat major",
+  "lead": "lead electric guitar",
+  "seconds": 70,
+  "caption": "Galloping hard rock with twin guitar harmonies, driving bass and a double-time feel, at 148 BPM in E-flat major, 4/4. A clear, memorable lead electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 13436,
+ "try_": 1,
+ "generate_seconds": 3041,
+ "report": {
+  "file": "ai-ace-thunder-road.mp3",
+  "bpm": 152,
+  "bars": 43,
+  "start_bar": 1,
+  "offset": 0.667,
+  "salience": 2.55,
+  "salience_median": 1.57,
+  "duration": 73.89471,
+  "peak": 0.82224,
+  "empty_bars": 2,
+  "charts": {
+   "Thunder Road Easy": 102,
+   "Thunder Road Normal": 146,
+   "Thunder Road": 211
+  },
+  "tempo_wander_ms": 0.99,
+  "pulse": 3.52
+ }
+}
