@@ -1,0 +1,23 @@
+[
+ {
+  "id": 159,
+  "seed": 15948,
+  "result": "made",
+  "minutes": 47.6,
+  "tempo_wander_ms": 3.76
+ },
+ {
+  "id": 170,
+  "seed": 17048,
+  "result": "made",
+  "minutes": 48.6,
+  "tempo_wander_ms": 1.1
+ },
+ {
+  "id": 198,
+  "seed": 19848,
+  "result": "made",
+  "minutes": 41.1,
+  "tempo_wander_ms": 1.21
+ }
+]
