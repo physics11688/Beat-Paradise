@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Midnight Tape Easy",
+  "bpm": 88,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-midnight-tape.mp3",
+  "peak": 0.82224,
+  "duration": 120.5455
+ },
+ {
+  "title": "Midnight Tape Normal",
+  "bpm": 88,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-midnight-tape.mp3",
+  "peak": 0.82224,
+  "duration": 120.5455
+ },
+ {
+  "title": "Midnight Tape",
+  "bpm": 88,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-midnight-tape.mp3",
+  "peak": 0.82224,
+  "duration": 120.5455
+ }
+]

@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 110,
+  "title": "Midnight Tape",
+  "genre": "hiphop",
+  "label": "ヒップホップ",
+  "icon": "🎧",
+  "bpm": 88,
+  "key": "E-flat major",
+  "lead": "flute",
+  "seconds": 117,
+  "caption": "Dusty lo-fi hip-hop with swung boom-bap drums, a jazzy piano loop and warm sub bass, at 88 BPM in E-flat major, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 11037,
+ "try_": 2,
+ "generate_seconds": 3791,
+ "report": {
+  "file": "ai-ace-midnight-tape.mp3",
+  "bpm": 88,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.06,
+  "salience": 6.77,
+  "salience_median": 2.08,
+  "duration": 120.5455,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Midnight Tape Easy": 97,
+   "Midnight Tape Normal": 144,
+   "Midnight Tape": 254
+  },
+  "tempo_wander_ms": 1.67,
+  "pulse": 2.89
+ }
+}
