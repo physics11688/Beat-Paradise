@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Brick Lane Groove Easy",
+  "bpm": 103,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-brick-lane-groove.mp3",
+  "peak": 0.8414,
+  "duration": 103.8641
+ },
+ {
+  "title": "Brick Lane Groove Normal",
+  "bpm": 103,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-brick-lane-groove.mp3",
+  "peak": 0.8414,
+  "duration": 103.8641
+ },
+ {
+  "title": "Brick Lane Groove",
+  "bpm": 103,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-brick-lane-groove.mp3",
+  "peak": 0.8414,
+  "duration": 103.8641
+ }
+]

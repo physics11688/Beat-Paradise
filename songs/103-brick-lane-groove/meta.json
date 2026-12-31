@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 103,
+  "title": "Brick Lane Groove",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🪩",
+  "bpm": 104,
+  "key": "D major",
+  "lead": "alto saxophone",
+  "seconds": 99,
+  "caption": "Greasy New Orleans funk with a second-line snare, Hammond organ and tight horns, at 104 BPM in D major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 10336,
+ "try_": 1,
+ "generate_seconds": 4247,
+ "report": {
+  "file": "ai-ace-brick-lane-groove.mp3",
+  "bpm": 103,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -0.739,
+  "salience": 2.52,
+  "salience_median": 1.38,
+  "duration": 103.8641,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Brick Lane Groove Easy": 80,
+   "Brick Lane Groove Normal": 115,
+   "Brick Lane Groove": 208
+  },
+  "tempo_wander_ms": 2.61,
+  "pulse": 3.41
+ }
+}
