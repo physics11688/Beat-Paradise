@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Quest Theme Easy",
+  "bpm": 140,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-quest-theme.mp3",
+  "peak": 0.8414,
+  "duration": 78.0
+ },
+ {
+  "title": "Quest Theme Normal",
+  "bpm": 140,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-quest-theme.mp3",
+  "peak": 0.8414,
+  "duration": 78.0
+ },
+ {
+  "title": "Quest Theme",
+  "bpm": 140,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-quest-theme.mp3",
+  "peak": 0.8414,
+  "duration": 78.0
+ }
+]

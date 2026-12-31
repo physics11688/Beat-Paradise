@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 162,
+  "title": "Quest Theme",
+  "genre": "chiptune",
+  "label": "チップチューン",
+  "icon": "👾",
+  "bpm": 140,
+  "key": "F major",
+  "lead": "pulse-wave lead",
+  "seconds": 74,
+  "caption": "Adventurous 8-bit overworld theme with a bold square lead, triangle bass and noise drums, at 140 BPM in F major, 4/4. A clear, memorable pulse-wave lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 16248,
+ "try_": 1,
+ "generate_seconds": 2266,
+ "report": {
+  "file": "ai-ace-quest-theme.mp3",
+  "bpm": 140,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.008,
+  "salience": 8.8,
+  "salience_median": 1.4,
+  "duration": 78.0,
+  "peak": 0.8414,
+  "empty_bars": 2,
+  "charts": {
+   "Quest Theme Easy": 88,
+   "Quest Theme Normal": 104,
+   "Quest Theme": 119
+  },
+  "tempo_wander_ms": 1.65,
+  "pulse": 5.23
+ }
+}
