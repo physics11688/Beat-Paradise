@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 101,
+  "title": "Paper Planes",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 112,
+  "key": "A major",
+  "lead": "clarinet",
+  "seconds": 92,
+  "caption": "Breezy acoustic pop with ukulele strums, handclaps, piano and a bouncy bass, at 112 BPM in A major, 4/4. A clear, memorable clarinet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 10136,
+ "try_": 1,
+ "generate_seconds": 3996,
+ "report": {
+  "file": "ai-ace-paper-planes.mp3",
+  "bpm": 108,
+  "bars": 41,
+  "start_bar": 0,
+  "offset": -0.093,
+  "salience": 5.06,
+  "salience_median": 1.27,
+  "duration": 97.1111,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Paper Planes Easy": 96,
+   "Paper Planes Normal": 153,
+   "Paper Planes": 219
+  },
+  "tempo_wander_ms": 2.61,
+  "pulse": 3.52
+ }
+}

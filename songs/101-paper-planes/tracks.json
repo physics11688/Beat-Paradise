@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Paper Planes Easy",
+  "bpm": 108,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-paper-planes.mp3",
+  "peak": 0.8414,
+  "duration": 97.1111
+ },
+ {
+  "title": "Paper Planes Normal",
+  "bpm": 108,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-paper-planes.mp3",
+  "peak": 0.8414,
+  "duration": 97.1111
+ },
+ {
+  "title": "Paper Planes",
+  "bpm": 108,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-paper-planes.mp3",
+  "peak": 0.8414,
+  "duration": 97.1111
+ }
+]
