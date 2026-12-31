@@ -139,11 +139,11 @@
     },
     {
       "title": "Skyline Station",
-      "bpm": 112.5439,
+      "bpm": 112.5411,
       "bars": 36,
       "swing": 0.5,
       "file": "ai-ace-skyline-station-s1e36.mp3",
-      "peak": 0.79433,
+      "peak": 0.80353,
       "duration": 81.216
     },
     {
@@ -342,7 +342,7 @@
       "swing": 0.5,
       "file": "ai-ace-rooftop-cypher-s1e41.mp3",
       "peak": 0.80353,
-      "duration": 112.704
+      "duration": 112.992
     },
     {
       "title": "Disco Avenue",
@@ -422,8 +422,8 @@
       "bars": 32,
       "swing": 0.5,
       "file": "ai-ace-coral-bounce-s1e32.mp3",
-      "peak": 0.82224,
-      "duration": 65.232
+      "peak": 0.85114,
+      "duration": 64.968
     },
     {
       "title": "Mango Bay",
@@ -445,11 +445,11 @@
     },
     {
       "title": "Palm Island",
-      "bpm": 102.176,
+      "bpm": 102.1748,
       "bars": 39,
       "swing": 0.5,
       "file": "ai-ace-palm-island-s1e39.mp3",
-      "peak": 0.82224,
+      "peak": 0.79433,
       "duration": 96.48
     },
     {
@@ -463,21 +463,21 @@
     },
     {
       "title": "Ocean Coast",
-      "bpm": 102.0532,
+      "bpm": 102.0504,
       "bars": 32,
       "swing": 0.5,
       "file": "ai-ace-ocean-coast-s1e32.mp3",
       "peak": 0.79433,
-      "duration": 76.488
+      "duration": 76.8
     },
     {
       "title": "Salsa Dance",
-      "bpm": 120.0212,
+      "bpm": 120.0065,
       "bars": 32,
       "swing": 0.5,
       "file": "ai-ace-salsa-dance-s1e32.mp3",
-      "peak": 0.80353,
-      "duration": 65.232
+      "peak": 0.79433,
+      "duration": 64.992
     },
     {
       "title": "Breeze Beach",
@@ -607,11 +607,11 @@
     },
     {
       "title": "Fiesta Road",
-      "bpm": 100.1184,
+      "bpm": 100.1198,
       "bars": 36,
       "swing": 0.5,
       "file": "ai-ace-fiesta-road-s1e36.mp3",
-      "peak": 0.80353,
+      "peak": 0.83176,
       "duration": 92.328
     },
     {
@@ -661,11 +661,11 @@
     },
     {
       "title": "Crystal Drive",
-      "bpm": 133.4856,
+      "bpm": 133.4851,
       "bars": 43,
       "swing": 0.5,
       "file": "ai-ace-crystal-drive-s1e43.mp3",
-      "peak": 0.80353,
+      "peak": 0.81283,
       "duration": 83.352
     },
     {
@@ -755,7 +755,7 @@
       "bars": 38,
       "swing": 0.5,
       "file": "ai-ace-sunset-highway-s1e38.mp3",
-      "peak": 0.83176,
+      "peak": 0.8414,
       "duration": 89.568
     },
     {
@@ -787,12 +787,12 @@
     },
     {
       "title": "Glass City",
-      "bpm": 103.658,
+      "bpm": 103.6558,
       "bars": 43,
-      "swing": 0.66,
+      "swing": 0.5,
       "file": "ai-ace-glass-city-s1e43.mp3",
       "peak": 0.79433,
-      "duration": 105.264
+      "duration": 105.456
     },
     {
       "title": "Sparkle Line",
@@ -891,7 +891,7 @@
       "swing": 0.5,
       "file": "ai-ace-rainbow-run-s1e32.mp3",
       "peak": 0.80353,
-      "duration": 37.824
+      "duration": 37.68
     },
     {
       "title": "Secret Dungeon",
@@ -1318,11 +1318,11 @@
     },
     {
       "title": "Groove Garage",
-      "bpm": 101.4823,
+      "bpm": 101.4836,
       "bars": 37,
       "swing": 0.5,
       "file": "ai-ace-groove-garage-s1e37.mp3",
-      "peak": 0.79433,
+      "peak": 0.81283,
       "duration": 93.528
     },
     {
