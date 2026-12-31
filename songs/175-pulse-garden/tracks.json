@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Pulse Garden Easy",
+  "bpm": 128,
+  "bars": 45,
+  "swing": 0.5,
+  "file": "ai-ace-pulse-garden.mp3",
+  "peak": 0.83176,
+  "duration": 90.375
+ },
+ {
+  "title": "Pulse Garden Normal",
+  "bpm": 128,
+  "bars": 45,
+  "swing": 0.5,
+  "file": "ai-ace-pulse-garden.mp3",
+  "peak": 0.83176,
+  "duration": 90.375
+ },
+ {
+  "title": "Pulse Garden",
+  "bpm": 128,
+  "bars": 45,
+  "swing": 0.5,
+  "file": "ai-ace-pulse-garden.mp3",
+  "peak": 0.83176,
+  "duration": 90.375
+ }
+]
