@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 118,
+  "title": "Pocket Change",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🪩",
+  "bpm": 96,
+  "key": "E-flat major",
+  "lead": "brass section",
+  "seconds": 107,
+  "caption": "Minimal funk with a dry clavinet, rubbery bass guitar and crisp ghost-note drums, at 96 BPM in E-flat major, 4/4. A clear, memorable brass section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 11848,
+ "try_": 1,
+ "generate_seconds": 3470,
+ "report": {
+  "file": "ai-ace-pocket-change.mp3",
+  "bpm": 97,
+  "bars": 38,
+  "start_bar": 0,
+  "offset": 9.608,
+  "salience": 1.91,
+  "salience_median": 1.21,
+  "duration": 100.0206,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Pocket Change Easy": 87,
+   "Pocket Change Normal": 123,
+   "Pocket Change": 202
+  },
+  "tempo_wander_ms": 3.16,
+  "pulse": 3.61
+ }
+}

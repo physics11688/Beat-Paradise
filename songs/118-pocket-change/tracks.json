@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Pocket Change Easy",
+  "bpm": 97,
+  "bars": 38,
+  "swing": 0.5,
+  "file": "ai-ace-pocket-change.mp3",
+  "peak": 0.82224,
+  "duration": 100.0206
+ },
+ {
+  "title": "Pocket Change Normal",
+  "bpm": 97,
+  "bars": 38,
+  "swing": 0.5,
+  "file": "ai-ace-pocket-change.mp3",
+  "peak": 0.82224,
+  "duration": 100.0206
+ },
+ {
+  "title": "Pocket Change",
+  "bpm": 97,
+  "bars": 38,
+  "swing": 0.5,
+  "file": "ai-ace-pocket-change.mp3",
+  "peak": 0.82224,
+  "duration": 100.0206
+ }
+]

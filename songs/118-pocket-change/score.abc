@@ -1,0 +1,104 @@
+X:1
+T:
+M:2/4
+L:1/16
+Q:1/4=97
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Cm
+% intro
+V: Vocal
+Z|"Cm"z8|"Cm"z8|"Fm7"z8|
+V: Ins
+Z|c2Bcz3C|C2z2EF2G-|GEF2z3F|
+V: Vocal
+"Fm7"z8|"Cm7"z8|"Cm7"z8|"Fm7"z8|
+V: Ins
+F2z2EF2G-|GEC2z4|C2z2EF2G-|GEF2z4|
+V: Vocal
+"Fm7"z8|"Cm7"z8|"Cm7"z8|"Fm7"z8|
+V: Ins
+F2F2E2B,2|C2Bcz4|C2z2EF2G-|GEF2z4|
+V: Vocal
+"Fm7"z8|"Cm7"z8|"Cm7"z8|"Fm7"z8|
+V: Ins
+F2z2EF2G-|GEC2z4|C2z2EF2G-|GEF2z4|
+V: Vocal
+"Fm7"z8|
+V: Ins
+F2F2E2B,2|
+% interlude
+V: Vocal
+"Cm"z8|"Cm"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+C2Bcz4|C2z2EF2G-|GEF2z4|F2z2EF2G-|
+V: Vocal
+"Cm7"z8|"Cm7"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+GEC2z4|C2z2EF2G-|GEF2z4|F2F2E2B,2|
+V: Vocal
+"Cm"z8|"Cm"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+C2Bcz4|C2z2EF2G-|GEF2z4|F2z2EF2G-|
+V: Vocal
+"Cm7"z8|"Cm7"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+GEC2z4|C2z2EF2G-|GEF2z4|F2F2E2B,2|
+V: Vocal
+"Cm"z8|"Cm"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+C2Bcz4|C2z2EF2G-|GEF2z4|F2z2EF2G-|
+V: Vocal
+"Cm"z8|"Cm"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+GEC2z4|C2z2EF2G-|GEF2z4|F2F2E2B,2|
+V: Vocal
+"Cm"z8|"Cm"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+C2Bcz4|C2z2EF2G-|GEF2z4|F2z2EF2G-|
+V: Vocal
+"Cm"z8|"Cm"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+GEC2z4|C2z2EF2G-|GEF2z4|F2F2E2B,2|
+V: Vocal
+"Cm"z8|"Cm"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+C2Bcz4|C2z2EF2G-|GEF2z4|F2z2EF2G-|
+V: Vocal
+"Cm"z8|"Cm"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+GEC2z4|C2z2EF2G-|GEF2z4|F2F2E2B,2|
+V: Vocal
+"Cm"z8|"Cm"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+C2Bcz4|C2z2EF2G-|GEF2z4|F2z2EF2G-|
+V: Vocal
+"Cm7"z8|"Cm7"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+GEC2z4|C2z2EF2G-|GEF2z4|F2F2E2B,2|
+V: Vocal
+"Cm7"z8|"Cm7"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+C2Bcz4|C2z2EF2G-|GEF2z4|F2z2EF2G-|
+V: Vocal
+"Cm7"z8|"Cm7"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+GEC2z4|C2z2EF2G-|GEF2z4|F2F2E2B,2|
+V: Vocal
+"Cm7"z8|"Cm7"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+C2Bcz4|C2z2EF2G-|GEF2z4|F2z2EF2G-|
+V: Vocal
+"Cm7"z8|"Cm7"z8|"Fm7"z8|"Fm7"z8|
+V: Ins
+GEC2z4|C2z2EF2G-|GEF2z4|F2F2E2B,2|
+V: Vocal
+"Cm"z8|"Cm"z8|"Cm"z8|"Cm"z8|
+V: Ins
+C2Bcz4|c2z6|c2zcz4|c2z6|
+V: Vocal
+"Cm"z8|
+V: Ins
+c4z4|
+
+</abc
