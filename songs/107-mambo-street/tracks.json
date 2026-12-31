@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Mambo Street Easy",
+  "bpm": 126,
+  "bars": 40,
+  "swing": 0.5,
+  "file": "ai-ace-mambo-street.mp3",
+  "peak": 0.85114,
+  "duration": 82.1905
+ },
+ {
+  "title": "Mambo Street Normal",
+  "bpm": 126,
+  "bars": 40,
+  "swing": 0.5,
+  "file": "ai-ace-mambo-street.mp3",
+  "peak": 0.85114,
+  "duration": 82.1905
+ },
+ {
+  "title": "Mambo Street",
+  "bpm": 126,
+  "bars": 40,
+  "swing": 0.5,
+  "file": "ai-ace-mambo-street.mp3",
+  "peak": 0.85114,
+  "duration": 82.1905
+ }
+]

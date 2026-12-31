@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 107,
+  "title": "Mambo Street",
+  "genre": "latin",
+  "label": "ラテン",
+  "icon": "🌴",
+  "bpm": 132,
+  "key": "B minor",
+  "lead": "flute",
+  "seconds": 78,
+  "caption": "Brassy mambo with a punchy horn section, timbales fills, congas and a syncopated piano, at 132 BPM in B minor, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 10736,
+ "try_": 1,
+ "generate_seconds": 2815,
+ "report": {
+  "file": "ai-ace-mambo-street.mp3",
+  "bpm": 126,
+  "bars": 40,
+  "start_bar": 1,
+  "offset": 0.333,
+  "salience": 4.15,
+  "salience_median": 1.29,
+  "duration": 82.1905,
+  "peak": 0.85114,
+  "empty_bars": 1,
+  "charts": {
+   "Mambo Street Easy": 100,
+   "Mambo Street Normal": 175,
+   "Mambo Street": 243
+  },
+  "tempo_wander_ms": 0.79,
+  "pulse": 6.33
+ }
+}
