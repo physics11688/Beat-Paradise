@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 102,
+  "title": "Volt Runner",
+  "genre": "electro",
+  "label": "エレクトロ",
+  "icon": "🤖",
+  "bpm": 128,
+  "key": "E-flat major",
+  "lead": "bright synth lead",
+  "seconds": 81,
+  "caption": "Punchy electro house with a gritty saw bass, plucky arpeggios and a sidechained pad, at 128 BPM in E-flat major, 4/4. A clear, memorable bright synth lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 10236,
+ "try_": 1,
+ "generate_seconds": 2649,
+ "report": {
+  "file": "ai-ace-volt-runner.mp3",
+  "bpm": 128,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.003,
+  "salience": 3.31,
+  "salience_median": 1.67,
+  "duration": 84.75,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Volt Runner Easy": 86,
+   "Volt Runner Normal": 145,
+   "Volt Runner": 252
+  },
+  "tempo_wander_ms": 1.1,
+  "pulse": 3.29
+ }
+}

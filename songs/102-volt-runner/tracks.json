@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Volt Runner Easy",
+  "bpm": 128,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-volt-runner.mp3",
+  "peak": 0.81283,
+  "duration": 84.75
+ },
+ {
+  "title": "Volt Runner Normal",
+  "bpm": 128,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-volt-runner.mp3",
+  "peak": 0.81283,
+  "duration": 84.75
+ },
+ {
+  "title": "Volt Runner",
+  "bpm": 128,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-volt-runner.mp3",
+  "peak": 0.81283,
+  "duration": 84.75
+ }
+]
