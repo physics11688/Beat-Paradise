@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Prism Road Easy",
+  "bpm": 134,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-prism-road.mp3",
+  "peak": 0.83176,
+  "duration": 84.806
+ },
+ {
+  "title": "Prism Road Normal",
+  "bpm": 134,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-prism-road.mp3",
+  "peak": 0.83176,
+  "duration": 84.806
+ },
+ {
+  "title": "Prism Road",
+  "bpm": 134,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-prism-road.mp3",
+  "peak": 0.83176,
+  "duration": 84.806
+ }
+]

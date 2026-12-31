@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 111,
+  "title": "Prism Road",
+  "genre": "fusion",
+  "label": "フュージョン",
+  "icon": "🎸",
+  "bpm": 118,
+  "key": "D major",
+  "lead": "lead synthesizer and electric guitar in unison",
+  "seconds": 87,
+  "caption": "Sparkling J-fusion with a bright synth lead, popping slap bass and fast tom fills, at 118 BPM in D major, 4/4. A clear, memorable lead synthesizer and electric guitar in unison plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 11136,
+ "try_": 1,
+ "generate_seconds": 2411,
+ "report": {
+  "file": "ai-ace-prism-road.mp3",
+  "bpm": 134,
+  "bars": 44,
+  "start_bar": 1,
+  "offset": 1.052,
+  "salience": 2.13,
+  "salience_median": 0.96,
+  "duration": 84.806,
+  "peak": 0.83176,
+  "empty_bars": 1,
+  "charts": {
+   "Prism Road Easy": 172,
+   "Prism Road Normal": 186,
+   "Prism Road": 192
+  },
+  "tempo_wander_ms": 0.42,
+  "pulse": 3.49
+ }
+}
