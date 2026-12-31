@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 152,
+  "title": "Dub Harbor",
+  "genre": "reggae",
+  "label": "レゲエ",
+  "icon": "🌴",
+  "bpm": 76,
+  "key": "B-flat major",
+  "lead": "trumpet",
+  "seconds": 135,
+  "caption": "Deep roots reggae with a one-drop beat, echoing skank guitar, melodica and a round bass, at 76 BPM in B-flat major, 4/4. A clear, memorable trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 15248,
+ "try_": 1,
+ "generate_seconds": 5755,
+ "report": {
+  "file": "ai-ace-dub-harbor.mp3",
+  "bpm": 77,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -0.579,
+  "salience": 1.26,
+  "salience_median": 0.76,
+  "duration": 140.026,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Dub Harbor Easy": 88,
+   "Dub Harbor Normal": 147,
+   "Dub Harbor": 261
+  },
+  "tempo_wander_ms": 1.49,
+  "pulse": 6.03
+ }
+}

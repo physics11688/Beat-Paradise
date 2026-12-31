@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Dub Harbor Easy",
+  "bpm": 77,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-dub-harbor.mp3",
+  "peak": 0.81283,
+  "duration": 140.026
+ },
+ {
+  "title": "Dub Harbor Normal",
+  "bpm": 77,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-dub-harbor.mp3",
+  "peak": 0.81283,
+  "duration": 140.026
+ },
+ {
+  "title": "Dub Harbor",
+  "bpm": 77,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-dub-harbor.mp3",
+  "peak": 0.81283,
+  "duration": 140.026
+ }
+]
