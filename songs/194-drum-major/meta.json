@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 194,
+  "title": "Drum Major",
+  "genre": "march",
+  "label": "マーチ",
+  "icon": "🎺",
+  "bpm": 116,
+  "key": "F major",
+  "lead": "piccolo and clarinets",
+  "seconds": 89,
+  "caption": "Lively military march with snare rolls, bugles, cymbals and a strong bass drum, at 116 BPM in F major, 4/4. A clear, memorable piccolo and clarinets plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 19448,
+ "try_": 1,
+ "generate_seconds": 2740,
+ "report": {
+  "file": "ai-ace-drum-major.mp3",
+  "bpm": 113,
+  "bars": 41,
+  "start_bar": 0,
+  "offset": 0.052,
+  "salience": 3.75,
+  "salience_median": 1.38,
+  "duration": 93.0796,
+  "peak": 0.85114,
+  "empty_bars": 0,
+  "charts": {
+   "Drum Major Easy": 154,
+   "Drum Major Normal": 179,
+   "Drum Major": 309
+  },
+  "tempo_wander_ms": 0.75,
+  "pulse": 4.51
+ }
+}

@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Drum Major Easy",
+  "bpm": 113,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-drum-major.mp3",
+  "peak": 0.85114,
+  "duration": 93.0796
+ },
+ {
+  "title": "Drum Major Normal",
+  "bpm": 113,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-drum-major.mp3",
+  "peak": 0.85114,
+  "duration": 93.0796
+ },
+ {
+  "title": "Drum Major",
+  "bpm": 113,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-drum-major.mp3",
+  "peak": 0.85114,
+  "duration": 93.0796
+ }
+]
