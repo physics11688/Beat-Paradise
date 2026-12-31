@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 197,
+  "title": "Circuit Breaker",
+  "genre": "electro",
+  "label": "エレクトロ",
+  "icon": "🤖",
+  "bpm": 136,
+  "key": "A minor",
+  "lead": "pluck synth",
+  "seconds": 76,
+  "caption": "High-energy electro with a gritty bass, chopped synths and a bright lead, at 136 BPM in A minor, 4/4. A clear, memorable pluck synth plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 19748,
+ "try_": 1,
+ "generate_seconds": 2492,
+ "report": {
+  "file": "ai-ace-circuit-breaker.mp3",
+  "bpm": 136,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -0.015,
+  "salience": 5.15,
+  "salience_median": 1.33,
+  "duration": 80.1176,
+  "peak": 0.80353,
+  "empty_bars": 0,
+  "charts": {
+   "Circuit Breaker Easy": 122,
+   "Circuit Breaker Normal": 150,
+   "Circuit Breaker": 273
+  },
+  "tempo_wander_ms": 0.94,
+  "pulse": 3.66
+ }
+}

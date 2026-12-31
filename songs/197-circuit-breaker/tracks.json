@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Circuit Breaker Easy",
+  "bpm": 136,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-circuit-breaker.mp3",
+  "peak": 0.80353,
+  "duration": 80.1176
+ },
+ {
+  "title": "Circuit Breaker Normal",
+  "bpm": 136,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-circuit-breaker.mp3",
+  "peak": 0.80353,
+  "duration": 80.1176
+ },
+ {
+  "title": "Circuit Breaker",
+  "bpm": 136,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-circuit-breaker.mp3",
+  "peak": 0.80353,
+  "duration": 80.1176
+ }
+]
