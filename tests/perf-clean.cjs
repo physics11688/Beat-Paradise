@@ -5,7 +5,7 @@ const http = require('node:http');
 const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
-const cases=['window','ahead','collect'];
+const cases=['window','blocks','lean'];
 const original = fs.readFileSync('docs/index.html', 'utf8');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
@@ -16,14 +16,15 @@ function fixture(name){
   html=replaceOnce(html,'g.first=first;g.last=last;', 'const began=performance.now();g.first=first;g.last=last;');
   html=replaceOnce(html,'live.set(j,{node,keys});\n }','live.set(j,{node,keys});\n }\n'+" const stats=window.barStats??={max:0,total:bars.length,changes:0,end:0};\n stats.max=Math.max(stats.max,live.size);stats.changes++;stats.end=Math.max(stats.end,last+1);"+'; (window.swaps??=[]).push([began,performance.now()]);');
   html=replaceOnce(html,'if(!g||!g.head||!g.err)return;',"if(!g||!g.head||!g.err){if(run&&Math.abs(n.timeBeat-scoreViewBeat)<1)window.unpainted=(window.unpainted||0)+1;return}");
-  if(name==='ahead'){
-    const a=html.indexOf("   const node=document.createElementNS",html.indexOf("function updateBarWindow"));
-    const b=html.indexOf("   node.querySelectorAll('[data-beat]')",a);
-    const build=html.slice(a,b);
-    assert(a>0&&b>a&&b-a<1000);
-    html=html.slice(0,a)+"   const node=g.ready?.j===j?g.ready.node:makeBar(j),keys=[];if(g.ready?.j===j)g.ready=null;\n"+html.slice(b);
-    html=replaceOnce(html,'const began=performance.now();', 'const began=performance.now();function makeBar(j){'+build+'return node;}');
-    html=replaceOnce(html,'const stats=window.barStats', 'if(last+1<bars.length&&g.queued!==last+1){g.queued=last+1;requestIdleCallback(()=>{if(g===scoreGeometry&&g.last===last){const t=performance.now();g.ready={j:last+1,node:makeBar(last+1)};(window.preps??=[]).push([t,performance.now()])}},{timeout:180})}const stats=window.barStats');
+  if(name!=='window'){
+    // Inspect every sample without exposing the decoded channel arrays to JS.
+    html=replaceOnce(html,"let peak=0;for(let ch=0;ch<buffer.numberOfChannels;ch++){const d=buffer.getChannelData(ch);for(let i=0;i<d.length;i++){if(!Number.isFinite(d[i]))throw Error('不正な音源');peak=Math.max(peak,Math.abs(d[i]))}}",
+      "let peak=0;const d=new Float32Array(16384);for(let ch=0;ch<buffer.numberOfChannels;ch++){for(let pos=0;pos<buffer.length;pos+=d.length){buffer.copyFromChannel(d,ch,pos);const size=Math.min(buffer.length-pos,d.length);for(let i=0;i<size;i++){if(!Number.isFinite(d[i]))throw Error('不正な音源');peak=Math.max(peak,Math.abs(d[i]))}}}");
+  }
+  if(name==='lean'){
+    html=replaceOnce(html,"function showScreen(name){screen=name;", "function showScreen(name){screen=name;if(name==='select'&&!$('songList').childElementCount)renderSongs();");
+    html=replaceOnce(html,"let gen=generation;$('status').textContent='音声を準備中…';","let gen=generation;$('songList').replaceChildren();$('status').textContent='音声を準備中…';");
+    html=replaceOnce(html,'recorded=await loadRecordedBacking(st);if(gen!==generation)return', "recorded=await loadRecordedBacking(st);if(gen!==generation)return;await new Promise(done=>{if(window.requestIdleCallback)requestIdleCallback(()=>done(),{timeout:120});else setTimeout(done,16)});if(gen!==generation)return");
   }
   return html;
 }
@@ -119,10 +120,11 @@ async function main() {
     assert(stageId >= 0);
     await page.locator('[data-stage="' + stageId + '"]').tap();
     await page.waitForFunction(i => screen === 'play' && stage === i, stageId);
+    const tapAt=Date.now();
     await page.locator('#pad').tap();
     await page.waitForFunction(() => run && ac.state === 'running', null, {timeout:20000});
 
-    if(name==='collect')await cdp.send('HeapProfiler.collectGarbage');
+    const startupMs=Date.now()-tapAt;
     const audio = await page.evaluate(() => ({
       file:recordedCache?.file||null, decodeShift, mode:renderMode,
       contextState:ac.state, sourceDuration:musicSource?.buffer?.duration
@@ -293,7 +295,10 @@ async function main() {
       const summary={};
       for(const g of gapDetails)for(const n of new Set(g.events.map(e=>e.name)))summary[n]=(summary[n]||0)+1;
       const gc=main.filter(e=>/^(MajorGC|MinorGC|V8\.GCIncrementalMarkingStart)$/.test(e.name));
-      traceSummary={details,maxGC:Math.max(0,...gc.map(e=>e.dur/1000)),gcOver40:gc.filter(e=>e.dur>=40000).length,dataLoss:completion.dataLossOccurred||false,events:raw.length,mainEvents:main.length,gaps:result.long.length,unattributed:gapDetails.filter(g=>g.events.length===0).length,overlapCount:summary,worst:gapDetails.sort((a,b)=>b.gap-a.gap).slice(0,10)};
+      const starts=gc.filter(e=>e.name==='V8.GCIncrementalMarkingStart');
+      const first=begin.ts+result.probeLeadMs*1000;
+      const durations=starts.map(e=>[+((e.ts-first)/1000).toFixed(1),+(e.dur/1000).toFixed(2)]);
+      traceSummary={durations,details,maxGC:Math.max(0,...gc.map(e=>e.dur/1000)),gcOver40:gc.filter(e=>e.dur>=40000).length,dataLoss:completion.dataLossOccurred||false,events:raw.length,mainEvents:main.length,gaps:result.long.length,unattributed:gapDetails.filter(g=>g.events.length===0).length,overlapCount:summary,worst:gapDetails.sort((a,b)=>b.gap-a.gap).slice(0,10)};
       console.log('TRACE '+JSON.stringify(traceSummary));
     }
     const metricsAfter = await cdp.send('Performance.getMetrics');
@@ -304,7 +309,7 @@ async function main() {
     const domAfter = await cdp.send('Memory.getDOMCounters');
     const costs=a=>+Math.max(0,...a.map(x=>x[1])).toFixed(2);
     const hits=a=>result.long.filter(g=>g.gap>=50&&a.some(([t,d])=>t<g.at&&t+d>g.at-g.gap)).length;
-    console.log('SUMMARY '+JSON.stringify({swapMax:costs(result.swaps),prepMax:costs(result.preps),swapLong:hits(result.swaps),prepLong:hits(result.preps),prepCount:result.preps.length,bars:result.bars,unpainted:result.unpainted,clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
+    console.log('SUMMARY '+JSON.stringify({startupMs,starts:traceSummary?.durations,jsHeap:heapBefore.usedSize,backing:heapBefore.backingStorageSize,swapMax:costs(result.swaps),prepMax:costs(result.preps),swapLong:hits(result.swaps),prepLong:hits(result.preps),prepCount:result.preps.length,bars:result.bars,unpainted:result.unpainted,clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
     const out = {name,delay,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
     fs.writeFileSync('perf-'+name+'-'+trial+'.json',JSON.stringify(out,null,2));
     console.log('PERF '+JSON.stringify(out));

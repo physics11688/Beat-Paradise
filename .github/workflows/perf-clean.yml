@@ -1,7 +1,7 @@
 name: Recorded audio frame and GC comparison
 on:
   push:
-    branches: ['codex/partial-live-52764892462']
+    branches: ['codex/browser-gc-52870029282']
     paths: ['docs/index.html', 'tests/perf-clean.cjs', '.github/workflows/perf-clean.yml']
   workflow_dispatch:
 permissions:
@@ -14,14 +14,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: T-none-0, song: Turbo Quest, cpu: 8, input: none, order: 'window ahead collect'}
-          - {id: T-none-1, song: Turbo Quest, cpu: 8, input: none, order: 'collect ahead window'}
-          - {id: E-none-0, song: Electric Signal, cpu: 8, input: none, order: 'window ahead collect'}
-          - {id: E-none-1, song: Electric Signal, cpu: 8, input: none, order: 'collect ahead window'}
-          - {id: T-0, song: Turbo Quest, cpu: 8, input: hits, order: 'window ahead collect'}
-          - {id: T-1, song: Turbo Quest, cpu: 8, input: hits, order: 'collect ahead window'}
-          - {id: E-0, song: Electric Signal, cpu: 8, input: hits, order: 'window ahead collect'}
-          - {id: E-1, song: Electric Signal, cpu: 8, input: hits, order: 'collect ahead window'}
+          - {id: T-hits-0, song: Turbo Quest, cpu: 8, input: hits, order: 'window blocks lean'}
+          - {id: T-hits-1, song: Turbo Quest, cpu: 8, input: hits, order: 'lean blocks window'}
+          - {id: T-none-0, song: Turbo Quest, cpu: 8, input: none, order: 'window blocks lean'}
+          - {id: T-none-1, song: Turbo Quest, cpu: 8, input: none, order: 'lean blocks window'}
+          - {id: E-hits-0, song: Electric Signal, cpu: 8, input: hits, order: 'window blocks lean'}
+          - {id: E-hits-1, song: Electric Signal, cpu: 8, input: hits, order: 'lean blocks window'}
+          - {id: E-none-0, song: Electric Signal, cpu: 8, input: none, order: 'window blocks lean'}
+          - {id: E-none-1, song: Electric Signal, cpu: 8, input: none, order: 'lean blocks window'}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -67,10 +67,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {id: T-0, song: Turbo Quest, cpu: 8, input: hits, order: 'window ahead collect'}
-          - {id: T-1, song: Turbo Quest, cpu: 8, input: hits, order: 'collect ahead window'}
-          - {id: E-0, song: Electric Signal, cpu: 8, input: hits, order: 'window ahead collect'}
-          - {id: E-1, song: Electric Signal, cpu: 8, input: hits, order: 'collect ahead window'}
+          - {id: T-hits-0, song: Turbo Quest, cpu: 8, input: hits, order: 'window blocks lean'}
+          - {id: T-hits-1, song: Turbo Quest, cpu: 8, input: hits, order: 'lean blocks window'}
+          - {id: T-none-0, song: Turbo Quest, cpu: 8, input: none, order: 'window blocks lean'}
+          - {id: T-none-1, song: Turbo Quest, cpu: 8, input: none, order: 'lean blocks window'}
+          - {id: E-hits-0, song: Electric Signal, cpu: 8, input: hits, order: 'window blocks lean'}
+          - {id: E-hits-1, song: Electric Signal, cpu: 8, input: hits, order: 'lean blocks window'}
+          - {id: E-none-0, song: Electric Signal, cpu: 8, input: none, order: 'window blocks lean'}
+          - {id: E-none-1, song: Electric Signal, cpu: 8, input: none, order: 'lean blocks window'}
     steps:
       - uses: actions/checkout@v4
         with:
