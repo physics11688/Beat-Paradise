@@ -1,0 +1,29 @@
+[
+ {
+  "id": 153,
+  "seed": 15348,
+  "result": "made",
+  "minutes": 65.7,
+  "tempo_wander_ms": 0.53
+ },
+ {
+  "id": 168,
+  "seed": 16848,
+  "result": "made",
+  "minutes": 49.3,
+  "tempo_wander_ms": 2.12
+ },
+ {
+  "id": 185,
+  "seed": 18548,
+  "result": "rejected",
+  "reason": "score has bars that do not add up: [('Ins', 2), ('Ins', 4), ('Ins', 6), ('Ins', 8)]"
+ },
+ {
+  "id": 185,
+  "seed": 18549,
+  "result": "made",
+  "minutes": 42.3,
+  "tempo_wander_ms": 1.4
+ }
+]
