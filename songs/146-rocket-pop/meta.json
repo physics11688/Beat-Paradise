@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 146,
+  "title": "Rocket Pop",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 144,
+  "key": "F major",
+  "lead": "alto saxophone",
+  "seconds": 72,
+  "caption": "High-energy idol pop with sparkling synths, a fast bouncing bass and stadium drums, at 144 BPM in F major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 14636,
+ "try_": 1,
+ "generate_seconds": 1678,
+ "report": {
+  "file": "ai-ace-rocket-pop.mp3",
+  "bpm": 144,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.199,
+  "salience": 2.21,
+  "salience_median": 1.06,
+  "duration": 76.0,
+  "peak": 0.79433,
+  "empty_bars": 4,
+  "charts": {
+   "Rocket Pop Easy": 88,
+   "Rocket Pop Normal": 141,
+   "Rocket Pop": 169
+  },
+  "tempo_wander_ms": 1.3,
+  "pulse": 3.92
+ }
+}
