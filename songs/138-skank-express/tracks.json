@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Skank Express Easy",
+  "bpm": 152,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-skank-express.mp3",
+  "peak": 0.86099,
+  "duration": 72.31579
+ },
+ {
+  "title": "Skank Express Normal",
+  "bpm": 152,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-skank-express.mp3",
+  "peak": 0.86099,
+  "duration": 72.31579
+ },
+ {
+  "title": "Skank Express",
+  "bpm": 152,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-skank-express.mp3",
+  "peak": 0.86099,
+  "duration": 72.31579
+ }
+]

@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 138,
+  "title": "Skank Express",
+  "genre": "ska",
+  "label": "スカ",
+  "icon": "⚡",
+  "bpm": 152,
+  "key": "F major",
+  "lead": "horn section",
+  "seconds": 68,
+  "caption": "Rocksteady-tinged fast ska with a bouncing bass, horn unisons and snappy rimshots, at 152 BPM in F major, 4/4. A clear, memorable horn section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 13836,
+ "try_": 1,
+ "generate_seconds": 2999,
+ "report": {
+  "file": "ai-ace-skank-express.mp3",
+  "bpm": 152,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.159,
+  "salience": 1.57,
+  "salience_median": 0.83,
+  "duration": 72.31579,
+  "peak": 0.86099,
+  "empty_bars": 3,
+  "charts": {
+   "Skank Express Easy": 100,
+   "Skank Express Normal": 151,
+   "Skank Express": 188
+  },
+  "tempo_wander_ms": 2.16,
+  "pulse": 2.89
+ }
+}
