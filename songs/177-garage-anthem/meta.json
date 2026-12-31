@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 177,
+  "title": "Garage Anthem",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 132,
+  "key": "B minor",
+  "lead": "lead electric guitar",
+  "seconds": 78,
+  "caption": "Energetic garage rock with fuzzy guitars, a stomping beat and a catchy guitar lead, at 132 BPM in B minor, 4/4. A clear, memorable lead electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 17748,
+ "try_": 1,
+ "generate_seconds": 2605,
+ "report": {
+  "file": "ai-ace-garage-anthem.mp3",
+  "bpm": 133,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": 0.027,
+  "salience": 4.74,
+  "salience_median": 2.23,
+  "duration": 83.594,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Garage Anthem Easy": 160,
+   "Garage Anthem Normal": 174,
+   "Garage Anthem": 267
+  },
+  "tempo_wander_ms": 1.37,
+  "pulse": 3.82
+ }
+}

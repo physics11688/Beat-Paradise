@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Garage Anthem Easy",
+  "bpm": 133,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-garage-anthem.mp3",
+  "peak": 0.81283,
+  "duration": 83.594
+ },
+ {
+  "title": "Garage Anthem Normal",
+  "bpm": 133,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-garage-anthem.mp3",
+  "peak": 0.81283,
+  "duration": 83.594
+ },
+ {
+  "title": "Garage Anthem",
+  "bpm": 133,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-garage-anthem.mp3",
+  "peak": 0.81283,
+  "duration": 83.594
+ }
+]
