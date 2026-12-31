@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Sky Lounge Easy",
+  "bpm": 110,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-sky-lounge.mp3",
+  "peak": 0.83176,
+  "duration": 97.6364
+ },
+ {
+  "title": "Sky Lounge Normal",
+  "bpm": 110,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-sky-lounge.mp3",
+  "peak": 0.83176,
+  "duration": 97.6364
+ },
+ {
+  "title": "Sky Lounge",
+  "bpm": 110,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-sky-lounge.mp3",
+  "peak": 0.83176,
+  "duration": 97.6364
+ }
+]

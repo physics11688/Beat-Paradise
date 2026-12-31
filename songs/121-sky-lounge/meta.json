@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 121,
+  "title": "Sky Lounge",
+  "genre": "citypop",
+  "label": "シティポップ",
+  "icon": "🌃",
+  "bpm": 112,
+  "key": "C major",
+  "lead": "electric guitar",
+  "seconds": 92,
+  "caption": "Sunny 1980s city pop with bright guitar cutting, synth brass stabs and a groovy bass, at 112 BPM in C major, 4/4. A clear, memorable electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 12136,
+ "try_": 1,
+ "generate_seconds": 2201,
+ "report": {
+  "file": "ai-ace-sky-lounge.mp3",
+  "bpm": 110,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": -1.107,
+  "salience": 2.2,
+  "salience_median": 0.88,
+  "duration": 97.6364,
+  "peak": 0.83176,
+  "empty_bars": 3,
+  "charts": {
+   "Sky Lounge Easy": 60,
+   "Sky Lounge Normal": 96,
+   "Sky Lounge": 133
+  },
+  "tempo_wander_ms": 0.89,
+  "pulse": 5.96
+ }
+}
