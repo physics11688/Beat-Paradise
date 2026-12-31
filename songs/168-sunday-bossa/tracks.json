@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Sunday Bossa Easy",
+  "bpm": 120,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-sunday-bossa.mp3",
+  "peak": 0.83176,
+  "duration": 90.0
+ },
+ {
+  "title": "Sunday Bossa Normal",
+  "bpm": 120,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-sunday-bossa.mp3",
+  "peak": 0.83176,
+  "duration": 90.0
+ },
+ {
+  "title": "Sunday Bossa",
+  "bpm": 120,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-sunday-bossa.mp3",
+  "peak": 0.83176,
+  "duration": 90.0
+ }
+]
