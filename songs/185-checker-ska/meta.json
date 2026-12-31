@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 185,
+  "title": "Checker Ska",
+  "genre": "ska",
+  "label": "スカ",
+  "icon": "⚡",
+  "bpm": 144,
+  "key": "C major",
+  "lead": "horn section",
+  "seconds": 72,
+  "caption": "Energetic ska with fast offbeat guitar, organ, saxophone hook and a driving drum beat, at 144 BPM in C major, 4/4. A clear, memorable horn section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 18549,
+ "try_": 2,
+ "generate_seconds": 2535,
+ "report": {
+  "file": "ai-ace-checker-ska.mp3",
+  "bpm": 144,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -0.649,
+  "salience": 1.81,
+  "salience_median": 0.94,
+  "duration": 77.66671,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Checker Ska Easy": 105,
+   "Checker Ska Normal": 137,
+   "Checker Ska": 181
+  },
+  "tempo_wander_ms": 1.4,
+  "pulse": 4.7
+ }
+}

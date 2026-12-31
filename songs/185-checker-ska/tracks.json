@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Checker Ska Easy",
+  "bpm": 144,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-checker-ska.mp3",
+  "peak": 0.82224,
+  "duration": 77.66671
+ },
+ {
+  "title": "Checker Ska Normal",
+  "bpm": 144,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-checker-ska.mp3",
+  "peak": 0.82224,
+  "duration": 77.66671
+ },
+ {
+  "title": "Checker Ska",
+  "bpm": 144,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-checker-ska.mp3",
+  "peak": 0.82224,
+  "duration": 77.66671
+ }
+]
