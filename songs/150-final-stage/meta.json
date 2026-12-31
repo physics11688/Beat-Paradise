@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 150,
+  "title": "Final Stage",
+  "genre": "chiptune",
+  "label": "チップチューン",
+  "icon": "👾",
+  "bpm": 172,
+  "key": "E-flat major",
+  "lead": "square-wave lead",
+  "seconds": 61,
+  "caption": "Triumphant 8-bit finale with fast triplet-free arpeggios, a heroic square lead and driving noise drums, at 172 BPM in E-flat major, 4/4. A clear, memorable square-wave lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 15036,
+ "try_": 1,
+ "generate_seconds": 2076,
+ "report": {
+  "file": "ai-ace-final-stage.mp3",
+  "bpm": 172,
+  "bars": 44,
+  "start_bar": 0,
+  "offset": -1.064,
+  "salience": 2.98,
+  "salience_median": 1.25,
+  "duration": 67.39529,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Final Stage Easy": 143,
+   "Final Stage Normal": 159,
+   "Final Stage": 272
+  },
+  "tempo_wander_ms": 0.81,
+  "pulse": 4.0
+ }
+}

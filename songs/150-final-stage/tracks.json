@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Final Stage Easy",
+  "bpm": 172,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-final-stage.mp3",
+  "peak": 0.81283,
+  "duration": 67.39529
+ },
+ {
+  "title": "Final Stage Normal",
+  "bpm": 172,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-final-stage.mp3",
+  "peak": 0.81283,
+  "duration": 67.39529
+ },
+ {
+  "title": "Final Stage",
+  "bpm": 172,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-final-stage.mp3",
+  "peak": 0.81283,
+  "duration": 67.39529
+ }
+]
