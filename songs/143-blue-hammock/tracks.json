@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Blue Hammock Easy",
+  "bpm": 133,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-blue-hammock.mp3",
+  "peak": 0.83176,
+  "duration": 83.594
+ },
+ {
+  "title": "Blue Hammock Normal",
+  "bpm": 133,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-blue-hammock.mp3",
+  "peak": 0.83176,
+  "duration": 83.594
+ },
+ {
+  "title": "Blue Hammock",
+  "bpm": 133,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-blue-hammock.mp3",
+  "peak": 0.83176,
+  "duration": 83.594
+ }
+]
