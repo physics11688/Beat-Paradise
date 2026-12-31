@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Carnival Drums Easy",
+  "bpm": 104,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-carnival-drums.mp3",
+  "peak": 0.8414,
+  "duration": 102.9231
+ },
+ {
+  "title": "Carnival Drums Normal",
+  "bpm": 104,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-carnival-drums.mp3",
+  "peak": 0.8414,
+  "duration": 102.9231
+ },
+ {
+  "title": "Carnival Drums",
+  "bpm": 104,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-carnival-drums.mp3",
+  "peak": 0.8414,
+  "duration": 102.9231
+ }
+]

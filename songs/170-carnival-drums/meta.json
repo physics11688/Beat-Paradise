@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 170,
+  "title": "Carnival Drums",
+  "genre": "samba",
+  "label": "サンバ",
+  "icon": "🌴",
+  "bpm": 104,
+  "key": "F major",
+  "lead": "brass section",
+  "seconds": 99,
+  "caption": "High-energy samba batucada with surdos, snare, agogo bells and a bright whistle lead, at 104 BPM in F major, 4/4. A clear, memorable brass section plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 17048,
+ "try_": 1,
+ "generate_seconds": 2915,
+ "report": {
+  "file": "ai-ace-carnival-drums.mp3",
+  "bpm": 104,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.075,
+  "salience": 2.02,
+  "salience_median": 0.99,
+  "duration": 102.9231,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Carnival Drums Easy": 127,
+   "Carnival Drums Normal": 156,
+   "Carnival Drums": 231
+  },
+  "tempo_wander_ms": 1.1,
+  "pulse": 2.69
+ }
+}
