@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 130,
+  "title": "Snow Window",
+  "genre": "ballad",
+  "label": "バラード",
+  "icon": "🌙",
+  "bpm": 80,
+  "key": "F major",
+  "lead": "flute",
+  "seconds": 128,
+  "caption": "Wintry ballad with music box, piano, warm pads and a slow steady kick, at 80 BPM in F major, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 13036,
+ "try_": 1,
+ "generate_seconds": 5439,
+ "report": {
+  "file": "ai-ace-snow-window.mp3",
+  "bpm": 108,
+  "bars": 48,
+  "start_bar": 0,
+  "offset": -1.244,
+  "salience": 4.47,
+  "salience_median": 0.93,
+  "duration": 112.66671,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Snow Window Easy": 111,
+   "Snow Window Normal": 174,
+   "Snow Window": 188
+  },
+  "tempo_wander_ms": 2.27,
+  "pulse": 3.92
+ }
+}

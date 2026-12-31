@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Snow Window Easy",
+  "bpm": 108,
+  "bars": 48,
+  "swing": 0.5,
+  "file": "ai-ace-snow-window.mp3",
+  "peak": 0.81283,
+  "duration": 112.66671
+ },
+ {
+  "title": "Snow Window Normal",
+  "bpm": 108,
+  "bars": 48,
+  "swing": 0.5,
+  "file": "ai-ace-snow-window.mp3",
+  "peak": 0.81283,
+  "duration": 112.66671
+ },
+ {
+  "title": "Snow Window",
+  "bpm": 108,
+  "bars": 48,
+  "swing": 0.5,
+  "file": "ai-ace-snow-window.mp3",
+  "peak": 0.81283,
+  "duration": 112.66671
+ }
+]
