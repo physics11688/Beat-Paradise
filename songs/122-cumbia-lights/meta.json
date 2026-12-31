@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 122,
+  "title": "Cumbia Lights",
+  "genre": "latin",
+  "label": "ラテン",
+  "icon": "🌴",
+  "bpm": 96,
+  "key": "F major",
+  "lead": "marimba",
+  "seconds": 107,
+  "caption": "Swaying cumbia with guiro, accordion riffs, congas and a two-step bass, at 96 BPM in F major, 4/4. A clear, memorable marimba plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 12236,
+ "try_": 1,
+ "generate_seconds": 2429,
+ "report": {
+  "file": "ai-ace-cumbia-lights.mp3",
+  "bpm": 95,
+  "bars": 41,
+  "start_bar": 0,
+  "offset": -1.572,
+  "salience": 3.38,
+  "salience_median": 1.01,
+  "duration": 109.5789,
+  "peak": 0.86099,
+  "empty_bars": 1,
+  "charts": {
+   "Cumbia Lights Easy": 103,
+   "Cumbia Lights Normal": 132,
+   "Cumbia Lights": 292
+  },
+  "tempo_wander_ms": 0.98,
+  "pulse": 3.98
+ }
+}

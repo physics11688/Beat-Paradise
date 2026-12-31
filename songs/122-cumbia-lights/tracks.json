@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Cumbia Lights Easy",
+  "bpm": 95,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-cumbia-lights.mp3",
+  "peak": 0.86099,
+  "duration": 109.5789
+ },
+ {
+  "title": "Cumbia Lights Normal",
+  "bpm": 95,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-cumbia-lights.mp3",
+  "peak": 0.86099,
+  "duration": 109.5789
+ },
+ {
+  "title": "Cumbia Lights",
+  "bpm": 95,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-cumbia-lights.mp3",
+  "peak": 0.86099,
+  "duration": 109.5789
+ }
+]
