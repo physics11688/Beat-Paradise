@@ -28,6 +28,8 @@ ONSETS = Path(os.environ.get("ACE_ONSETS", HERE / "onsets"))  # harmonic_onsets.
 
 
 def density(stage):
+    if not stage.get("bars"):
+        return 0
     return len(onsets(stage)) / max(1, len(stage["bars"]))
 
 
