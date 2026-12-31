@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Morning Toast Easy",
+  "bpm": 118,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-morning-toast.mp3",
+  "peak": 0.83176,
+  "duration": 91.42371
+ },
+ {
+  "title": "Morning Toast Normal",
+  "bpm": 118,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-morning-toast.mp3",
+  "peak": 0.83176,
+  "duration": 91.42371
+ },
+ {
+  "title": "Morning Toast",
+  "bpm": 118,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-morning-toast.mp3",
+  "peak": 0.83176,
+  "duration": 91.42371
+ }
+]
