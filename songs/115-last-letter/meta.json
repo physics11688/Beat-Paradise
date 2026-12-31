@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 115,
+  "title": "Last Letter",
+  "genre": "ballad",
+  "label": "バラード",
+  "icon": "🌙",
+  "bpm": 72,
+  "key": "E major",
+  "lead": "violin",
+  "seconds": 142,
+  "caption": "Tender piano ballad with string quartet swells and a gentle brush-kit groove, at 72 BPM in E major, 4/4. A clear, memorable violin plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 11536,
+ "try_": 1,
+ "generate_seconds": 4464,
+ "report": {
+  "file": "ai-ace-last-letter.mp3",
+  "bpm": 72,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.408,
+  "salience": 2.96,
+  "salience_median": 0.88,
+  "duration": 146.0,
+  "peak": 0.8414,
+  "empty_bars": 1,
+  "charts": {
+   "Last Letter Easy": 103,
+   "Last Letter Normal": 144,
+   "Last Letter": 180
+  },
+  "tempo_wander_ms": 2.06,
+  "pulse": 2.85
+ }
+}
