@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 149,
+  "title": "Mountain Echo",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 120,
+  "key": "B minor",
+  "lead": "lead synthesizer",
+  "seconds": 86,
+  "caption": "Upbeat folk rock with strummed acoustic and electric guitars, banjo and a steady stomp beat, at 120 BPM in B minor, 4/4. A clear, memorable lead synthesizer plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 14936,
+ "try_": 1,
+ "generate_seconds": 3609,
+ "report": {
+  "file": "ai-ace-mountain-echo.mp3",
+  "bpm": 120,
+  "bars": 40,
+  "start_bar": 0,
+  "offset": 0.03,
+  "salience": 3.52,
+  "salience_median": 1.73,
+  "duration": 86.0,
+  "peak": 0.8414,
+  "empty_bars": 0,
+  "charts": {
+   "Mountain Echo Easy": 160,
+   "Mountain Echo Normal": 161,
+   "Mountain Echo": 382
+  },
+  "tempo_wander_ms": 0.94,
+  "pulse": 3.99
+ }
+}

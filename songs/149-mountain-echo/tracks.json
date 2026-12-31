@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Mountain Echo Easy",
+  "bpm": 120,
+  "bars": 40,
+  "swing": 0.5,
+  "file": "ai-ace-mountain-echo.mp3",
+  "peak": 0.8414,
+  "duration": 86.0
+ },
+ {
+  "title": "Mountain Echo Normal",
+  "bpm": 120,
+  "bars": 40,
+  "swing": 0.5,
+  "file": "ai-ace-mountain-echo.mp3",
+  "peak": 0.8414,
+  "duration": 86.0
+ },
+ {
+  "title": "Mountain Echo",
+  "bpm": 120,
+  "bars": 40,
+  "swing": 0.5,
+  "file": "ai-ace-mountain-echo.mp3",
+  "peak": 0.8414,
+  "duration": 86.0
+ }
+]
