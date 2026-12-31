@@ -87,6 +87,16 @@ const server = http.createServer((req, res) => {
 
 async function main() {
   await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const mode=process.env.MODE||'base',origin=Date.now(),host=[],stalls=[];
+  const pause=ms=>new Promise(res=>setTimeout(res,ms));
+  let last=origin;
+  const pulse=setInterval(()=>{const t=Date.now();if(t-last>=18)stalls.push([t,t-last]);last=t},5);pulse.unref();
+  const pressure=setInterval(()=>{
+    const read=k=>Number(fs.readFileSync('/proc/pressure/'+k,'utf8').match(/total=(\d+)/)[1]);
+    host.push([Date.now(),read('cpu'),read('io'),read('memory')]);
+  },100);pressure.unref();
+  if(mode==='launch')await pause(8500);
+  const launched=Date.now();
   const browser = await chromium.launch({
     executablePath: process.env.CHROME_BIN || undefined, headless: true, ignoreDefaultArgs:['--mute-audio'],
     args: ['--no-sandbox','--disable-dev-shm-usage','--autoplay-policy=no-user-gesture-required']
@@ -113,6 +123,8 @@ async function main() {
     assert(stageId >= 0);
     await page.locator('[data-stage="' + stageId + '"]').tap();
     await page.waitForFunction(i => screen === 'play' && stage === i, stageId);
+    if(mode==='menu')await pause(8500);
+    if(mode==='settle')await pause(21000);
     const tapAt=Date.now();
     await page.locator('#pad').tap();
     await page.waitForFunction(() => run && ac.state === 'running', null, {timeout:20000});
@@ -279,7 +291,7 @@ async function main() {
       const details=[];const gapDetails=result.long.map(g=>{
         const to=begin.ts+(g.at+result.probeLeadMs)*1000,from=to-g.gap*1000;
         const overlap=e=>Math.max(0,Math.min(to,e.ts+e.dur)-Math.max(from,e.ts))/1000;
-        if(g.gap>=50){
+        if(g.gap>25){
           const active=main.filter(e=>overlap(e)>0);
           const sum=re=>{let stop=from,total=0;for(const e of active.filter(e=>re.test(e.name)).sort((a,b)=>a.ts-b.ts)){const end=Math.min(to,e.ts+e.dur);total+=Math.max(0,end-Math.max(stop,e.ts));stop=Math.max(stop,end)}return +(total/1000).toFixed(1)};
           details.push([+g.gap.toFixed(1),sum(/GC/),sum(/^Paint$/),sum(/Layout|PrePaint/),sum(/FireAnimationFrame|TimerFire|EventDispatch/),sum(/RunTask/),Math.round(g.at)]);
@@ -304,6 +316,14 @@ async function main() {
     const costs=a=>+Math.max(0,...a.map(x=>x[1])).toFixed(2);
     const hits=a=>result.long.filter(g=>g.gap>=50&&a.some(([t,d])=>t<g.at&&t+d>g.at-g.gap)).length;
     console.log('SUMMARY '+JSON.stringify({stageId,targets:result.targets,done:result.done,completed:result.completed,errors:errors.length,during:result.inSong,maxInSong:+result.maxInSong.toFixed(2),over50:result.over50,frames:result.activeFrames,songMs:result.songMs,startupMs,starts:traceSummary?.durations,jsHeap:heapBefore.usedSize,backing:heapBefore.backingStorageSize,swapMax:costs(result.swaps),prepMax:costs(result.preps),swapLong:hits(result.swaps),prepLong:hits(result.preps),prepCount:result.preps.length,bars:result.bars,unpainted:result.unpainted,clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
+    const epoch=result.epoch;
+    const signal=result.long.map(g=>{
+      const end=epoch+g.at,start=end-g.gap;
+      const beat=stalls.filter(([t,d])=>t>=start-5&&t-d<=end+5);
+      const a=host.filter(h=>h[0]<start).at(-1),b=host.find(h=>h[0]>end);
+      return [Math.round(g.at),+g.gap.toFixed(1),Math.max(0,...beat.map(h=>h[1])),...(a&&b?[1,2,3].map(i=>Math.round((b[i]-a[i])/1000)):[])];
+    });
+    console.log('DIAG '+JSON.stringify({index,mode,epoch,origin,launched,tapAt,signal,stalls:stalls.slice(0,40).map(([t,d])=>[Math.round(t-epoch),d]),peaks:result.peaks,points:result.points,extra:result.extra,events:result.events,max:result.maxInSong,delivery:result.maxDelivery,details:traceSummary?.details,loss:traceSummary?.dataLoss}));
     const out = {name,delay,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
     fs.writeFileSync('perf-'+name+'-'+trial+'.json',JSON.stringify(out,null,2));
     console.log('PERF '+JSON.stringify(out));

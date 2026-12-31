@@ -1,0 +1,111 @@
+name: Recorded playback timing isolation
+on:
+  push:
+    branches: ['codex/stall-clock-52874346832']
+    paths: ['docs/index.html','tests/perf-clean.cjs','.github/workflows/stall-clock.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  album:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: 3-base
+            mode: base
+            tracks: '3'
+            audio: docs/audio/ai-ace-sunshine-station-s1e32.mp3
+          - id: 3-launch
+            mode: launch
+            tracks: '3'
+            audio: docs/audio/ai-ace-sunshine-station-s1e32.mp3
+          - id: 3-menu
+            mode: menu
+            tracks: '3'
+            audio: docs/audio/ai-ace-sunshine-station-s1e32.mp3
+          - id: 3-settle
+            mode: settle
+            tracks: '3'
+            audio: docs/audio/ai-ace-sunshine-station-s1e32.mp3
+          - id: 6-base
+            mode: base
+            tracks: '6'
+            audio: docs/audio/ai-ace-island-bounce-s1e32.mp3
+          - id: 6-launch
+            mode: launch
+            tracks: '6'
+            audio: docs/audio/ai-ace-island-bounce-s1e32.mp3
+          - id: 6-menu
+            mode: menu
+            tracks: '6'
+            audio: docs/audio/ai-ace-island-bounce-s1e32.mp3
+          - id: 6-settle
+            mode: settle
+            tracks: '6'
+            audio: docs/audio/ai-ace-island-bounce-s1e32.mp3
+          - id: 13-base
+            mode: base
+            tracks: '13'
+            audio: docs/audio/ai-ace-candy-garden-s2e30.mp3
+          - id: 13-launch
+            mode: launch
+            tracks: '13'
+            audio: docs/audio/ai-ace-candy-garden-s2e30.mp3
+          - id: 13-menu
+            mode: menu
+            tracks: '13'
+            audio: docs/audio/ai-ace-candy-garden-s2e30.mp3
+          - id: 13-settle
+            mode: settle
+            tracks: '13'
+            audio: docs/audio/ai-ace-candy-garden-s2e30.mp3
+          - id: 19-base
+            mode: base
+            tracks: '19'
+            audio: docs/audio/ai-ace-dream-road-s1e30.mp3
+          - id: 19-launch
+            mode: launch
+            tracks: '19'
+            audio: docs/audio/ai-ace-dream-road-s1e30.mp3
+          - id: 19-menu
+            mode: menu
+            tracks: '19'
+            audio: docs/audio/ai-ace-dream-road-s1e30.mp3
+          - id: 19-settle
+            mode: settle
+            tracks: '19'
+            audio: docs/audio/ai-ace-dream-road-s1e30.mp3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/index.html
+            docs/audio/manifest.json
+            docs/audio/sync.mp3
+            tests/perf-clean.cjs
+            ${{ matrix.audio }}
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright-core@1.51.1
+      - run: |
+          export CHROME_BIN="$(command -v google-chrome)"
+          status=0
+          for i in $TRACKS; do
+            echo "TRACK $i"
+            TRACK=$i node tests/perf-clean.cjs || status=1
+          done
+          exit "$status"
+        env:
+          MODE: ${{ matrix.mode }}
+          PERF_TRACE: 1
+          TRACKS: ${{ matrix.tracks }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: album-${{ matrix.id }}
+          path: perf-*.json
