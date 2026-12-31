@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 113,
+  "title": "Rio Window",
+  "genre": "bossa",
+  "label": "ボサノバ",
+  "icon": "☀️",
+  "bpm": 128,
+  "key": "C major",
+  "lead": "vibraphone",
+  "seconds": 81,
+  "caption": "Light bossa nova with brushed drums, nylon guitar comping and a soft electric piano, at 128 BPM in C major, 4/4. A clear, memorable vibraphone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 11336,
+ "try_": 1,
+ "generate_seconds": 3524,
+ "report": {
+  "file": "ai-ace-rio-window.mp3",
+  "bpm": 128,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.639,
+  "salience": 4.25,
+  "salience_median": 0.94,
+  "duration": 84.75,
+  "peak": 0.83176,
+  "empty_bars": 1,
+  "charts": {
+   "Rio Window Easy": 56,
+   "Rio Window Normal": 115,
+   "Rio Window": 138
+  },
+  "tempo_wander_ms": 0.94,
+  "pulse": 3.32
+ }
+}
