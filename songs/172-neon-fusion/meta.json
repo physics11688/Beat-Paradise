@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 172,
+  "title": "Neon Fusion",
+  "genre": "fusion",
+  "label": "フュージョン",
+  "icon": "🎸",
+  "bpm": 128,
+  "key": "G major",
+  "lead": "lead synthesizer and electric guitar in unison",
+  "seconds": 81,
+  "caption": "Electric fusion with a synth lead, fretless bass, crisp drums and bright keyboard comping, at 128 BPM in G major, 4/4. A clear, memorable lead synthesizer and electric guitar in unison plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 17239,
+ "try_": 1,
+ "generate_seconds": 2018,
+ "report": {
+  "file": "ai-ace-neon-fusion.mp3",
+  "bpm": 128,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.569,
+  "salience": 3.42,
+  "salience_median": 1.68,
+  "duration": 84.75,
+  "peak": 0.82224,
+  "empty_bars": 5,
+  "charts": {
+   "Neon Fusion Easy": 58,
+   "Neon Fusion Normal": 122,
+   "Neon Fusion": 163
+  },
+  "tempo_wander_ms": 0.97,
+  "pulse": 4.91
+ }
+}
