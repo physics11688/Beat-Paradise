@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 119,
+  "title": "Iron Wings",
+  "genre": "rock",
+  "label": "ロック",
+  "icon": "⚡",
+  "bpm": 132,
+  "key": "C minor",
+  "lead": "electric guitar",
+  "seconds": 78,
+  "caption": "Anthemic hard rock with chugging guitars, a pumping bass and big tom grooves, at 132 BPM in C minor, 4/4. A clear, memorable electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 11936,
+ "try_": 1,
+ "generate_seconds": 2557,
+ "report": {
+  "file": "ai-ace-iron-wings.mp3",
+  "bpm": 133,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.065,
+  "salience": 3.25,
+  "salience_median": 1.46,
+  "duration": 81.7895,
+  "peak": 0.8414,
+  "empty_bars": 1,
+  "charts": {
+   "Iron Wings Easy": 137,
+   "Iron Wings Normal": 153,
+   "Iron Wings": 264
+  },
+  "tempo_wander_ms": 1.72,
+  "pulse": 4.47
+ }
+}

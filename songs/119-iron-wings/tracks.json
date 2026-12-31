@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Iron Wings Easy",
+  "bpm": 133,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-iron-wings.mp3",
+  "peak": 0.8414,
+  "duration": 81.7895
+ },
+ {
+  "title": "Iron Wings Normal",
+  "bpm": 133,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-iron-wings.mp3",
+  "peak": 0.8414,
+  "duration": 81.7895
+ },
+ {
+  "title": "Iron Wings",
+  "bpm": 133,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-iron-wings.mp3",
+  "peak": 0.8414,
+  "duration": 81.7895
+ }
+]
