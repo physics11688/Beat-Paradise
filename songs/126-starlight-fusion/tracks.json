@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Starlight Fusion Easy",
+  "bpm": 135,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-starlight-fusion.mp3",
+  "peak": 0.82224,
+  "duration": 80.66671
+ },
+ {
+  "title": "Starlight Fusion Normal",
+  "bpm": 135,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-starlight-fusion.mp3",
+  "peak": 0.82224,
+  "duration": 80.66671
+ },
+ {
+  "title": "Starlight Fusion",
+  "bpm": 135,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-starlight-fusion.mp3",
+  "peak": 0.82224,
+  "duration": 80.66671
+ }
+]

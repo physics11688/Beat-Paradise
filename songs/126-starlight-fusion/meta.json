@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 126,
+  "title": "Starlight Fusion",
+  "genre": "fusion",
+  "label": "フュージョン",
+  "icon": "🎸",
+  "bpm": 136,
+  "key": "C minor",
+  "lead": "electric guitar",
+  "seconds": 76,
+  "caption": "Energetic fusion with odd accents, a soaring guitar lead, synth stabs and busy bass, at 136 BPM in C minor, 4/4. A clear, memorable electric guitar plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 12636,
+ "try_": 1,
+ "generate_seconds": 2493,
+ "report": {
+  "file": "ai-ace-starlight-fusion.mp3",
+  "bpm": 135,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.559,
+  "salience": 3.07,
+  "salience_median": 1.23,
+  "duration": 80.66671,
+  "peak": 0.82224,
+  "empty_bars": 1,
+  "charts": {
+   "Starlight Fusion Easy": 79,
+   "Starlight Fusion Normal": 117,
+   "Starlight Fusion": 176
+  },
+  "tempo_wander_ms": 0.77,
+  "pulse": 2.86
+ }
+}
