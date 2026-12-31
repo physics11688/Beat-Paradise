@@ -5,83 +5,27 @@ const http = require('node:http');
 const vm = require('node:vm');
 
 // A diagnostic changes one path in the served HTML, never production code.
-const cases=['gc','window'];
+const cases=['window','ahead','collect'];
 const original = fs.readFileSync('docs/index.html', 'utf8');
 function replaceOnce(html, from, to) {
   assert.equal(html.split(from).length, 2, 'Expected exactly one match: ' + from);
   return html.replace(from, to);
 }
-function applyWindow(html){
-  const start=html.indexOf('for(let i=0;i<=bars.length;i++){let x=scoreBarlineX');
-  const end=html.indexOf("s+='</g></svg>';",start);
-  assert(start>0 && end>start && end-start<700);
-  html=html.slice(0,start)+"s+='</g><g fill=\"#262330\">';"+html.slice(end);
-  const code=`
-function updateBarWindow(g,b){
- const {song:st,map,w,anchor,width,beatPx,strip}=g,bars=st.bars;
- const first=Math.max(0,barAt(st,b-anchor/beatPx)-1);
- const last=Math.min(bars.length-1,barAt(st,b+(width-anchor)/beatPx)+1);
- if(g.first===first&&g.last===last)return;
- g.first=first;g.last=last;
- const root=strip.lastElementChild,live=g.live??=new Map();
- for(const [i,entry] of live)if(i<first||i>last){
-   for(const key of entry.keys)scoreMarks.delete(key);
-   entry.node.remove();live.delete(i);
- }
- for(let j=first;j<=last;j++){
-   if(live.has(j))continue;
-   const node=document.createElementNS('http://www.w3.org/2000/svg','g'),keys=[];
-   const x=scoreX(map.starts[j],w);
-   const line=i=>'<path stroke="#262330" stroke-width="1" data-barline="'+i+'" d="M'+scoreBarlineX(st,i,w,map)+' 42V74"/>';
-   node.innerHTML=line(j)+(j===bars.length-1?line(j+1):'')+swingMark(st,j,x)+meterMark(st,j,x)+rhythmGlyphs(bars[j],x,j,w,map.bars[j].positions);
-   node.querySelectorAll('[data-beat]').forEach(n=>{
-     const key=Number(n.dataset.beat);keys.push(key);
-     scoreMarks.set(key,{head:n.querySelector('.head'),err:n.querySelector('.err')});
-   });
-   root.insertBefore(node,live.get(j+1)?.node||null);live.set(j,{node,keys});
- }
- const stats=window.barStats??={max:0,total:bars.length,changes:0,end:0};
- stats.max=Math.max(stats.max,live.size);stats.changes++;stats.end=Math.max(stats.end,last+1);
-}
-`;
-  html=replaceOnce(html,'function positionScore(){',code+'function positionScore(){');
-  html=replaceOnce(html,"strip.style.transform='translate3d('","updateBarWindow(scoreGeometry,b);strip.style.transform='translate3d('");
-  html=replaceOnce(html,'const g=scoreMarks.get(n.beat);if(!g||!g.head||!g.err)return;', "const g=scoreMarks.get(n.beat);if(!g||!g.head||!g.err){if(run&&Math.abs(n.timeBeat-scoreViewBeat)<1)window.unpainted=(window.unpainted||0)+1;return}");
+function fixture(name){
+  let html=original;
+  html=replaceOnce(html,'g.first=first;g.last=last;', 'const began=performance.now();g.first=first;g.last=last;');
+  html=replaceOnce(html,'live.set(j,{node,keys});\n }','live.set(j,{node,keys});\n }\n'+" const stats=window.barStats??={max:0,total:bars.length,changes:0,end:0};\n stats.max=Math.max(stats.max,live.size);stats.changes++;stats.end=Math.max(stats.end,last+1);"+'; (window.swaps??=[]).push([began,performance.now()]);');
+  html=replaceOnce(html,'if(!g||!g.head||!g.err)return;',"if(!g||!g.head||!g.err){if(run&&Math.abs(n.timeBeat-scoreViewBeat)<1)window.unpainted=(window.unpainted||0)+1;return}");
+  if(name==='ahead'){
+    const a=html.indexOf("   const node=document.createElementNS",html.indexOf("function updateBarWindow"));
+    const b=html.indexOf("   node.querySelectorAll('[data-beat]')",a);
+    const build=html.slice(a,b);
+    assert(a>0&&b>a&&b-a<1000);
+    html=html.slice(0,a)+"   const node=g.ready?.j===j?g.ready.node:makeBar(j),keys=[];if(g.ready?.j===j)g.ready=null;\n"+html.slice(b);
+    html=replaceOnce(html,'const began=performance.now();', 'const began=performance.now();function makeBar(j){'+build+'return node;}');
+    html=replaceOnce(html,'const stats=window.barStats', 'if(last+1<bars.length&&g.queued!==last+1){g.queued=last+1;requestIdleCallback(()=>{if(g===scoreGeometry&&g.last===last){const t=performance.now();g.ready={j:last+1,node:makeBar(last+1)};(window.preps??=[]).push([t,performance.now()])}},{timeout:180})}const stats=window.barStats');
+  }
   return html;
-}
-function fixture(name) {
-  const moving=name==="window";
-  if(name==='main')return fs.readFileSync('baseline/docs/index.html','utf8');
-  let html = original;
-  if(name==='layers'){
-    html=replaceOnce(html,'#score{position:relative;overflow:hidden;height:110px}', '#score{position:relative;overflow:hidden;height:110px;contain:layout paint}body.playing #scene,body.playing #score,body.playing #pad,body.playing #judgment,body.playing .dancer{will-change:transform}');
-  }
-  name='gc';
-  if(name==='gc'){
-    html=replaceOnce(html,'ring.getAnimations().forEach(a=>a.cancel());ring.animate(', 'ring._bpAnim?.cancel();ring._bpAnim=ring.animate(');
-  }
-  if(name==='gc'){
-    // Avoid rebuilding keyframes, animations and arrays at every tap.
-    for(const [id,key] of [['ring','1'],['el','big'],['r','big']]){
-      const token=id+'._bpAnim='+id+'.animate(';
-      const pos=html.indexOf(token);assert(pos>0);
-      html=replaceOnce(html,token,'if('+id+'._bpAnim&&'+id+'._variant==='+key+'){'+id+'._bpAnim.play()}else '+token);
-      const end=html.indexOf("easing:'ease-out'})",pos)+19;
-      assert(html.slice(end-2,end)==='})');
-      html=html.slice(0,end)+';'+id+'._variant='+key+';'+html.slice(end);
-    }
-    html=replaceOnce(html,'const batch=visualQueue.splice(0);','const batch=visualQueue;');
-    html=replaceOnce(html,'const item=batch.at(-1);','const item=batch.at(-1);batch.length=0;');
-    html=replaceOnce(html,'let list=[];try{list=Array.from(navigator.getGamepads?.()||[]).filter(Boolean)}catch{}', 'let pads;try{pads=navigator.getGamepads?.()}catch{}if(!pads?.some(Boolean)&&!padStates.size&&padLastStatus){padLoop=setTimeout(pollPads,4);return}const list=pads?pads.filter(Boolean):[];');
-  }
-  if(name==='gc'){
-    // Avoid detached SVG trees at initial selection and first play.
-    html=replaceOnce(html,"$('progress').value=0;draw()}","$('progress').value=0;if(screen==='play')draw()}");
-    html=replaceOnce(html,"scoreGeometry={...layout,strip:", "scoreGeometry={...layout,song:st,bars:st.bars,dirty:false,strip:");
-    html=replaceOnce(html,"const e=g.err;e.setAttribute('visibility','visible');","scoreGeometry.dirty=true;const e=g.err;e.setAttribute('visibility','visible');");
-    html=replaceOnce(html,"draw();frame()}catch","if(scoreGeometry?.song!==stages[stage]||scoreGeometry.bars!==stages[stage].bars||scoreGeometry.dirty||!scoreGeometry.strip.isConnected||Math.abs(scoreGeometry.width-$('score').clientWidth)>.5)draw();else scrollScore(0,true);frame()}catch");
-  }
-  return moving?applyWindow(html):html;
 }
 if (process.argv.includes('--validate')) {
   for (const name of cases) {
@@ -178,6 +122,7 @@ async function main() {
     await page.locator('#pad').tap();
     await page.waitForFunction(() => run && ac.state === 'running', null, {timeout:20000});
 
+    if(name==='collect')await cdp.send('HeapProfiler.collectGarbage');
     const audio = await page.evaluate(() => ({
       file:recordedCache?.file||null, decodeShift, mode:renderMode,
       contextState:ac.state, sourceDuration:musicSource?.buffer?.duration
@@ -304,7 +249,9 @@ async function main() {
       const maxAbs=i=>Math.max(0,...timing.map(a=>Math.abs(a[i])));
       const off=i=>timing.filter(a=>Math.abs(a[i])>10).length;
       const clock={initial:early.performanceTime,change:(late-offset0)*1000,sub:maxAbs(1),err:maxAbs(2),off:off(2),earlyOff:off(3),lateOff:off(4),lateMax:maxAbs(4),miss:r.targets.filter(n=>n.state===2).length,wrong:r.targets.filter(n=>n.state===1&&Math.abs(n.error)>10).length,disagree:r.targets.filter((n,i)=>n.state===1&&Math.abs(n.error-timing[i]?.[2])>.01).length};
-      return {bars:window.barStats,unpainted:window.unpainted||0,clock,timing,peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
+      const intervals=a=>(a||[]).filter(x=>x[1]>firstBeat).map(([t,u])=>[t-firstBeat,u-t]);
+      const swaps=intervals(window.swaps),preps=intervals(window.preps);
+      return {swaps,preps,bars:window.barStats,unpainted:window.unpainted||0,clock,timing,peaks,count,over25:long.length,max,long,countInOver25:countIn.length,countIn,
         activeFrames:active.length,events,expected:due.length,done:r.done,targets:r.targets.length,
         points:r.points,extra:r.extra,completed,maxDelivery,probeLeadMs:firstBeat-start,songMs:lastBeat-firstBeat};
     }, {input,tracing,delay,stabilize:name==='stable'});
@@ -355,13 +302,15 @@ async function main() {
     const metrics = Object.fromEntries(['TaskDuration','ScriptDuration','LayoutDuration','LayoutCount','RecalcStyleDuration','RecalcStyleCount'].map(k => [k,after[k]-before[k]]));
     const heapAfter = await cdp.send('Runtime.getHeapUsage');
     const domAfter = await cdp.send('Memory.getDOMCounters');
-    console.log('SUMMARY '+JSON.stringify({bars:result.bars,unpainted:result.unpainted,clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
+    const costs=a=>+Math.max(0,...a.map(x=>x[1])).toFixed(2);
+    const hits=a=>result.long.filter(g=>g.gap>=50&&a.some(([t,d])=>t<g.at&&t+d>g.at-g.gap)).length;
+    console.log('SUMMARY '+JSON.stringify({swapMax:costs(result.swaps),prepMax:costs(result.preps),swapLong:hits(result.swaps),prepLong:hits(result.preps),prepCount:result.preps.length,bars:result.bars,unpainted:result.unpainted,clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
     const out = {name,delay,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
     fs.writeFileSync('perf-'+name+'-'+trial+'.json',JSON.stringify(out,null,2));
     console.log('PERF '+JSON.stringify(out));
     assert.deepEqual(errors, []);
     assert(result.peaks.length===3 && Math.max(...result.peaks)>0.001);
-    if(name==="window"){assert(result.bars.end===result.bars.total&&result.bars.max<result.bars.total);assert.equal(result.unpainted,0)}
+    {assert(result.bars.end===result.bars.total&&result.bars.max<result.bars.total);assert.equal(result.unpainted,0)}
     assert(result.count > 1000 && result.completed);
     assert.equal(result.events, result.expected);
     assert.equal(result.expected, input === 'hits' ? result.targets : 0);
