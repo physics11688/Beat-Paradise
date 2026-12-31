@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 178,
+  "title": "Sunrise Pop",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 124,
+  "key": "F major",
+  "lead": "flute",
+  "seconds": 83,
+  "caption": "Bright synth pop with handclaps, a bouncy bass and a sparkling lead melody, at 124 BPM in F major, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 17848,
+ "try_": 1,
+ "generate_seconds": 3615,
+ "report": {
+  "file": "ai-ace-sunrise-pop.mp3",
+  "bpm": 124,
+  "bars": 41,
+  "start_bar": 1,
+  "offset": 0.992,
+  "salience": 2.59,
+  "salience_median": 0.97,
+  "duration": 85.35479,
+  "peak": 0.82224,
+  "empty_bars": 2,
+  "charts": {
+   "Sunrise Pop Easy": 112,
+   "Sunrise Pop Normal": 163,
+   "Sunrise Pop": 224
+  },
+  "tempo_wander_ms": 0.94,
+  "pulse": 3.57
+ }
+}
