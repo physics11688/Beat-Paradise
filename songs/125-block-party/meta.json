@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 125,
+  "title": "Block Party",
+  "genre": "hiphop",
+  "label": "ヒップホップ",
+  "icon": "🎧",
+  "bpm": 96,
+  "key": "A major",
+  "lead": "muted trumpet",
+  "seconds": 107,
+  "caption": "Funky old-school hip-hop with breakbeat drums, record scratches and a horn sample riff, at 96 BPM in A major, 4/4. A clear, memorable muted trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 12536,
+ "try_": 1,
+ "generate_seconds": 3950,
+ "report": {
+  "file": "ai-ace-block-party.mp3",
+  "bpm": 102,
+  "bars": 45,
+  "start_bar": 0,
+  "offset": 0.043,
+  "salience": 1.25,
+  "salience_median": 0.82,
+  "duration": 111.8824,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Block Party Easy": 108,
+   "Block Party Normal": 163,
+   "Block Party": 239
+  },
+  "tempo_wander_ms": 0.99,
+  "pulse": 4.06
+ }
+}

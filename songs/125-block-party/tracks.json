@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Block Party Easy",
+  "bpm": 102,
+  "bars": 45,
+  "swing": 0.5,
+  "file": "ai-ace-block-party.mp3",
+  "peak": 0.82224,
+  "duration": 111.8824
+ },
+ {
+  "title": "Block Party Normal",
+  "bpm": 102,
+  "bars": 45,
+  "swing": 0.5,
+  "file": "ai-ace-block-party.mp3",
+  "peak": 0.82224,
+  "duration": 111.8824
+ },
+ {
+  "title": "Block Party",
+  "bpm": 102,
+  "bars": 45,
+  "swing": 0.5,
+  "file": "ai-ace-block-party.mp3",
+  "peak": 0.82224,
+  "duration": 111.8824
+ }
+]

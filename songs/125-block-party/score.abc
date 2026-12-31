@@ -1,0 +1,108 @@
+X:1
+T:
+M:2/4
+L:1/16
+Q:1/4=102
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:Am
+% intro
+V: Vocal
+Z|"Am"z8|"Am"z8|"Dm7"z8|
+V: Ins
+Z|A2z2Ac2d-|dd2cd2e2|z2A2Ac2d-|
+V: Vocal
+"Em7"z8|"Am"z8|"Am"z8|"Dm7"z8|
+V: Ins
+dd2cd2e2|A2z2Ac2d-|dd2cd2e2|A8|
+V: Vocal
+"Em7"z8|"Am"z8|"Am"z8|"Dm7"z8|
+V: Ins
+B8|A2z2Ac2d-|dd2cd2e2|z2A2Ac2d-|
+V: Vocal
+"Em7"z8|"Am"z8|"Am"z8|"Dm7"z8|
+V: Ins
+dd2cd2e2|A2z2Ac2d-|dd2cd2e2|A8|
+V: Vocal
+"Em7"z8|"Am"z8|"Am"z8|"Dm7"z8|
+V: Ins
+B8|A2z2Ac2d-|dd2cd2e2|z2A2Ac2d-|
+V: Vocal
+"Em7"z8|"Am"z8|"Am"z8|"Dm7"z8|
+V: Ins
+dd2cd2e2|A2z2Ac2d-|dd2cd2e2|A8|
+V: Vocal
+"Em7"z8|
+V: Ins
+B8|
+% interlude
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A2z4G2|A3A3c2|d3d3d2|e3e3d2|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A3A3G2|A3A3c2|d3d3d2|e3e3d2|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A2zA3G2|A3A3c2|d3d3d2|e3e3d2|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A2zAz2G2|A3A3c2|d3d3d2|e3e3d2|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A2A2cA2c-|ccA2c2d2|z2A2cA2e-|e^d=dcd2e2|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+z2A2cA2c-|ccA2c2d2|e8|d8|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A2A2cA2c-|ccA2c2d2|z2A2cA2e-|e^d=dcd2e2|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+z2A2cA2c-|ccA2c2d2|e8|d8|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A4Ac2d-|dd2cd2e2|z2A2Ac2d-|dd2cd2e2|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A2z2Ac2d-|dd2cd2e2|A8|B8|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A2z2Ac2d-|dd2cd2e2|z2A2Ac2d-|dd2cd2e2|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A2z2Ac2d-|dd2cd2e2|A8|B8|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A4Ac2d-|dd2cd2e2|z2A2Ac2d-|dd2cd2e2|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A2z2Ac2d-|dd2cd2e2|A8|B8|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A2z2Ac2d-|dd2cd2e2|z2A2Ac2d-|dd2cd2e2|
+V: Vocal
+"Am"z8|"Am"z8|"Dm7"z8|"Em7"z8|
+V: Ins
+A2z2Ac2d-|dd2cd2e2|A8|B8|
+V: Vocal
+"Am"z4z4|Z|
+V: Ins
+A4z4|Z|
+
+</abc
