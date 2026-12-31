@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 155,
+  "title": "Silver Rain",
+  "genre": "ballad",
+  "label": "バラード",
+  "icon": "🌙",
+  "bpm": 72,
+  "key": "E major",
+  "lead": "piano",
+  "seconds": 142,
+  "caption": "Tender piano ballad with soft strings, warm cello and a gentle steady pulse, at 72 BPM in E major, 4/4. A clear, memorable piano plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 15550,
+ "try_": 3,
+ "generate_seconds": 4006,
+ "report": {
+  "file": "ai-ace-silver-rain.mp3",
+  "bpm": 70,
+  "bars": 41,
+  "start_bar": 1,
+  "offset": 0.33,
+  "salience": 5.56,
+  "salience_median": 1.92,
+  "duration": 146.5714,
+  "peak": 0.82224,
+  "empty_bars": 2,
+  "charts": {
+   "Silver Rain Easy": 92,
+   "Silver Rain Normal": 120,
+   "Silver Rain": 158
+  },
+  "tempo_wander_ms": 2.25,
+  "pulse": 2.21
+ }
+}

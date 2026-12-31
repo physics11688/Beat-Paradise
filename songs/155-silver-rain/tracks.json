@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Silver Rain Easy",
+  "bpm": 70,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-silver-rain.mp3",
+  "peak": 0.82224,
+  "duration": 146.5714
+ },
+ {
+  "title": "Silver Rain Normal",
+  "bpm": 70,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-silver-rain.mp3",
+  "peak": 0.82224,
+  "duration": 146.5714
+ },
+ {
+  "title": "Silver Rain",
+  "bpm": 70,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-silver-rain.mp3",
+  "peak": 0.82224,
+  "duration": 146.5714
+ }
+]
