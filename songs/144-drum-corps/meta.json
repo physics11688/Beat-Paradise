@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 144,
+  "title": "Drum Corps",
+  "genre": "march",
+  "label": "マーチ",
+  "icon": "🎺",
+  "bpm": 120,
+  "key": "B-flat major",
+  "lead": "piccolo and clarinets",
+  "seconds": 86,
+  "caption": "Precise drum corps march with layered snares, tenor drums and a bright brass melody, at 120 BPM in B-flat major, 4/4. A clear, memorable piccolo and clarinets plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 14438,
+ "try_": 3,
+ "generate_seconds": 2775,
+ "report": {
+  "file": "ai-ace-drum-corps.mp3",
+  "bpm": 120,
+  "bars": 41,
+  "start_bar": 0,
+  "offset": -0.84,
+  "salience": 2.86,
+  "salience_median": 1.19,
+  "duration": 88.0,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Drum Corps Easy": 142,
+   "Drum Corps Normal": 190,
+   "Drum Corps": 249
+  },
+  "tempo_wander_ms": 5.51,
+  "pulse": 2.06
+ }
+}

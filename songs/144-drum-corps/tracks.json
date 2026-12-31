@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Drum Corps Easy",
+  "bpm": 120,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-drum-corps.mp3",
+  "peak": 0.81283,
+  "duration": 88.0
+ },
+ {
+  "title": "Drum Corps Normal",
+  "bpm": 120,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-drum-corps.mp3",
+  "peak": 0.81283,
+  "duration": 88.0
+ },
+ {
+  "title": "Drum Corps",
+  "bpm": 120,
+  "bars": 41,
+  "swing": 0.5,
+  "file": "ai-ace-drum-corps.mp3",
+  "peak": 0.81283,
+  "duration": 88.0
+ }
+]
