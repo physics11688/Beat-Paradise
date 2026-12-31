@@ -366,7 +366,7 @@ def lead_rest_bars(charts):
     """Whole bars of rest before the first tap of any level (Hard has the earliest taps).
     Those bars are cut, with the audio under them, so taps start right after the count-in."""
     k = 0
-    while k < len(charts["hard"]) and not any(hit for _, hit, *_ in charts["hard"][k]):
+    while k < len(charts["hard"]) and not any(any(hit for _, hit, *_ in c[k]) for c in charts.values()):
         k += 1
     return k
 
@@ -424,14 +424,82 @@ def vary_runs(taps, starts, strength, step, ok=None):
     return out
 
 
-def level_charts(melody_taps, n, bpm, audible=None, strength=None):
-    """Charts for the three levels; `n` is a bar count (4/4) or a list of bar starts."""
+def _densify_hard(taps, starts, drums, ok, bpm):
+    """Hard with fewer plain quarter notes: every bar with music gets at least six taps (in 4/4,
+    1.5 a beat) and two off-beats, taken from where the band hits hardest (`drums`, the full-mix
+    attacks), plus up to two sixteenths where the drums hit hard. The melody taps stay."""
+    by = {}
+    for t in taps:
+        by.setdefault(bar_of(starts, t), []).append(t)
+    sixteenths = 15 / bpm >= .1
+    out = []
+    for b in range(len(starts) - 1):
+        ts = set(by.get(b, []))
+        if not ts:
+            continue
+        s0, size = starts[b], starts[b + 1] - starts[b]
+        eighths = [s0 + k * .5 for k in range(int(round(size * 2))) if ok(s0 + k * .5)]
+        top = max((drums(t) for t in eighths), default=0.) or 1.
+        rank = sorted((t for t in eighths if t not in ts and drums(t) >= .3 * top), key=lambda t: -drums(t))
+        offs = [t for t in rank if t % 1]
+        while sum(1 for t in ts if t % 1) < 2 and offs:
+            t = offs.pop(0); ts.add(t); rank.remove(t)
+        while len(ts) < int(1.5 * size) and rank:
+            ts.add(rank.pop(0))
+        if sixteenths:
+            extra = sorted((t + .25 for t in eighths if t in ts and t + .25 < s0 + size and t + .25 not in ts
+                            and ok(t + .25) and drums(t + .25) >= .8 * top), key=lambda t: -drums(t))
+            have = sum(1 for t in ts if t % .5)
+            ts |= set(extra[:max(0, 2 - have)])
+        out += sorted(ts)
+    return out
+
+
+def percussion_taps(starts, drums, ok, bpm, straight=True):
+    """パーカス: a drummer's chart for sticks on a pad. Nearly every eighth is a hit, the band's
+    accents decide which eighths rest (the weakest one or two in a bar where the music leaves room),
+    sixteenth doubles land where the drums hit hard, and the last beat of every four-bar phrase is
+    a fill (four sixteenths; two eighths and a sixteenth pickup on swung or fast songs). The
+    `drums` attacks change from bar to bar, so the chart keeps changing with the song."""
+    sixteenths = straight and 15 / bpm >= .075
+    out = []
+    for b in range(len(starts) - 1):
+        s0, size = starts[b], starts[b + 1] - starts[b]
+        eighths = [s0 + k * .5 for k in range(int(round(size * 2))) if ok(s0 + k * .5)]
+        if not eighths:
+            continue
+        st = {t: drums(t) for t in eighths}
+        top = max(st.values()) or 1.
+        keep = [t for t in eighths if st[t] >= .3 * top or t % 1 == 0]
+        weak = sorted((t for t in keep if t % 1 and t != s0), key=lambda t: st[t])
+        drop = [t for t in weak if st[t] < .5 * top][:2]
+        ts = set(keep) - set(drop)
+        if sixteenths:
+            dbl = sorted((t + .25 for t in eighths if t + .25 < s0 + size and ok(t + .25)
+                          and drums(t + .25) >= .55 * top), key=lambda t: -drums(t))
+            ts |= set(dbl[:4])
+        if b % 4 == 3 and size >= 2:  # phrase-end fill
+            last = s0 + size - 1
+            fill = [last + k * .25 for k in range(4)] if sixteenths and 15 / bpm >= .09 else [last, last + .5]
+            ts |= {t for t in fill if ok(t)}
+        out += sorted(ts)
+    return out
+
+
+def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, straight=True):
+    """Charts for the levels; `n` is a bar count (4/4) or a list of bar starts. With `drums` (the
+    full-mix attacks) Hard is made denser and a パーカス (perc) chart is added."""
     starts = bar_starts(n)
     taps = level_taps(melody_taps, bpm, audible, strength, starts)
     if strength is not None:
-        for k, step in (("easy", 1), ("normal", .5), ("hard", .5)):
-            taps[k] = vary_runs(taps[k], starts, strength, step, audible)
-    return {k: tap_bars(v, starts, .25 if k == "hard" else .5) for k, v in taps.items()}
+        ok = audible or (lambda t: True)
+        if drums is not None:
+            taps["hard"] = _densify_hard(taps["hard"], starts, drums, ok, bpm)
+            taps["perc"] = percussion_taps(starts, drums, ok, bpm, straight)
+        for k, step in (("easy", 1), ("normal", .5), ("hard", .5), ("perc", .25 if straight else .5)):
+            if k in taps:
+                taps[k] = vary_runs(taps[k], starts, drums if k == "perc" and drums else strength, step, audible)
+    return {k: tap_bars(v, starts, .25 if k in ("hard", "perc") else .5) for k, v in taps.items()}
 
 
 ACE_TAIL = 6.  # seconds of the song kept after the last charted bar, for its own ending

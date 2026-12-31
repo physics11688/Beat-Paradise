@@ -52,7 +52,7 @@ def density(stage):
 GENRE_SELECT = '<select id="songGenre" aria-label="ジャンル"><option value="">全ジャンル</option></select>'
 GENRE_HOOK = "$('songGenre').onchange=renderSongs;renderSongs();"
 LEVEL_JS = (
-    "const levelNames={auto:'譜面: おすすめ',easy:'譜面: やさしい',normal:'譜面: ふつう',hard:'譜面: むずかしい'};"
+    "const levelNames={auto:'譜面: おすすめ',easy:'譜面: やさしい',normal:'譜面: ふつう',hard:'譜面: むずかしい',perc:'譜面: パーカス'};"
     "for(const k in levelNames)$('songLevel').add(new Option(levelNames[k],k));"
     "function applyLevel(l){for(const s of stages)if(s.levels)s.bars=s.levels[l]||s.levels.auto}"
     "$('songLevel').value=levelNames[safeGet('bp-level')]?safeGet('bp-level'):'auto';applyLevel($('songLevel').value);"
@@ -537,6 +537,39 @@ def reorder_records(html, order, tag):
     return html.replace(ORDER_ANCHOR, ORDER_ANCHOR + js)
 
 
+DEMO_SOUNDS = (
+    "if(demo&&$('audioEngine').value!=='legacy')notesFor(st).forEach(n=>drum(start+n.timeBeat*p,'snare',.09));",
+    "if(demo&&$('audioEngine').value!=='legacy')notesFor(st).forEach(n=>drum(start+n.timeBeat*p,'snare',n.accent?.13:.09))",
+    " if(demo)for(const n of notesFor(st))synthTone(ac,master,add,t+n.timeBeat*p,60,.038,.055,'sine');",
+)
+DEMO_FLASH = "if(run.demo&&performance.now()-lastFlash>250){let n=run.targets.find(n=>Math.abs(b-n.timeBeat)<.1);if(n)flash('♪',true)}"
+DEMO_STEP = (
+    "function demoStep(b){const r=run;r.demoI=r.demoI||0;r.demoS=r.demoS||0;const ahead=b+.15/r.p;"
+    "while(r.demoS<r.targets.length&&r.targets[r.demoS].timeBeat<=ahead){const n=r.targets[r.demoS++];"
+    "if(ac&&ac.state==='running'&&tapSample&&tapGain&&tapLevel){const s=ac.createBufferSource();s.buffer=tapSample;"
+    "s.connect(tapGain);s.start(Math.max(ac.currentTime,r.start+r.offset+n.timeBeat*r.p));"
+    "s.onended=()=>{s.disconnect();const i=sources.indexOf(s);if(i>=0)sources.splice(i,1)};add(s)}}"
+    "while(r.demoI<r.targets.length&&r.targets[r.demoI].timeBeat<=b){const n=r.targets[r.demoI++];"
+    "n.state=1;n.error=0;r.done++;r.combo++;r.maxCombo=Math.max(r.combo,r.maxCombo);"
+    "visualQueue.push({text:'PERFECT',good:true,n,milestone:r.combo>=10&&r.combo%10===0,perfect:true})}}"
+)
+
+
+def demo_play(html):
+    """お手本: the demo plays every note the way a player would: the tap sound on time (scheduled
+    on the audio clock just ahead) and the same PERFECT / ring / combo feedback as a real hit.
+    Before, the low-latency engine played no sound at all and showed a ♪ now and then."""
+    if "function demoStep(" in html:
+        return html
+    for a in DEMO_SOUNDS:
+        assert html.count(a) == 1, a[:50]
+        html = html.replace(a, "")
+    assert html.count(DEMO_FLASH) == 1
+    html = html.replace(DEMO_FLASH, "if(run.demo)demoStep(b)")
+    i = html.index("function hit(")
+    return html[:i] + DEMO_STEP + html[i:]
+
+
 def album_perf(html_path):
     """The performance work of branch codex/album-52871245815 (rolling score window, reused
     animations, bounded backing check, stall grace in frame/hit; see CLAUDE.md), kept as a patch
@@ -629,8 +662,12 @@ def main():
         if swing > .5:  # swung: the off-beat eighth sounds late, and there are no sixteenths
             h0 = harm
             harm = lambda t, h0=h0, sw=swing: (h0(t // 1 + sw) if t % 1 == .5 else 0. if t % .5 else h0(t))  # noqa: E731
+        drums = strength
+        if swing > .5:
+            drums = lambda t, d0=strength, sw=swing: (d0(t // 1 + sw) if t % 1 == .5 else 0. if t % .5 else d0(t))  # noqa: E731
         taps = audio_taps(harm, starts)  # the charts follow the recording, not ACE's score
-        charts = level_charts(taps, starts, bpm, audible_beats(folder / tr["file"], bpm, start=zero), harm)
+        charts = level_charts(taps, starts, bpm, audible_beats(folder / tr["file"], bpm, start=zero), harm,
+                              drums=drums, straight=swing <= .5)
         lead = lead_rest_bars(charts)  # whole bars of rest at the start are cut, with their audio
         p = 60 / bpm
         tail = tr["duration"] - zero - starts[-1] * p  # music the mp3 holds after its last bar
@@ -670,6 +707,7 @@ def main():
     html = new_song_filter(simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))))
     html_path.write_text(html, encoding="utf-8")
     album_perf(html_path)
+    html_path.write_text(demo_play(html_path.read_text(encoding="utf-8")), encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
                      indent=1))
