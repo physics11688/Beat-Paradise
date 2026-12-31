@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Funk Factory Easy",
+  "bpm": 110,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-funk-factory.mp3",
+  "peak": 0.85114,
+  "duration": 99.81821
+ },
+ {
+  "title": "Funk Factory Normal",
+  "bpm": 110,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-funk-factory.mp3",
+  "peak": 0.85114,
+  "duration": 99.81821
+ },
+ {
+  "title": "Funk Factory",
+  "bpm": 110,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-funk-factory.mp3",
+  "peak": 0.85114,
+  "duration": 99.81821
+ }
+]

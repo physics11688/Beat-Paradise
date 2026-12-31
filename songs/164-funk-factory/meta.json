@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 164,
+  "title": "Funk Factory",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🪩",
+  "bpm": 108,
+  "key": "G major",
+  "lead": "alto saxophone",
+  "seconds": 95,
+  "caption": "Tight seventies funk with clavinet, slap bass, a horn section and a crisp backbeat, at 108 BPM in G major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 16448,
+ "try_": 1,
+ "generate_seconds": 2918,
+ "report": {
+  "file": "ai-ace-funk-factory.mp3",
+  "bpm": 110,
+  "bars": 43,
+  "start_bar": 1,
+  "offset": 0.574,
+  "salience": 2.14,
+  "salience_median": 0.73,
+  "duration": 99.81821,
+  "peak": 0.85114,
+  "empty_bars": 1,
+  "charts": {
+   "Funk Factory Easy": 77,
+   "Funk Factory Normal": 156,
+   "Funk Factory": 229
+  },
+  "tempo_wander_ms": 1.82,
+  "pulse": 2.86
+ }
+}
