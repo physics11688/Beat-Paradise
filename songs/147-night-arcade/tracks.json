@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Night Arcade Easy",
+  "bpm": 100,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-night-arcade.mp3",
+  "peak": 0.83176,
+  "duration": 82.8
+ },
+ {
+  "title": "Night Arcade Normal",
+  "bpm": 100,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-night-arcade.mp3",
+  "peak": 0.83176,
+  "duration": 82.8
+ },
+ {
+  "title": "Night Arcade",
+  "bpm": 100,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-night-arcade.mp3",
+  "peak": 0.83176,
+  "duration": 82.8
+ }
+]
