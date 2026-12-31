@@ -73,7 +73,7 @@
  },
  "Happy Cafe": {
   "bpm": 99.9818,
-  "zero_ms": -9.57
+  "zero_ms": 1190.648
  },
  "Dream Road": {
   "bpm": 113.0,
@@ -189,7 +189,7 @@
  },
  "Mango Bay": {
   "bpm": 105.0999,
-  "zero_ms": 88.14
+  "zero_ms": 1229.911
  },
  "Sunny Party": {
   "bpm": 122.2291,
@@ -217,11 +217,11 @@
  },
  "Rio Bounce": {
   "bpm": 122.2273,
-  "zero_ms": 92.375
+  "zero_ms": 1074.152
  },
  "Carnival Bay": {
   "bpm": 104.0045,
-  "zero_ms": 23.575
+  "zero_ms": 1177.371
  },
  "Digital Dash": {
   "bpm": 137.9996,
@@ -265,7 +265,7 @@
  },
  "Binary Core": {
   "bpm": 142.6292,
-  "zero_ms": 96.874
+  "zero_ms": -113.462
  },
  "Royal Gate": {
   "bpm": 105.9982,
@@ -277,7 +277,7 @@
  },
  "Grand Square": {
   "bpm": 106.359,
-  "zero_ms": 109.53
+  "zero_ms": 1237.784
  },
  "Festival Hall": {
   "bpm": 186.434,
@@ -361,7 +361,7 @@
  },
  "Tiny Run": {
   "bpm": 120.0,
-  "zero_ms": 4.86
+  "zero_ms": 1004.86
  },
  "Power Dungeon": {
   "bpm": 132.9923,
@@ -493,7 +493,7 @@
  },
  "Neon Lagoon": {
   "bpm": 101.8974,
-  "zero_ms": -39.09
+  "zero_ms": 1138.565
  },
  "Mambo Street": {
   "bpm": 126.0252,
@@ -525,7 +525,7 @@
  },
  "Flag Parade": {
   "bpm": 115.001,
-  "zero_ms": 29.09
+  "zero_ms": 1072.559
  },
  "Last Letter": {
   "bpm": 72.0052,
@@ -613,7 +613,7 @@
  },
  "Salsa Fuego": {
   "bpm": 185.0669,
-  "zero_ms": 173.964
+  "zero_ms": 11.86
  },
  "Skank Express": {
   "bpm": 152.0669,
@@ -629,11 +629,11 @@
  },
  "Samba Sunrise": {
   "bpm": 95.2808,
-  "zero_ms": 377.689
+  "zero_ms": 1007.407
  },
  "Blue Hammock": {
   "bpm": 133.0013,
-  "zero_ms": 230.342
+  "zero_ms": 4.78
  },
  "Drum Corps": {
   "bpm": 120.0134,
@@ -665,11 +665,11 @@
  },
  "Island Steps": {
   "bpm": 84.9995,
-  "zero_ms": 16.36
+  "zero_ms": 1428.133
  },
  "Pocket Change": {
   "bpm": 96.5286,
-  "zero_ms": -227.663
+  "zero_ms": 1015.492
  },
  "Morning Toast": {
   "bpm": 117.999,
@@ -705,7 +705,7 @@
  },
  "Tango Spark": {
   "bpm": 109.0945,
-  "zero_ms": 55.68
+  "zero_ms": 1155.644
  },
  "Moonlit Avenue": {
   "bpm": 105.865,
@@ -785,7 +785,7 @@
  },
  "Brass Avenue": {
   "bpm": 120.2364,
-  "zero_ms": -372.571
+  "zero_ms": -871.588
  },
  "Roots Station": {
   "bpm": 79.9991,
@@ -817,7 +817,7 @@
  },
  "Cumbia Sun": {
   "bpm": 92.0215,
-  "zero_ms": 46.44
+  "zero_ms": 1350.483
  },
  "Marina Drive": {
   "bpm": 106.0025,
@@ -853,7 +853,7 @@
  },
  "Backbeat Alley": {
   "bpm": 125.5727,
-  "zero_ms": 794.789
+  "zero_ms": 1750.411
  },
  "Circuit Breaker": {
   "bpm": 136.0,
@@ -866,5 +866,9 @@
  "Grand Finale": {
   "bpm": 125.0019,
   "zero_ms": 973.785
+ },
+ "Encore": {
+  "bpm": 130.0037,
+  "zero_ms": 4.42
  }
 }

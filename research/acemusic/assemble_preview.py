@@ -572,6 +572,37 @@ def dotted_notes(html):
     return html
 
 
+def play_ui(html):
+    """Play screen: full song title (two lines, smaller when long), genre in Japanese next to the
+    stage number and in the genre menu, score kept on one line, and a 次の曲へ button under the meter."""
+    gj = ("const GJ={pop:'ポップ',rock:'ロック',funk:'ファンク',electro:'エレクトロ',chiptune:'チップチューン',"
+          "citypop:'シティポップ',latin:'ラテン',samba:'サンバ',bossa:'ボサノバ',reggae:'レゲエ',ska:'スカ',"
+          "hiphop:'ヒップホップ',fusion:'フュージョン',march:'マーチ',ballad:'バラード'};")
+    for a, b in [
+        ("#title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+         "#title{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;"
+         "-webkit-box-orient:vertical;overflow:hidden}"),
+        ("function setStage(i){", gj + "function setStage(i){"),
+        ("$('chapter').textContent='STAGE '+String(i+1).padStart(2,'0');",
+         "$('chapter').textContent='STAGE '+String(i+1).padStart(2,'0')+(GJ[stages[i].genre]?' · '+GJ[stages[i].genre]:'');"),
+        ("$('title').textContent=stages[i].title;",
+         "$('title').textContent=stages[i].title;$('title').style.fontSize=stages[i].title.length>11?'clamp(15px,4vw,21px)':'';"
+         "$('playNext').disabled=i>=stages.length-1;"),
+        ("g==='custom'?'My Music':g.toUpperCase()", "g==='custom'?'My Music':(GJ[g]||g.toUpperCase())"),
+        ('<p id="status" role="status">準備完了</p></div>',
+         '<p id="status" role="status">準備完了</p><button id="playNext" type="button">次の曲 ▶</button></div>'),
+        ("$('stop').onclick=()=>{stop();draw();};",
+         "$('stop').onclick=()=>{stop();draw();};$('playNext').onclick=()=>{if(stage>=stages.length-1)return;stop();setStage(stage+1);draw()};"),
+        ("</style>",
+         "#points{white-space:nowrap;font-size:clamp(18px,6.4vw,30px)!important}"
+         "#playNext{flex:none;margin-left:8px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;min-height:0}"
+         "#title{line-height:1.3;padding-bottom:.08em}</style>"),
+    ]:
+        assert html.count(a) == 1, a
+        html = html.replace(a, b)
+    return html
+
+
 def demo_play(html):
     """お手本: the demo plays every note the way a player would: the tap sound on time (scheduled
     on the audio clock just ahead) and the same PERFECT / ring / combo feedback as a real hit.
@@ -725,7 +756,7 @@ def main():
     html = new_song_filter(simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))))
     html_path.write_text(html, encoding="utf-8")
     album_perf(html_path)
-    html_path.write_text(dotted_notes(demo_play(html_path.read_text(encoding="utf-8"))), encoding="utf-8")
+    html_path.write_text(play_ui(dotted_notes(demo_play(html_path.read_text(encoding="utf-8")))), encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
                      indent=1))

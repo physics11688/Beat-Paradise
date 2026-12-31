@@ -169,7 +169,7 @@
       "bpm": 99.9818,
       "bars": 37,
       "swing": 0.5,
-      "file": "ai-ace-happy-cafe-s1e37o-10.mp3",
+      "file": "ai-ace-happy-cafe-s1e37o1191.mp3",
       "peak": 0.79433,
       "duration": 93.792
     },
@@ -430,7 +430,7 @@
       "bpm": 105.0999,
       "bars": 38,
       "swing": 0.5,
-      "file": "ai-ace-mango-bay-s1e38o88.mp3",
+      "file": "ai-ace-mango-bay-s1e38o1230.mp3",
       "peak": 0.81283,
       "duration": 91.512
     },
@@ -493,17 +493,17 @@
       "bpm": 122.2273,
       "bars": 35,
       "swing": 0.5,
-      "file": "ai-ace-rio-bounce-s1e35o92.mp3",
-      "peak": 0.81283,
-      "duration": 74.76
+      "file": "ai-ace-rio-bounce-s1e35o1074.mp3",
+      "peak": 0.80353,
+      "duration": 73.824
     },
     {
       "title": "Carnival Bay",
       "bpm": 104.0045,
       "bars": 37,
       "swing": 0.7,
-      "file": "ai-ace-carnival-bay-s1e37o24.mp3",
-      "peak": 0.77625,
+      "file": "ai-ace-carnival-bay-s1e37o1177.mp3",
+      "peak": 0.8414,
       "duration": 90.168
     },
     {
@@ -601,9 +601,9 @@
       "bpm": 142.6292,
       "bars": 32,
       "swing": 0.5,
-      "file": "ai-ace-binary-core-s1e32o97.mp3",
-      "peak": 0.78524,
-      "duration": 54.84
+      "file": "ai-ace-binary-core-s1e32o-113.mp3",
+      "peak": 0.79433,
+      "duration": 55.056
     },
     {
       "title": "Fiesta Road",
@@ -628,8 +628,8 @@
       "bpm": 106.359,
       "bars": 22,
       "swing": 0.5,
-      "file": "ai-ace-grand-square-s1e22o110.mp3",
-      "peak": 0.79433,
+      "file": "ai-ace-grand-square-s1e22o1238.mp3",
+      "peak": 0.80353,
       "duration": 54.336
     },
     {
@@ -817,7 +817,7 @@
       "bpm": 120.0,
       "bars": 22,
       "swing": 0.5,
-      "file": "ai-ace-tiny-run-s1e22o5.mp3",
+      "file": "ai-ace-tiny-run-s1e22o1005.mp3",
       "peak": 0.80353,
       "duration": 48.168
     },
@@ -952,8 +952,8 @@
       "bpm": 101.8974,
       "bars": 41,
       "swing": 0.5,
-      "file": "ai-ace-neon-lagoon-s1e41o-39.mp3",
-      "peak": 0.77625,
+      "file": "ai-ace-neon-lagoon-s1e41o1139.mp3",
+      "peak": 0.78524,
       "duration": 101.472
     },
     {
@@ -1024,8 +1024,8 @@
       "bpm": 115.001,
       "bars": 37,
       "swing": 0.5,
-      "file": "ai-ace-flag-parade-s1e37o29.mp3",
-      "peak": 0.80353,
+      "file": "ai-ace-flag-parade-s1e37o1073.mp3",
+      "peak": 0.78524,
       "duration": 81.552
     },
     {
@@ -1060,9 +1060,9 @@
       "bpm": 96.5286,
       "bars": 38,
       "swing": 0.5,
-      "file": "ai-ace-pocket-change-s1e38o-228.mp3",
+      "file": "ai-ace-pocket-change-s1e38o1015.mp3",
       "peak": 0.81283,
-      "duration": 100.296
+      "duration": 99.048
     },
     {
       "title": "Iron Wings",
@@ -1231,9 +1231,9 @@
       "bpm": 185.0669,
       "bars": 44,
       "swing": 0.5,
-      "file": "ai-ace-salsa-fuego-s1e44o174.mp3",
+      "file": "ai-ace-salsa-fuego-s1e44o12.mp3",
       "peak": 0.78524,
-      "duration": 62.952
+      "duration": 63.096
     },
     {
       "title": "Skank Express",
@@ -1249,8 +1249,8 @@
       "bpm": 84.9995,
       "bars": 41,
       "swing": 0.5,
-      "file": "ai-ace-island-steps-s1e41o16.mp3",
-      "peak": 0.80353,
+      "file": "ai-ace-island-steps-s1e41o1428.mp3",
+      "peak": 0.81283,
       "duration": 120.984
     },
     {
@@ -1276,16 +1276,16 @@
       "bpm": 95.2808,
       "bars": 42,
       "swing": 0.5,
-      "file": "ai-ace-samba-sunrise-s1e42o378.mp3",
-      "peak": 0.8414,
-      "duration": 110.664
+      "file": "ai-ace-samba-sunrise-s1e42o1007.mp3",
+      "peak": 0.83176,
+      "duration": 110.04
     },
     {
       "title": "Blue Hammock",
       "bpm": 133.0013,
       "bars": 33,
       "swing": 0.5,
-      "file": "ai-ace-blue-hammock-s1e33o230.mp3",
+      "file": "ai-ace-blue-hammock-s1e33o5.mp3",
       "peak": 0.79433,
       "duration": 63.312
     },
@@ -1429,7 +1429,7 @@
       "bpm": 109.0945,
       "bars": 37,
       "swing": 0.5,
-      "file": "ai-ace-tango-spark-s1e37o56.mp3",
+      "file": "ai-ace-tango-spark-s1e37o1156.mp3",
       "peak": 0.81283,
       "duration": 85.968
     },
@@ -1609,8 +1609,8 @@
       "bpm": 120.2364,
       "bars": 43,
       "swing": 0.5,
-      "file": "ai-ace-brass-avenue-s1e43o-373.mp3",
-      "peak": 0.77625,
+      "file": "ai-ace-brass-avenue-s1e43o-872.mp3",
+      "peak": 0.78524,
       "duration": 91.872
     },
     {
@@ -1681,8 +1681,8 @@
       "bpm": 92.0215,
       "bars": 25,
       "swing": 0.5,
-      "file": "ai-ace-cumbia-sun-s1e25o46.mp3",
-      "peak": 0.80353,
+      "file": "ai-ace-cumbia-sun-s1e25o1350.mp3",
+      "peak": 0.79433,
       "duration": 70.392
     },
     {
@@ -1762,9 +1762,9 @@
       "bpm": 125.5727,
       "bars": 46,
       "swing": 0.5,
-      "file": "ai-ace-backbeat-alley-s1e46o795.mp3",
-      "peak": 0.81283,
-      "duration": 92.856
+      "file": "ai-ace-backbeat-alley-s1e46o1750.mp3",
+      "peak": 0.82224,
+      "duration": 91.896
     },
     {
       "title": "Circuit Breaker",
@@ -1792,6 +1792,15 @@
       "file": "ai-ace-grand-finale-s1e43o974.mp3",
       "peak": 0.80353,
       "duration": 87.624
+    },
+    {
+      "title": "Encore",
+      "bpm": 130.0037,
+      "bars": 40,
+      "swing": 0.5,
+      "file": "ai-ace-encore-s1e40o4.mp3",
+      "peak": 0.79433,
+      "duration": 77.688
     }
   ]
 }
