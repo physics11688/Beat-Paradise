@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Cafe Ipanema Easy",
+  "bpm": 120,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-cafe-ipanema.mp3",
+  "peak": 0.81283,
+  "duration": 90.0
+ },
+ {
+  "title": "Cafe Ipanema Normal",
+  "bpm": 120,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-cafe-ipanema.mp3",
+  "peak": 0.81283,
+  "duration": 90.0
+ },
+ {
+  "title": "Cafe Ipanema",
+  "bpm": 120,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-cafe-ipanema.mp3",
+  "peak": 0.81283,
+  "duration": 90.0
+ }
+]

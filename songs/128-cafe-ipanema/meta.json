@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 128,
+  "title": "Cafe Ipanema",
+  "genre": "bossa",
+  "label": "ボサノバ",
+  "icon": "☀️",
+  "bpm": 120,
+  "key": "B-flat major",
+  "lead": "tenor saxophone",
+  "seconds": 86,
+  "caption": "Lounge bossa nova with flute, soft shaker, rim clicks and a warm upright bass, at 120 BPM in B-flat major, 4/4. A clear, memorable tenor saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 12836,
+ "try_": 1,
+ "generate_seconds": 3691,
+ "report": {
+  "file": "ai-ace-cafe-ipanema.mp3",
+  "bpm": 120,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.84,
+  "salience": 8.9,
+  "salience_median": 1.58,
+  "duration": 90.0,
+  "peak": 0.81283,
+  "empty_bars": 2,
+  "charts": {
+   "Cafe Ipanema Easy": 60,
+   "Cafe Ipanema Normal": 101,
+   "Cafe Ipanema": 138
+  },
+  "tempo_wander_ms": 0.74,
+  "pulse": 3.9
+ }
+}
