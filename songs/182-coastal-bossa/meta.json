@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 182,
+  "title": "Coastal Bossa",
+  "genre": "bossa",
+  "label": "ボサノバ",
+  "icon": "☀️",
+  "bpm": 132,
+  "key": "E-flat major",
+  "lead": "flute",
+  "seconds": 78,
+  "caption": "Breezy bossa nova with guitar, light percussion, a soft piano melody and upright bass, at 132 BPM in E-flat major, 4/4. A clear, memorable flute plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 18248,
+ "try_": 1,
+ "generate_seconds": 2564,
+ "report": {
+  "file": "ai-ace-coastal-bossa.mp3",
+  "bpm": 132,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.615,
+  "salience": 5.21,
+  "salience_median": 1.29,
+  "duration": 82.3636,
+  "peak": 0.8414,
+  "empty_bars": 2,
+  "charts": {
+   "Coastal Bossa Easy": 66,
+   "Coastal Bossa Normal": 121,
+   "Coastal Bossa": 147
+  },
+  "tempo_wander_ms": 1.36,
+  "pulse": 2.7
+ }
+}

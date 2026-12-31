@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Coastal Bossa Easy",
+  "bpm": 132,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-coastal-bossa.mp3",
+  "peak": 0.8414,
+  "duration": 82.3636
+ },
+ {
+  "title": "Coastal Bossa Normal",
+  "bpm": 132,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-coastal-bossa.mp3",
+  "peak": 0.8414,
+  "duration": 82.3636
+ },
+ {
+  "title": "Coastal Bossa",
+  "bpm": 132,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-coastal-bossa.mp3",
+  "peak": 0.8414,
+  "duration": 82.3636
+ }
+]
