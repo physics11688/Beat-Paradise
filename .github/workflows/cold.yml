@@ -1,4 +1,4 @@
-name: First-play chart loading tests
+name: Worker chart ingestion at first playback
 on:
   push:
     branches: ['codex/cold-charts-52882610535']
@@ -15,29 +15,29 @@ jobs:
       matrix:
         include:
           - {id: 16-full, track: 16, mode: full, audio: docs/audio/ai-ace-summer-ride-s1e33.mp3}
-          - {id: 16-lazy, track: 16, mode: lazy, audio: docs/audio/ai-ace-summer-ride-s1e33.mp3}
-          - {id: 16-quiet, track: 16, mode: quiet, audio: docs/audio/ai-ace-summer-ride-s1e33.mp3}
+          - {id: 16-pack, track: 16, mode: pack, audio: docs/audio/ai-ace-summer-ride-s1e33.mp3}
+          - {id: 16-worker, track: 16, mode: worker, audio: docs/audio/ai-ace-summer-ride-s1e33.mp3}
           - {id: 76-full, track: 76, mode: full, audio: docs/audio/ai-ace-banner-march-s1e39.mp3}
-          - {id: 76-lazy, track: 76, mode: lazy, audio: docs/audio/ai-ace-banner-march-s1e39.mp3}
-          - {id: 76-quiet, track: 76, mode: quiet, audio: docs/audio/ai-ace-banner-march-s1e39.mp3}
+          - {id: 76-pack, track: 76, mode: pack, audio: docs/audio/ai-ace-banner-march-s1e39.mp3}
+          - {id: 76-worker, track: 76, mode: worker, audio: docs/audio/ai-ace-banner-march-s1e39.mp3}
           - {id: 4-full, track: 4, mode: full, audio: docs/audio/ai-ace-neon-highway-s1e32.mp3}
-          - {id: 4-lazy, track: 4, mode: lazy, audio: docs/audio/ai-ace-neon-highway-s1e32.mp3}
-          - {id: 4-quiet, track: 4, mode: quiet, audio: docs/audio/ai-ace-neon-highway-s1e32.mp3}
+          - {id: 4-pack, track: 4, mode: pack, audio: docs/audio/ai-ace-neon-highway-s1e32.mp3}
+          - {id: 4-worker, track: 4, mode: worker, audio: docs/audio/ai-ace-neon-highway-s1e32.mp3}
           - {id: 86-full, track: 86, mode: full, audio: docs/audio/ai-ace-bass-parade-s1e42.mp3}
-          - {id: 86-lazy, track: 86, mode: lazy, audio: docs/audio/ai-ace-bass-parade-s1e42.mp3}
-          - {id: 86-quiet, track: 86, mode: quiet, audio: docs/audio/ai-ace-bass-parade-s1e42.mp3}
+          - {id: 86-pack, track: 86, mode: pack, audio: docs/audio/ai-ace-bass-parade-s1e42.mp3}
+          - {id: 86-worker, track: 86, mode: worker, audio: docs/audio/ai-ace-bass-parade-s1e42.mp3}
           - {id: 32-full, track: 32, mode: full, audio: docs/audio/ai-ace-steel-run-s2e32.mp3}
-          - {id: 32-lazy, track: 32, mode: lazy, audio: docs/audio/ai-ace-steel-run-s2e32.mp3}
-          - {id: 32-quiet, track: 32, mode: quiet, audio: docs/audio/ai-ace-steel-run-s2e32.mp3}
+          - {id: 32-pack, track: 32, mode: pack, audio: docs/audio/ai-ace-steel-run-s2e32.mp3}
+          - {id: 32-worker, track: 32, mode: worker, audio: docs/audio/ai-ace-steel-run-s2e32.mp3}
           - {id: 97-full, track: 97, mode: full, audio: docs/audio/ai-ace-bit-zone-s1e48.mp3}
-          - {id: 97-lazy, track: 97, mode: lazy, audio: docs/audio/ai-ace-bit-zone-s1e48.mp3}
-          - {id: 97-quiet, track: 97, mode: quiet, audio: docs/audio/ai-ace-bit-zone-s1e48.mp3}
+          - {id: 97-pack, track: 97, mode: pack, audio: docs/audio/ai-ace-bit-zone-s1e48.mp3}
+          - {id: 97-worker, track: 97, mode: worker, audio: docs/audio/ai-ace-bit-zone-s1e48.mp3}
           - {id: 72-full, track: 72, mode: full, audio: docs/audio/ai-ace-parade-road-s1e31.mp3}
-          - {id: 72-lazy, track: 72, mode: lazy, audio: docs/audio/ai-ace-parade-road-s1e31.mp3}
-          - {id: 72-quiet, track: 72, mode: quiet, audio: docs/audio/ai-ace-parade-road-s1e31.mp3}
+          - {id: 72-pack, track: 72, mode: pack, audio: docs/audio/ai-ace-parade-road-s1e31.mp3}
+          - {id: 72-worker, track: 72, mode: worker, audio: docs/audio/ai-ace-parade-road-s1e31.mp3}
           - {id: 90-full, track: 90, mode: full, audio: docs/audio/ai-ace-tiny-run-s1e22.mp3}
-          - {id: 90-lazy, track: 90, mode: lazy, audio: docs/audio/ai-ace-tiny-run-s1e22.mp3}
-          - {id: 90-quiet, track: 90, mode: quiet, audio: docs/audio/ai-ace-tiny-run-s1e22.mp3}
+          - {id: 90-pack, track: 90, mode: pack, audio: docs/audio/ai-ace-tiny-run-s1e22.mp3}
+          - {id: 90-worker, track: 90, mode: worker, audio: docs/audio/ai-ace-tiny-run-s1e22.mp3}
     steps:
       - uses: actions/checkout@v4
         with:

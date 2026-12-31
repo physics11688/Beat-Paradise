@@ -13,13 +13,13 @@ function replaceOnce(html, from, to) {
 }
 function fixture(name){
   let html=original;
-  const variant=process.env.PHASE;
-  if(variant==='lazy'||variant==='quiet'){
+  const variant=process.env.PHASE;let chartSource;
+  if(variant==='worker'||variant==='pack'){
     const a=html.indexOf('const stages=')+13,b=html.indexOf('];',a)+1;
-    const raw=JSON.parse(html.slice(a,b));
+    chartSource=html.slice(a,b);const raw=JSON.parse(chartSource);
     const packed=raw.map(({bars,levels,...meta})=>({...meta,chartText:JSON.stringify(levels)}));
     assert(raw.every((st,i)=>JSON.stringify(st.levels)===packed[i].chartText));
-    const decl=JSON.stringify(packed)+';let activeLevel="auto";for(const st of stages){Object.defineProperty(st,"bars",{get(){if(!this.levels){this.levels=JSON.parse(this.chartText);delete this.chartText}return this.levels[activeLevel]||this.levels.auto}})}';
+    const decl='window.bpCatalog'+';let activeLevel="auto";for(const st of stages){Object.defineProperty(st,"bars",{get(){if(!this.levels){this.levels=JSON.parse(this.chartText);delete this.chartText}return this.levels[activeLevel]||this.levels.auto}})}';
     html=html.slice(0,a)+decl+html.slice(b);
     html=replaceOnce(html,'function applyLevel(l){for(const s of stages)if(s.levels)s.bars=s.levels[l]||s.levels.auto}', 'function applyLevel(l){activeLevel=l;for(const s of stages)if(!Object.getOwnPropertyDescriptor(s,"bars")?.get&&s.levels)s.bars=s.levels[l]||s.levels.auto}');
   }
@@ -32,6 +32,36 @@ function fixture(name){
   html=replaceOnce(html,'g.first=first;g.last=last;', 'const began=performance.now();g.first=first;g.last=last;');
   html=replaceOnce(html,'live.set(j,{node,keys});\n }','live.set(j,{node,keys});\n }\n'+" const stats=window.barStats??={max:0,total:bars.length,changes:0,end:0};\n stats.max=Math.max(stats.max,live.size);stats.changes++;stats.end=Math.max(stats.end,last+1);"+'; (window.swaps??=[]).push([began,performance.now()]);');
   html=replaceOnce(html,'if(!g||!g.head||!g.err)return;',"if(!g||!g.head||!g.err){if(run&&Math.abs(n.timeBeat-scoreViewBeat)<1)window.unpainted=(window.unpainted||0)+1;return}");
+  if(chartSource){
+    const loader=function(){
+ const variant=window.loadMode;
+ const pack=function(data){
+  const songs=JSON.parse(data);
+  for(const st of songs){
+    const levels=st.levels;
+    for(const arr of Object.values(levels)){
+      if(arr.length!==st.bars.length)throw Error('bar count');
+      for(let i=0;i<arr.length;i++){
+        const beats=bar=>bar.reduce((a,n)=>a+n[0],0);
+        if(Math.abs(beats(arr[i])-beats(st.bars[i]))>.00001)throw Error('meter '+st.title);
+      }
+    }
+    st.chartText=JSON.stringify(levels);delete st.levels;delete st.bars;
+  }
+  return songs;
+ };
+ const script=document.getElementById('gameSource');
+ function boot(songs){window.bpCatalog=songs;const node=document.createElement('script');node.textContent=script.textContent;script.remove();document.body.appendChild(node);window.readyAt=performance.now()}
+ const src=document.getElementById('chartSource'),data=src.textContent;src.remove();
+ if(variant==='pack'){boot(pack(data));return}
+ const url=URL.createObjectURL(new Blob(['const pack='+pack.toString()+';onmessage=e=>postMessage(pack(e.data))'],{type:'text/javascript'}));
+ const w=new Worker(url);
+ w.onmessage=e=>{URL.revokeObjectURL(url);w.terminate();boot(e.data)};
+ w.onerror=e=>{window.loadFailure=e.message};
+ w.postMessage(data);
+};
+    html=html.replace('<script>',()=>'<script type="text/plain" id="gameSource">').replace('</body>',()=>'<script type="application/json" id="chartSource">'+chartSource+'</script><script>window.loadMode="'+variant+'";('+loader.toString()+')()</script></body>');
+  }
   return html;
 }
 if (process.argv.includes('--validate')) {
@@ -119,6 +149,8 @@ async function main() {
     await cdp.send('Emulation.setCPUThrottlingRate', {rate:cpu});
     await cdp.send('Performance.enable');
     await page.goto('http://127.0.0.1:' + server.address().port + '/', {waitUntil:'domcontentloaded'});
+    if(phase==='worker'||phase==='pack')await page.waitForFunction(()=>window.readyAt||window.loadFailure,null,{timeout:15000});
+    const readyMs=await page.evaluate(()=>performance.now());
     const stageId = await page.evaluate(({song,realAudio}) => {
       $('clickOn').checked=false;
       applyLevel('hard');
@@ -320,7 +352,7 @@ async function main() {
     const domAfter = await cdp.send('Memory.getDOMCounters');
     const costs=a=>+Math.max(0,...a.map(x=>x[1])).toFixed(2);
     const hits=a=>result.long.filter(g=>g.gap>=50&&a.some(([t,d])=>t<g.at&&t+d>g.at-g.gap)).length;
-    console.log('SUMMARY '+JSON.stringify({expanded,phase,version:browser.version(),dropTimes:result.long.filter(g=>g.at<=result.songMs).map(g=>[Math.round(g.at),+g.gap.toFixed(2)]),stageId,targets:result.targets,done:result.done,completed:result.completed,errors:errors.length,during:result.inSong,maxInSong:+result.maxInSong.toFixed(2),over50:result.over50,frames:result.activeFrames,songMs:result.songMs,startupMs,starts:traceSummary?.durations,jsHeap:heapBefore.usedSize,backing:heapBefore.backingStorageSize,swapMax:costs(result.swaps),prepMax:costs(result.preps),swapLong:hits(result.swaps),prepLong:hits(result.preps),prepCount:result.preps.length,bars:result.bars,unpainted:result.unpainted,clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
+    console.log('SUMMARY '+JSON.stringify({readyMs,expanded,phase,version:browser.version(),dropTimes:result.long.filter(g=>g.at<=result.songMs).map(g=>[Math.round(g.at),+g.gap.toFixed(2)]),stageId,targets:result.targets,done:result.done,completed:result.completed,errors:errors.length,during:result.inSong,maxInSong:+result.maxInSong.toFixed(2),over50:result.over50,frames:result.activeFrames,songMs:result.songMs,startupMs,starts:traceSummary?.durations,jsHeap:heapBefore.usedSize,backing:heapBefore.backingStorageSize,swapMax:costs(result.swaps),prepMax:costs(result.preps),swapLong:hits(result.swaps),prepLong:hits(result.preps),prepCount:result.preps.length,bars:result.bars,unpainted:result.unpainted,clock:result.clock,details:traceSummary?.details,name,input,song,trial,file:audio.file,peaks:result.peaks,gaps:result.over25,worst:+result.max.toFixed(1),long:result.long.filter(g=>g.gap>=50).length,over100:result.long.filter(g=>g.gap>=100).length,extra:result.extra,points:result.points,events:result.events,delivery:+result.maxDelivery.toFixed(1),nodes:domBefore.nodes,task:+metrics.TaskDuration.toFixed(2),gc:traceSummary?.maxGC,gc40:traceSummary?.gcOver40,loss:traceSummary?.dataLoss}));
     const out = {name,delay,input,cpu,song,trial,realAudio,audio,tracing,traceSummary,browser:browser.version(),metrics,heapBefore,heapAfter,domBefore,domAfter,errors,...result};
     fs.writeFileSync('perf-'+phase+'-'+name+'-'+trial+'.json',JSON.stringify(out,null,2));
     console.log('PERF '+JSON.stringify(out));
