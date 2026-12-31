@@ -1,0 +1,106 @@
+X:1
+T:
+M:2/4
+L:1/32
+Q:1/4=80
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:G
+% intro
+V: Vocal
+Z|"G"z16|"G"z16|"D"z16|
+V: Ins
+Z|z8B2B2B2B2|B4G4A4B2A2-|A2F2z12|
+V: Vocal
+"D"z16|"Em"z16|"Em"z16|"C"z16|
+V: Ins
+Z|z8B2B2B2B2|B4G4A4B2G2-|G2E2z12|
+V: Vocal
+"C"z16|"G"z16|"G"z16|"D"z16|
+V: Ins
+c8B4c2B2-|B6z2B2B2B2B2|B4G4A4B2A2-|A2F6z8|
+V: Vocal
+"D"z16|"Em"z16|"Em"z16|"C"z16|
+V: Ins
+z8F8|G16-|G8F8|G16-|
+V: Vocal
+"C"z16|
+V: Ins
+G8z8|
+% verse
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+B2B2B2B2B4B2B2-|B2G4A4B6|A4A2A2A4A2A2-|A2F6z8|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"C"z16|
+V: Ins
+G4G2G2G4G2G2-|G2E4F4G6|E8z8|c8B4c2B2-|
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+B2B2B2B2B4B2B2-|B2G4A4B6|A4A2A2A4A2A2-|A2F6z8|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"C"z16|
+V: Ins
+G4G2G2G4G2G2-|G2E4F4G6|E8z8|c8B4c2B2-|
+% interlude
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+B6z8z2|z8B4B2A2|Z|z8F8|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"C"z16|
+V: Ins
+G16-|G8F8|G16-|G8z8|
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+z8B2B2B2B2|B4G4A4B2A2-|A2F4z8z2|Z|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"C"z16|
+V: Ins
+z8B2B2B2B2|B4G4A4B2G2-|G2E4z8z2|c8B4c2B2-|
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+B6z2B2B2B2B2|B4G4A4B2A2-|A2F6z8|z8F8|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"C"z16|
+V: Ins
+G16-|G8F8|G16-|G8z8|
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+z8B2B2B2B2|B4G4A4B2A2-|A2F4z8z2|Z|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"C"z16|
+V: Ins
+z8B2B2B2B2|B4G4A4B2G2-|G2E6z8|c8B4c2B2-|
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+B6z2B2B2B2B2|B4G4A4B2A2-|A2F6z8|z8F8|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"C"z16|
+V: Ins
+G16-|G8F8|G16-|G8z8|
+% outro
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+B4B2B2B4B2B2-|B2G4A4B6|A4A2A2A4A2A2-|A2F6z8|
+V: Vocal
+"Em"z16|"Em"z16|"C"z16|"C"z16|
+V: Ins
+G4G2G2G4G2G2-|G2E4F4G6|E8z8|c8B4c2B2-|
+V: Vocal
+"G"z16|"G"z16|"D"z16|"D"z16|
+V: Ins
+B6z8z2|z8B4B2A2-|A6z8z2|z8F8|
+V: Vocal
+"Em"z16|
+V: Ins
+G8z8|
+
+</abc

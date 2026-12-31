@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Roots Station Easy",
+  "bpm": 80,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-roots-station.mp3",
+  "peak": 0.83176,
+  "duration": 132.0
+ },
+ {
+  "title": "Roots Station Normal",
+  "bpm": 80,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-roots-station.mp3",
+  "peak": 0.83176,
+  "duration": 132.0
+ },
+ {
+  "title": "Roots Station",
+  "bpm": 80,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-roots-station.mp3",
+  "peak": 0.83176,
+  "duration": 132.0
+ }
+]
