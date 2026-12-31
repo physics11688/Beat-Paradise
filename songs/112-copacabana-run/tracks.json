@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Copacabana Run Easy",
+  "bpm": 106,
+  "bars": 38,
+  "swing": 0.5,
+  "file": "ai-ace-copacabana-run.mp3",
+  "peak": 0.80353,
+  "duration": 92.03771
+ },
+ {
+  "title": "Copacabana Run Normal",
+  "bpm": 106,
+  "bars": 38,
+  "swing": 0.5,
+  "file": "ai-ace-copacabana-run.mp3",
+  "peak": 0.80353,
+  "duration": 92.03771
+ },
+ {
+  "title": "Copacabana Run",
+  "bpm": 106,
+  "bars": 38,
+  "swing": 0.5,
+  "file": "ai-ace-copacabana-run.mp3",
+  "peak": 0.80353,
+  "duration": 92.03771
+ }
+]
