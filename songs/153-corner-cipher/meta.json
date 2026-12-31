@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 153,
+  "title": "Corner Cipher",
+  "genre": "hiphop",
+  "label": "ヒップホップ",
+  "icon": "🎧",
+  "bpm": 90,
+  "key": "C major",
+  "lead": "muted trumpet",
+  "seconds": 114,
+  "caption": "Boom-bap hip hop instrumental with a dusty drum break, jazzy Rhodes chords and a warm upright bass, at 90 BPM in C major, 4/4. A clear, memorable muted trumpet plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 15348,
+ "try_": 1,
+ "generate_seconds": 3945,
+ "report": {
+  "file": "ai-ace-corner-cipher.mp3",
+  "bpm": 90,
+  "bars": 42,
+  "start_bar": 0,
+  "offset": 0.018,
+  "salience": 2.83,
+  "salience_median": 1.54,
+  "duration": 118.0,
+  "peak": 0.83176,
+  "empty_bars": 0,
+  "charts": {
+   "Corner Cipher Easy": 91,
+   "Corner Cipher Normal": 132,
+   "Corner Cipher": 223
+  },
+  "tempo_wander_ms": 0.53,
+  "pulse": 4.78
+ }
+}

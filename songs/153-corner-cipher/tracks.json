@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Corner Cipher Easy",
+  "bpm": 90,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-corner-cipher.mp3",
+  "peak": 0.83176,
+  "duration": 118.0
+ },
+ {
+  "title": "Corner Cipher Normal",
+  "bpm": 90,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-corner-cipher.mp3",
+  "peak": 0.83176,
+  "duration": 118.0
+ },
+ {
+  "title": "Corner Cipher",
+  "bpm": 90,
+  "bars": 42,
+  "swing": 0.5,
+  "file": "ai-ace-corner-cipher.mp3",
+  "peak": 0.83176,
+  "duration": 118.0
+ }
+]

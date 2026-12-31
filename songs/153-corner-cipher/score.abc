@@ -1,0 +1,97 @@
+X:1
+T:
+M:2/4
+L:1/16
+Q:1/4=90
+V: Vocal clef=treble name="Vocal Melody" snm="Vocal"
+V: Ins clef=treble name="Ins Melody" snm="Inst."
+K:C
+% intro
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+B4zGAc-|c2z3G3|F4zCDF-|F2F2zG3|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+B4zGAc-|c2z3G3|F4zCDF-|F2GAcdef|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+e2c2c4-|c4z4|z6zc|BGE2A2G2-|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+G6FE-|ED2D4-D-|D3z4z|z3GAcdc|
+% interlude
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+e2G2G4|Z2|z3GAcdc|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+e2G2G4|Z|z4zAcd|ef^fg^decA|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+c4z4|z4GAc2|c2c2c2Ac-|c2e2GAc2|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+c2c2c2Ac-|c2e2GAc2|c3c3c2-|cc3c4|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+z2G2G4|Z|z2G2G4|EF^FGECA,G,|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+C2G2G4|Z|z2G2G4|EF^FG^DCA,G,|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+C2G2G4|Z|z2G2G4|EF^FG^DCA,G,|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+C2G2G4|Z|z2G2G4|EF^FG^DCA,G,|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+C4E2G2-|G4A2c2-|c4e2g2-|g4a2c'2-|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+c'6ag|^decAc2Ac-|cAc2Ac2A|c2Ac2Ac2|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+c2c2c2c2|c2c2c2c2|c2c2c2c2|c2c2c2c2|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+c2c2c2c2|c2c2c2c2|c2c2c2c2|EF^FG^DCA,G,|
+% outro
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+C4z4|Z|z4zAcd|ef^fg^decA|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+c2c2c2Ac-|c2e2GAc2|c3c3c2-|cc3c4|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+z2G2G4|Z|z2G2G4|EF^FG^DCA,G,|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+C2G2G4|Z|z2G2G4|EF^FG^DCA,G,|
+V: Vocal
+"Cmaj7"z8|"Cmaj7"z8|"Fmaj7"z8|"Fmaj7"z8|
+V: Ins
+C4z4|Z|E4z4|Z|
+
+</abc
