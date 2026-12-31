@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 196,
+  "title": "Backbeat Alley",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🪩",
+  "bpm": 100,
+  "key": "G major",
+  "lead": "alto saxophone",
+  "seconds": 103,
+  "caption": "Gritty street funk with a heavy drum groove, wah guitar, organ and punchy horns, at 100 BPM in G major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 19649,
+ "try_": 2,
+ "generate_seconds": 3279,
+ "report": {
+  "file": "ai-ace-backbeat-alley.mp3",
+  "bpm": 126,
+  "bars": 46,
+  "start_bar": 1,
+  "offset": 7.927,
+  "salience": 1.92,
+  "salience_median": 0.96,
+  "duration": 93.619,
+  "peak": 0.83176,
+  "empty_bars": 1,
+  "charts": {
+   "Backbeat Alley Easy": 124,
+   "Backbeat Alley Normal": 165,
+   "Backbeat Alley": 240
+  },
+  "tempo_wander_ms": 2.63,
+  "pulse": 3.34
+ }
+}

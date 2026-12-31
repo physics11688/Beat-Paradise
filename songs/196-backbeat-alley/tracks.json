@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Backbeat Alley Easy",
+  "bpm": 126,
+  "bars": 46,
+  "swing": 0.5,
+  "file": "ai-ace-backbeat-alley.mp3",
+  "peak": 0.83176,
+  "duration": 93.619
+ },
+ {
+  "title": "Backbeat Alley Normal",
+  "bpm": 126,
+  "bars": 46,
+  "swing": 0.5,
+  "file": "ai-ace-backbeat-alley.mp3",
+  "peak": 0.83176,
+  "duration": 93.619
+ },
+ {
+  "title": "Backbeat Alley",
+  "bpm": 126,
+  "bars": 46,
+  "swing": 0.5,
+  "file": "ai-ace-backbeat-alley.mp3",
+  "peak": 0.83176,
+  "duration": 93.619
+ }
+]
