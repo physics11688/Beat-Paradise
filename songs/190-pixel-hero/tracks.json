@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Pixel Hero Easy",
+  "bpm": 149,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-pixel-hero.mp3",
+  "peak": 0.82224,
+  "duration": 76.87298
+ },
+ {
+  "title": "Pixel Hero Normal",
+  "bpm": 149,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-pixel-hero.mp3",
+  "peak": 0.82224,
+  "duration": 76.87298
+ },
+ {
+  "title": "Pixel Hero",
+  "bpm": 149,
+  "bars": 44,
+  "swing": 0.5,
+  "file": "ai-ace-pixel-hero.mp3",
+  "peak": 0.82224,
+  "duration": 76.87298
+ }
+]

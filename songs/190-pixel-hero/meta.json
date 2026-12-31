@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 190,
+  "title": "Pixel Hero",
+  "genre": "chiptune",
+  "label": "チップチューン",
+  "icon": "👾",
+  "bpm": 148,
+  "key": "E-flat major",
+  "lead": "square-wave lead",
+  "seconds": 70,
+  "caption": "Heroic 8-bit theme with a strong square lead, harmony arpeggios and punchy noise drums, at 148 BPM in E-flat major, 4/4. A clear, memorable square-wave lead plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 19048,
+ "try_": 1,
+ "generate_seconds": 2334,
+ "report": {
+  "file": "ai-ace-pixel-hero.mp3",
+  "bpm": 149,
+  "bars": 44,
+  "start_bar": 0,
+  "offset": -1.169,
+  "salience": 4.18,
+  "salience_median": 1.19,
+  "duration": 76.87298,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Pixel Hero Easy": 91,
+   "Pixel Hero Normal": 156,
+   "Pixel Hero": 227
+  },
+  "tempo_wander_ms": 1.04,
+  "pulse": 2.56
+ }
+}
