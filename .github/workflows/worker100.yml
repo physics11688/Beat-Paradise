@@ -1,0 +1,145 @@
+name: Worker chart loader - cold start all songs
+on:
+  push:
+    branches: ['codex/cold-charts-52882610535']
+    paths: ['docs/index.html','tests/perf-clean.cjs','.github/workflows/worker100.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  album:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {id: 0, audio: docs/audio/ai-ace-first-steps-s1e31.mp3}
+          - {id: 1, audio: docs/audio/ai-ace-offbeat-avenue-s2e32.mp3}
+          - {id: 2, audio: docs/audio/ai-ace-midnight-groove-s3e32.mp3}
+          - {id: 3, audio: docs/audio/ai-ace-sunshine-station-s1e32.mp3}
+          - {id: 4, audio: docs/audio/ai-ace-neon-highway-s1e32.mp3}
+          - {id: 5, audio: docs/audio/ai-ace-pocket-funk-s1e31.mp3}
+          - {id: 6, audio: docs/audio/ai-ace-island-bounce-s1e32.mp3}
+          - {id: 7, audio: docs/audio/ai-ace-clockwork-city-s1e32.mp3}
+          - {id: 8, audio: docs/audio/ai-ace-brass-boulevard-s1e23.mp3}
+          - {id: 9, audio: docs/audio/ai-ace-moonlight-letters-s1e32.mp3}
+          - {id: 10, audio: docs/audio/ai-ace-pixel-carnival-s1e41.mp3}
+          - {id: 11, audio: docs/audio/ai-ace-after-hours-s1e32.mp3}
+          - {id: 12, audio: docs/audio/ai-ace-golden-street-s1e32.mp3}
+          - {id: 13, audio: docs/audio/ai-ace-candy-garden-s2e30.mp3}
+          - {id: 14, audio: docs/audio/ai-ace-morning-radio-s1e42.mp3}
+          - {id: 15, audio: docs/audio/ai-ace-skyline-station-s1e36.mp3}
+          - {id: 16, audio: docs/audio/ai-ace-summer-ride-s1e33.mp3}
+          - {id: 17, audio: docs/audio/ai-ace-rainbow-steps-s2e30.mp3}
+          - {id: 18, audio: docs/audio/ai-ace-happy-cafe-s1e37.mp3}
+          - {id: 19, audio: docs/audio/ai-ace-dream-road-s1e30.mp3}
+          - {id: 20, audio: docs/audio/ai-ace-lemon-street-s2e32.mp3}
+          - {id: 21, audio: docs/audio/ai-ace-bright-garden-s1e29.mp3}
+          - {id: 22, audio: docs/audio/ai-ace-harbor-lights-s1e41.mp3}
+          - {id: 23, audio: docs/audio/ai-ace-thunder-riff-s2e32.mp3}
+          - {id: 24, audio: docs/audio/ai-ace-electric-run-s2e32.mp3}
+          - {id: 25, audio: docs/audio/ai-ace-wild-city-s1e32.mp3}
+          - {id: 26, audio: docs/audio/ai-ace-crimson-line-s1e32.mp3}
+          - {id: 27, audio: docs/audio/ai-ace-silver-express-s1e32.mp3}
+          - {id: 28, audio: docs/audio/ai-ace-rapid-highway-s1e25.mp3}
+          - {id: 29, audio: docs/audio/ai-ace-fire-rush-s1e32.mp3}
+          - {id: 30, audio: docs/audio/ai-ace-storm-drive-s1e32.mp3}
+          - {id: 31, audio: docs/audio/ai-ace-rocket-riff-s1e39.mp3}
+          - {id: 32, audio: docs/audio/ai-ace-steel-run-s2e32.mp3}
+          - {id: 33, audio: docs/audio/ai-ace-rising-city-s2e32.mp3}
+          - {id: 34, audio: docs/audio/ai-ace-velvet-beat-s1e37.mp3}
+          - {id: 35, audio: docs/audio/ai-ace-groovy-room-s2e32.mp3}
+          - {id: 36, audio: docs/audio/ai-ace-cosmic-groove-s2e32.mp3}
+          - {id: 37, audio: docs/audio/ai-ace-pocket-shuffle-s1e37.mp3}
+          - {id: 38, audio: docs/audio/ai-ace-disco-avenue-s1e32.mp3}
+          - {id: 39, audio: docs/audio/ai-ace-midnight-club-s1e32.mp3}
+          - {id: 40, audio: docs/audio/ai-ace-purple-machine-s1e29.mp3}
+          - {id: 41, audio: docs/audio/ai-ace-lucky-walk-s2e32.mp3}
+          - {id: 42, audio: docs/audio/ai-ace-cool-beat-s1e42.mp3}
+          - {id: 43, audio: docs/audio/ai-ace-magic-room-s1e47.mp3}
+          - {id: 44, audio: docs/audio/ai-ace-urban-groove-s1e32.mp3}
+          - {id: 45, audio: docs/audio/ai-ace-tropical-beach-s1e42.mp3}
+          - {id: 46, audio: docs/audio/ai-ace-coral-bounce-s2e32.mp3}
+          - {id: 47, audio: docs/audio/ai-ace-mango-bay-s1e38.mp3}
+          - {id: 48, audio: docs/audio/ai-ace-sunny-party-s1e43.mp3}
+          - {id: 49, audio: docs/audio/ai-ace-palm-island-s1e39.mp3}
+          - {id: 50, audio: docs/audio/ai-ace-strut-machine-s1e41.mp3}
+          - {id: 51, audio: docs/audio/ai-ace-ocean-coast-s1e32.mp3}
+          - {id: 52, audio: docs/audio/ai-ace-salsa-dance-s1e32.mp3}
+          - {id: 53, audio: docs/audio/ai-ace-breeze-beach-s1e32.mp3}
+          - {id: 54, audio: docs/audio/ai-ace-rio-bounce-s1e35.mp3}
+          - {id: 55, audio: docs/audio/ai-ace-carnival-bay-s1e37.mp3}
+          - {id: 56, audio: docs/audio/ai-ace-digital-dash-s1e40.mp3}
+          - {id: 57, audio: docs/audio/ai-ace-laser-signal-s1e43.mp3}
+          - {id: 58, audio: docs/audio/ai-ace-future-core-s1e26.mp3}
+          - {id: 59, audio: docs/audio/ai-ace-plasma-space-s1e28.mp3}
+          - {id: 60, audio: docs/audio/ai-ace-cyber-grid-s1e32.mp3}
+          - {id: 61, audio: docs/audio/ai-ace-neon-wave-s1e24.mp3}
+          - {id: 62, audio: docs/audio/ai-ace-quantum-drive-s1e32.mp3}
+          - {id: 63, audio: docs/audio/ai-ace-pulse-loop-s1e42.mp3}
+          - {id: 64, audio: docs/audio/ai-ace-circuit-dash-s1e30.mp3}
+          - {id: 65, audio: docs/audio/ai-ace-electric-signal-s1e40.mp3}
+          - {id: 66, audio: docs/audio/ai-ace-binary-core-s1e32.mp3}
+          - {id: 67, audio: docs/audio/ai-ace-royal-gate-s1e42.mp3}
+          - {id: 68, audio: docs/audio/ai-ace-copper-march-s1e36.mp3}
+          - {id: 69, audio: docs/audio/ai-ace-grand-square-s1e22.mp3}
+          - {id: 70, audio: docs/audio/ai-ace-spark-parade-s1e36.mp3}
+          - {id: 71, audio: docs/audio/ai-ace-victory-procession-s1e28.mp3}
+          - {id: 72, audio: docs/audio/ai-ace-parade-road-s1e31.mp3}
+          - {id: 73, audio: docs/audio/ai-ace-liberty-cadence-s2e32.mp3}
+          - {id: 74, audio: docs/audio/ai-ace-golden-park-s1e38.mp3}
+          - {id: 75, audio: docs/audio/ai-ace-morning-gate-s2e32.mp3}
+          - {id: 76, audio: docs/audio/ai-ace-banner-march-s1e39.mp3}
+          - {id: 77, audio: docs/audio/ai-ace-slick-strut-s1e42.mp3}
+          - {id: 78, audio: docs/audio/ai-ace-quiet-rain-s2e27.mp3}
+          - {id: 79, audio: docs/audio/ai-ace-night-cruise-s1e41.mp3}
+          - {id: 80, audio: docs/audio/ai-ace-starlight-jump-s1e42.mp3}
+          - {id: 81, audio: docs/audio/ai-ace-funky-signal-s1e40.mp3}
+          - {id: 82, audio: docs/audio/ai-ace-starlit-waltz-s2e32.mp3}
+          - {id: 83, audio: docs/audio/ai-ace-sunset-highway-s1e38.mp3}
+          - {id: 84, audio: docs/audio/ai-ace-pop-rocket-s1e42.mp3}
+          - {id: 85, audio: docs/audio/ai-ace-winter-moon-s1e26.mp3}
+          - {id: 86, audio: docs/audio/ai-ace-bass-parade-s1e42.mp3}
+          - {id: 87, audio: docs/audio/ai-ace-glass-city-s1e43.mp3}
+          - {id: 88, audio: docs/audio/ai-ace-sparkle-line-s1e37.mp3}
+          - {id: 89, audio: docs/audio/ai-ace-pixel-zone-s1e33.mp3}
+          - {id: 90, audio: docs/audio/ai-ace-tiny-run-s1e22.mp3}
+          - {id: 91, audio: docs/audio/ai-ace-power-dungeon-s1e36.mp3}
+          - {id: 92, audio: docs/audio/ai-ace-turbo-quest-s1e32.mp3}
+          - {id: 93, audio: docs/audio/ai-ace-retro-castle-s1e32.mp3}
+          - {id: 94, audio: docs/audio/ai-ace-arcade-jump-s1e32.mp3}
+          - {id: 95, audio: docs/audio/ai-ace-level-world-s1e43.mp3}
+          - {id: 96, audio: docs/audio/ai-ace-bonus-game-s1e32.mp3}
+          - {id: 97, audio: docs/audio/ai-ace-bit-zone-s1e48.mp3}
+          - {id: 98, audio: docs/audio/ai-ace-rainbow-run-s1e32.mp3}
+          - {id: 99, audio: docs/audio/ai-ace-secret-dungeon-s1e43.mp3}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            docs/index.html
+            docs/audio/manifest.json
+            docs/audio/sync.mp3
+            tests/perf-clean.cjs
+            ${{ matrix.audio }}
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-package-lock playwright-core@1.51.1
+      - run: |
+          export CHROME_BIN="$(command -v google-chrome)"
+          status=0
+          for phase in worker; do
+            echo "PHASE $phase"
+            PHASE=$phase node tests/perf-clean.cjs || status=1
+          done
+          exit "$status"
+        env:
+          TRACK: ${{ matrix.id }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pair-${{ matrix.id }}
+          path: perf-*.json
