@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 199,
+  "title": "Grand Finale",
+  "genre": "march",
+  "label": "マーチ",
+  "icon": "🎺",
+  "bpm": 124,
+  "key": "D major",
+  "lead": "horns",
+  "seconds": 83,
+  "caption": "Triumphant festival march with full brass, snare, cymbals and a soaring trumpet melody, at 124 BPM in D major, 4/4. A clear, memorable horns plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 19948,
+ "try_": 1,
+ "generate_seconds": 2612,
+ "report": {
+  "file": "ai-ace-grand-finale.mp3",
+  "bpm": 125,
+  "bars": 43,
+  "start_bar": 0,
+  "offset": -0.78,
+  "salience": 2.23,
+  "salience_median": 1.11,
+  "duration": 88.56,
+  "peak": 0.83176,
+  "empty_bars": 0,
+  "charts": {
+   "Grand Finale Easy": 153,
+   "Grand Finale Normal": 153,
+   "Grand Finale": 198
+  },
+  "tempo_wander_ms": 0.95,
+  "pulse": 4.48
+ }
+}

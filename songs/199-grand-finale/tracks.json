@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Grand Finale Easy",
+  "bpm": 125,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-grand-finale.mp3",
+  "peak": 0.83176,
+  "duration": 88.56
+ },
+ {
+  "title": "Grand Finale Normal",
+  "bpm": 125,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-grand-finale.mp3",
+  "peak": 0.83176,
+  "duration": 88.56
+ },
+ {
+  "title": "Grand Finale",
+  "bpm": 125,
+  "bars": 43,
+  "swing": 0.5,
+  "file": "ai-ace-grand-finale.mp3",
+  "peak": 0.83176,
+  "duration": 88.56
+ }
+]
