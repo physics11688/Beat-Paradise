@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 136,
+  "title": "Harbor Drive",
+  "genre": "citypop",
+  "label": "シティポップ",
+  "icon": "🌃",
+  "bpm": 104,
+  "key": "B-flat major",
+  "lead": "alto saxophone",
+  "seconds": 99,
+  "caption": "Mellow seaside city pop with chorus guitar, Rhodes, soft synth strings and a laid-back groove, at 104 BPM in B-flat major, 4/4. A clear, memorable alto saxophone plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ "seed": 13636,
+ "try_": 1,
+ "generate_seconds": 4290,
+ "report": {
+  "file": "ai-ace-harbor-drive.mp3",
+  "bpm": 104,
+  "bars": 42,
+  "start_bar": 1,
+  "offset": 0.876,
+  "salience": 2.66,
+  "salience_median": 0.88,
+  "duration": 102.9231,
+  "peak": 0.82224,
+  "empty_bars": 4,
+  "charts": {
+   "Harbor Drive Easy": 58,
+   "Harbor Drive Normal": 114,
+   "Harbor Drive": 167
+  },
+  "tempo_wander_ms": 0.75,
+  "pulse": 2.6
+ }
+}
