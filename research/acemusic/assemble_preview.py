@@ -562,6 +562,19 @@ KIHON3_BARS = [
 KIHON_EASY = {"dq": "qq", "syn": "qq", "e3": "qq", "e3b": "qq", "qa": "h", "qe": "qq", "sa": "er", "se": "e", "sen": "er", "s2": "e", "s": "e", "s3": "e", "s3b": "e", "sk": "e", "sr": "e_", "ss": "er", "dot": "e", "t": "t", "tr": "q", "t2": "t2", "t_": "er"}
 
 
+KIHON4_BARS = [  # slow (about 76): the first Kihon's basics, with room for sixteenths
+    # 1: 基本の4つ、そして逆順
+    "q q q q", "e e e e", "t t t t", "s s s s", "s s s s", "t t t t", "e e e e", "q q q q",
+    # 2: 休符入り、同じ順と逆順
+    "q qr q qr", "e er e er", "t tr t tr", "s sr s sr", "s ss s sr", "t t_ t tr", "e e_ er e", "qr q qr q",
+    # 3: 1拍ずつ切り替え
+    "q e t s", "s t e q", "e s t q", "t q s e", "q dot q dot", "e s3 e s3b", "t2 t2 e e", "sk sk q q",
+    # 4: いろんなパターン
+    "dot e t s", "s3 s3b t2 q", "er sk t q", "sr dot e_ t", "t s er dot", "s3b t2 s er", "e t s3 dot", "s t e q",
+]
+KIHON_PLANS = {"Kihon": KIHON_BARS, "Kihon 2": KIHON2_BARS, "Kihon 3": KIHON3_BARS, "Kihon 4": KIHON4_BARS}
+
+
 def kihon_charts(nbars, plan=None):
     """The practice song's chart, the same for every level but Easy: the four basic notes one bar
     each and back (quarter, eighth, triplet, sixteenth), then with rests, then one beat of each
@@ -917,8 +930,8 @@ def main():
         tail = tr["duration"] - zero - starts[-1] * p  # music the mp3 holds after its last bar
         end, fade_at, fade = song_end(score, b0, starts, first, lead, p, tail, half)
         charts = {k: v[lead:end] for k, v in charts.items()}
-        if title in ("Kihon", "Kihon 2", "Kihon 3"):  # designed practice charts, not the recording's
-            charts = kihon_charts(end - lead, {"Kihon": KIHON_BARS, "Kihon 2": KIHON2_BARS, "Kihon 3": KIHON3_BARS}[title])
+        if title in KIHON_PLANS:  # designed practice charts, not the recording's
+            charts = kihon_charts(end - lead, KIHON_PLANS[title])
         name = tr["file"].replace(".mp3", f"-s{lead + 1}e{end}o{round(zero * 1000)}.mp3")  # a new name: the game caches by name
         dur, peak = trim_audio(folder / tr["file"], dest / "audio" / name, zero + starts[lead] * p,
                                fade_at=fade_at - starts[lead] * p, fade=fade,
@@ -947,21 +960,25 @@ def main():
             (dest / "audio" / old_file).unlink(missing_ok=True)
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
-    keep = [i for i, st in enumerate(stages) if st["title"] not in ("Kihon", "Kihon 2", "Kihon 3")]  # v0.85's 200 songs
+    keep = [i for i, st in enumerate(stages) if st["title"] not in KIHON_PLANS]  # v0.85's 200 songs
     order = [keep[i] for i in spread_genres([stages[i] for i in keep])]  # the v0.74-v0.85 order
     extra = sorted((i for i in range(len(stages)) if i not in keep), key=lambda i: stages[i]["title"])  # Kihon, Kihon 2
     order += extra
     placed = [stages[i] for i in order]
     k2 = [j for j, st in enumerate(placed) if st["title"] == "Kihon 2"]
     k3 = [j for j, st in enumerate(placed) if st["title"] == "Kihon 3"]
-    # the v0.86 order (Kihon 2 and 3 are last in placed, so the indices agree)
-    new86 = shuffled_order([st for st in placed if st["title"] not in ("Kihon 2", "Kihon 3")])
+    k4 = [j for j, st in enumerate(placed) if st["title"] == "Kihon 4"]
+    # the v0.86 order (Kihon 2, 3 and 4 are last in placed, so the indices agree)
+    new86 = shuffled_order([st for st in placed if st["title"] not in ("Kihon 2", "Kihon 3", "Kihon 4")])
     mid = new86[:1] + k2 + new86[1:]  # v0.88: Kihon 2 second
-    new = new86[:1] + k2 + k3 + new86[1:]  # Kihon 3 third
-    # saved scores move by place: v74, v86, kihon2, kihon3, each from the order before it; each
-    # call is inserted before the previous one, so the last step is called first
+    v91 = new86[:1] + k2 + k3 + new86[1:]  # v0.91: Kihon 3 third
+    new = new86[:1] + k2 + k3 + k4 + new86[1:]  # Kihon 4 fourth
+    # saved scores move by place: v74, v86, kihon2, kihon3, kihon4, each from the order before it;
+    # each call is inserted before the previous one, so the last step is called first
+    if k4:
+        html = reorder_records(html, [v91.index(i) if i in v91 else 999 for i in new], "kihon4")
     if k3:
-        html = reorder_records(html, [mid.index(i) if i in mid else 999 for i in new], "kihon3")
+        html = reorder_records(html, [mid.index(i) if i in mid else 999 for i in v91], "kihon3")
     if k2:  # only once the song is in, or the flag would be set before there is anything to move
         html = reorder_records(html, [new86.index(i) if i in new86 else 999 for i in mid], "kihon2")
     html = reorder_records(html, [i if i < len(keep) else 999 for i in new86], "v86")
