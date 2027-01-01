@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 202,
+  "title": "Kihon 2",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "🌤️",
+  "bpm": 95,
+  "key": "G major",
+  "lead": "bright synth",
+  "seconds": 70,
+  "caption": "Bright, refreshing, feel-good instrumental J-pop with a sunny, uplifting mood, sparkling piano, bright electric guitar, warm bass and tight, clear pop drums with a steady hi-hat on every eighth note, at 95 BPM in G major, 4/4. A clear, catchy bright synth lead plays a cheerful, singable melody, with a short intro, a verse and a big, open chorus. Steady tempo, no tempo changes. Instrumental, no vocals."
+ },
+ "seed": 20263,
+ "try_": 1,
+ "generate_seconds": 1727,
+ "report": {
+  "file": "ai-ace-kihon-2.mp3",
+  "bpm": 192,
+  "bars": 48,
+  "start_bar": 0,
+  "offset": -0.457,
+  "salience": 3.38,
+  "salience_median": 1.14,
+  "duration": 66.0,
+  "peak": 0.81283,
+  "empty_bars": 0,
+  "charts": {
+   "Kihon 2 Easy": 98,
+   "Kihon 2 Normal": 171,
+   "Kihon 2": 193
+  },
+  "tempo_wander_ms": 2.12,
+  "pulse": 3.47
+ }
+}
