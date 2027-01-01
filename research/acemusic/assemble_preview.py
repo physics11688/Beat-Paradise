@@ -531,10 +531,21 @@ KIHON_BARS = [
     # 4: いろんなパターン
     "dot dot e er", "t2 q t2 t", "sk s3b sr q", "er er t tr", "s3 dot t2 e", "ss e_ t s", "dot sk s3 t", "s t s q",
 ]
+KIHON2_BARS = [
+    # 1: 付点・シンコペーション・16分の組み合わせ・3連の変形を、1小節ずつ
+    "q dot q dot", "dot dot dot dot", "s3 s3 s3 s3", "s3b s3b s3b s3b",
+    "sk sk sk sk", "t2 t2 t2 t2", "tr tr tr tr", "er er er er",
+    # 2: 2種類を交互に
+    "dot s3 dot s3b", "sk q sk q", "t2 t q t", "er dot er sk",
+    "s3b t2 s3 q", "ss er ss er", "t_ t2 t_ q", "dot sk s3b q",
+    # 3: 1拍ずつ全部ちがう
+    "q sk t2 s3", "er dot t s3b", "sk sk t2 t_", "dot dot er e",
+    "s3 t2 sk er", "t_ dot s3b t2", "sk s3 t2 dot", "e t2 sk q",
+]
 KIHON_EASY = {"s": "e", "s3": "e", "s3b": "e", "sk": "e", "sr": "e_", "ss": "er", "dot": "e", "t": "t", "tr": "q", "t2": "t2", "t_": "er"}
 
 
-def kihon_charts(nbars):
+def kihon_charts(nbars, plan=None):
     """The practice song's chart, the same for every level but Easy: the four basic notes one bar
     each and back (quarter, eighth, triplet, sixteenth), then with rests, then one beat of each
     per bar, then mixed; repeated from part 3 until the song ends, which closes on a whole note."""
@@ -544,7 +555,8 @@ def kihon_charts(nbars):
             for d, h in KIHON_BEATS[KIHON_EASY.get(name, name) if easy else name]:
                 out.append([d, h, 0, 0])
         return out
-    specs = [KIHON_BARS[j] if j < len(KIHON_BARS) else KIHON_BARS[16 + (j - len(KIHON_BARS)) % 16] for j in range(nbars)]
+    plan = plan or KIHON_BARS
+    specs = [plan[j] if j < len(plan) else plan[16 + (j - len(plan)) % (len(plan) - 16)] for j in range(nbars)]
     specs[-1] = None
     make = lambda easy: [bar(sp, easy) if sp else [[4, 1, 0, 0]] for sp in specs]  # noqa: E731
     hard = make(False)
@@ -882,8 +894,8 @@ def main():
         tail = tr["duration"] - zero - starts[-1] * p  # music the mp3 holds after its last bar
         end, fade_at, fade = song_end(score, b0, starts, first, lead, p, tail, half)
         charts = {k: v[lead:end] for k, v in charts.items()}
-        if title == "Kihon":
-            charts = kihon_charts(end - lead)  # a designed practice chart, not the recording's
+        if title in ("Kihon", "Kihon 2"):  # designed practice charts, not the recording's
+            charts = kihon_charts(end - lead, KIHON_BARS if title == "Kihon" else KIHON2_BARS)
         name = tr["file"].replace(".mp3", f"-s{lead + 1}e{end}o{round(zero * 1000)}.mp3")  # a new name: the game caches by name
         dur, peak = trim_audio(folder / tr["file"], dest / "audio" / name, zero + starts[lead] * p,
                                fade_at=fade_at - starts[lead] * p, fade=fade,
@@ -912,12 +924,18 @@ def main():
             (dest / "audio" / old_file).unlink(missing_ok=True)
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
-    keep = [i for i, st in enumerate(stages) if st["title"] != "Kihon"]  # v0.85's 200 songs
+    keep = [i for i, st in enumerate(stages) if st["title"] not in ("Kihon", "Kihon 2")]  # v0.85's 200 songs
     order = [keep[i] for i in spread_genres([stages[i] for i in keep])]  # the v0.74-v0.85 order
-    order += [i for i in range(len(stages)) if i not in keep]
+    extra = sorted((i for i in range(len(stages)) if i not in keep), key=lambda i: stages[i]["title"])  # Kihon, Kihon 2
+    order += extra
     placed = [stages[i] for i in order]
-    new = shuffled_order(placed)
-    html = reorder_records(html, [i if i < len(keep) else 999 for i in new], "v86")  # runs after v74 (inserted before it)
+    k2 = [j for j, st in enumerate(placed) if st["title"] == "Kihon 2"]
+    new86 = shuffled_order([st for st in placed if st["title"] != "Kihon 2"])  # the v0.86 order (Kihon 2 is last in placed)
+    new = new86[:1] + k2 + new86[1:]  # Kihon 2 second (v0.88)
+    # saved scores move by place: v74 then v86 then v88; each call is inserted before the previous one
+    if k2:  # only once Kihon 2 is in, or the flag would be set before there is anything to move
+        html = reorder_records(html, [new86.index(i) if i in new86 else 999 for i in new], "kihon2")
+    html = reorder_records(html, [i if i < len(keep) else 999 for i in new86], "v86")
     html = reorder_records(html, order, "v74")
     stages = level_by_place([placed[i] for i in new])
     stages = [samba_two_four(st) for st in stages]
