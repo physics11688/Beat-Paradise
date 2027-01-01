@@ -1828,6 +1828,15 @@
       "file": "ai-ace-kihon-3-s1e39o-3.mp3",
       "peak": 0.80353,
       "duration": 84.048
+    },
+    {
+      "title": "Kihon 4",
+      "bpm": 76.1935,
+      "bars": 24,
+      "swing": 0.56,
+      "file": "ai-ace-kihon-4-s1e24o297.mp3",
+      "peak": 0.82224,
+      "duration": 81.528
     }
   ]
 }
