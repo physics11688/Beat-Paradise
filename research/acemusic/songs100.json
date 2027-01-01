@@ -2456,13 +2456,13 @@
  {
   "id": 204,
   "title": "Kihon 4",
-  "genre": "pop",
-  "label": "ポップ",
-  "icon": "🌤️",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🎧",
   "bpm": 76,
-  "key": "C major",
-  "lead": "bright synth",
+  "key": "A minor",
+  "lead": "electric piano",
   "seconds": 80,
-  "caption": "A very slow, calm, gentle instrumental pop ballad at a slow 76 BPM (one beat every 0.8 seconds) in C major, 4/4, warm, bright and peaceful. Very simple, sparse drums: kick on beat 1, snare on beats 2 and 4, soft hi-hat quarter notes, no busy fills. Warm bass on beat 1, soft piano chords and a slow, singable bright synth melody with long notes. Short intro, verse and a wide, open chorus. Slow tempo throughout: not fast, not upbeat, no double-time feel, no tempo changes. Instrumental, no vocals."
+  "caption": "A slow, deep, groovy instrumental neo-soul and hip-hop groove at 76 BPM in A minor, 4/4: a head-nodding pocket you feel in your body. Tight, punchy drums with a crisp snare on beats 2 and 4, a syncopated kick, busy sixteenth-note hi-hats with open-hat accents and snare ghost notes; a funky, syncopated, rhythmic bass line; choppy muted guitar and stabbing electric piano chords on the off-beats. A catchy, rhythmic electric piano and synth riff as the melody, with a short intro, a verse and a big chorus. Slow tempo but full of rhythm and groove, steady, no tempo changes, no double-time. Instrumental, no vocals."
  }
 ]
