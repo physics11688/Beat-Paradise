@@ -680,11 +680,11 @@
     {
       "title": "Morning Gate",
       "bpm": 110.0228,
-      "bars": 32,
+      "bars": 31,
       "swing": 0.5,
-      "file": "ai-ace-morning-gate-s1e32o34.mp3",
-      "peak": 0.83176,
-      "duration": 71.016
+      "file": "ai-ace-morning-gate-s2e32o34.mp3",
+      "peak": 0.82224,
+      "duration": 68.832
     },
     {
       "title": "Banner March",
@@ -1801,6 +1801,15 @@
       "file": "ai-ace-encore-s1e40o4.mp3",
       "peak": 0.79433,
       "duration": 77.688
+    },
+    {
+      "title": "Kihon",
+      "bpm": 124.041,
+      "bars": 28,
+      "swing": 0.5,
+      "file": "ai-ace-kihon-s1e28o15.mp3",
+      "peak": 0.79433,
+      "duration": 60.216
     }
   ]
 }

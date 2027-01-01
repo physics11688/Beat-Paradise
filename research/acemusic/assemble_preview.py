@@ -520,6 +520,8 @@ KIHON_BEATS = {  # one beat each: (duration, hit)
     "s": [(.25, 1)] * 4, "s3": [(.25, 1), (.25, 1), (.5, 1)], "s3b": [(.5, 1), (.25, 1), (.25, 1)],
     "sk": [(.25, 1), (.5, 1), (.25, 1)], "dot": [(.75, 1), (.25, 1)], "sr": [(.25, 1), (.25, 0), (.25, 1), (.25, 1)],
     "ss": [(.25, 0), (.25, 1), (.25, 1), (.25, 1)],
+    "sa": [(.75, 0), (.25, 1)], "se": [(.25, 0), (.75, 1)], "sen": [(.25, 0), (.25, 1), (.5, 0)],
+    "s2": [(.25, 1), (.25, 0), (.5, 1)],
 }
 KIHON_BARS = [
     # 1: 基本の4つ、そして逆順
@@ -542,7 +544,18 @@ KIHON2_BARS = [
     "q sk t2 s3", "er dot t s3b", "sk sk t2 t_", "dot dot er e",
     "s3 t2 sk er", "t_ dot s3b t2", "sk s3 t2 dot", "e t2 sk q",
 ]
-KIHON_EASY = {"s": "e", "s3": "e", "s3b": "e", "sk": "e", "sr": "e_", "ss": "er", "dot": "e", "t": "t", "tr": "q", "t2": "t2", "t_": "er"}
+KIHON3_BARS = [
+    # 1: 16分とそのウラ（ファンクの基本）
+    "s s s s", "sr sr sr sr", "ss ss ss ss", "sa sa sa sa",
+    "se se se se", "sk sk sk sk", "dot dot dot dot", "q sa q sa",
+    # 2: 組み合わせ
+    "s sr ss s", "e sa e sa", "dot se dot se", "sk s3b sk q",
+    "ss sa ss q", "s3 sr s3b er", "se sk se s", "q sa er q",
+    # 3: ファンクのリフ
+    "s3 sa sr dot", "ss dot sa s3b", "sk sa s3 se", "dot sr se s3",
+    "sa ss sk dot", "s sa se q", "sr s3b sa sk", "dot sa s2 s",
+]
+KIHON_EASY = {"sa": "er", "se": "e", "sen": "er", "s2": "e", "s": "e", "s3": "e", "s3b": "e", "sk": "e", "sr": "e_", "ss": "er", "dot": "e", "t": "t", "tr": "q", "t2": "t2", "t_": "er"}
 
 
 def kihon_charts(nbars, plan=None):
@@ -867,7 +880,7 @@ def main():
         score = (folder / "score.abc").read_text(encoding="utf-8")
         # The score's own tempo counts the beat, even when ACE wrote twice the asked tempo: a fast
         # swing (Lemon Street, 200) swings at that beat. half=2 would count it in half time.
-        half = 1
+        half = (fit or {}).get("half", 1)  # 2: ACE wrote twice the asked tempo and the song is counted at half
         bpm /= half
         b0 = 4. * meta["report"].get("start_bar", 0) / half  # score beat at the start of the remake's mp3
         starts, first = song_bars(score, b0, 4 * len(new[2]["bars"]) / half, half)
@@ -894,8 +907,8 @@ def main():
         tail = tr["duration"] - zero - starts[-1] * p  # music the mp3 holds after its last bar
         end, fade_at, fade = song_end(score, b0, starts, first, lead, p, tail, half)
         charts = {k: v[lead:end] for k, v in charts.items()}
-        if title in ("Kihon", "Kihon 2"):  # designed practice charts, not the recording's
-            charts = kihon_charts(end - lead, KIHON_BARS if title == "Kihon" else KIHON2_BARS)
+        if title in ("Kihon", "Kihon 2", "Kihon 3"):  # designed practice charts, not the recording's
+            charts = kihon_charts(end - lead, {"Kihon": KIHON_BARS, "Kihon 2": KIHON2_BARS, "Kihon 3": KIHON3_BARS}[title])
         name = tr["file"].replace(".mp3", f"-s{lead + 1}e{end}o{round(zero * 1000)}.mp3")  # a new name: the game caches by name
         dur, peak = trim_audio(folder / tr["file"], dest / "audio" / name, zero + starts[lead] * p,
                                fade_at=fade_at - starts[lead] * p, fade=fade,
@@ -924,17 +937,23 @@ def main():
             (dest / "audio" / old_file).unlink(missing_ok=True)
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
-    keep = [i for i, st in enumerate(stages) if st["title"] not in ("Kihon", "Kihon 2")]  # v0.85's 200 songs
+    keep = [i for i, st in enumerate(stages) if st["title"] not in ("Kihon", "Kihon 2", "Kihon 3")]  # v0.85's 200 songs
     order = [keep[i] for i in spread_genres([stages[i] for i in keep])]  # the v0.74-v0.85 order
     extra = sorted((i for i in range(len(stages)) if i not in keep), key=lambda i: stages[i]["title"])  # Kihon, Kihon 2
     order += extra
     placed = [stages[i] for i in order]
     k2 = [j for j, st in enumerate(placed) if st["title"] == "Kihon 2"]
-    new86 = shuffled_order([st for st in placed if st["title"] != "Kihon 2"])  # the v0.86 order (Kihon 2 is last in placed)
-    new = new86[:1] + k2 + new86[1:]  # Kihon 2 second (v0.88)
-    # saved scores move by place: v74 then v86 then v88; each call is inserted before the previous one
-    if k2:  # only once Kihon 2 is in, or the flag would be set before there is anything to move
-        html = reorder_records(html, [new86.index(i) if i in new86 else 999 for i in new], "kihon2")
+    k3 = [j for j, st in enumerate(placed) if st["title"] == "Kihon 3"]
+    # the v0.86 order (Kihon 2 and 3 are last in placed, so the indices agree)
+    new86 = shuffled_order([st for st in placed if st["title"] not in ("Kihon 2", "Kihon 3")])
+    mid = new86[:1] + k2 + new86[1:]  # v0.88: Kihon 2 second
+    new = new86[:1] + k2 + k3 + new86[1:]  # Kihon 3 third
+    # saved scores move by place: v74, v86, kihon2, kihon3, each from the order before it; each
+    # call is inserted before the previous one, so the last step is called first
+    if k3:
+        html = reorder_records(html, [mid.index(i) if i in mid else 999 for i in new], "kihon3")
+    if k2:  # only once the song is in, or the flag would be set before there is anything to move
+        html = reorder_records(html, [new86.index(i) if i in new86 else 999 for i in mid], "kihon2")
     html = reorder_records(html, [i if i < len(keep) else 999 for i in new86], "v86")
     html = reorder_records(html, order, "v74")
     stages = level_by_place([placed[i] for i in new])

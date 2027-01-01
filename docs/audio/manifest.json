@@ -1807,9 +1807,18 @@
       "bpm": 107.6561,
       "bars": 28,
       "swing": 0.5,
-      "file": "ai-ace-kihon-s1e28o-97.mp3",
+      "file": "ai-ace-kihon-s1e28o1297.mp3",
       "peak": 0.80353,
-      "duration": 68.448
+      "duration": 67.536
+    },
+    {
+      "title": "Kihon 2",
+      "bpm": 96.2526,
+      "bars": 24,
+      "swing": 0.5,
+      "file": "ai-ace-kihon-2-s1e24o84.mp3",
+      "peak": 0.73282,
+      "duration": 65.88
     }
   ]
 }
