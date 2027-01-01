@@ -121,12 +121,12 @@
     },
     {
       "title": "Candy Garden",
-      "bpm": 110.36,
+      "bpm": 110.3187,
       "bars": 30,
       "swing": 0.5,
-      "file": "ai-ace-candy-garden-s1e30o159.mp3",
+      "file": "ai-ace-candy-garden-s1e30o146.mp3",
       "peak": 0.81283,
-      "duration": 69.768
+      "duration": 69.792
     },
     {
       "title": "Morning Radio",
@@ -158,11 +158,11 @@
     {
       "title": "Rainbow Steps",
       "bpm": 113.9901,
-      "bars": 30,
+      "bars": 29,
       "swing": 0.5,
-      "file": "ai-ace-rainbow-steps-s1e30o5.mp3",
+      "file": "ai-ace-rainbow-steps-s2e30o5.mp3",
       "peak": 0.79433,
-      "duration": 67.536
+      "duration": 65.448
     },
     {
       "title": "Happy Cafe",
@@ -221,11 +221,11 @@
     {
       "title": "Electric Run",
       "bpm": 127.9934,
-      "bars": 32,
+      "bars": 31,
       "swing": 0.5,
-      "file": "ai-ace-electric-run-s1e32o0.mp3",
+      "file": "ai-ace-electric-run-s2e32o0.mp3",
       "peak": 0.81283,
-      "duration": 61.224
+      "duration": 59.352
     },
     {
       "title": "Wild City",
@@ -553,12 +553,12 @@
     },
     {
       "title": "Neon Wave",
-      "bpm": 123.9959,
+      "bpm": 123.9126,
       "bars": 24,
       "swing": 0.5,
-      "file": "ai-ace-neon-wave-s1e24o3.mp3",
+      "file": "ai-ace-neon-wave-s1e24o-12.mp3",
       "peak": 0.81283,
-      "duration": 50.472
+      "duration": 50.52
     },
     {
       "title": "Quantum Drive",
@@ -589,12 +589,12 @@
     },
     {
       "title": "Electric Signal",
-      "bpm": 125.0018,
+      "bpm": 124.9709,
       "bars": 40,
       "swing": 0.5,
-      "file": "ai-ace-electric-signal-s1e40o6.mp3",
-      "peak": 0.77625,
-      "duration": 80.784
+      "file": "ai-ace-electric-signal-s1e40o-3.mp3",
+      "peak": 0.78524,
+      "duration": 80.808
     },
     {
       "title": "Binary Core",
@@ -634,12 +634,12 @@
     },
     {
       "title": "Spark Parade",
-      "bpm": 128.9253,
+      "bpm": 128.888,
       "bars": 36,
       "swing": 0.5,
-      "file": "ai-ace-spark-parade-s1e36o1.mp3",
-      "peak": 0.80353,
-      "duration": 70.896
+      "file": "ai-ace-spark-parade-s1e36o-9.mp3",
+      "peak": 0.8414,
+      "duration": 70.92
     },
     {
       "title": "Victory Procession",
@@ -680,11 +680,11 @@
     {
       "title": "Morning Gate",
       "bpm": 110.0228,
-      "bars": 32,
+      "bars": 31,
       "swing": 0.5,
-      "file": "ai-ace-morning-gate-s1e32o34.mp3",
-      "peak": 0.83176,
-      "duration": 71.016
+      "file": "ai-ace-morning-gate-s2e32o34.mp3",
+      "peak": 0.82224,
+      "duration": 68.832
     },
     {
       "title": "Banner March",
@@ -706,12 +706,12 @@
     },
     {
       "title": "Quiet Rain",
-      "bpm": 72.0178,
+      "bpm": 71.9904,
       "bars": 26,
       "swing": 0.5,
-      "file": "ai-ace-quiet-rain-s2e27o14.mp3",
-      "peak": 0.82224,
-      "duration": 87.888
+      "file": "ai-ace-quiet-rain-s2e27o-4.mp3",
+      "peak": 0.81283,
+      "duration": 87.912
     },
     {
       "title": "Night Cruise",
@@ -799,7 +799,7 @@
       "bpm": 139.9967,
       "bars": 37,
       "swing": 0.5,
-      "file": "ai-ace-sparkle-line-s1e37o-3.mp3",
+      "file": "ai-ace-sparkle-line-s1e37o23.mp3",
       "peak": 0.74131,
       "duration": 67.008
     },
@@ -913,12 +913,12 @@
     },
     {
       "title": "Volt Runner",
-      "bpm": 128.0084,
+      "bpm": 127.9662,
       "bars": 36,
       "swing": 0.5,
-      "file": "ai-ace-volt-runner-s1e36o7.mp3",
-      "peak": 0.79433,
-      "duration": 71.4
+      "file": "ai-ace-volt-runner-s1e36o-4.mp3",
+      "peak": 0.80353,
+      "duration": 71.424
     },
     {
       "title": "Brick Lane Groove",
@@ -1003,12 +1003,12 @@
     },
     {
       "title": "Copacabana Run",
-      "bpm": 106.4166,
+      "bpm": 106.4404,
       "bars": 37,
       "swing": 0.5,
-      "file": "ai-ace-copacabana-run-s1e37o157.mp3",
-      "peak": 0.77625,
-      "duration": 88.128
+      "file": "ai-ace-copacabana-run-s1e37o166.mp3",
+      "peak": 0.76736,
+      "duration": 88.104
     },
     {
       "title": "Rio Window",
@@ -1111,12 +1111,12 @@
     },
     {
       "title": "Coconut Radio",
-      "bpm": 89.1387,
+      "bpm": 89.165,
       "bars": 37,
       "swing": 0.5,
-      "file": "ai-ace-coconut-radio-s1e37o190.mp3",
-      "peak": 0.85114,
-      "duration": 104.832
+      "file": "ai-ace-coconut-radio-s1e37o204.mp3",
+      "peak": 0.8414,
+      "duration": 104.784
     },
     {
       "title": "Block Party",
@@ -1471,12 +1471,12 @@
     },
     {
       "title": "Funk Factory",
-      "bpm": 109.9519,
+      "bpm": 109.8922,
       "bars": 40,
       "swing": 0.5,
-      "file": "ai-ace-funk-factory-s1e40o-11.mp3",
-      "peak": 0.82224,
-      "duration": 91.848
+      "file": "ai-ace-funk-factory-s1e40o-34.mp3",
+      "peak": 0.80353,
+      "duration": 91.896
     },
     {
       "title": "Royal Parade",
@@ -1554,10 +1554,10 @@
       "title": "Salsa Moon",
       "bpm": 96.5534,
       "bars": 43,
-      "swing": 0.5,
-      "file": "ai-ace-salsa-moon-s1e43o14.mp3",
-      "peak": 0.81283,
-      "duration": 112.416
+      "swing": 0.69,
+      "file": "ai-ace-salsa-moon-s1e43o-118.mp3",
+      "peak": 0.77625,
+      "duration": 112.536
     },
     {
       "title": "Shibuya Night",
@@ -1696,12 +1696,12 @@
     },
     {
       "title": "Starfield",
-      "bpm": 130.0025,
+      "bpm": 130.0337,
       "bars": 42,
       "swing": 0.5,
-      "file": "ai-ace-starfield-s1e42o9.mp3",
-      "peak": 0.81283,
-      "duration": 83.568
+      "file": "ai-ace-starfield-s1e42o19.mp3",
+      "peak": 0.80353,
+      "duration": 83.544
     },
     {
       "title": "Pixel Hero",

@@ -52,8 +52,8 @@
   "zero_ms": -2.76
  },
  "Candy Garden": {
-  "bpm": 110.36,
-  "zero_ms": 158.708
+  "bpm": 110.3187,
+  "zero_ms": 146.492
  },
  "Morning Radio": {
   "bpm": 107.0804,
@@ -244,8 +244,8 @@
   "zero_ms": -2.09
  },
  "Neon Wave": {
-  "bpm": 123.9959,
-  "zero_ms": 3.155
+  "bpm": 123.9126,
+  "zero_ms": -12.45
  },
  "Quantum Drive": {
   "bpm": 141.1839,
@@ -260,8 +260,8 @@
   "zero_ms": 0.46
  },
  "Electric Signal": {
-  "bpm": 125.0018,
-  "zero_ms": 6.13
+  "bpm": 124.9709,
+  "zero_ms": -3.366
  },
  "Binary Core": {
   "bpm": 142.6292,
@@ -312,8 +312,8 @@
   "zero_ms": -5.79
  },
  "Quiet Rain": {
-  "bpm": 72.0178,
-  "zero_ms": 13.844
+  "bpm": 71.9904,
+  "zero_ms": -3.936
  },
  "Blue River": {
   "bpm": 76.0059,
@@ -404,8 +404,8 @@
   "zero_ms": -30.915
  },
  "Spark Parade": {
-  "bpm": 128.9253,
-  "zero_ms": 0.53
+  "bpm": 128.888,
+  "zero_ms": -9.168
  },
  "Slick Strut": {
   "bpm": 105.7579,
@@ -437,7 +437,7 @@
  },
  "Sparkle Line": {
   "bpm": 139.9967,
-  "zero_ms": -3.195
+  "zero_ms": 22.52
  },
  "Glass City": {
   "bpm": 103.6558,
@@ -476,8 +476,8 @@
   "zero_ms": 107.295
  },
  "Volt Runner": {
-  "bpm": 128.0084,
-  "zero_ms": 7.33
+  "bpm": 127.9662,
+  "zero_ms": -3.801
  },
  "Brick Lane Groove": {
   "bpm": 103.277,
@@ -516,8 +516,8 @@
   "zero_ms": -114.375
  },
  "Copacabana Run": {
-  "bpm": 106.4166,
-  "zero_ms": 157.072
+  "bpm": 106.4404,
+  "zero_ms": 166.418
  },
  "Rio Window": {
   "bpm": 128.0137,
@@ -560,8 +560,8 @@
   "zero_ms": 4.47
  },
  "Coconut Radio": {
-  "bpm": 89.1387,
-  "zero_ms": 189.638
+  "bpm": 89.165,
+  "zero_ms": 204.349
  },
  "Block Party": {
   "bpm": 102.0,
@@ -724,8 +724,8 @@
   "zero_ms": -7.64
  },
  "Funk Factory": {
-  "bpm": 109.9519,
-  "zero_ms": -10.645
+  "bpm": 109.8922,
+  "zero_ms": -34.357
  },
  "Royal Parade": {
   "bpm": 110.6495,
@@ -761,7 +761,7 @@
  },
  "Salsa Moon": {
   "bpm": 96.5534,
-  "zero_ms": 14.075
+  "zero_ms": -118.225
  },
  "Shibuya Night": {
   "bpm": 110.5458,
@@ -824,8 +824,8 @@
   "zero_ms": -3.9
  },
  "Starfield": {
-  "bpm": 130.0025,
-  "zero_ms": 9.41
+  "bpm": 130.0337,
+  "zero_ms": 18.726
  },
  "Pixel Hero": {
   "bpm": 148.6443,

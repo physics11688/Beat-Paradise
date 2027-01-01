@@ -592,9 +592,9 @@ def split_bar_2_4(bar):
 
 
 def samba_two_four(stage):
-    """サンバは2/4拍子: every 4/4 bar of a samba chart becomes two 2/4 bars (the game takes each
+    """サンバとマーチは2/4拍子: every 4/4 bar of a samba or march chart becomes two 2/4 bars (the game takes each
     bar's length from its notes), and the swinging-bar list follows the new bar numbers."""
-    if stage.get("genre") != "samba":
+    if stage.get("genre") not in ("samba", "march"):
         return stage
     split = lambda bars: [x for bar in bars for x in split_bar_2_4(bar)]
     stage = dict(stage, bars=split(stage["bars"]), levels={k: split(v) for k, v in stage["levels"].items()})
@@ -616,7 +616,9 @@ def play_ui(html):
         ("$('title').textContent=stages[i].title;",
          "$('title').textContent=stages[i].title;$('title').style.fontSize=stages[i].title.length>14?'clamp(14px,3.8vw,18px)':stages[i].title.length>8?'clamp(15px,4.3vw,20px)':'';"
          "$('playNext').disabled=i>=stages.length-1;"),
-        ("if(tie&&k>0){const px=base+positions[k-1]*w;", "if(tie){const px=k>0?base+positions[k-1]*w:base-16;"),
+        ("+rhythmGlyphs(bars[j],x,j,w,map.bars[j].positions);",
+         "+rhythmGlyphs(bars[j],x,j,w,map.bars[j].positions)+(j>0&&bars[j][0]&&bars[j][0][3]?(()=>{const pp=map.bars[j-1].positions,"
+         "px=scoreX(map.starts[j-1],w)+pp[bars[j-1].length-1]*w,qx=x+map.bars[j].positions[0]*w;return '<path class=\"note-tie\" d=\"M'+(px+4)+' 65 Q'+((px+qx)/2)+' 81 '+(qx-4)+' 65\" fill=\"none\" stroke=\"#262330\" stroke-width=\"1.5\"/>'})():'');"),
         ('<text x="27" y="56" font-size="19" font-weight="bold">4</text><text x="27" y="75" font-size="19" font-weight="bold">4</text>',
          '<text x="27" y="56" font-size="19" font-weight="bold">\'+meterTop()+\'</text><text x="27" y="75" font-size="19" font-weight="bold">\'+meterBot()+\'</text>'),
         ("prev=j?barBeats(st,j-1):4;", "prev=j?barBeats(st,j-1):barBeats(st,0);"),
@@ -629,6 +631,8 @@ def play_ui(html):
          "$('stop').onclick=()=>{stop();draw();};$('playNext').onclick=()=>{if(stage>=stages.length-1)return;stop();setStage(stage+1);draw()};"),
         ("st.bars.length*4*p)", "totalBeats(st)*p)"),
         ("x.bars===st.bars.length", "x.bars*4===totalBeats(st)"),
+        ('<html lang="ja">', '<html lang="ja" translate="no" class="notranslate">'),
+        ("</head>", '<meta name="google" content="notranslate"></head>'),
         ("if(Math.abs(beat-4)>1e-8)throw Error('4/4小節の音価が不正: '+beat);",
          "if(beat<=0||Math.abs(beat*4-Math.round(beat*4))>1e-8)throw Error('小節の音価が不正: '+beat);"),
         ("(4+st.bars.length*4)*p", "(4+totalBeats(st))*p"),

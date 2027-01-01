@@ -160,8 +160,10 @@ def tap_bars(taps, n, grid=.5):
                 v = 3                            # dotted half
             elif t % 2 == 0 and gap >= 2 and t + 2 <= size:
                 v = 2                            # half, on beats 1 and 3
-            elif t % .5 == 0 and gap >= 1.5 and t + 1.5 <= size and (t % 1 == 0 or t + 1.5 <= 2 or t >= 2):
-                v = 1.5                          # dotted quarter (an off-beat one stays inside its half bar)
+            elif t % .5 == 0 and gap >= 1.5 and t + 1.5 <= size and (t % 1 == 0 or t + 1.5 <= 2 or t >= 2) \
+                    and (t % 1 or gap < 2):
+                v = 1.5                          # dotted quarter (an off-beat one stays inside its half bar;
+                                                 # on a beat only when the next tap comes on its "and")
             elif t % 1 == 0 and gap >= 1:
                 v = 1
             elif t % 1 == 0 and gap >= .75:
@@ -496,40 +498,80 @@ def _densify_hard(taps, starts, drums, ok, bpm):
     return out
 
 
-def percussion_taps(starts, drums, ok, bpm, straight=True):
-    """パーカス: a drummer's chart for sticks on a pad: busy, but it breathes like music.
-    The band's accents decide every bar: eighths where the band is quiet (under 40 % of the bar's
-    strongest attack) are rests, sixteenth doubles land where the drums hit hard. Each bar keeps at
-    least one rest, and the second bar of every four-bar phrase leaves a whole beat silent (its
-    weakest beat, not beat 1), so the phrase has a breath before it builds again. The last beat
-    of a phrase is a fill (four sixteenths, or two eighths on swung or fast songs), and beat 1
-    after it lands on the accent."""
-    sixteenths = straight and 15 / bpm >= .075
-    out = []
-    for b in range(len(starts) - 1):
+# Rhythm cells for パーカス, from the straight 4/4 patterns of the rhythm dictionary at
+# marimba.tokyo (rhythm-dictionary.html, Lv.1-Lv.2: 8ths, 16ths, dotted 8th + 16th, off-beats,
+# syncopations, ties over the beat). Hits in beats from the start of the cell.
+PERC_BEAT_CELLS = [(), (0,), (0.5,), (0, 0.5), (0, 0.75), (0.25, 0.75), (0.5, 0.75), (0, 0.25, 0.5), (0, 0.25, 0.75), (0, 0.5, 0.75), (0, 0.25, 0.5, 0.75)]
+PERC_TWO_BEAT_CELLS = [(0.0,), (0.0, 0.5), (0, 1), (0, 1.5), (0.5, 1.0), (0.5, 1.5), (1, 1.5), (1.5, 1.75), (0, 0.5, 1.0), (0, 0.5, 1.5), (0, 1, 1.5), (0, 1.5, 1.75), (0, 0.25, 0.5, 1.5), (0, 0.5, 1.0, 1.5), (0, 0.5, 1.5, 1.75), (0, 0.75, 1.0, 1.75), (0.25, 0.75, 1.25, 1.75), (0, 0.25, 0.5, 0.75, 1.0), (0, 0.25, 0.5, 1.0, 1.25, 1.5), (0, 0.25, 0.75, 1.0, 1.25, 1.75), (0, 0.5, 0.75, 1.0, 1.5, 1.75)]
+
+
+def _perc_cells(sixteenths):
+    cells = set(PERC_TWO_BEAT_CELLS)
+    for a in PERC_BEAT_CELLS:
+        for b in PERC_BEAT_CELLS:
+            c = tuple(a) + tuple(round(t + 1, 2) for t in b)
+            if c:
+                cells.add(c)
+    if not sixteenths:
+        cells = {c for c in cells if all(t % .5 == 0 for t in c)}
+    return sorted(cells)
+
+
+def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, fill=False, max_hits=99, dotted=0., target=None):
+    """Taps chosen two beats at a time from rhythm cells: each half-bar takes the cell whose hits
+    best match the band's attacks `st` (a hit under `thr` of the bar's strongest attack costs),
+    with a bonus for hits on the melody's taps and for off-beat hits (`offbeat`, for a bouncing
+    chart). Beat 1 of a bar is always hit. A cell used in the last two half-bars, or too often in
+    the song, loses out. `breath`: the second bar of every four-bar phrase keeps one quiet
+    half-bar (at most two hits); `fill`: the last half-bar of a phrase prefers a busy cell."""
+    mel = set(melody)
+    out, recent, used = [], [], {}
+    nb = len(starts) - 1
+    limit = max(3, int(.12 * nb * 2))
+    cells = [c for c in cells if len(c) <= max_hits]
+    for b in range(nb):
         s0, size = starts[b], starts[b + 1] - starts[b]
-        eighths = [s0 + k * .5 for k in range(int(round(size * 2))) if ok(s0 + k * .5)]
-        if not eighths:
+        grid = [s0 + k * .25 for k in range(int(round(size * 4)))]
+        if not any(ok(t) for t in grid):
             continue
-        st = {t: drums(t) for t in eighths}
-        top = max(st.values()) or 1.
-        ts = {t for t in eighths if t == s0 or st[t] >= .4 * top}
-        if sixteenths:
-            dbl = sorted((t + .25 for t in eighths if t in ts and t + .25 < s0 + size and ok(t + .25)
-                          and drums(t + .25) >= .55 * top), key=lambda t: -drums(t))
-            ts |= set(dbl[:3])
-        fill_bar = b % 4 == 3 and size >= 2
-        if b % 4 == 1 and size >= 3:  # a breath: the weakest beat (not beat 1) is silent
-            beat = min((s0 + k for k in range(1, int(size))), key=lambda t: drums(t) + drums(t + .5))
-            ts = {t for t in ts if not beat <= t < beat + 1}
-        elif not fill_bar and len(ts) >= 2 * size:  # never a bar without any rest
-            ts.discard(min((t for t in ts if t != s0), key=drums))
-        if fill_bar:
-            last = s0 + size - 1
-            fill = [last + k * .25 for k in range(4)] if sixteenths and 15 / bpm >= .09 else [last, last + .5]
-            ts = {t for t in ts if t < last} | {t for t in fill if ok(t)}
-        out += sorted(ts)
+        top = max((st(t) for t in grid if ok(t)), default=0.) or 1.
+        halves = [s0 + h for h in range(0, int(round(size)), 2)]
+        quiet = None
+        if breath and b % 4 == 1 and len(halves) > 1:
+            quiet = min(range(1, len(halves)), key=lambda h: sum(st(t) for t in grid if halves[h] <= t < halves[h] + 2))
+        for hi, h0 in enumerate(halves):
+            room = min(2., s0 + size - h0)
+            best, score = None, -1e9
+            for c in cells:
+                if c[-1] >= room or (hi == 0 and c[0] != 0) or not all(ok(h0 + t) for t in c):
+                    continue
+                sc = sum(st(h0 + t) / top - thr + (.25 if h0 + t in mel else 0.) + (offbeat if t % 1 else 0.)
+                         + (dotted if t % 1 == .75 and t - .75 in c else 0.)  # dotted 8th + 16th: a bounce
+                         for t in c) - (.6 if len(c) >= 7 else 0.)
+                if target is not None:
+                    sc -= .45 * max(0., len(c) - target)  # the level's density
+                if quiet == hi:
+                    sc -= 9 * max(0, len(c) - 2)
+                if fill and b % 4 == 3 and hi == len(halves) - 1:
+                    sc += .2 * sum(1 for t in c if t >= 1)
+                if c in recent[-2:]:
+                    sc -= .7
+                sc -= .25 * max(0, used.get(c, 0) - limit)
+                if sc > score:
+                    best, score = c, sc
+            if best:
+                out += [h0 + t for t in best]
+                recent.append(best)
+                used[best] = used.get(best, 0) + 1
     return out
+
+
+def percussion_taps(starts, drums, ok, bpm, straight=True):
+    """パーカス: a drummer's chart for sticks on a pad: busy, but it breathes like music. Every two
+    beats take one rhythm cell from the rhythm dictionary (8ths, 16th runs, dotted 8th + 16th,
+    off-beats, syncopations) that best matches where the band hits (see cell_taps)."""
+    sixteenths = straight and 15 / bpm >= .075
+    return cell_taps(starts, drums, ok, _perc_cells(sixteenths), .35, breath=True, fill=True)
 
 
 def dot_rhythms(taps, starts, strength, ok, sixteenths):
@@ -555,11 +597,12 @@ def dot_rhythms(taps, starts, strength, ok, sixteenths):
     return out
 
 
-def fill_rests(taps, starts, st, ok, grid, count):
+def fill_rests(taps, starts, st, ok, grid, count, floor=0.):
     """Where the melody stops for two bars or more while the band keeps playing, the chart would
     rest for whole bars (up to 20+), also through a long intro. Give those bars taps on the band's
     strongest spots: beat 1 and the next strongest positions on `grid`, `count` in a 4/4 bar.
-    Single empty bars, the first bar and near-silent bars stay as rests."""
+    Single empty bars, the first bar and near-silent bars stay as rests. When the whole level has
+    fewer than `floor` taps a bar, every bar is topped up to `count` the same way."""
     by = {}
     for t in taps:
         by.setdefault(bar_of(starts, t), []).append(t)
@@ -570,8 +613,9 @@ def fill_rests(taps, starts, st, ok, grid, count):
     empty = [b for b in range(1, nb) if not by.get(b)]
     es = set(empty)
     out = list(taps)
-    for b in empty:
-        if b - 1 not in es and b + 1 not in es:
+    sparse = len(taps) < floor * nb  # the melody gives too few taps for the level: top every bar up
+    for b in (range(1, nb) if sparse else empty):
+        if not sparse and b - 1 not in es and b + 1 not in es:
             continue
         s0, size = starts[b], starts[b + 1] - starts[b]
         pos = [s0 + k * grid for k in range(int(round(size / grid))) if ok(s0 + k * grid)]
@@ -581,14 +625,55 @@ def fill_rests(taps, starts, st, ok, grid, count):
         if top <= 0 or top < .3 * loud:
             continue
         cand = sorted((t for t in pos if st(t) >= .3 * top), key=lambda t: -st(t))
-        pick = [s0] if s0 in pos else []
+        have, need = set(by.get(b, [])), max(1, round(count * size / 4))
+        if len(have) >= need:
+            continue
+        pick = [s0] if s0 in pos and s0 not in have else []
+        cand = [t for t in cand if t not in have]
         for t in cand:
-            if len(pick) >= max(1, round(count * size / 4)):
+            if len(have) + len(pick) >= need:
                 break
             if t not in pick:
                 pick.append(t)
         out += pick
     return sorted(out)
+
+
+def diversify(taps, starts, st, ok, grid, share=.15):
+    """No rhythm all over the song: once a bar's taps repeat a rhythm that already fills `share` of
+    the song's bars (at least twice), its weakest tap other than beat 1 moves to the strongest free
+    spot on `grid` (by the band's attacks `st`) that makes a rhythm not yet used that often."""
+    by = {}
+    for t in taps:
+        by.setdefault(bar_of(starts, t), []).append(t)
+    nb = len(starts) - 1
+    limit = max(2, int(share * nb))
+    used, out = {}, []
+    for b in range(nb):
+        s0, size = starts[b], starts[b + 1] - starts[b]
+        ts = sorted(by.get(b, []))
+        key = lambda xs: (round(size, 3),) + tuple(round(t - s0, 3) for t in xs)
+        if ts and used.get(key(ts), 0) >= limit:
+            free = [s0 + k * grid for k in range(int(round(size / grid)))]
+            free = [t for t in free if t not in ts and ok(t)]
+            movable = sorted((t for t in ts if t != s0), key=st)
+            best = None
+            if free and movable:
+                top = max(st(t) for t in free) or 1.
+                for weak in movable[:2]:
+                    for t in sorted((t for t in free if st(t) >= .25 * top), key=lambda t: -st(t)):
+                        alt = sorted(set(ts) - {weak} | {t})
+                        if used.get(key(alt), 0) < limit:
+                            best = alt
+                            break
+                    if best:
+                        break
+            if best:
+                ts = best
+        if ts:
+            used[key(ts)] = used.get(key(ts), 0) + 1
+        out += ts
+    return out
 
 
 def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, straight=True):
@@ -599,11 +684,17 @@ def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, s
     if strength is not None:
         ok = audible or (lambda t: True)
         fs = drums or strength
-        for k, grid, count in (("easy", 1, 2), ("normal", .5, 3), ("hard", .5, 4)):
+        for k, grid, count, floor in (("easy", 1, 2, 1.5), ("normal", .5, 3, 2.2), ("hard", .5, 4, 0.)):
             if k in taps:
-                taps[k] = fill_rests(taps[k], starts, fs, ok, grid, count)
+                taps[k] = fill_rests(taps[k], starts, fs, ok, grid, count, floor)
         if drums is not None:
-            taps["hard"] = _densify_hard(taps["hard"], starts, drums, ok, bpm)
+            six = straight and 15 / bpm >= .1
+            cells = _perc_cells(six)
+            eighth = [c for c in cells if all(t % .5 == 0 for t in c)]
+            # Normal and Hard bounce: dictionary cells led by the melody and the band, off-beats favoured
+            taps["normal"] = cell_taps(starts, drums, ok, eighth, .5, taps["normal"], offbeat=.1, max_hits=3, target=1.1)
+            taps["hard"] = cell_taps(starts, drums, ok, cells, .45, taps["hard"], offbeat=.1, max_hits=5, dotted=.25,
+                                     target=2.4)
             taps["perc"] = percussion_taps(starts, drums, ok, bpm, straight)
         for k in ("easy", "normal", "hard", "perc"):
             if k in taps:
@@ -612,6 +703,9 @@ def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, s
         for k, step in (("easy", 1), ("normal", .5), ("hard", .5), ("perc", .25 if straight else .5)):
             if k in taps:
                 taps[k] = vary_runs(taps[k], starts, drums if k == "perc" and drums else strength, step, audible)
+        for k, grid in (("easy", 1), ("normal", .5)):
+            if k in taps:
+                taps[k] = diversify(taps[k], starts, drums or strength, ok, grid)
     return {k: tap_bars(v, starts, .25 if k in ("hard", "perc") else .5) for k, v in taps.items()}
 
 
