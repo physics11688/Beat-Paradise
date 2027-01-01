@@ -711,7 +711,7 @@ def play_ui(html):
          "if(beat<=0||Math.abs(beat*4-Math.round(beat*4))>1e-8)throw Error('小節の音価が不正: '+beat);"),
         ("(4+st.bars.length*4)*p", "(4+totalBeats(st))*p"),
         ("</body>",
-         "<style id=\"play-ui\">body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,select{-webkit-user-select:auto;user-select:auto}button{touch-action:manipulation}#points{white-space:nowrap;font-size:clamp(18px,6.4vw,30px)!important}"
+         "<style id=\"play-ui\">#results summary{font-weight:800;color:#2b1248;cursor:pointer;font-size:15px}.pa-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}.pa-tile{background:#fff;border:3px solid #2b1248;border-radius:14px;padding:8px 4px;text-align:center;box-shadow:0 3px 0 #2b1248;color:#2b1248}.pa-tile small{display:block;font-size:11px;font-weight:700;color:#7a6890}.pa-tile b{display:block;font-size:15px;margin:2px 0}.pa-tile span{font-size:11px;font-weight:700}.pa-h{font-weight:800;margin:12px 0 4px;color:#2b1248}.pa-row{display:grid;grid-template-columns:4em 1fr 2.8em 3.4em;align-items:center;gap:6px;margin:5px 0;font-size:13px;font-weight:800;color:#2b1248}.pa-row small{font-size:11px;color:#7a6890}.pa-bar{height:14px;background:#f1e8f8;border-radius:99px;overflow:hidden;border:2px solid #2b1248}.pa-bar i{display:block;height:100%}.pa-tip{background:#fff3b0;border:3px dashed #ffb300;border-radius:14px;padding:8px 10px;font-weight:800;color:#2b1248;margin:10px 0;font-size:14px}.pa-tech{display:block;white-space:pre-line;font-size:10px;color:#8a7a9c;margin-top:6px}.pa-chip{display:inline-block;color:#fff;border-radius:99px;padding:4px 12px;font-weight:800}.pa-chip2{display:inline-block;background:#fff;border:2px solid #2b1248;color:#2b1248;border-radius:99px;padding:2px 10px;font-weight:800;font-size:13px}body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,select{-webkit-user-select:auto;user-select:auto}button{touch-action:manipulation}#points{white-space:nowrap;font-size:clamp(18px,6.4vw,30px)!important}"
          "#playNext{flex:none;margin-left:8px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;min-height:0}"
          "#title{line-height:1.3!important;padding-bottom:.08em;white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#chapter{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;font-size:11px}"
          "g[data-tied]{opacity:.45}</style></body>"),
@@ -733,6 +733,29 @@ def play_ui(html):
         ("<h2>音楽に乗って、リズムを刻もう！</h2><p>流れてくる楽譜に合わせて叩くリズムゲーム。</p>",
          "<h2>吹奏楽部のための<br>リズム練習ゲーム</h2><p>楽譜のリズムを読んで、伴奏に合わせて叩こう。4分・8分・3連符・16分・付点・シンコペーションを、曲で楽しく身につける。</p>"),
         ("<p>まずは First Steps がおすすめ。</p>", "<p>まずは1曲目の Kihon で、4分・8分・3連符・16分を1小節ずつ確かめよう。</p>"),
+        # results: readable 早い/遅い plot and a pop analysis (tendency, steadiness, per-rhythm score, a tip)
+        ("""let svg='<rect x="144" y="12" width="32" height="45" rx="4" fill="#55d9b5" opacity=".2"/><path d="M160 8V60" stroke="#ffe293" stroke-dasharray="3 3"/>';""",
+         """let svg='<rect x="10" y="10" width="134" height="50" rx="8" fill="#58c8ff" opacity=".18"/><rect x="176" y="10" width="134" height="50" rx="8" fill="#ff5f9e" opacity=".16"/><rect x="144" y="10" width="32" height="50" rx="6" fill="#3fe0bd" opacity=".35"/><path d="M160 6V62" stroke="#2b1248" stroke-width="1.2" stroke-dasharray="3 3"/>';"""),
+        ("""fill="'+(Math.abs(n.error)<=10?'#73e4c4':'#f4a4ad')+'" opacity=".8"/>'""",
+         """fill="'+(Math.abs(n.error)<=10?'#12b48c':n.error<0?'#1f8fd6':'#f0407f')+'" stroke="#fff" stroke-width=".8"/>'"""),
+        ("""svg+='<g fill="#ddd1ef" font-size="10"><text x="10" y="75">早い</text><text x="160" y="75" text-anchor="middle">0 ms</text><text x="310" y="75" text-anchor="end">遅い</text></g>';""",
+         """svg+='<g font-size="12" font-weight="800"><text x="12" y="76" fill="#1f8fd6">◀ 早い</text><text x="160" y="76" text-anchor="middle" fill="#0e8f70">ジャスト</text><text x="308" y="76" text-anchor="end" fill="#f0407f">遅い ▶</text></g>';"""),
+        ("plot.innerHTML=svg;", "plot.innerHTML=svg;popAnalysis(r,hits,miss,mean,sd);"),
+        ('<p id="timingSummary" style="margin:8px 0;font-size:14px"></p><details><summary>詳しい演奏分析</summary><p id="result"></p></details>',
+         '<p id="timingSummary" style="margin:8px 0;font-size:14px"></p><details open><summary>🎵 演奏分析</summary><div id="result"></div></details>'),
+        ("function finish(){", "function popAnalysis(r,hits,miss,mean,sd){const tech=$('result').textContent;"
+         "const cat=n=>{const f=((n.timeBeat%1)+1)%1,e=x=>Math.abs(f-x)<.02;return e(0)||e(1)?'表拍':e(.5)?'ウラ拍':e(1/3)||e(2/3)?'3連符':e(.25)||e(.75)?'16分':'その他'};"
+         "const C={};for(const n of r.targets){const k=cat(n),c=C[k]=C[k]||{n:0,ok:0,good:0,err:0};c.n++;if(n.state===1){c.ok++;c.err+=n.error;if(Math.abs(n.error)<=25)c.good++}}"
+         "const col={'表拍':'#3fe0bd','ウラ拍':'#58c8ff','3連符':'#b07cff','16分':'#ff5f9e','その他':'#ffb347'};let rows='',weak=null;"
+         "for(const k of['表拍','ウラ拍','3連符','16分','その他']){const c=C[k];if(!c||c.n<3)continue;const p=Math.round(c.good/c.n*100),m=c.ok?c.err/c.ok:0;if(!weak||p<weak.p)weak={k,p};"
+         "rows+='<div class=\"pa-row\"><span>'+k+'</span><span class=\"pa-bar\"><i style=\"width:'+p+'%;background:'+col[k]+'\"></i></span><b>'+p+'%</b><small>'+(c.ok?(Math.abs(m)<8?'ジャスト':m<0?'早め':'遅め'):'—')+'</small></div>'}"
+         "const h=hits.length,tw=!h?['—','']:mean>10?['🐢 遅れぎみ','#f0407f']:mean<-10?['🐇 急ぎぎみ','#1f8fd6']:['🎯 ジャスト','#0e8f70'];"
+         "const st=!h?'—':sd<15?'💎 バッチリ':sd<30?'👍 安定':sd<50?'🌊 少しゆれる':'🌀 ゆれ大';"
+         "const tip=weak&&weak.p<80?weak.k+'がちょっと苦手みたい。'+(weak.k==='3連符'||weak.k==='16分'?'1曲目の Kihon で練習しよう！':'カウントを数えながら叩いてみよう。'):mean>10?'少し遅れぎみ。楽譜を先読みして、音より先に準備しよう。':mean<-10?'少し急ぎぎみ。心の中で「1と2と」を数えよう。':'いい感じ！ 次は「レベルアップ」に挑戦しよう。';"
+         "$('timingSummary').innerHTML=h?'<span class=\"pa-chip\" style=\"background:'+tw[1]+'\">'+tw[0]+' '+(mean>=0?'+':'')+mean.toFixed(0)+' ms</span> <span class=\"pa-chip2\">叩けた '+h+' / '+r.targets.length+'</span>':'有効な打撃なし';"
+         "$('result').innerHTML='<div class=\"pa-tiles\"><div class=\"pa-tile\"><small>タイミング</small><b style=\"color:'+tw[1]+'\">'+tw[0]+'</b><span>平均 '+(h?(mean>=0?'+':'')+mean.toFixed(0)+' ms':'—')+'</span></div><div class=\"pa-tile\"><small>安定度</small><b>'+st+'</b><span>ゆれ '+(h?sd.toFixed(0)+' ms':'—')+'</span></div><div class=\"pa-tile\"><small>ミス</small><b>'+(miss+r.extra===0?'✨ 0':'❌ '+(miss+r.extra))+'</b><span>見逃し '+miss+' · 余分 '+r.extra+'</span></div></div>'"
+         "+(rows?'<div class=\"pa-h\">リズム別 ぴったり率</div>'+rows:'')+'<div class=\"pa-tip\">💡 '+tip+'</div><small class=\"pa-tech\"></small>';$('result').querySelector('.pa-tech').textContent=tech}"
+         "function finish(){"),
     ]:
         assert html.count(a) == 1, a
         html = html.replace(a, b)
