@@ -2452,5 +2452,17 @@
   "lead": "brass section",
   "seconds": 80,
   "caption": "Bright, fun, feel-good instrumental funk with a tight, syncopated groove: crisp funk drums with ghost notes on the snare and sixteenth-note hi-hats, a slapping, popping electric bass, choppy wah rhythm guitar, punchy brass-section stabs and warm Rhodes, at 80 BPM in E minor, 4/4. A clear, catchy brass section plays the main riff and melody, with a short intro, a verse and a big chorus. Steady tempo, no tempo changes, no half-time feel. Instrumental, no vocals."
+ },
+ {
+  "id": 204,
+  "title": "Kihon 4",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "🌤️",
+  "bpm": 80,
+  "key": "C major",
+  "lead": "bright synth",
+  "seconds": 80,
+  "caption": "Slow, relaxed, warm and bright instrumental pop at a slow 80 BPM (one beat every 0.75 seconds) in C major, 4/4, with a laid-back, sunny, hopeful mood. Clear, simple drums: kick on beats 1 and 3, snare on beats 2 and 4, a soft hi-hat on every eighth note, warm bass, gentle electric piano and clean guitar. A clear, singable bright synth melody, with a short intro, a verse and a big, open chorus. Slow tempo throughout, steady, no tempo changes, no double-time, no half-time feel. Instrumental, no vocals."
  }
 ]
