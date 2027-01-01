@@ -2416,5 +2416,17 @@
   "lead": "oboe",
   "seconds": 80,
   "caption": "Euphoric pop finale with big drums, bright synths, piano chords and a joyful lead, at 130 BPM in B-flat major, 4/4. A clear, memorable oboe plays the main melody all the way through, with an intro, a verse, a pre-chorus and a big chorus. Instrumental, no vocals."
+ },
+ {
+  "id": 201,
+  "title": "Kihon",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "🥁",
+  "bpm": 120,
+  "key": "E minor",
+  "lead": "synth",
+  "seconds": 64,
+  "caption": "Cool, driving instrumental pop-rock for drum practice, with punchy tight drums, a steady closed hi-hat on every eighth note, a strong kick on beats 1 and 3, a snare backbeat on 2 and 4, a funky electric bass and crisp rhythm guitar, at 120 BPM in E minor, 4/4. A clear, catchy synth lead plays the main melody, with a short intro, a verse and a big chorus. Steady tempo, no tempo changes. Instrumental, no vocals."
  }
 ]
