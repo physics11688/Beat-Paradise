@@ -622,7 +622,7 @@ def play_ui(html):
         ('<text x="27" y="56" font-size="19" font-weight="bold">4</text><text x="27" y="75" font-size="19" font-weight="bold">4</text>',
          '<text x="27" y="56" font-size="19" font-weight="bold">\'+meterTop()+\'</text><text x="27" y="75" font-size="19" font-weight="bold">\'+meterBot()+\'</text>'),
         ("prev=j?barBeats(st,j-1):4;", "prev=j?barBeats(st,j-1):barBeats(st,0);"),
-        ("function setStage(i){", "function meterTop(){const n=barBeats(stages[stage],0);return Number.isInteger(n)?n:n*2}"
+        ("function setStage(i){", "function isTrip(d){return Math.abs(d-1/3)<1e-6||Math.abs(d-2/3)<1e-6}function meterTop(){const n=barBeats(stages[stage],0);return Number.isInteger(n)?n:n*2}"
          "function meterBot(){return Number.isInteger(barBeats(stages[stage],0))?4:8}function setStage(i){"),
         ("g==='custom'?'My Music':g.toUpperCase()", "g==='custom'?'My Music':(GJ[g]||g.toUpperCase())"),
         ('<p id="status" role="status">準備完了</p></div>',
@@ -631,6 +631,15 @@ def play_ui(html):
          "$('stop').onclick=()=>{stop();draw();};$('playNext').onclick=()=>{if(stage>=stages.length-1)return;stop();setStage(stage+1);draw()};"),
         ("st.bars.length*4*p)", "totalBeats(st)*p)"),
         ("x.bars===st.bars.length", "x.bars*4===totalBeats(st)"),
+        # triplets (1/3 and 2/3 of a beat): drawn as beamed eighths / quarters with a 3 above
+        ("if(![.25,.5,.75,1,1.5,2,3,4].includes(dur)||", "if(![.25,.5,.75,1,1.5,2,3,4].includes(dur)&&!isTrip(dur)||"),
+        ("flags=dur===.25?2:dur===.5||dur===.75?1:0;", "flags=dur===.25?2:dur===.5||dur===.75||Math.abs(dur-1/3)<1e-6?1:0;"),
+        ("const label=dur===.25?'16分':", "const label=Math.abs(dur-1/3)<1e-6?'3連8分':Math.abs(dur-2/3)<1e-6?'3連4分':dur===.25?'16分':"),
+        ("const flags=d===.25||d===.5||d===.75;", "const flags=d===.25||d===.5||d===.75||Math.abs(d-1/3)<1e-6;"),
+        ("if(!nh||![.25,.5,.75].includes(nd))return false;", "if(!nh||(![.25,.5,.75].includes(nd)&&Math.abs(nd-1/3)>1e-6))return false;"),
+        ("  if(d===1)return '<path d=\"M'+(x-2)+' 38l8 12", "  if(d===1||Math.abs(d-2/3)<1e-6)return '<path d=\"M'+(x-2)+' 38l8 12"),
+        ("  beat+=dur;\n }\n flush();",
+         "  if(isTrip(dur)&&Math.abs(beat-Math.round(beat))<1e-6){let e=k,bb=beat;while(e+1<bar.length&&bb+bar[e][0]<Math.round(beat)+1-1e-6){bb+=bar[e][0];e++}const x2=base+positions[e]*w+5,xm=(x+x2)/2;out.push('<g data-tuplet=\"3\"><path d=\"M'+(x-1)+' 20V15H'+(xm-6)+'M'+(xm+6)+' 15H'+(x2+6)+'V20\" fill=\"none\" stroke=\"#262330\" stroke-width=\"1.2\"/><text x=\"'+xm+'\" y=\"19\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#262330\">3</text></g>')}\n  beat+=dur;\n }\n flush();"),
         ('<html lang="ja">', '<html lang="ja" translate="no" class="notranslate">'),
         ("</head>", '<meta name="google" content="notranslate"></head>'),
         ("if(Math.abs(beat-4)>1e-8)throw Error('4/4小節の音価が不正: '+beat);",
@@ -759,7 +768,8 @@ def main():
             drums = lambda t, d0=strength, sw=swing: (d0(t // 1 + sw) if t % 1 == .5 else 0. if t % .5 else d0(t))  # noqa: E731
         taps = audio_taps(harm, starts)  # the charts follow the recording, not ACE's score
         charts = level_charts(taps, starts, bpm, audible_beats(folder / tr["file"], bpm, start=zero), harm,
-                              drums=drums, straight=swing <= .5)
+                              drums=drums, straight=swing <= .5,
+                              triplets=meta["song"]["genre"] not in ("samba", "latin", "bossa"))
         lead = lead_rest_bars(charts)  # whole bars of rest at the start are cut, with their audio
         p = 60 / bpm
         tail = tr["duration"] - zero - starts[-1] * p  # music the mp3 holds after its last bar

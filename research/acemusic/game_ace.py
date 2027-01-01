@@ -133,7 +133,7 @@ def tap_bars(taps, n, grid=.5):
     starts = bar_starts(n)
     by_bar = [[] for _ in range(len(starts) - 1)]
     for t in sorted(set(taps)):
-        if t % grid or not 0 <= t < starts[-1]:
+        if (t % grid and not is_triplet(t)) or not 0 <= t < starts[-1]:
             raise ValueError(f"tap {t} is off the {'eighth' if grid == .5 else 'sixteenth'}-note grid")
         i = bar_of(starts, t)
         by_bar[i].append(t - starts[i])
@@ -145,8 +145,21 @@ def tap_bars(taps, n, grid=.5):
             row.append([carry, 1, 0, 1]); cur = carry
         carry = 0.
         nb = next((by_bar[j][0] + starts[j] - starts[i] for j in range(i + 1, len(by_bar)) if by_bar[j]), None)
+        trip = {int(t // 1 + 1e-9) for t in ts if is_triplet(t)}
         for k, t in enumerate(ts):
+            if t < cur - 1e-9:
+                continue  # inside a triplet beat already written
             row += _rests(cur, t)
+            if int(t // 1 + 1e-9) in trip and abs(t % 1) < 1e-6:  # a triplet beat
+                hits = {round((u - t) * 3) for u in ts if t - 1e-9 <= u < t + 1 - 1e-9}
+                if hits == {0, 2}:
+                    row += [[2 * T3, 1, 0, 0], [T3, 1, 0, 0]]  # タータ
+                elif hits == {0, 1}:
+                    row += [[T3, 1, 0, 0], [2 * T3, 1, 0, 0]]
+                else:
+                    row += [[T3, int(h in hits), 0, 0] for h in range(3)]
+                cur = t + 1
+                continue
             nxt = ts[k + 1] if k + 1 < len(ts) else size
             if t % 1 == .5 and nxt - t >= 1.5 and not (t + 1.5 <= size and (t + 1.5 <= 2 or t >= 2)) \
                     and t + 1.5 <= size:  # off-beat eighth held over the middle of the bar: tie
@@ -505,16 +518,43 @@ PERC_BEAT_CELLS = [(), (0,), (0.5,), (0, 0.5), (0, 0.75), (0.25, 0.75), (0.5, 0.
 PERC_TWO_BEAT_CELLS = [(0.0,), (0.0, 0.5), (0, 1), (0, 1.5), (0.5, 1.0), (0.5, 1.5), (1, 1.5), (1.5, 1.75), (0, 0.5, 1.0), (0, 0.5, 1.5), (0, 1, 1.5), (0, 1.5, 1.75), (0, 0.25, 0.5, 1.5), (0, 0.5, 1.0, 1.5), (0, 0.5, 1.5, 1.75), (0, 0.75, 1.0, 1.75), (0.25, 0.75, 1.25, 1.75), (0, 0.25, 0.5, 0.75, 1.0), (0, 0.25, 0.5, 1.0, 1.25, 1.5), (0, 0.25, 0.75, 1.0, 1.25, 1.75), (0, 0.5, 0.75, 1.0, 1.5, 1.75)]
 
 
-def _perc_cells(sixteenths):
+T3 = 1 / 3
+# 1拍3連符 (dictionary 12) and its long-short タータ (49), one beat each
+TRIPLET_BEAT_CELLS = [(0, T3, 2 * T3), (0, 2 * T3)]
+
+
+def is_triplet(t):
+    f = t % 1
+    return abs(f - T3) < 1e-6 or abs(f - 2 * T3) < 1e-6
+
+
+def _perc_cells(sixteenths, triplets=(), straight_beats=None):
+    """Two-beat cells: the dictionary's two-beat cells plus every pair of its one-beat cells;
+    with `triplets` (one-beat triplet cells) also a triplet beat next to a straight beat."""
     cells = set(PERC_TWO_BEAT_CELLS)
+    beats = [c for c in PERC_BEAT_CELLS if c] if straight_beats is None else straight_beats
+    for tr in triplets:
+        for c in beats + [()]:
+            cells.add(tuple(tr) + tuple(round(t + 1, 2) for t in c))
+            cells.add(tuple(c) + tuple(t + 1 for t in tr))
     for a in PERC_BEAT_CELLS:
         for b in PERC_BEAT_CELLS:
             c = tuple(a) + tuple(round(t + 1, 2) for t in b)
             if c:
                 cells.add(c)
     if not sixteenths:
-        cells = {c for c in cells if all(t % .5 == 0 for t in c)}
+        cells = {c for c in cells if all(t % .5 == 0 or is_triplet(t) for t in c)}
     return sorted(cells)
+
+
+def keep_triplets(taps):
+    """A beat holding a triplet tap is a triplet beat: it keeps only its triplet taps and its
+    downbeat (put back if a later step moved it), so the score can write it as a triplet."""
+    taps = sorted(set(round(t, 9) for t in taps))
+    trip = {int(t // 1 + 1e-9) for t in taps if is_triplet(t)}
+    out = [t for t in taps if int(t // 1 + 1e-9) not in trip or is_triplet(t) or abs(t % 1) < 1e-6]
+    out += [float(b) for b in trip if not any(abs(t - b) < 1e-6 for t in out)]
+    return sorted(out)
 
 
 def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, fill=False, max_hits=99, dotted=0., target=None):
@@ -545,9 +585,11 @@ def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, f
             for c in cells:
                 if c[-1] >= room or (hi == 0 and c[0] != 0) or not all(ok(h0 + t) for t in c):
                     continue
-                sc = sum(st(h0 + t) / top - thr + (.25 if h0 + t in mel else 0.) + (offbeat if t % 1 else 0.)
+                sc = sum(st(h0 + t) / top - thr + (.25 if h0 + t in mel else 0.) + (offbeat if t % 1 and not is_triplet(t) else 0.)
                          + (dotted if t % 1 == .75 and t - .75 in c else 0.)  # dotted 8th + 16th: a bounce
                          for t in c) - (.6 if len(c) >= 7 else 0.)
+                if any(is_triplet(t) for t in c):
+                    sc -= .3  # triplets are the spice, only where the band clearly plays them
                 if target is not None:
                     sc -= .45 * max(0., len(c) - target)  # the level's density
                 if quiet == hi:
@@ -566,12 +608,13 @@ def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, f
     return out
 
 
-def percussion_taps(starts, drums, ok, bpm, straight=True):
+def percussion_taps(starts, drums, ok, bpm, straight=True, triplets=True):
     """パーカス: a drummer's chart for sticks on a pad: busy, but it breathes like music. Every two
     beats take one rhythm cell from the rhythm dictionary (8ths, 16th runs, dotted 8th + 16th,
     off-beats, syncopations) that best matches where the band hits (see cell_taps)."""
     sixteenths = straight and 15 / bpm >= .075
-    return cell_taps(starts, drums, ok, _perc_cells(sixteenths), .35, breath=True, fill=True)
+    trip = TRIPLET_BEAT_CELLS if triplets and straight and 20 / bpm >= .1 else ()
+    return cell_taps(starts, drums, ok, _perc_cells(sixteenths, trip), .35, breath=True, fill=True)
 
 
 def dot_rhythms(taps, starts, strength, ok, sixteenths):
@@ -676,7 +719,7 @@ def diversify(taps, starts, st, ok, grid, share=.15):
     return out
 
 
-def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, straight=True):
+def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, straight=True, triplets=True):
     """Charts for the levels; `n` is a bar count (4/4) or a list of bar starts. With `drums` (the
     full-mix attacks) Hard is made denser and a パーカス (perc) chart is added."""
     starts = bar_starts(n)
@@ -689,13 +732,18 @@ def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, s
                 taps[k] = fill_rests(taps[k], starts, fs, ok, grid, count, floor)
         if drums is not None:
             six = straight and 15 / bpm >= .1
-            cells = _perc_cells(six)
-            eighth = [c for c in cells if all(t % .5 == 0 for t in c)]
+            trip = triplets and straight and 20 / bpm >= .1
+            cells = _perc_cells(six, TRIPLET_BEAT_CELLS if trip else ())
+            eighth = [c for c in _perc_cells(False, TRIPLET_BEAT_CELLS[1:] if trip else ())
+                      if all(t % .5 == 0 or is_triplet(t) for t in c)]
+            plain = [c for c in _perc_cells(False) if all(t % .5 == 0 for t in c)]
+            # Easy: quarters and a few eighths, from the same cells
+            taps["easy"] = cell_taps(starts, drums, ok, plain, .6, taps["easy"], offbeat=.02, max_hits=3, target=1.0)
             # Normal and Hard bounce: dictionary cells led by the melody and the band, off-beats favoured
             taps["normal"] = cell_taps(starts, drums, ok, eighth, .5, taps["normal"], offbeat=.1, max_hits=3, target=1.1)
             taps["hard"] = cell_taps(starts, drums, ok, cells, .45, taps["hard"], offbeat=.1, max_hits=5, dotted=.25,
                                      target=2.4)
-            taps["perc"] = percussion_taps(starts, drums, ok, bpm, straight)
+            taps["perc"] = percussion_taps(starts, drums, ok, bpm, straight, triplets)
         for k in ("easy", "normal", "hard", "perc"):
             if k in taps:
                 st = drums if k in ("hard", "perc") and drums else strength
@@ -706,7 +754,7 @@ def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, s
         for k, grid in (("easy", 1), ("normal", .5)):
             if k in taps:
                 taps[k] = diversify(taps[k], starts, drums or strength, ok, grid)
-    return {k: tap_bars(v, starts, .25 if k in ("hard", "perc") else .5) for k, v in taps.items()}
+    return {k: tap_bars(keep_triplets(v), starts, .25 if k in ("hard", "perc") else .5) for k, v in taps.items()}
 
 
 ACE_TAIL = 6.  # seconds of the song kept after the last charted bar, for its own ending
