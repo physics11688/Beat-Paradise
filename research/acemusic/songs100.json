@@ -2428,5 +2428,17 @@
   "lead": "bright synth",
   "seconds": 64,
   "caption": "Bright, refreshing, feel-good instrumental J-pop with a sunny, uplifting mood, sparkling piano, bright electric guitar, warm bass and tight, clear pop drums with a steady hi-hat on every eighth note, at 110 BPM in D major, 4/4. A clear, catchy bright synth lead plays a cheerful, soaring melody, with a short intro, a verse and a big, open chorus. Steady tempo, no tempo changes. Instrumental, no vocals."
+ },
+ {
+  "id": 202,
+  "title": "Kihon 2",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "🌤️",
+  "bpm": 95,
+  "key": "G major",
+  "lead": "bright synth",
+  "seconds": 70,
+  "caption": "Bright, refreshing, feel-good instrumental J-pop with a sunny, uplifting mood, sparkling piano, bright electric guitar, warm bass and tight, clear pop drums with a steady hi-hat on every eighth note, at 95 BPM in G major, 4/4. A clear, catchy bright synth lead plays a cheerful, singable melody, with a short intro, a verse and a big, open chorus. Steady tempo, no tempo changes. Instrumental, no vocals."
  }
 ]
