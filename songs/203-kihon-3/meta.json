@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 203,
+  "title": "Kihon 3",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🕺",
+  "bpm": 80,
+  "key": "E minor",
+  "lead": "brass section",
+  "seconds": 80,
+  "caption": "Bright, fun, feel-good instrumental funk with a tight, syncopated groove: crisp funk drums with ghost notes on the snare and sixteenth-note hi-hats, a slapping, popping electric bass, choppy wah rhythm guitar, punchy brass-section stabs and warm Rhodes, at 80 BPM in E minor, 4/4. A clear, catchy brass section plays the main riff and melody, with a short intro, a verse and a big chorus. Steady tempo, no tempo changes, no half-time feel. Instrumental, no vocals."
+ },
+ "seed": 20369,
+ "try_": 1,
+ "generate_seconds": 2601,
+ "report": {
+  "file": "ai-ace-kihon-3.mp3",
+  "bpm": 120,
+  "bars": 39,
+  "start_bar": 1,
+  "offset": 0.12,
+  "salience": 3.05,
+  "salience_median": 1.54,
+  "duration": 84.0,
+  "peak": 0.83176,
+  "empty_bars": 1,
+  "charts": {
+   "Kihon 3 Easy": 69,
+   "Kihon 3 Normal": 128,
+   "Kihon 3": 220
+  },
+  "tempo_wander_ms": 0.48,
+  "pulse": 4.05
+ }
+}
