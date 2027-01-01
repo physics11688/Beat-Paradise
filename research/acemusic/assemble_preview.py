@@ -537,16 +537,16 @@ KIHON_BARS = [
     # 4: いろんなパターン
     "dot dot e er", "t2 q t2 t", "sk s3b sr q", "er er t tr", "s3 dot t2 e", "ss e_ t s", "dot sk s3 t", "s t s q",
 ]
-KIHON2_BARS = [  # at 192 BPM: 8th notes are the fast ones
-    # 1: 付点4分・シンコペーション・8分の組み合わせ・ウラ拍を、1小節ずつ
-    "q q q q", "e e e e", "dq dq", "syn syn",
-    "e3 e3", "e3b e3b", "er er er er", "h h",
-    # 2: 2種類を交互に
-    "dq qq", "syn qq", "e3 e3b", "er er e e",
-    "dq syn", "qa qa", "t2 t2 t2 t2", "syn h",
-    # 3: いろんな組み合わせ
-    "dq e3", "syn er er", "e3b dq", "q er syn",
-    "e e dq", "qe syn", "t2 t2 dq", "er er e3b",
+KIHON2_BARS = [  # at 192 BPM: 8th notes, the hits swap between on-beat (表) and off-beat (裏)
+    # 1: 表と裏を見つける
+    "e e e e", "e_ e_ e_ e_", "er er er er", "e_ er e_ er",
+    "er e_ er e_", "e_ e_ er er", "er er e_ e_", "e e_ er e",
+    # 2: 表と裏がくるくる入れ替わる
+    "e_ er er e_", "er e_ e_ er", "syn e_ er", "er er syn",
+    "e_ er t2 er", "syn syn", "er e er e_", "e_ e er er",
+    # 3: いろんな入れ替わり
+    "er e_ syn", "e_ er e er", "syn er e_", "er syn e_",
+    "e e_ er er", "er e_ e e_", "t2 er e_ er", "e_ er er e",
 ]
 KIHON3_BARS = [
     # 1: 16分とそのウラ（ファンクの基本）
@@ -888,7 +888,12 @@ def main():
         bpm /= half
         b0 = 4. * meta["report"].get("start_bar", 0) / half  # score beat at the start of the remake's mp3
         starts, first = song_bars(score, b0, 4 * len(new[2]["bars"]) / half, half)
+        if half != int(half):  # a 3:2 count (ACE wrote 120 for an 80 song): 4-beat bars from the measured beat
+            starts = [4. * i for i in range(int((tr["duration"] - zero) * bpm / 240) + 1)]
+            first = 0
         taps = [t / half for t in onsets(new[2])]  # new[2]: the melody onsets
+        if half != int(half):  # a 3:2 count (ACE's 120 for an 80 song): back onto the 16th grid
+            taps = sorted({round(t * 4) / 4 for t in taps})
         taps = [t for t in taps if starts[0] <= t < starts[-1] and t % .25 == 0]
         strength = onset_curve(folder / tr["file"], bpm, start=zero)
         cache = ONSETS / f"{title}.npy"
