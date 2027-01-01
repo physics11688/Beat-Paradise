@@ -2444,13 +2444,13 @@
  {
   "id": 203,
   "title": "Kihon 3",
-  "genre": "pop",
-  "label": "ポップ",
-  "icon": "🌈",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🕺",
   "bpm": 80,
-  "key": "F major",
-  "lead": "bright synth",
+  "key": "E minor",
+  "lead": "brass section",
   "seconds": 80,
-  "caption": "Bright, warm, feel-good instrumental J-pop ballad groove with a sunny, hopeful mood, sparkling piano, clean electric guitar, warm bass and clear, steady pop drums with a hi-hat on every eighth note, at 80 BPM in F major, 4/4. A clear, catchy bright synth lead plays a cheerful, singable melody, with a short intro, a verse and a big, open chorus. Steady tempo, no tempo changes, no half-time feel. Instrumental, no vocals."
+  "caption": "Bright, fun, feel-good instrumental funk with a tight, syncopated groove: crisp funk drums with ghost notes on the snare and sixteenth-note hi-hats, a slapping, popping electric bass, choppy wah rhythm guitar, punchy brass-section stabs and warm Rhodes, at 80 BPM in E minor, 4/4. A clear, catchy brass section plays the main riff and melody, with a short intro, a verse and a big chorus. Steady tempo, no tempo changes, no half-time feel. Instrumental, no vocals."
  }
 ]
