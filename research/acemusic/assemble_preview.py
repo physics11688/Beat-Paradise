@@ -646,7 +646,7 @@ def play_ui(html):
          "if(beat<=0||Math.abs(beat*4-Math.round(beat*4))>1e-8)throw Error('小節の音価が不正: '+beat);"),
         ("(4+st.bars.length*4)*p", "(4+totalBeats(st))*p"),
         ("</body>",
-         "<style id=\"play-ui\">#points{white-space:nowrap;font-size:clamp(18px,6.4vw,30px)!important}"
+         "<style id=\"play-ui\">body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}input,textarea,select{-webkit-user-select:auto;user-select:auto}button{touch-action:manipulation}#points{white-space:nowrap;font-size:clamp(18px,6.4vw,30px)!important}"
          "#playNext{flex:none;margin-left:8px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;min-height:0}"
          "#title{line-height:1.3!important;padding-bottom:.08em;white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#chapter{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;font-size:11px}"
          "g[data-tied]{opacity:.45}</style></body>"),
