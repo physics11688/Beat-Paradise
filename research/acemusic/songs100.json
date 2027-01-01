@@ -2440,5 +2440,17 @@
   "lead": "bright synth",
   "seconds": 70,
   "caption": "Bright, refreshing, feel-good instrumental J-pop with a sunny, uplifting mood, sparkling piano, bright electric guitar, warm bass and tight, clear pop drums with a steady hi-hat on every eighth note, at 95 BPM in G major, 4/4. A clear, catchy bright synth lead plays a cheerful, singable melody, with a short intro, a verse and a big, open chorus. Steady tempo, no tempo changes. Instrumental, no vocals."
+ },
+ {
+  "id": 203,
+  "title": "Kihon 3",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "🌈",
+  "bpm": 80,
+  "key": "F major",
+  "lead": "bright synth",
+  "seconds": 80,
+  "caption": "Bright, warm, feel-good instrumental J-pop ballad groove with a sunny, hopeful mood, sparkling piano, clean electric guitar, warm bass and clear, steady pop drums with a hi-hat on every eighth note, at 80 BPM in F major, 4/4. A clear, catchy bright synth lead plays a cheerful, singable melody, with a short intro, a verse and a big, open chorus. Steady tempo, no tempo changes, no half-time feel. Instrumental, no vocals."
  }
 ]
