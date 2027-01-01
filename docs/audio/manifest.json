@@ -1801,6 +1801,15 @@
       "file": "ai-ace-encore-s1e40o4.mp3",
       "peak": 0.79433,
       "duration": 77.688
+    },
+    {
+      "title": "Kihon",
+      "bpm": 124.041,
+      "bars": 32,
+      "swing": 0.5,
+      "file": "ai-ace-kihon-s1e32o15.mp3",
+      "peak": 0.82224,
+      "duration": 67.944
     }
   ]
 }

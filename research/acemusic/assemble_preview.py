@@ -512,6 +512,64 @@ def spread_genres(stages, fixed=3):
     return order
 
 
+T3 = 1 / 3
+KIHON_BEATS = {  # one beat each: (duration, hit)
+    "q": [(1, 1)], "qr": [(1, 0)],
+    "e": [(.5, 1), (.5, 1)], "er": [(.5, 0), (.5, 1)], "e_": [(.5, 1), (.5, 0)],
+    "t": [(T3, 1)] * 3, "tr": [(T3, 1), (T3, 0), (T3, 1)], "t2": [(2 * T3, 1), (T3, 1)], "t_": [(T3, 0), (T3, 1), (T3, 1)],
+    "s": [(.25, 1)] * 4, "s3": [(.25, 1), (.25, 1), (.5, 1)], "s3b": [(.5, 1), (.25, 1), (.25, 1)],
+    "sk": [(.25, 1), (.5, 1), (.25, 1)], "dot": [(.75, 1), (.25, 1)], "sr": [(.25, 1), (.25, 0), (.25, 1), (.25, 1)],
+    "ss": [(.25, 0), (.25, 1), (.25, 1), (.25, 1)],
+}
+KIHON_BARS = [
+    # 1: 基本の4つ、そして逆順
+    "q q q q", "e e e e", "t t t t", "s s s s", "s s s s", "t t t t", "e e e e", "q q q q",
+    # 2: 休符入り、同じ順と逆順
+    "q qr q qr", "e er e er", "t tr t tr", "s sr s sr", "s sr s ss", "t t_ t tr", "e e_ er e", "q qr qr q",
+    # 3: 1拍ずつ切り替え
+    "q e t s", "s t e q", "e t s t", "t s t e", "q dot q dot", "e sk e s3", "t2 t2 t t", "s3 s3b s3 q",
+    # 4: いろんなパターン
+    "dot dot e er", "t2 q t2 t", "sk s3b sr q", "er er t tr", "s3 dot t2 e", "ss e_ t s", "dot sk s3 t", "s t s q",
+]
+KIHON_EASY = {"s": "e", "s3": "e", "s3b": "e", "sk": "e", "sr": "e_", "ss": "er", "dot": "e", "t": "t", "tr": "q", "t2": "t2", "t_": "er"}
+
+
+def kihon_charts(nbars):
+    """The practice song's chart, the same for every level but Easy: the four basic notes one bar
+    each and back (quarter, eighth, triplet, sixteenth), then with rests, then one beat of each
+    per bar, then mixed; repeated from part 3 until the song ends, which closes on a whole note."""
+    def bar(spec, easy=False):
+        out = []
+        for name in spec.split():
+            for d, h in KIHON_BEATS[KIHON_EASY.get(name, name) if easy else name]:
+                out.append([d, h, 0, 0])
+        return out
+    specs = [KIHON_BARS[j] if j < len(KIHON_BARS) else KIHON_BARS[16 + (j - len(KIHON_BARS)) % 16] for j in range(nbars)]
+    specs[-1] = None
+    make = lambda easy: [bar(sp, easy) if sp else [[4, 1, 0, 0]] for sp in specs]  # noqa: E731
+    hard = make(False)
+    return {"easy": make(True), "normal": hard, "hard": [list(map(list, b)) for b in hard], "perc": [list(map(list, b)) for b in hard]}
+
+
+def shuffled_order(stages, first=("Kihon",), seed=86):
+    """The v0.86 order: the practice song(s) first, then every other song in a fixed random order,
+    still with no genre among the last three songs where the next few allow it."""
+    import random
+    head = [i for t in first for i, st in enumerate(stages) if st["title"] == t]
+    left = [i for i in range(len(stages)) if i not in head]
+    random.Random(seed).shuffle(left)
+    order = list(head)
+    while left:
+        for back in (3, 2, 1, 0):
+            recent = {stages[i]["genre"] for i in order[len(order) - back:]} if back else set()
+            ok = [i for i in left[:12] if stages[i]["genre"] not in recent]
+            if ok:
+                break
+        order.append(ok[0])
+        left.remove(ok[0])
+    return order
+
+
 def level_by_place(stages):
     """おすすめ: Easy for the first third of the list, Normal for the middle, Hard for the last."""
     n = len(stages)
@@ -641,7 +699,14 @@ def play_ui(html):
         ("  beat+=dur;\n }\n flush();",
          "  if(isTrip(dur)&&Math.abs(beat-Math.round(beat))<1e-6){let e=k,bb=beat;while(e+1<bar.length&&bb+bar[e][0]<Math.round(beat)+1-1e-6){bb+=bar[e][0];e++}const x2=base+positions[e]*w+5,xm=(x+x2)/2;out.push('<g data-tuplet=\"3\"><path d=\"M'+(x-1)+' 20V15H'+(xm-6)+'M'+(xm+6)+' 15H'+(x2+6)+'V20\" fill=\"none\" stroke=\"#262330\" stroke-width=\"1.2\"/><text x=\"'+xm+'\" y=\"19\" font-size=\"11\" font-style=\"italic\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#262330\">3</text></g>')}\n  beat+=dur;\n }\n flush();"),
         ('<html lang="ja">', '<html lang="ja" translate="no" class="notranslate">'),
-        ("</head>", '<meta name="google" content="notranslate"></head>'),
+        ("</head>", '<meta name="google" content="notranslate">'
+         '<meta name="description" content="吹奏楽部員のためのリズム練習ゲーム。楽譜を読んで伴奏に合わせて叩く。201曲、5段階の譜面。">'
+         '<meta property="og:type" content="website"><meta property="og:site_name" content="Beat Paradise">'
+         '<meta property="og:title" content="Beat Paradise - 吹奏楽部員のためのリズム練習ゲーム">'
+         '<meta property="og:description" content="4分・8分・3連符・16分・付点。201曲の伴奏に合わせて楽譜どおりに叩こう。">'
+         '<meta property="og:url" content="https://physics11688.github.io/Beat-Paradise/"><meta property="og:image" content="https://physics11688.github.io/Beat-Paradise/og.png">'
+         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+         '<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://physics11688.github.io/Beat-Paradise/og.png"></head>'),
         ("if(Math.abs(beat-4)>1e-8)throw Error('4/4小節の音価が不正: '+beat);",
          "if(beat<=0||Math.abs(beat*4-Math.round(beat*4))>1e-8)throw Error('小節の音価が不正: '+beat);"),
         ("(4+st.bars.length*4)*p", "(4+totalBeats(st))*p"),
@@ -650,6 +715,24 @@ def play_ui(html):
          "#playNext{flex:none;margin-left:8px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;min-height:0}"
          "#title{line-height:1.3!important;padding-bottom:.08em;white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#chapter{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;font-size:11px}"
          "g[data-tied]{opacity:.45}</style></body>"),
+        # level up: replay this song one chart harder; any other song goes back to the chosen level
+        ('<button id="next">次のステージ</button>',
+         '<button id="levelUp">レベルアップ ▲</button> <button id="next">次のステージ</button>'),
+        ("showScreen('result');$('next').disabled=stage===stages.length-1;",
+         "showScreen('result');$('next').disabled=stage===stages.length-1;{const n=nextLevel();$('levelUp').disabled=!n;"
+         "$('levelUp').textContent=n?'レベルアップ: '+levelNames[n].replace('譜面: ','')+' ▲':'最高レベル';}"),
+        ("$('retry').onclick=()=>start(false);",
+         "$('retry').onclick=()=>start(false);$('levelUp').onclick=()=>{const n=nextLevel();if(!n)return;"
+         "stages[stage].bars=stages[stage].levels[n];start(false)};"),
+        ("function setStage(i){", "function curLevel(){const st=stages[stage];if(!st.levels)return null;"
+         "for(const k of['perc','hard','normal','easy'])if(st.bars===st.levels[k])return k;"
+         "const a=JSON.stringify(st.bars);for(const k of['easy','normal','hard','perc'])if(JSON.stringify(st.levels[k])===a)return k;return null}"
+         "function nextLevel(){const L=['easy','normal','hard','perc'],c=curLevel();const i=L.indexOf(c);return i>=0&&i<3?L[i+1]:null}"
+         "function setStage(i){if(typeof applyLevel==='function'&&$('songLevel'))applyLevel($('songLevel').value);"),
+        # for school band (吹奏楽部) players: reading rhythms is the point
+        ("<h2>音楽に乗って、リズムを刻もう！</h2><p>流れてくる楽譜に合わせて叩くリズムゲーム。</p>",
+         "<h2>吹奏楽部のための<br>リズム練習ゲーム</h2><p>楽譜のリズムを読んで、伴奏に合わせて叩こう。4分・8分・3連符・16分・付点・シンコペーションを、曲で楽しく身につける。</p>"),
+        ("<p>まずは First Steps がおすすめ。</p>", "<p>まずは1曲目の Kihon で、4分・8分・3連符・16分を1小節ずつ確かめよう。</p>"),
     ]:
         assert html.count(a) == 1, a
         html = html.replace(a, b)
@@ -713,6 +796,7 @@ def main():
     if dest.exists():
         shutil.rmtree(dest)
     shutil.copytree(base, dest)
+    shutil.copy(HERE / "og.png", dest / "og.png")  # link preview image (OGP)
     html_path, man_path = dest / "index.html", dest / "audio" / "manifest.json"
     html = html_path.read_text(encoding="utf-8")
     m = re.search(r"^const stages=(.*);$", html, re.M)
@@ -775,6 +859,8 @@ def main():
         tail = tr["duration"] - zero - starts[-1] * p  # music the mp3 holds after its last bar
         end, fade_at, fade = song_end(score, b0, starts, first, lead, p, tail, half)
         charts = {k: v[lead:end] for k, v in charts.items()}
+        if title == "Kihon":
+            charts = kihon_charts(end - lead)  # a designed practice chart, not the recording's
         name = tr["file"].replace(".mp3", f"-s{lead + 1}e{end}o{round(zero * 1000)}.mp3")  # a new name: the game caches by name
         dur, peak = trim_audio(folder / tr["file"], dest / "audio" / name, zero + starts[lead] * p,
                                fade_at=fade_at - starts[lead] * p, fade=fade,
@@ -803,9 +889,14 @@ def main():
             (dest / "audio" / old_file).unlink(missing_ok=True)
         done.append(dict(id=meta["song"]["id"], title=title, level=level, bars=tr["bars"], bpm=tr["bpm"],
                          old_per_bar=round(density(old), 2), new_per_bar=round(density(stage), 2)))
-    order = spread_genres(stages)
-    stages = level_by_place([stages[i] for i in order])
+    keep = [i for i, st in enumerate(stages) if st["title"] != "Kihon"]  # v0.85's 200 songs
+    order = [keep[i] for i in spread_genres([stages[i] for i in keep])]  # the v0.74-v0.85 order
+    order += [i for i in range(len(stages)) if i not in keep]
+    placed = [stages[i] for i in order]
+    new = shuffled_order(placed)
+    html = reorder_records(html, [i if i < len(keep) else 999 for i in new], "v86")  # runs after v74 (inserted before it)
     html = reorder_records(html, order, "v74")
+    stages = level_by_place([placed[i] for i in new])
     stages = [samba_two_four(st) for st in stages]
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
     html = new_song_filter(simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))))

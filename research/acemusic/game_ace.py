@@ -589,7 +589,7 @@ def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, f
                          + (dotted if t % 1 == .75 and t - .75 in c else 0.)  # dotted 8th + 16th: a bounce
                          for t in c) - (.6 if len(c) >= 7 else 0.)
                 if any(is_triplet(t) for t in c):
-                    sc -= .3  # triplets are the spice, only where the band clearly plays them
+                    sc -= .12  # triplets are the spice, only where the band clearly plays them
                 if target is not None:
                     sc -= .45 * max(0., len(c) - target)  # the level's density
                 if quiet == hi:
