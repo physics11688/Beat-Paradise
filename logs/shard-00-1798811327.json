@@ -1,0 +1,21 @@
+[
+ {
+  "id": 204,
+  "seed": 20478,
+  "result": "rejected",
+  "reason": "melody not found in the audio (salience 2.11 vs 1.41)"
+ },
+ {
+  "id": 204,
+  "seed": 20479,
+  "result": "rejected",
+  "reason": "only 21 bars of score and audio, fewer than 24"
+ },
+ {
+  "id": 204,
+  "seed": 20480,
+  "result": "made",
+  "minutes": 58.5,
+  "tempo_wander_ms": 46.17
+ }
+]
