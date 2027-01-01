@@ -1813,11 +1813,11 @@
     },
     {
       "title": "Kihon 2",
-      "bpm": 96.2526,
-      "bars": 24,
+      "bpm": 192.5052,
+      "bars": 48,
       "swing": 0.5,
-      "file": "ai-ace-kihon-2-s1e24o84.mp3",
-      "peak": 0.73282,
+      "file": "ai-ace-kihon-2-s1e48o84.mp3",
+      "peak": 0.79433,
       "duration": 65.88
     }
   ]

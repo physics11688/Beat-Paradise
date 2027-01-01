@@ -522,6 +522,10 @@ KIHON_BEATS = {  # one beat each: (duration, hit)
     "ss": [(.25, 0), (.25, 1), (.25, 1), (.25, 1)],
     "sa": [(.75, 0), (.25, 1)], "se": [(.25, 0), (.75, 1)], "sen": [(.25, 0), (.25, 1), (.5, 0)],
     "s2": [(.25, 1), (.25, 0), (.5, 1)],
+    # two beats each (Kihon 2 runs at 192: its figures are the 8th-note ones)
+    "h": [(2, 1)], "qq": [(1, 1), (1, 1)], "dq": [(1.5, 1), (.5, 1)], "syn": [(.5, 1), (1, 1), (.5, 1)],
+    "e3": [(.5, 1), (.5, 1), (1, 1)], "e3b": [(1, 1), (.5, 1), (.5, 1)], "qa": [(1.5, 0), (.5, 1)],
+    "qe": [(.5, 0), (1.5, 1)],
 }
 KIHON_BARS = [
     # 1: 基本の4つ、そして逆順
@@ -533,16 +537,16 @@ KIHON_BARS = [
     # 4: いろんなパターン
     "dot dot e er", "t2 q t2 t", "sk s3b sr q", "er er t tr", "s3 dot t2 e", "ss e_ t s", "dot sk s3 t", "s t s q",
 ]
-KIHON2_BARS = [
-    # 1: 付点・シンコペーション・16分の組み合わせ・3連の変形を、1小節ずつ
-    "q dot q dot", "dot dot dot dot", "s3 s3 s3 s3", "s3b s3b s3b s3b",
-    "sk sk sk sk", "t2 t2 t2 t2", "tr tr tr tr", "er er er er",
+KIHON2_BARS = [  # at 192 BPM: 8th notes are the fast ones
+    # 1: 付点4分・シンコペーション・8分の組み合わせ・ウラ拍を、1小節ずつ
+    "q q q q", "e e e e", "dq dq", "syn syn",
+    "e3 e3", "e3b e3b", "er er er er", "h h",
     # 2: 2種類を交互に
-    "dot s3 dot s3b", "sk q sk q", "t2 t q t", "er dot er sk",
-    "s3b t2 s3 q", "ss er ss er", "t_ t2 t_ q", "dot sk s3b q",
-    # 3: 1拍ずつ全部ちがう
-    "q sk t2 s3", "er dot t s3b", "sk sk t2 t_", "dot dot er e",
-    "s3 t2 sk er", "t_ dot s3b t2", "sk s3 t2 dot", "e t2 sk q",
+    "dq qq", "syn qq", "e3 e3b", "er er e e",
+    "dq syn", "qa qa", "t2 t2 t2 t2", "syn h",
+    # 3: いろんな組み合わせ
+    "dq e3", "syn er er", "e3b dq", "q er syn",
+    "e e dq", "qe syn", "t2 t2 dq", "er er e3b",
 ]
 KIHON3_BARS = [
     # 1: 16分とそのウラ（ファンクの基本）
@@ -555,7 +559,7 @@ KIHON3_BARS = [
     "s3 sa sr dot", "ss dot sa s3b", "sk sa s3 se", "dot sr se s3",
     "sa ss sk dot", "s sa se q", "sr s3b sa sk", "dot sa s2 s",
 ]
-KIHON_EASY = {"sa": "er", "se": "e", "sen": "er", "s2": "e", "s": "e", "s3": "e", "s3b": "e", "sk": "e", "sr": "e_", "ss": "er", "dot": "e", "t": "t", "tr": "q", "t2": "t2", "t_": "er"}
+KIHON_EASY = {"dq": "qq", "syn": "qq", "e3": "qq", "e3b": "qq", "qa": "h", "qe": "qq", "sa": "er", "se": "e", "sen": "er", "s2": "e", "s": "e", "s3": "e", "s3b": "e", "sk": "e", "sr": "e_", "ss": "er", "dot": "e", "t": "t", "tr": "q", "t2": "t2", "t_": "er"}
 
 
 def kihon_charts(nbars, plan=None):
