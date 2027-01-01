@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 201,
+  "title": "Kihon",
+  "genre": "pop",
+  "label": "ポップ",
+  "icon": "☀️",
+  "bpm": 110,
+  "key": "D major",
+  "lead": "bright synth",
+  "seconds": 64,
+  "caption": "Bright, refreshing, feel-good instrumental J-pop with a sunny, uplifting mood, sparkling piano, bright electric guitar, warm bass and tight, clear pop drums with a steady hi-hat on every eighth note, at 110 BPM in D major, 4/4. A clear, catchy bright synth lead plays a cheerful, soaring melody, with a short intro, a verse and a big, open chorus. Steady tempo, no tempo changes. Instrumental, no vocals."
+ },
+ "seed": 20160,
+ "try_": 1,
+ "generate_seconds": 2804,
+ "report": {
+  "file": "ai-ace-kihon.mp3",
+  "bpm": 107,
+  "bars": 28,
+  "start_bar": 0,
+  "offset": -0.886,
+  "salience": 2.83,
+  "salience_median": 1.08,
+  "duration": 68.80371,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Kihon Easy": 64,
+   "Kihon Normal": 93,
+   "Kihon": 145
+  },
+  "tempo_wander_ms": 2.88,
+  "pulse": 4.33
+ }
+}
