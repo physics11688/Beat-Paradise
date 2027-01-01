@@ -124,8 +124,8 @@
       "bpm": 110.36,
       "bars": 30,
       "swing": 0.5,
-      "file": "ai-ace-candy-garden-s1e30o14.mp3",
-      "peak": 0.79433,
+      "file": "ai-ace-candy-garden-s1e30o159.mp3",
+      "peak": 0.81283,
       "duration": 69.768
     },
     {
@@ -142,8 +142,8 @@
       "bpm": 112.5411,
       "bars": 36,
       "swing": 0.5,
-      "file": "ai-ace-skyline-station-s1e36o437.mp3",
-      "peak": 0.78524,
+      "file": "ai-ace-skyline-station-s1e36o171.mp3",
+      "peak": 0.80353,
       "duration": 81.216
     },
     {
@@ -385,7 +385,7 @@
       "bpm": 111.1141,
       "bars": 42,
       "swing": 0.5,
-      "file": "ai-ace-cool-beat-s1e42o-77.mp3",
+      "file": "ai-ace-cool-beat-s1e42o58.mp3",
       "peak": 0.79433,
       "duration": 96.744
     },
@@ -439,8 +439,8 @@
       "bpm": 122.2291,
       "bars": 43,
       "swing": 0.5,
-      "file": "ai-ace-sunny-party-s1e43o-30.mp3",
-      "peak": 0.79433,
+      "file": "ai-ace-sunny-party-s1e43o109.mp3",
+      "peak": 0.77625,
       "duration": 90.456
     },
     {
@@ -448,8 +448,8 @@
       "bpm": 102.176,
       "bars": 39,
       "swing": 0.5,
-      "file": "ai-ace-palm-island-s1e39o-40.mp3",
-      "peak": 0.82224,
+      "file": "ai-ace-palm-island-s1e39o118.mp3",
+      "peak": 0.8414,
       "duration": 96.48
     },
     {
@@ -664,9 +664,9 @@
       "bpm": 133.4851,
       "bars": 43,
       "swing": 0.5,
-      "file": "ai-ace-crystal-drive-s1e43o377.mp3",
-      "peak": 0.82224,
-      "duration": 83.256
+      "file": "ai-ace-crystal-drive-s1e43o153.mp3",
+      "peak": 0.81283,
+      "duration": 83.352
     },
     {
       "title": "Golden Park",
@@ -790,9 +790,9 @@
       "bpm": 103.6558,
       "bars": 43,
       "swing": 0.5,
-      "file": "ai-ace-glass-city-s1e43o107.mp3",
-      "peak": 0.80353,
-      "duration": 105.168
+      "file": "ai-ace-glass-city-s1e43o-182.mp3",
+      "peak": 0.79433,
+      "duration": 105.456
     },
     {
       "title": "Sparkle Line",
@@ -925,8 +925,8 @@
       "bpm": 103.277,
       "bars": 42,
       "swing": 0.5,
-      "file": "ai-ace-brick-lane-groove-s1e42o0.mp3",
-      "peak": 0.81283,
+      "file": "ai-ace-brick-lane-groove-s1e42o147.mp3",
+      "peak": 0.80353,
       "duration": 103.632
     },
     {
@@ -1006,7 +1006,7 @@
       "bpm": 106.4166,
       "bars": 37,
       "swing": 0.5,
-      "file": "ai-ace-copacabana-run-s1e37o-5.mp3",
+      "file": "ai-ace-copacabana-run-s1e37o157.mp3",
       "peak": 0.77625,
       "duration": 88.128
     },
@@ -1113,9 +1113,9 @@
       "title": "Coconut Radio",
       "bpm": 89.1387,
       "bars": 37,
-      "swing": 0.68,
-      "file": "ai-ace-coconut-radio-s1e37o48.mp3",
-      "peak": 0.83176,
+      "swing": 0.5,
+      "file": "ai-ace-coconut-radio-s1e37o190.mp3",
+      "peak": 0.85114,
       "duration": 104.832
     },
     {
@@ -1483,8 +1483,8 @@
       "bpm": 110.6495,
       "bars": 30,
       "swing": 0.5,
-      "file": "ai-ace-royal-parade-s1e30o-245.mp3",
-      "peak": 0.80353,
+      "file": "ai-ace-royal-parade-s1e30o297.mp3",
+      "peak": 0.79433,
       "duration": 69.576
     },
     {

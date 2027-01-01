@@ -394,7 +394,26 @@ def trim_audio(src, dst, seconds, fade_at=None, fade=0., min_len=0.):
     """Copy an mp3 without its first `seconds`, or with `-seconds` of silence added in front when
     negative (re-encoded at the game's bitrate). Decoding honours the encoder delay, so the cut is
     exact. With `fade_at`, the copy fades out over `fade` seconds from there and ends with the fade.
-    `min_len` pads the end with silence, so the copy never ends before the chart does."""
+    `min_len` pads the end with silence, so the copy never ends before the chart does.
+    Results are kept in ACE_AUDIO_CACHE (default ~/.cache/beat-paradise-audio), keyed on the source
+    and every cut setting, so a rebuild only re-encodes the songs whose cut changed."""
+    import hashlib, os, shutil
+    st = os.stat(src)
+    key = hashlib.sha1(repr((str(src), st.st_size, st.st_mtime_ns, round(seconds, 6), fade_at and round(fade_at, 4),
+                             round(fade, 4), round(min_len, 4))).encode()).hexdigest()
+    cache = Path(os.environ.get("ACE_AUDIO_CACHE", Path.home() / ".cache" / "beat-paradise-audio"))
+    hit = cache / (key + ".mp3")
+    if hit.exists() and hit.with_suffix(".json").exists():
+        shutil.copyfile(hit, dst)
+        return tuple(json.loads(hit.with_suffix(".json").read_text()))
+    out = _trim_audio(src, dst, seconds, fade_at, fade, min_len)
+    cache.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(dst, hit)
+    hit.with_suffix(".json").write_text(json.dumps(out))
+    return out
+
+
+def _trim_audio(src, dst, seconds, fade_at, fade, min_len):
     if seconds >= 0:
         cmd, af = ["-ss", f"{seconds:.6f}", "-i", str(src)], ["afade=t=in:d=0.005"]
     else:
@@ -536,6 +555,42 @@ def dot_rhythms(taps, starts, strength, ok, sixteenths):
     return out
 
 
+def fill_rests(taps, starts, st, ok, grid, count):
+    """Where the melody stops for two bars or more while the band keeps playing, the chart would
+    rest for whole bars (up to 20+), also through a long intro. Give those bars taps on the band's
+    strongest spots: beat 1 and the next strongest positions on `grid`, `count` in a 4/4 bar.
+    Single empty bars, the first bar and near-silent bars stay as rests."""
+    by = {}
+    for t in taps:
+        by.setdefault(bar_of(starts, t), []).append(t)
+    nb = len(starts) - 1
+    tops = [max((st(starts[b] + k * grid) for k in range(int(round((starts[b + 1] - starts[b]) / grid)))), default=0.)
+            for b in range(nb)]
+    loud = float(np.median(tops)) if tops else 0.
+    empty = [b for b in range(1, nb) if not by.get(b)]
+    es = set(empty)
+    out = list(taps)
+    for b in empty:
+        if b - 1 not in es and b + 1 not in es:
+            continue
+        s0, size = starts[b], starts[b + 1] - starts[b]
+        pos = [s0 + k * grid for k in range(int(round(size / grid))) if ok(s0 + k * grid)]
+        if not pos:
+            continue
+        top = max(st(t) for t in pos)
+        if top <= 0 or top < .3 * loud:
+            continue
+        cand = sorted((t for t in pos if st(t) >= .3 * top), key=lambda t: -st(t))
+        pick = [s0] if s0 in pos else []
+        for t in cand:
+            if len(pick) >= max(1, round(count * size / 4)):
+                break
+            if t not in pick:
+                pick.append(t)
+        out += pick
+    return sorted(out)
+
+
 def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, straight=True):
     """Charts for the levels; `n` is a bar count (4/4) or a list of bar starts. With `drums` (the
     full-mix attacks) Hard is made denser and a パーカス (perc) chart is added."""
@@ -543,6 +598,10 @@ def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, s
     taps = level_taps(melody_taps, bpm, audible, strength, starts)
     if strength is not None:
         ok = audible or (lambda t: True)
+        fs = drums or strength
+        for k, grid, count in (("easy", 1, 2), ("normal", .5, 3), ("hard", .5, 4)):
+            if k in taps:
+                taps[k] = fill_rests(taps[k], starts, fs, ok, grid, count)
         if drums is not None:
             taps["hard"] = _densify_hard(taps["hard"], starts, drums, ok, bpm)
             taps["perc"] = percussion_taps(starts, drums, ok, bpm, straight)

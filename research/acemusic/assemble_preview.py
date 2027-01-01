@@ -572,6 +572,37 @@ def dotted_notes(html):
     return html
 
 
+def split_bar_2_4(bar):
+    """One 4/4 bar as two 2/4 bars; a note over the middle is split and tied (a rest just split)."""
+    if abs(sum(n[0] for n in bar) - 4) > 1e-6:
+        return [bar]
+    a, b, pos = [], [], 0.
+    for n in bar:
+        d = n[0]
+        if pos + d <= 2 + 1e-9:
+            a.append(n)
+        elif pos >= 2 - 1e-9:
+            b.append(n)
+        else:
+            d1, d2 = 2 - pos, pos + d - 2
+            a.append([d1] + list(n[1:]))
+            b.append([d2, 1, 0, 1] if n[1] else [d2, 0, 0, 0])
+        pos += d
+    return [a, b]
+
+
+def samba_two_four(stage):
+    """サンバは2/4拍子: every 4/4 bar of a samba chart becomes two 2/4 bars (the game takes each
+    bar's length from its notes), and the swinging-bar list follows the new bar numbers."""
+    if stage.get("genre") != "samba":
+        return stage
+    split = lambda bars: [x for bar in bars for x in split_bar_2_4(bar)]
+    stage = dict(stage, bars=split(stage["bars"]), levels={k: split(v) for k, v in stage["levels"].items()})
+    if "swingBars" in stage:
+        stage["swingBars"] = [j for i in stage["swingBars"] for j in (2 * i, 2 * i + 1)]
+    return stage
+
+
 def play_ui(html):
     """Play screen: full song title (two lines, smaller when long), genre in Japanese next to the
     stage number and in the genre menu, score kept on one line, and a 次の曲へ button under the meter."""
@@ -579,24 +610,33 @@ def play_ui(html):
           "citypop:'シティポップ',latin:'ラテン',samba:'サンバ',bossa:'ボサノバ',reggae:'レゲエ',ska:'スカ',"
           "hiphop:'ヒップホップ',fusion:'フュージョン',march:'マーチ',ballad:'バラード'};")
     for a, b in [
-        ("#title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
-         "#title{white-space:normal;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;"
-         "-webkit-box-orient:vertical;overflow:hidden}"),
         ("function setStage(i){", gj + "function setStage(i){"),
         ("$('chapter').textContent='STAGE '+String(i+1).padStart(2,'0');",
          "$('chapter').textContent='STAGE '+String(i+1).padStart(2,'0')+(GJ[stages[i].genre]?' · '+GJ[stages[i].genre]:'');"),
         ("$('title').textContent=stages[i].title;",
-         "$('title').textContent=stages[i].title;$('title').style.fontSize=stages[i].title.length>11?'clamp(15px,4vw,21px)':'';"
+         "$('title').textContent=stages[i].title;$('title').style.fontSize=stages[i].title.length>14?'clamp(14px,3.8vw,18px)':stages[i].title.length>8?'clamp(15px,4.3vw,20px)':'';"
          "$('playNext').disabled=i>=stages.length-1;"),
+        ("if(tie&&k>0){const px=base+positions[k-1]*w;", "if(tie){const px=k>0?base+positions[k-1]*w:base-16;"),
+        ('<text x="27" y="56" font-size="19" font-weight="bold">4</text><text x="27" y="75" font-size="19" font-weight="bold">4</text>',
+         '<text x="27" y="56" font-size="19" font-weight="bold">\'+meterTop()+\'</text><text x="27" y="75" font-size="19" font-weight="bold">\'+meterBot()+\'</text>'),
+        ("prev=j?barBeats(st,j-1):4;", "prev=j?barBeats(st,j-1):barBeats(st,0);"),
+        ("function setStage(i){", "function meterTop(){const n=barBeats(stages[stage],0);return Number.isInteger(n)?n:n*2}"
+         "function meterBot(){return Number.isInteger(barBeats(stages[stage],0))?4:8}function setStage(i){"),
         ("g==='custom'?'My Music':g.toUpperCase()", "g==='custom'?'My Music':(GJ[g]||g.toUpperCase())"),
         ('<p id="status" role="status">準備完了</p></div>',
          '<p id="status" role="status">準備完了</p><button id="playNext" type="button">次の曲 ▶</button></div>'),
         ("$('stop').onclick=()=>{stop();draw();};",
          "$('stop').onclick=()=>{stop();draw();};$('playNext').onclick=()=>{if(stage>=stages.length-1)return;stop();setStage(stage+1);draw()};"),
-        ("</style>",
-         "#points{white-space:nowrap;font-size:clamp(18px,6.4vw,30px)!important}"
+        ("st.bars.length*4*p)", "totalBeats(st)*p)"),
+        ("x.bars===st.bars.length", "x.bars*4===totalBeats(st)"),
+        ("if(Math.abs(beat-4)>1e-8)throw Error('4/4小節の音価が不正: '+beat);",
+         "if(beat<=0||Math.abs(beat*4-Math.round(beat*4))>1e-8)throw Error('小節の音価が不正: '+beat);"),
+        ("(4+st.bars.length*4)*p", "(4+totalBeats(st))*p"),
+        ("</body>",
+         "<style id=\"play-ui\">#points{white-space:nowrap;font-size:clamp(18px,6.4vw,30px)!important}"
          "#playNext{flex:none;margin-left:8px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:700;line-height:1.2;min-height:0}"
-         "#title{line-height:1.3;padding-bottom:.08em}</style>"),
+         "#title{line-height:1.3!important;padding-bottom:.08em;white-space:normal!important;text-overflow:clip!important;overflow-wrap:anywhere;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#chapter{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.02em;font-size:11px}"
+         "g[data-tied]{opacity:.45}</style></body>"),
     ]:
         assert html.count(a) == 1, a
         html = html.replace(a, b)
@@ -752,6 +792,7 @@ def main():
     order = spread_genres(stages)
     stages = level_by_place([stages[i] for i in order])
     html = reorder_records(html, order, "v74")
+    stages = [samba_two_four(st) for st in stages]
     html = html[:m.start(1)] + json.dumps(stages, ensure_ascii=False, separators=(",", ":")) + html[m.end(1):]
     html = new_song_filter(simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))))
     html_path.write_text(html, encoding="utf-8")

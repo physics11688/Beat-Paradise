@@ -25,6 +25,8 @@ for tr in json.load(open(game+'/audio/manifest.json'))['tracks']:
   pos=pos/max(1,pos.sum())
   # tempo ratio: beats per grid beat
   rate=len(beats)/n
+  if rate>1.6:  # tracked at double tempo: phase on the half-beat grid, folded back to beats
+    e=np.exp(2j*np.pi*((beats/(p/2))%1));ang=float(np.angle(e.mean())/(2*np.pi))/2;conc=abs(e.mean())
   out[tr['title']]=dict(phase=round(float(ang),3),conc=round(float(conc),2),down=[round(float(x),2) for x in pos],rate=round(rate,2))
   print(tr['title'],out[tr['title']],flush=True)
 json.dump(out,open(sys.argv[2],'w'),ensure_ascii=False)
