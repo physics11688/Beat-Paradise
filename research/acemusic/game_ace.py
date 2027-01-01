@@ -609,7 +609,8 @@ def keep_triplets(taps):
     return sorted(out)
 
 
-def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, fill=False, max_hits=99, dotted=0., target=None):
+def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, fill=False, max_hits=99, dotted=0., target=None,
+              groove=(), echo=0.):
     """Taps chosen two beats at a time from rhythm cells: each half-bar takes the cell whose hits
     best match the band's attacks `st` (a hit under `thr` of the bar's strongest attack costs),
     with a bonus for hits on the melody's taps and for off-beat hits (`offbeat`, for a bouncing
@@ -617,7 +618,8 @@ def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, f
     the song, loses out. `breath`: the second bar of every four-bar phrase keeps one quiet
     half-bar (at most two hits); `fill`: the last half-bar of a phrase prefers a busy cell."""
     mel = set(melody)
-    out, recent, used = [], [], {}
+    grv = {round(t, 4) for t in groove}  # the song's drum groove (groove_taps): hits there gain
+    out, recent, used, chosen = [], [], {}, {}
     nb = len(starts) - 1
     limit = max(3, int(.12 * nb * 2))
     cells = [c for c in cells if len(c) <= max_hits]
@@ -639,7 +641,10 @@ def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, f
                     continue
                 sc = sum(st(h0 + t) / top - thr + (.25 if h0 + t in mel else 0.) + (offbeat if t % 1 and not is_triplet(t) else 0.)
                          + (dotted if t % 1 == .75 and t - .75 in c else 0.)  # dotted 8th + 16th: a bounce
+                         + (.22 if round(h0 + t, 4) in grv else 0.)
                          for t in c) - (.6 if len(c) >= 7 else 0.)
+                if echo and chosen.get((b - 4, hi)) == c:
+                    sc += echo  # the phrase before played this: grooves repeat
                 if any(is_triplet(t) for t in c):
                     sc -= .12  # triplets are the spice, only where the band clearly plays them
                 if target is not None:
@@ -657,16 +662,17 @@ def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, f
                 out += [h0 + t for t in best]
                 recent.append(best)
                 used[best] = used.get(best, 0) + 1
+                chosen[(b, hi)] = best
     return out
 
 
-def percussion_taps(starts, drums, ok, bpm, straight=True, triplets=True):
+def percussion_taps(starts, drums, ok, bpm, straight=True, triplets=True, groove=(), echo=0.):
     """パーカス: a drummer's chart for sticks on a pad: busy, but it breathes like music. Every two
     beats take one rhythm cell from the rhythm dictionary (8ths, 16th runs, dotted 8th + 16th,
     off-beats, syncopations) that best matches where the band hits (see cell_taps)."""
     sixteenths = straight and 15 / bpm >= .075
     trip = TRIPLET_BEAT_CELLS if triplets and straight and 20 / bpm >= .1 else ()
-    return cell_taps(starts, drums, ok, _perc_cells(sixteenths, trip), .35, breath=True, fill=True)
+    return cell_taps(starts, drums, ok, _perc_cells(sixteenths, trip), .35, breath=True, fill=True, groove=groove, echo=echo)
 
 
 def dot_rhythms(taps, starts, strength, ok, sixteenths):
@@ -825,77 +831,102 @@ GENRE_GROOVES = {
 }
 
 
-def groove_taps(starts, bands, ok, genre, level, strength, phrase=4):
-    """A chart that follows the recording's drum groove. For each phrase (four bars) the genre's
-    groove that best fits the recording's kick and snare attacks is played in every bar, a bar may
-    switch to another groove when that one fits it clearly better, and the phrase's last two beats
-    become a fill picked from the rhythm cells. level: normal = K+S on the eighth grid, hard = K+S,
-    perc = K+S with the ghost notes and hi-hat accents the recording plays."""
-    names = GENRE_GROOVES.get(genre)
-    if not names:
+def groove_taps(starts, bands, ok, genre, level, strength, phrase=4, melody=()):
+    """A chart that follows this recording's own drum groove. For each phrase (four bars) the groove
+    from the library (the genre's first, then all others) that best fits the recording's kick and
+    snare attacks is the skeleton; hits it has that this song never plays are dropped, and the
+    positions this song plays in most bars of the phrase are added, so every song gets its own
+    line. The answer bar of each pair varies, a bar with a strong accent keeps it, and the phrase
+    ends in a fill. level: normal = eighth grid, at most five hits; hard = 16ths; perc = also the
+    ghost notes and the hi-hat figure the recording repeats."""
+    own = GENRE_GROOVES.get(genre)
+    if not own:
         return None
+    names = list(own) + [n for n in GROOVES if n not in own]
     kick, snare, hat = bands["kick"], bands["snare"], bands["hat"]
     nb = len(starts) - 1
     if any(starts[i + 1] - starts[i] != 4 for i in range(nb)):
         return None
     tops = {b: sorted(max(f(starts[i] + q / 4) for q in range(16)) for i in range(nb))[nb // 2] or 1.
             for b, f in (("k", kick), ("s", snare), ("h", hat))}
+    K = [[kick(starts[i] + q / 4) / tops["k"] for q in range(16)] for i in range(nb)]
+    S = [[snare(starts[i] + q / 4) / tops["s"] for q in range(16)] for i in range(nb)]
+    H = [[hat(starts[i] + q / 4) / tops["h"] for q in range(16)] for i in range(nb)]
 
     def fit(name, i):
-        g, b0, sc = GROOVES[name], starts[i], 0.
+        g, sc = GROOVES[name], (0. if name in own else -.6)  # the genre's own grooves first
         for q in range(16):
-            k, s_ = kick(b0 + q / 4) / tops["k"], snare(b0 + q / 4) / tops["s"]
-            if q in g["K"]:
-                sc += k - .45
-            elif k > .7:
-                sc -= .25 * (k - .7) * 4  # a strong kick the groove leaves out
-            if q in g["S"]:
-                sc += s_ - .45
-            elif s_ > .7:
-                sc -= .25 * (s_ - .7) * 4
+            k, s_ = K[i][q], S[i][q]
+            sc += (k - .45) if q in g["K"] else -max(0., k - .7)
+            sc += (s_ - .45) if q in g["S"] else -max(0., s_ - .7)
         return sc
 
-    def line(name, i, lo=0, hi=16):
-        g, b0 = GROOVES[name], starts[i]
-        qs = set(g["K"]) | set(g["S"]) | set(g.get("X", ()))  # X: the off-beat the style lives on
-        if level == "perc":  # the hands keep going: ghost notes, accents and the hi-hat's eighths
-            qs |= {q for q in g.get("G", ()) if snare(b0 + q / 4) / tops["s"] > .35}
-            qs |= {q for q in g.get("H", ()) if hat(b0 + q / 4) / tops["h"] > .5}
-            qs |= {q for q in range(0, 16, 2) if hat(b0 + q / 4) / tops["h"] > .55}
-        if level == "normal" and "N" in g:
-            qs = set(g["N"])
-        elif level == "normal":  # K+S on the eighth grid; past four hits the weakest on-beat kicks go
+    def med(rows, bars, q):
+        v = sorted(rows[i][q] for i in bars)
+        return v[len(v) // 2]
+
+    def song_line(name, bars):
+        """The groove as this song plays it over these bars: a set of 16th positions."""
+        g = GROOVES[name]
+        core = set(g["K"]) | set(g["S"]) | set(g.get("X", ()))
+        mk = {q: med(K, bars, q) for q in range(16)}
+        ms = {q: med(S, bars, q) for q in range(16)}
+        qs = {q for q in core if q == 0 or max(mk[q], ms[q]) > .2}
+        if level != "perc":  # the skeleton: beat 1, the snare and the style's off-beats
+            qs = {q for q in qs if q == 0 or q in g["S"] or q in g.get("X", ()) or mk[q] > .8}
+        add = sorted((q for q in range(16) if q not in qs and q % 4 and max(mk[q], ms[q]) > .75),
+                     key=lambda q: -max(mk[q], ms[q]))
+        qs |= set(add[:1])  # the song's own recurring syncopation
+        if level == "perc":
+            qs |= {q for q in g.get("G", ()) if ms[q] > .3}
+        return qs
+
+    mel = {}
+    for t in melody:
+        i = int((t + 1e-9) // 4)
+        if 0 <= i < nb:
+            mel.setdefault(i, set()).add(round((t - starts[i]) * 4))
+    cap = {"normal": 5, "hard": 7, "perc": 10}[level]
+
+    def bar_line(qs, i):
+        anchor = set(qs)
+        qs = anchor | {q for q in mel.get(i, ()) if 0 <= q < 16 and (level != "normal" or q % 2 == 0)}
+        acc = max((q for q in range(16) if q not in qs), key=lambda q: max(K[i][q], S[i][q]), default=None)
+        if acc is not None and max(K[i][acc], S[i][acc]) > 1.15:
+            qs.add(acc)  # this bar's own accent
+        if level == "normal":
             qs = {q for q in qs if q % 2 == 0}
-            for q in sorted((q for q in g["K"] if q in qs and q % 4 == 0 and q and q not in g["S"]),
-                            key=lambda q: kick(b0 + q / 4)):
-                if len(qs) <= 4:
-                    break
-                qs.discard(q)
-        return [b0 + q / 4 for q in sorted(qs) if lo <= q < hi and ok(b0 + q / 4)]
+        for q in sorted((q for q in qs if q and q not in anchor), key=lambda q: max(K[i][q], S[i][q])):
+            if len(qs) <= cap:
+                break
+            qs.discard(q)  # past the level's density the weakest melody notes go
+        return qs
 
     taps, used = [], []
     for p0 in range(0, nb, phrase):
-        bars = range(p0, min(nb, p0 + phrase))
+        bars = list(range(p0, min(nb, p0 + phrase)))
         main = max(names, key=lambda nm: sum(fit(nm, i) for i in bars))
-        used.append(main)
         second = max((x for x in names if x != main), key=lambda nm: sum(fit(nm, i) for i in bars))
+        used.append(main)
+        odd = [i for i in bars if (i - p0) % 2 == 1] or bars
+        even = [i for i in bars if (i - p0) % 2 == 0]
+        lines = {"main": song_line(main, even), "odd": song_line(main, odd),
+                 "second": song_line(second, odd)}
         for i in bars:
-            nm = main
-            alt = max(names, key=lambda x: fit(x, i))
-            if fit(alt, i) > fit(main, i) + 1.5:
-                nm = alt
-            elif (i - p0) % 2 == 1 and fit(second, i) >= fit(main, i) - .8:
-                nm = second  # a two-bar groove: the answer bar varies, as drummers play it
+            qs = lines["main"]
+            if (i - p0) % 2 == 1:
+                qs = lines["second"] if sum(fit(second, j) for j in odd) >= sum(fit(main, j) for j in odd) - .8 \
+                    else lines["odd"]
+            qs = bar_line(qs, i)
             last = i == bars[-1] and len(bars) == phrase
-            taps += line(nm, i, 0, 8 if last and level != "normal" else 16)
+            b0 = starts[i]
+            taps += [b0 + q / 4 for q in sorted(qs) if (q < 8 or not last or level == "normal") and ok(b0 + q / 4)]
             if last and level != "normal":  # the fill: beats 3-4, from the rhythm cells
-                cells = _perc_cells(level == "perc" or level == "hard")
-                cells = [c for c in cells if len(c) >= (4 if level == "perc" else 3)]
-                h0 = starts[i] + 2
+                cells = [c for c in _perc_cells(True) if len(c) >= (4 if level == "perc" else 3)]
+                h0 = b0 + 2
                 top = max(strength(h0 + q / 4) for q in range(8)) or 1.
                 c = max(cells, key=lambda c: sum(strength(h0 + t) / top - .3 for t in c))
                 taps += [h0 + t for t in c if ok(h0 + t)]
-        # a bar the groove leaves empty still starts on its downbeat
     if level == "hard" and os.environ.get("ACE_GROOVE_LOG"):
         print("groove", genre, " ".join(used), flush=True)
     have = {int((t + 1e-9) // 4) for t in taps}
@@ -924,21 +955,17 @@ def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, s
             plain = [c for c in _perc_cells(False) if all(t % .5 == 0 for t in c)]
             # Easy: quarters and a few eighths, from the same cells
             taps["easy"] = cell_taps(starts, drums, ok, plain, .6, taps["easy"], offbeat=.02, max_hits=3, target=1.0)
+            # the song's drum groove (ドラム・マガジンの108パターン, fitted to this recording) pulls the
+            # cells toward its backbeat and syncopations, and each phrase leans on the one before
+            gv = (groove_taps(starts, bands, ok, genre, "hard", drums) or ()) if bands is not None and straight else ()
+            echo = .35 if gv else 0.
             # Normal and Hard bounce: dictionary cells led by the melody and the band, off-beats favoured
-            taps["normal"] = cell_taps(starts, drums, ok, eighth, .5, taps["normal"], offbeat=.1, max_hits=3, target=1.1)
+            taps["normal"] = cell_taps(starts, drums, ok, eighth, .5, taps["normal"], offbeat=.1, max_hits=3, target=1.1,
+                                       groove=gv, echo=echo)
             taps["hard"] = cell_taps(starts, drums, ok, cells, .45, taps["hard"], offbeat=.1, max_hits=5, dotted=.25,
-                                     target=2.4)
-            taps["perc"] = percussion_taps(starts, drums, ok, bpm, straight, triplets)
-            groove = set()
-            if bands is not None and straight and genre:
-                for k in ("normal", "hard", "perc"):
-                    if k == "hard" and 15 / bpm < .1:
-                        continue
-                    g = groove_taps(starts, bands, ok, genre, k, drums)
-                    if g:
-                        taps[k] = g
-                        groove.add(k)
-        groove = groove if drums is not None else set()
+                                     target=2.4, groove=gv, echo=echo)
+            taps["perc"] = percussion_taps(starts, drums, ok, bpm, straight, triplets, groove=gv, echo=echo)
+        groove = set()
         for k in ("easy", "normal", "hard", "perc"):
             if k in taps and k not in groove:
                 st = drums if k in ("hard", "perc") and drums else strength
