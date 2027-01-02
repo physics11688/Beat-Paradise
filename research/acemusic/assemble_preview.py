@@ -815,8 +815,7 @@ CLIMAX_HTML = """<div id="feverLabel" hidden>✦ FEVER TIME ✦</div><div id="cl
 #cxBall .cxSpot i{position:absolute;border-radius:50%;opacity:.9}
 #cxBuild{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity .5s}
 #cxBuild i{position:absolute;inset:0;transition:opacity .25s;box-shadow:inset 0 0 50px 14px #ff4f9a,inset 0 0 130px 36px rgba(255,200,0,.55);animation:cxBeat var(--beat,.5s) ease-out infinite;will-change:opacity}
-#scene.cxHot{animation:cxThrob var(--beat,.5s) ease-out infinite}
-#scene.climax{border-color:#ff4f9a;box-shadow:0 6px 0 var(--grape),0 0 0 4px #ffd400;animation:cxThrob var(--beat,.5s) ease-out infinite}
+#scene.climax{border-color:#ff4f9a;box-shadow:0 6px 0 var(--grape),0 0 0 4px #ffd400}
 #cxBoom{position:fixed;inset:0;pointer-events:none;z-index:41;overflow:hidden}
 #cxBoom .cxFlash{position:absolute;inset:0;background:#fff4c2;opacity:0;will-change:opacity}
 #cxBoom .cxWord{position:absolute;left:50%;top:30%;text-align:center;white-space:nowrap;opacity:0;transform:translate(-50%,-50%);will-change:transform,opacity}
@@ -827,14 +826,13 @@ body.cxOn #score{z-index:42}
 @keyframes cxSpin{to{transform:rotate(1turn)}}
 @keyframes cxDrop{from{transform:translateY(-100%)}}
 @keyframes cxBeat{0%{opacity:1}100%{opacity:.35}}
-@keyframes cxThrob{0%{transform:scale(1.018)}40%{transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){#cxBall .cxSpot,#cxBuild i,#scene.cxHot,#scene.climax{animation:none}}
+@media (prefers-reduced-motion:reduce){#cxBall .cxSpot,#cxBuild i{animation:none}}
 </style>"""
 
 CLIMAX_JS = r"""function climaxNarrow(){if(run&&run.cxWin){run.window=run.cxWin;run.cxWin=0;run.cxWide=0}}
 function climaxLabel(text,cls){const l=$('climaxChance');if(text===null){l.hidden=true;return}l.textContent=text;l.className=cls||'';l.hidden=false}
 function climaxLayer(id,html){let e=$(id);if(!e){e=document.createElement('div');e.id=id;e.hidden=true;e.setAttribute('aria-hidden','true');e.innerHTML=html;document.body.append(e)}return e}
-function climaxBeat(b){const s=run.p+'s',d=-((((b%1)+1)%1)*run.p)+'s';[$('scene'),climaxLayer('cxBuild','<i></i>').firstChild].forEach(e=>{e.style.setProperty('--beat',s);e.style.animationDelay=d})}
+function climaxBeat(b){const s=run.p+'s',d=-((((b%1)+1)%1)*run.p)+'s';[climaxLayer('cxBuild','<i></i>').firstChild].forEach(e=>{e.style.setProperty('--beat',s);e.style.animationDelay=d})}
 function climaxClear(){document.body.classList.remove('cxOn');const sc=$('scene');sc.classList.remove('climax','cxHot');const a=$('cxBuild'),z=$('cxBoom');if(a){a.hidden=true;a.style.opacity='0';a.classList.remove('party')}if(z)z.hidden=true;const m=$('cxBall');if(m)m.hidden=true;$('climaxChance').hidden=true}
 function climaxBall(){let m=$('cxBall');if(m)return m;let h='<i class="cxOrb"></i>';const cols=['#fff','#fff','#ffe36e','#ff8fc8','#8ff0dc','#a9b1ff'];for(let k=0;k<36;k++){const r=(12+((k*37)%80))+'vmax',z=20+(k*7)%22,c=cols[k%cols.length];h+='<span class="cxSpot" style="animation-duration:'+(7+(k%5)*1.3)+'s;animation-delay:-'+(k*0.61)+'s'+(k%2?';animation-direction:reverse':'')+'"><i style="left:'+r+';top:0;width:'+z+'px;height:'+z+'px;margin:-'+z/2+'px;background:radial-gradient(circle,#fff 0 20%,'+c+' 45%,transparent 70%)"></i></span>'}m=document.createElement('div');m.id='cxBall';m.hidden=true;m.setAttribute('aria-hidden','true');m.innerHTML=h;document.body.append(m);return m}
 function climaxBoom(){let z=$('cxBoom');if(z)return z;z=climaxLayer('cxBoom','<i class="cxFlash"></i><div class="cxWord"><b>CLIMAX!!</b><small>ノーミス！</small></div>');const bits=z._bits=[],cols=['#ff4f9a','#ffd400','#4fe3c1','#6f7bff','#fff','#ff9a3c'];for(let k=0;k<48;k++){const e=document.createElement('i');e.className='cxBit';e.style.background=cols[k%cols.length];z.append(e);bits.push(e)}return z}
@@ -861,7 +859,7 @@ const boom=climaxBoom();boom.hidden=false;boom.querySelector('small').textConten
 if(reducedFx.matches){word.style.opacity='1';setTimeout(()=>{word.style.opacity='0';boom.hidden=true},1200);return}
 const T='translate(-50%,-50%) ';word.animate([{transform:T+'scale(.25) rotate(-10deg)',opacity:0},{transform:T+'scale(1.2) rotate(3deg)',opacity:1,offset:.22},{transform:T+'scale(1)',opacity:1,offset:.4},{transform:T+'scale(1)',opacity:1,offset:.8},{transform:T+'scale(1.35)',opacity:0}],{duration:1600,easing:'ease-out'});
 boom.querySelector('.cxFlash').animate([{opacity:0},{opacity:1,offset:.12},{opacity:0}],{duration:700,easing:'ease-out'});
-document.body.animate([{transform:'translate(0,0)'},{transform:'translate(-7px,5px)'},{transform:'translate(6px,-6px)'},{transform:'translate(-4px,3px)'},{transform:'translate(0,0)'}],{duration:380,easing:'ease-out'});
+
 const bits=boom._bits;
 const far=Math.max(innerWidth,innerHeight)*.6;bits.forEach((e,k)=>{const a=k/bits.length*Math.PI*2+Math.random()*.3,d=far*(.35+Math.random()*.65),dx=Math.cos(a)*d,dy=Math.sin(a)*d-60,rot=Math.random()*720-360;e.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg) scale(1.1)',opacity:1,offset:.7},{transform:'translate('+dx+'px,'+(dy+120)+'px) rotate('+(rot*1.3)+'deg)',opacity:0}],{duration:1400+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'})});
 setTimeout(()=>{if(run&&run.cx===x)boom.hidden=true},2000)}
