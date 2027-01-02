@@ -837,27 +837,27 @@ function climaxLayer(id,html){let e=$(id);if(!e){e=document.createElement('div')
 function climaxBeat(b){const s=run.p+'s',d=-((((b%1)+1)%1)*run.p)+'s';[$('scene'),climaxLayer('cxBuild','<i></i>').firstChild].forEach(e=>{e.style.setProperty('--beat',s);e.style.animationDelay=d})}
 function climaxClear(){document.body.classList.remove('cxOn');const sc=$('scene');sc.classList.remove('climax','cxHot');const a=$('cxBuild'),z=$('cxBoom');if(a){a.hidden=true;a.style.opacity='0';a.classList.remove('party')}if(z)z.hidden=true;const m=$('cxBall');if(m)m.hidden=true;$('climaxChance').hidden=true}
 function climaxBall(){let m=$('cxBall');if(m)return m;let h='<i class="cxOrb"></i>';const cols=['#fff','#fff','#ffe36e','#ff8fc8','#8ff0dc','#a9b1ff'];for(let k=0;k<36;k++){const r=(12+((k*37)%80))+'vmax',z=20+(k*7)%22,c=cols[k%cols.length];h+='<span class="cxSpot" style="animation-duration:'+(7+(k%5)*1.3)+'s;animation-delay:-'+(k*0.61)+'s'+(k%2?';animation-direction:reverse':'')+'"><i style="left:'+r+';top:0;width:'+z+'px;height:'+z+'px;margin:-'+z/2+'px;background:radial-gradient(circle,#fff 0 20%,'+c+' 45%,transparent 70%)"></i></span>'}m=document.createElement('div');m.id='cxBall';m.hidden=true;m.setAttribute('aria-hidden','true');m.innerHTML=h;document.body.append(m);return m}
-function climaxBoom(){let z=$('cxBoom');if(z)return z;z=climaxLayer('cxBoom','<i class="cxFlash"></i><div class="cxWord"><b>CLIMAX!!</b><small>ノーミスで突入！</small></div>');const bits=z._bits=[],cols=['#ff4f9a','#ffd400','#4fe3c1','#6f7bff','#fff','#ff9a3c'];for(let k=0;k<48;k++){const e=document.createElement('i');e.className='cxBit';e.style.background=cols[k%cols.length];z.append(e);bits.push(e)}return z}
+function climaxBoom(){let z=$('cxBoom');if(z)return z;z=climaxLayer('cxBoom','<i class="cxFlash"></i><div class="cxWord"><b>CLIMAX!!</b><small>ノーミス！</small></div>');const bits=z._bits=[],cols=['#ff4f9a','#ffd400','#4fe3c1','#6f7bff','#fff','#ff9a3c'];for(let k=0;k<48;k++){const e=document.createElement('i');e.className='cxBit';e.style.background=cols[k%cols.length];z.append(e);bits.push(e)}return z}
 function climaxTick(b){const r=run,c=stages[stage]&&stages[stage].climax;if(!c||r.cxEnd)return;let x=r.cx;if(!x){const i=r.targets.findIndex(n=>n.beat>=c[1]-1e-6);if(i<0){r.cxEnd=1;return}x=r.cx={i,f:r.targets.findIndex(n=>n.beat>=c[0]-1e-6),phase:'wait',left:-1,hideAt:0,rec:[],late:false,revived:false}}
 if(x.phase==='wait'&&b>=c[0]){x.phase='chance';r.cxWin=r.window;r.window*=1.1;r.cxWide=1.1;climaxBeat(b);climaxLayer('cxBuild','<i></i>').hidden=false;document.body.classList.add('cxOn');climaxBall();climaxBoom()}/* made bars ahead of the lift */
-if(x.phase==='chance'){const left=climaxLeft(b);if(left!==x.left){x.left=left;climaxLabel(left>1?'🔥 サビチャンス！ あと'+left+'小節 ノーミスで':left===1?'🔥 あと1小節！ ノーミスで突入！':'🔥 いまだ！','l'+Math.max(1,Math.min(4,left)));climaxGlow(left)}}
+if(x.phase==='chance'){const left=climaxLeft(b);if(left!==x.left){x.left=left;climaxLabel(left>1?'🔥 サビまで '+left:left===1?'🔥 ラスト1小節！':'🔥 いまだ！','l'+Math.max(1,Math.min(4,left)));climaxGlow(left)}}
 else if(x.phase==='fail'&&x.late&&b>=x.hideAt){climaxLabel(null);climaxNarrow();x.phase='end';r.cxEnd=1;document.body.classList.remove('cxOn')}
 else if(x.phase==='party'&&b>=c[2]){climaxClear();x.phase='end';r.cxEnd=1}}
 function climaxLeft(b){const c=stages[stage].climax;return Math.ceil((c[1]-b)/((c[1]-c[0])/4)-1e-9)}
 function climaxGlow(left){const lv=Math.max(1,Math.min(4,left));if(!reducedFx.matches)$('cxBuild').style.opacity=String([1,.9,.65,.42,.22][lv]);$('scene').classList.toggle('cxHot',left<=2)}
 const CX_NEED=6,CX_AVG=800;/* a missed chance comes back after 6 taps averaging GREAT or better */
 function climaxBreak(tb){const r=run,x=r&&r.cx,c=stages[stage]&&stages[stage].climax;if(!x||!c)return;const nt=r.targets[x.i].timeBeat;if(tb<c[0]-1e-6||tb>nt+1e-6)return;const late=tb>=nt-1e-6;
-if(x.phase==='chance'||x.phase==='wait'){x.phase='fail';x.rec=[];x.late=late;x.hideAt=tb+2;climaxClear();document.body.classList.add('cxOn');climaxLabel(late?'チャンス失敗… 次はノーミスで！':'ミス！ 平均GREAT以上を'+CX_NEED+'打で復活','fail')}
-else if(x.phase==='fail'&&!x.late){x.rec=[];if(late){x.late=true;x.hideAt=tb+2;climaxLabel('チャンス失敗… 次はノーミスで！','fail')}else climaxLabel('ミス！ 平均GREAT以上を'+CX_NEED+'打で復活','fail')}}
+if(x.phase==='chance'||x.phase==='wait'){x.phase='fail';x.rec=[];x.late=late;x.hideAt=tb+2;climaxClear();document.body.classList.add('cxOn');climaxLabel(late?'チャンス失敗…':'ミス！ 復活まで '+CX_NEED,'fail')}
+else if(x.phase==='fail'&&!x.late){x.rec=[];if(late){x.late=true;x.hideAt=tb+2;climaxLabel('チャンス失敗…','fail')}else climaxLabel('ミス！ 復活まで '+CX_NEED,'fail')}}
 function climaxHit(n,p){const r=run,x=r&&r.cx;if(!x)return;const note=r.targets[x.i];
-if(x.phase==='fail'&&!x.late){if(n===note){x.late=true;x.hideAt=n.timeBeat+2;climaxLabel('チャンス失敗… 次はノーミスで！','fail');return}
+if(x.phase==='fail'&&!x.late){if(n===note){x.late=true;x.hideAt=n.timeBeat+2;climaxLabel('チャンス失敗…','fail');return}
 x.rec.push(p);const last=x.rec.slice(-CX_NEED),avg=last.reduce((a,v)=>a+v,0)/last.length;
-if(last.length>=CX_NEED&&avg>=CX_AVG){x.phase='chance';x.revived=true;x.f=r.targets.indexOf(n)+1;x.left=climaxLeft(n.beat);$('cxBuild').hidden=false;climaxGlow(x.left);climaxLabel('✨ チャンス復活！ このままサビへ','l1')}
-else climaxLabel(last.length<CX_NEED?'復活まで あと'+(CX_NEED-last.length)+'打（平均GREAT以上）':'もう少し正確に！ 平均GREAT以上で復活','fail');return}
+if(last.length>=CX_NEED&&avg>=CX_AVG){x.phase='chance';x.revived=true;x.f=r.targets.indexOf(n)+1;x.left=climaxLeft(n.beat);$('cxBuild').hidden=false;climaxGlow(x.left);climaxLabel('✨ 復活！','l1')}
+else climaxLabel(last.length<CX_NEED?'復活まで '+(CX_NEED-last.length):'もっと正確に！','fail');return}
 if(x.phase!=='chance'||n!==note)return;for(let k=Math.max(0,x.f);k<x.i;k++)if(r.targets[k].state!==1){climaxBreak(n.timeBeat);return}climaxParty()}
 function climaxParty(){const x=run.cx;climaxNarrow();x.phase='party';climaxLabel(null);const sc=$('scene');sc.classList.remove('cxHot');sc.classList.add('climax');climaxBall().hidden=false;const build=climaxLayer('cxBuild','<i></i>');build.classList.add('party');build.style.opacity='1';build.hidden=false;
 if($('accentEnabled').checked&&ac&&ac.state==='running'){const t=ac.currentTime+.01;[0,4,7,12,16,19,24].forEach((d,i)=>tone(t+i*.045,72+d,.09,i===6?.34:.13,'triangle'))}
-const boom=climaxBoom();boom.hidden=false;boom.querySelector('small').textContent=x.revived?'復活して突入！':'ノーミスで突入！';const word=boom.querySelector('.cxWord'),box=sc.getBoundingClientRect();word.style.left=(box.left+box.width/2)+'px';word.style.top=(box.top+box.height/2)+'px';/* on the stage, never over the score */
+const boom=climaxBoom();boom.hidden=false;boom.querySelector('small').textContent=x.revived?'復活！':'ノーミス！';const word=boom.querySelector('.cxWord'),box=sc.getBoundingClientRect();word.style.left=(box.left+box.width/2)+'px';word.style.top=(box.top+box.height/2)+'px';/* on the stage, never over the score */
 if(reducedFx.matches){word.style.opacity='1';setTimeout(()=>{word.style.opacity='0';boom.hidden=true},1200);return}
 const T='translate(-50%,-50%) ';word.animate([{transform:T+'scale(.25) rotate(-10deg)',opacity:0},{transform:T+'scale(1.2) rotate(3deg)',opacity:1,offset:.22},{transform:T+'scale(1)',opacity:1,offset:.4},{transform:T+'scale(1)',opacity:1,offset:.8},{transform:T+'scale(1.35)',opacity:0}],{duration:1600,easing:'ease-out'});
 boom.querySelector('.cxFlash').animate([{opacity:0},{opacity:1,offset:.12},{opacity:0}],{duration:700,easing:'ease-out'});
@@ -918,6 +918,24 @@ def triplet_marks(html):
         html = html.replace(a, b)
     return html
 
+NEXT_SAFE = [  # 次の曲 moves from just above the TAP pad to the song's header, next to ■
+    ('<p id="status" role="status">準備完了</p><button id="playNext" type="button">次の曲 ▶</button></div>', '<p id="status" role="status">準備完了</p></div>'),
+    ('<button id="stop" aria-label="演奏を停止">■</button></div>', '<button id="playNext" type="button" aria-label="次の曲" title="次の曲">▶▶</button><button id="stop" aria-label="演奏を停止">■</button></div>'),
+    ("#playNext{flex:none;margin-left:8px;padding:5px 12px;", "#playNext{flex:none;margin-left:0;padding:6px 9px;letter-spacing:-.18em;"),
+    (".gameSong{min-width:6.5em}", ".gameSong{min-width:5em}@media (max-width:380px){.gameHeader{gap:6px}.gameHeader #tempo{display:none}}"),
+]
+
+
+def safe_next(html):
+    """次の曲 sat just above the TAP pad, so a hurried tap could skip the song. It now sits in the
+    header, beside the stop button, as far from the pad as the screen allows."""
+    if 'aria-label="次の曲" title="次の曲">▶▶</button><button id="stop"' in html:
+        return html
+    for a, b in NEXT_SAFE:
+        if html.count(a) != 1:
+            raise SystemExit(f"the game changed near {a[:40]!r}; update safe_next")
+        html = html.replace(a, b)
+    return html
 
 def demo_play(html):
     """お手本: the demo plays every note the way a player would: the tap sound on time (scheduled
@@ -1106,7 +1124,7 @@ def main():
     html = new_song_filter(simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))))
     html_path.write_text(html, encoding="utf-8")
     album_perf(html_path)
-    html_path.write_text(climax_fx(triplet_marks(play_ui(dotted_notes(demo_play(html_path.read_text(encoding="utf-8")))))), encoding="utf-8")
+    html_path.write_text(climax_fx(safe_next(triplet_marks(play_ui(dotted_notes(demo_play(html_path.read_text(encoding="utf-8"))))))), encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
                      indent=1))
