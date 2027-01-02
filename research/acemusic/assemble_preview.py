@@ -886,6 +886,24 @@ def climax_fx(html):
         html = html.replace(a, b)
     i = html.index("function hit(")
     return html[:i] + CLIMAX_JS + html[i:]
+MARK_KEYS = [  # a beat key on a 1/3840-beat grid: exact for triplets, sixteenths and their mixes
+    ("const key=Number(n.dataset.beat);", "const key=Math.round(Number(n.dataset.beat)*3840);"),
+    ("forEach(g=>scoreMarks.set(Number(g.dataset.beat),", "forEach(g=>scoreMarks.set(Math.round(Number(g.dataset.beat)*3840),"),
+    ("const g=scoreMarks.get(n.beat);", "const g=scoreMarks.get(Math.round(n.beat*3840));"),
+]
+
+
+def triplet_marks(html):
+    """A judged note colours its note head through a map keyed by beat. The score's beat (bar start
+    + beats into the bar) and the target's (running sum) can differ in the last bit for triplets,
+    so a third of a beat missed the map and the note stayed black (Kihon, Kihon 4, Thunder Riff)."""
+    if "scoreMarks.get(Math.round(" in html:
+        return html
+    for a, b in MARK_KEYS:
+        if html.count(a) != 1:
+            raise SystemExit(f"the game changed near {a!r}; update triplet_marks")
+        html = html.replace(a, b)
+    return html
 
 
 def demo_play(html):
@@ -1075,7 +1093,7 @@ def main():
     html = new_song_filter(simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))))
     html_path.write_text(html, encoding="utf-8")
     album_perf(html_path)
-    html_path.write_text(climax_fx(play_ui(dotted_notes(demo_play(html_path.read_text(encoding="utf-8"))))), encoding="utf-8")
+    html_path.write_text(climax_fx(triplet_marks(play_ui(dotted_notes(demo_play(html_path.read_text(encoding="utf-8")))))), encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
                      indent=1))
