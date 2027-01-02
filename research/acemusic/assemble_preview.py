@@ -822,6 +822,24 @@ def triplet_marks(html):
         html = html.replace(a, b)
     return html
 
+NEXT_SAFE = [  # 次の曲 moves from just above the TAP pad to the song's header, next to ■
+    ('<p id="status" role="status">準備完了</p><button id="playNext" type="button">次の曲 ▶</button></div>', '<p id="status" role="status">準備完了</p></div>'),
+    ('<button id="stop" aria-label="演奏を停止">■</button></div>', '<button id="playNext" type="button" aria-label="次の曲" title="次の曲">▶▶</button><button id="stop" aria-label="演奏を停止">■</button></div>'),
+    ("#playNext{flex:none;margin-left:8px;padding:5px 12px;", "#playNext{flex:none;margin-left:0;padding:6px 9px;letter-spacing:-.18em;"),
+    (".gameSong{min-width:6.5em}", ".gameSong{min-width:5em}@media (max-width:380px){.gameHeader{gap:6px}.gameHeader #tempo{display:none}}"),
+]
+
+
+def safe_next(html):
+    """次の曲 sat just above the TAP pad, so a hurried tap could skip the song. It now sits in the
+    header, beside the stop button, as far from the pad as the screen allows."""
+    if 'aria-label="次の曲" title="次の曲">▶▶</button><button id="stop"' in html:
+        return html
+    for a, b in NEXT_SAFE:
+        if html.count(a) != 1:
+            raise SystemExit(f"the game changed near {a[:40]!r}; update safe_next")
+        html = html.replace(a, b)
+    return html
 
 def demo_play(html):
     """お手本: the demo plays every note the way a player would: the tap sound on time (scheduled
@@ -1008,7 +1026,7 @@ def main():
     html = new_song_filter(simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))))
     html_path.write_text(html, encoding="utf-8")
     album_perf(html_path)
-    html_path.write_text(triplet_marks(play_ui(dotted_notes(demo_play(html_path.read_text(encoding="utf-8"))))), encoding="utf-8")
+    html_path.write_text(safe_next(triplet_marks(play_ui(dotted_notes(demo_play(html_path.read_text(encoding="utf-8")))))), encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
                      indent=1))
