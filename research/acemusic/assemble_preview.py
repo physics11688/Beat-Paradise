@@ -822,6 +822,7 @@ CLIMAX_HTML = """<div id="feverLabel" hidden>✦ FEVER TIME ✦</div><div id="cl
 #cxBoom b{display:block;font-size:clamp(48px,15vw,130px);line-height:1;font-weight:900;color:#fff;-webkit-text-stroke:4px var(--grape);paint-order:stroke;text-shadow:0 0 20px #ff3fa4,0 0 44px #ffd400;letter-spacing:.03em}
 #cxBoom small{display:inline-block;margin-top:8px;background:var(--grape);color:var(--lemon);border-radius:99px;padding:4px 16px;font-weight:800;font-size:clamp(16px,4.6vw,26px)}
 #cxBoom .cxBit{position:absolute;left:50%;top:50%;width:12px;height:20px;border-radius:3px;opacity:0;will-change:transform,opacity}
+body.cxOn #score{z-index:42}
 @keyframes cxSpin{to{transform:rotate(1turn)}}
 @keyframes cxDrop{from{transform:translateY(-110px)}}
 @keyframes cxBeat{0%{opacity:1}100%{opacity:.35}}
@@ -833,19 +834,29 @@ CLIMAX_JS = r"""function climaxNarrow(){if(run&&run.cxWin){run.window=run.cxWin;
 function climaxLabel(text,cls){const l=$('climaxChance');if(text===null){l.hidden=true;return}l.textContent=text;l.className=cls||'';l.hidden=false}
 function climaxLayer(id,html){let e=$(id);if(!e){e=document.createElement('div');e.id=id;e.hidden=true;e.setAttribute('aria-hidden','true');e.innerHTML=html;document.body.append(e)}return e}
 function climaxBeat(b){const s=run.p+'s',d=-((((b%1)+1)%1)*run.p)+'s';[$('scene'),climaxLayer('cxBuild','<i></i>').firstChild].forEach(e=>{e.style.setProperty('--beat',s);e.style.animationDelay=d})}
-function climaxClear(){const sc=$('scene');sc.classList.remove('climax','cxHot');const a=$('cxBuild'),z=$('cxBoom');if(a){a.hidden=true;a.style.opacity='0';a.classList.remove('party')}if(z)z.hidden=true;const m=$('cxBall');if(m)m.hidden=true;$('climaxChance').hidden=true}
+function climaxClear(){document.body.classList.remove('cxOn');const sc=$('scene');sc.classList.remove('climax','cxHot');const a=$('cxBuild'),z=$('cxBoom');if(a){a.hidden=true;a.style.opacity='0';a.classList.remove('party')}if(z)z.hidden=true;const m=$('cxBall');if(m)m.hidden=true;$('climaxChance').hidden=true}
 function climaxBall(){let m=$('cxBall');if(m)return m;let h='<i class="cxOrb"></i>';const cols=['#fff','#fff','#ffe36e','#ff8fc8','#8ff0dc','#a9b1ff'];for(let k=0;k<36;k++){const r=(12+((k*37)%80))+'vmax',z=20+(k*7)%22,c=cols[k%cols.length];h+='<span class="cxSpot" style="animation-duration:'+(7+(k%5)*1.3)+'s;animation-delay:-'+(k*0.61)+'s'+(k%2?';animation-direction:reverse':'')+'"><i style="left:'+r+';top:0;width:'+z+'px;height:'+z+'px;margin:-'+z/2+'px;background:radial-gradient(circle,#fff 0 20%,'+c+' 45%,transparent 70%)"></i></span>'}m=document.createElement('div');m.id='cxBall';m.hidden=true;m.setAttribute('aria-hidden','true');m.innerHTML=h;document.body.append(m);return m}
 function climaxBoom(){let z=$('cxBoom');if(z)return z;z=climaxLayer('cxBoom','<i class="cxFlash"></i><div class="cxWord"><b>CLIMAX!!</b><small>ノーミスで突入！</small></div>');const bits=z._bits=[],cols=['#ff4f9a','#ffd400','#4fe3c1','#6f7bff','#fff','#ff9a3c'];for(let k=0;k<48;k++){const e=document.createElement('i');e.className='cxBit';e.style.background=cols[k%cols.length];z.append(e);bits.push(e)}return z}
-function climaxTick(b){const r=run,c=stages[stage]&&stages[stage].climax;if(!c||r.cxEnd)return;let x=r.cx;if(!x){const i=r.targets.findIndex(n=>n.beat>=c[1]-1e-6);if(i<0){r.cxEnd=1;return}x=r.cx={i,f:r.targets.findIndex(n=>n.beat>=c[0]-1e-6),ok:true,phase:'wait',left:-1,hideAt:0}}
-if(x.phase==='wait'&&b>=c[0]){x.phase='chance';r.cxWin=r.window;r.window*=1.1;r.cxWide=1.1;climaxBeat(b);climaxLayer('cxBuild','<i></i>').hidden=false;climaxBall();climaxBoom()}/* made bars ahead of the lift */
-if(x.phase==='chance'){const left=Math.ceil((c[1]-b)/((c[1]-c[0])/4)-1e-9);if(left!==x.left){x.left=left;const lv=Math.max(1,Math.min(4,left));climaxLabel(left>1?'🔥 サビチャンス！ あと'+left+'小節 ノーミスで':left===1?'🔥 あと1小節！ ノーミスで突入！':'🔥 いまだ！','l'+lv);if(!reducedFx.matches)$('cxBuild').style.opacity=String([1,.9,.65,.42,.22][lv]);$('scene').classList.toggle('cxHot',left<=2)}}
-else if(x.phase==='fail'&&b>=x.hideAt){climaxLabel(null);x.phase='end';r.cxEnd=1}
+function climaxTick(b){const r=run,c=stages[stage]&&stages[stage].climax;if(!c||r.cxEnd)return;let x=r.cx;if(!x){const i=r.targets.findIndex(n=>n.beat>=c[1]-1e-6);if(i<0){r.cxEnd=1;return}x=r.cx={i,f:r.targets.findIndex(n=>n.beat>=c[0]-1e-6),phase:'wait',left:-1,hideAt:0,rec:[],late:false,revived:false}}
+if(x.phase==='wait'&&b>=c[0]){x.phase='chance';r.cxWin=r.window;r.window*=1.1;r.cxWide=1.1;climaxBeat(b);climaxLayer('cxBuild','<i></i>').hidden=false;document.body.classList.add('cxOn');climaxBall();climaxBoom()}/* made bars ahead of the lift */
+if(x.phase==='chance'){const left=climaxLeft(b);if(left!==x.left){x.left=left;climaxLabel(left>1?'🔥 サビチャンス！ あと'+left+'小節 ノーミスで':left===1?'🔥 あと1小節！ ノーミスで突入！':'🔥 いまだ！','l'+Math.max(1,Math.min(4,left)));climaxGlow(left)}}
+else if(x.phase==='fail'&&x.late&&b>=x.hideAt){climaxLabel(null);climaxNarrow();x.phase='end';r.cxEnd=1;document.body.classList.remove('cxOn')}
 else if(x.phase==='party'&&b>=c[2]){climaxClear();x.phase='end';r.cxEnd=1}}
-function climaxBreak(tb){const x=run&&run.cx,c=stages[stage]&&stages[stage].climax;if(!x||!c||(x.phase!=='chance'&&x.phase!=='wait'))return;if(tb>=c[0]-1e-6&&tb<=run.targets[x.i].timeBeat+1e-6){climaxNarrow();x.ok=false;x.phase='fail';x.hideAt=tb+2;climaxClear();climaxLabel('チャンス失敗… 次はノーミスで！','fail')}}
-function climaxHit(n){const r=run,x=r&&r.cx;if(!x||x.phase!=='chance'||n!==r.targets[x.i])return;for(let k=Math.max(0,x.f);k<x.i;k++)if(r.targets[k].state!==1){climaxBreak(n.timeBeat);return}climaxParty()}
+function climaxLeft(b){const c=stages[stage].climax;return Math.ceil((c[1]-b)/((c[1]-c[0])/4)-1e-9)}
+function climaxGlow(left){const lv=Math.max(1,Math.min(4,left));if(!reducedFx.matches)$('cxBuild').style.opacity=String([1,.9,.65,.42,.22][lv]);$('scene').classList.toggle('cxHot',left<=2)}
+const CX_NEED=6,CX_AVG=800;/* a missed chance comes back after 6 taps averaging GREAT or better */
+function climaxBreak(tb){const r=run,x=r&&r.cx,c=stages[stage]&&stages[stage].climax;if(!x||!c)return;const nt=r.targets[x.i].timeBeat;if(tb<c[0]-1e-6||tb>nt+1e-6)return;const late=tb>=nt-1e-6;
+if(x.phase==='chance'||x.phase==='wait'){x.phase='fail';x.rec=[];x.late=late;x.hideAt=tb+2;climaxClear();document.body.classList.add('cxOn');climaxLabel(late?'チャンス失敗… 次はノーミスで！':'ミス！ 平均GREAT以上を'+CX_NEED+'打で復活','fail')}
+else if(x.phase==='fail'&&!x.late){x.rec=[];if(late){x.late=true;x.hideAt=tb+2;climaxLabel('チャンス失敗… 次はノーミスで！','fail')}else climaxLabel('ミス！ 平均GREAT以上を'+CX_NEED+'打で復活','fail')}}
+function climaxHit(n,p){const r=run,x=r&&r.cx;if(!x)return;const note=r.targets[x.i];
+if(x.phase==='fail'&&!x.late){if(n===note){x.late=true;x.hideAt=n.timeBeat+2;climaxLabel('チャンス失敗… 次はノーミスで！','fail');return}
+x.rec.push(p);const last=x.rec.slice(-CX_NEED),avg=last.reduce((a,v)=>a+v,0)/last.length;
+if(last.length>=CX_NEED&&avg>=CX_AVG){x.phase='chance';x.revived=true;x.f=r.targets.indexOf(n)+1;x.left=climaxLeft(n.beat);$('cxBuild').hidden=false;climaxGlow(x.left);climaxLabel('✨ チャンス復活！ このままサビへ','l1')}
+else climaxLabel(last.length<CX_NEED?'復活まで あと'+(CX_NEED-last.length)+'打（平均GREAT以上）':'もう少し正確に！ 平均GREAT以上で復活','fail');return}
+if(x.phase!=='chance'||n!==note)return;for(let k=Math.max(0,x.f);k<x.i;k++)if(r.targets[k].state!==1){climaxBreak(n.timeBeat);return}climaxParty()}
 function climaxParty(){const x=run.cx;climaxNarrow();x.phase='party';climaxLabel(null);const sc=$('scene');sc.classList.remove('cxHot');sc.classList.add('climax');climaxBall().hidden=false;const build=climaxLayer('cxBuild','<i></i>');build.classList.add('party');build.style.opacity='1';build.hidden=false;
 if($('accentEnabled').checked&&ac&&ac.state==='running'){const t=ac.currentTime+.01;[0,4,7,12,16,19,24].forEach((d,i)=>tone(t+i*.045,72+d,.09,i===6?.34:.13,'triangle'))}
-const boom=climaxBoom();boom.hidden=false;const word=boom.querySelector('.cxWord'),box=sc.getBoundingClientRect();word.style.left=(box.left+box.width/2)+'px';word.style.top=(box.top+box.height/2)+'px';/* on the stage, never over the score */
+const boom=climaxBoom();boom.hidden=false;boom.querySelector('small').textContent=x.revived?'復活して突入！':'ノーミスで突入！';const word=boom.querySelector('.cxWord'),box=sc.getBoundingClientRect();word.style.left=(box.left+box.width/2)+'px';word.style.top=(box.top+box.height/2)+'px';/* on the stage, never over the score */
 if(reducedFx.matches){word.style.opacity='1';setTimeout(()=>{word.style.opacity='0';boom.hidden=true},1200);return}
 const T='translate(-50%,-50%) ';word.animate([{transform:T+'scale(.25) rotate(-10deg)',opacity:0},{transform:T+'scale(1.2) rotate(3deg)',opacity:1,offset:.22},{transform:T+'scale(1)',opacity:1,offset:.4},{transform:T+'scale(1)',opacity:1,offset:.8},{transform:T+'scale(1.35)',opacity:0}],{duration:1600,easing:'ease-out'});
 boom.querySelector('.cxFlash').animate([{opacity:0},{opacity:1,offset:.12},{opacity:0}],{duration:700,easing:'ease-out'});
@@ -859,11 +870,11 @@ CLIMAX_PATCHES = [
     ('<div id="feverLabel" hidden>✦ FEVER TIME ✦</div>', CLIMAX_HTML),
     ("n.state=2;run.done++;run.combo=0;mark(n);missed=true", "n.state=2;run.done++;run.combo=0;mark(n);missed=true;climaxBreak(n.timeBeat)"),
     ("run.extra++;run.combo=0;", "run.extra++;run.combo=0;climaxBreak(beat);"),
-    ("run.maxCombo=Math.max(run.combo,run.maxCombo);", "run.maxCombo=Math.max(run.combo,run.maxCombo);climaxHit(n);"),
+    ("run.maxCombo=Math.max(run.combo,run.maxCombo);", "run.maxCombo=Math.max(run.combo,run.maxCombo);climaxHit(n,p);"),
     # the chance is meant to feel good: 10% more room either side, in the window and the grades
     ("const e=Math.abs(n.error),p=e<=10?1000:e<=25?800:e<=45?500:200",
      "const e=Math.abs(n.error)/(run.cxWide||1),p=e<=10?1000:e<=25?800:e<=45?500:200"),
-    ("n.state=1;n.error=0;r.done++", "n.state=1;n.error=0;r.done++;climaxHit(n)"),
+    ("n.state=1;n.error=0;r.done++", "n.state=1;n.error=0;r.done++;climaxHit(n,1000)"),
     ("if(run.demo)demoStep(b)", "climaxTick(b);if(run.demo)demoStep(b)"),
     # FEVER TIME (on from 12 in a row, nearly always) is gone: the climax is the one big moment
     ("const on=!!run&&!run.demo&&run.combo>=12", "const on=false"),
@@ -877,7 +888,8 @@ def climax_fx(html):
     in beats), a banner counts the bars down; every note up to and including the first one of the
     lift without a miss or a stray tap sets the screen off (flash, CLIMAX!!, confetti, a spinning
     rainbow and a rising chime) until `end`. FEVER TIME is switched off. During the chance the timing window
-    and the grade limits are 10% wider. A miss on the way in shows the chance is gone."""
+    and the grade limits are 10% wider. A miss on the way in loses the chance; 6 taps averaging GREAT or better bring it back, as long as
+    the first note of the lift is still ahead. The score stays above every effect."""
     if "function climaxTick(" in html:
         return html
     for a, b in CLIMAX_PATCHES:
