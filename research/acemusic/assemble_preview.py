@@ -918,16 +918,20 @@ def triplet_marks(html):
 
 NEXT_SAFE = [  # 次の曲 moves from just above the TAP pad to the song's header, next to ■
     ('<p id="status" role="status">準備完了</p><button id="playNext" type="button">次の曲 ▶</button></div>', '<p id="status" role="status">準備完了</p></div>'),
-    ('<button id="stop" aria-label="演奏を停止">■</button></div>', '<button id="playNext" type="button" aria-label="次の曲" title="次の曲">▶▶</button><button id="stop" aria-label="演奏を停止">■</button></div>'),
-    ("#playNext{flex:none;margin-left:8px;padding:5px 12px;", "#playNext{flex:none;margin-left:0;padding:6px 9px;letter-spacing:-.18em;"),
-    (".gameSong{min-width:6.5em}", ".gameSong{min-width:5em}@media (max-width:380px){.gameHeader{gap:6px}.gameHeader #tempo{display:none}}"),
+    ('<button id="stop" aria-label="演奏を停止">■</button></div>', '<button id="playNext" type="button">次の曲</button><button id="stop" aria-label="演奏を停止">■</button></div>'),
+    ("#playNext{flex:none;margin-left:8px;padding:5px 12px;", "#playNext{flex:none;margin-left:0;padding:6px 10px;"),
+    # back and next read as words, not two arrows: 曲一覧 / 次の曲
+    ('<span class="backArrow" aria-hidden="true">←</span><span>選曲へ戻る</span>', '<span class="backArrow" aria-hidden="true">←</span><span>曲一覧</span>'),
+    ("@media (max-width:520px){#playBack span:not(.backArrow){display:none}", "@media (max-width:520px){#playBack .backArrow{display:none}"),
+    (".gameSong{min-width:6.5em}", ".gameSong{min-width:5em}@media (max-width:430px){.gameHeader{gap:6px!important}.gameHeader #tempo{padding:2px 7px!important;font-size:13px!important}.gameHeader #playBack,.gameHeader #playNext{padding:6px 8px!important}}@media (max-width:380px){.gameHeader #tempo{display:none}}"),
 ]
 
 
 def safe_next(html):
     """次の曲 sat just above the TAP pad, so a hurried tap could skip the song. It now sits in the
-    header, beside the stop button, as far from the pad as the screen allows."""
-    if 'aria-label="次の曲" title="次の曲">▶▶</button><button id="stop"' in html:
+    header, beside the stop button, as far from the pad as the screen allows. The header and HUD it
+    edits come from the pop theme, so it runs on the themed page (the release step), not in main()."""
+    if '<button id="playNext" type="button">次の曲</button><button id="stop"' in html:
         return html
     for a, b in NEXT_SAFE:
         if html.count(a) != 1:
@@ -1061,6 +1065,8 @@ def main():
         tail = tr["duration"] - zero - starts[-1] * p  # music the mp3 holds after its last bar
         end, fade_at, fade = song_end(score, b0, starts, first, lead, p, tail, half)
         cx = climax_bar(folder / tr["file"], starts, p, zero, lead, end)  # where the song lifts most
+        if cx is not None:
+            print(f"{title}: climax bars {cx[0] - lead + 1}-{cx[1] - lead} of {end - lead}", flush=True)
         charts = {k: v[lead:end] for k, v in charts.items()}
         if title in KIHON_PLANS:  # designed practice charts, not the recording's
             charts = kihon_charts(end - lead, KIHON_PLANS[title])
@@ -1078,7 +1084,7 @@ def main():
         stage = dict(title=title, genre=old.get("genre", pick["genre"]), icon=old.get("icon", pick["icon"]),
                      desc=pick["desc"].rsplit(" · ", 1)[0].replace("AI作曲（ACE Music）· ", "").replace("AI作曲（ACE Music）", ""), bpm=bpm, bars=pick["bars"],
                      levels=dict(auto=charts[level], **charts), **({"swing": swing} if swing > .5 else {}),
-                     **({"climax": [starts[cx - 4] - starts[lead], starts[cx] - starts[lead], starts[cx + 4] - starts[lead]]} if cx is not None else {}),
+                     **({"climax": [starts[cx[0] - 4] - starts[lead], starts[cx[0]] - starts[lead], starts[cx[1]] - starts[lead]]} if cx is not None else {}),
                      **({"isNew": 1} if meta["song"]["id"] > 100 else {"updated": 1}))
         if swing > .5 and stage["genre"] not in SWING_ALWAYS:
             sb = [j - lead for j in swing_bars(strength, starts, swing) if lead <= j < end]
@@ -1122,7 +1128,7 @@ def main():
     html = new_song_filter(simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))))
     html_path.write_text(html, encoding="utf-8")
     album_perf(html_path)
-    html_path.write_text(climax_fx(safe_next(triplet_marks(play_ui(dotted_notes(demo_play(html_path.read_text(encoding="utf-8"))))))), encoding="utf-8")
+    html_path.write_text(climax_fx(triplet_marks(play_ui(dotted_notes(demo_play(html_path.read_text(encoding="utf-8")))))), encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
                      indent=1))

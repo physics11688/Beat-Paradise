@@ -1151,7 +1151,8 @@ def loudness_curve(audio, rate=11025, hop=512):
 def climax_bar(audio, starts, p, zero, lead, end, before=4, span=4):
     """The bar where the song's biggest lift starts: the next `span` bars are loud and bright, and
     much more so than the `before` bars ahead of it. Returns a bar index in lead..end, at least
-    `before` bars after lead (there must be bars to play without a miss on the way in), or None."""
+    `before` bars after lead (there must be bars to play without a miss on the way in), and the
+    bar where the lift ends (at least `span` bars later); or None."""
     loud, bright, times = loudness_curve(audio)
     def bar_mean(curve, j):
         a, b = zero + starts[j] * p, zero + starts[j + 1] * p
@@ -1170,4 +1171,10 @@ def climax_bar(audio, starts, p, zero, lead, end, before=4, span=4):
         score = a + .7 * (a - b) + .3 * i / len(s)
         if best is None or score > best:
             best, at = score, i
-    return None if at is None else lead + at
+    if at is None:
+        return None
+    # the lift lasts while the bars stay near its opening level; a one-bar dip does not end it
+    level, j = s[at:at + span].mean() - 1., at + span
+    while j < len(s) and (s[j] >= level or (j + 1 < len(s) and s[j + 1] >= level)):
+        j += 1
+    return lead + at, lead + j
