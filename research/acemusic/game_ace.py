@@ -726,6 +726,21 @@ def percussion_taps(starts, drums, ok, bpm, straight=True, triplets=True, groove
                      rest16=.3 if sixteenths else 0.)
 
 
+def limit_sixteenths(taps, starts, st, most=3):
+    """Hard stays music first: at most `most` taps a bar on the e or a of a beat (16th positions).
+    A busier bar drops the ones where the music hits least, so 16ths stay where they matter and
+    bars of sixteenths alternate with calmer bars (緩急)."""
+    by = {}
+    for t in taps:
+        by.setdefault(bar_of(starts, t), []).append(t)
+    out = []
+    for b, ts in by.items():
+        six = [t for t in ts if not is_triplet(t) and abs(t % .5 - .25) < 1e-9]
+        drop = set(sorted(six, key=lambda t: st(t))[:max(0, len(six) - most)])
+        out += [t for t in ts if t not in drop]
+    return sorted(out)
+
+
 def dot_rhythms(taps, starts, strength, ok, sixteenths):
     """Dotted rhythms where the music has them. Beat, beat becomes dotted quarter, eighth (taps on
     t and t+1.5 instead of t and t+1) when the music hits harder on the off-beat than on the
@@ -1027,6 +1042,8 @@ def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, s
         for k, grid in (("easy", 1), ("normal", .5)):
             if k in taps and k not in groove:
                 taps[k] = diversify(taps[k], starts, drums or strength, ok, grid)
+        if "hard" in taps:
+            taps["hard"] = limit_sixteenths(taps["hard"], starts, drums or strength)
     return {k: tap_bars(keep_triplets(v), starts, .25 if k in ("hard", "perc") else .5,
                         hold if k in ("hard", "perc") else None) for k, v in taps.items()}
 
