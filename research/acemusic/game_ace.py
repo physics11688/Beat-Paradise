@@ -566,7 +566,9 @@ def _densify_hard(taps, starts, drums, ok, bpm):
 # Rhythm cells for パーカス, from the straight 4/4 patterns of the rhythm dictionary at
 # marimba.tokyo (rhythm-dictionary.html, Lv.1-Lv.2: 8ths, 16ths, dotted 8th + 16th, off-beats,
 # syncopations, ties over the beat). Hits in beats from the start of the cell.
-PERC_BEAT_CELLS = [(), (0,), (0.5,), (0, 0.5), (0, 0.75), (0.25, 0.75), (0.5, 0.75), (0, 0.25, 0.5), (0, 0.25, 0.75), (0, 0.5, 0.75), (0, 0.25, 0.5, 0.75)]
+PERC_BEAT_CELLS = [(), (0,), (0.5,), (0, 0.5), (0, 0.75), (0.25, 0.75), (0.5, 0.75), (0, 0.25, 0.5), (0, 0.25, 0.75), (0, 0.5, 0.75), (0, 0.25, 0.5, 0.75),
+                   # 16分休符で始まる形: 16分休符＋16分×3、16分休符＋16分＋8分、8分休符＋16分休符＋16分
+                   (0.25, 0.5, 0.75), (0.25, 0.5), (0.75,)]
 PERC_TWO_BEAT_CELLS = [(0.0,), (0.0, 0.5), (0, 1), (0, 1.5), (0.5, 1.0), (0.5, 1.5), (1, 1.5), (1.5, 1.75), (0, 0.5, 1.0), (0, 0.5, 1.5), (0, 1, 1.5), (0, 1.5, 1.75), (0, 0.25, 0.5, 1.5), (0, 0.5, 1.0, 1.5), (0, 0.5, 1.5, 1.75), (0, 0.75, 1.0, 1.75), (0.25, 0.75, 1.25, 1.75), (0, 0.25, 0.5, 0.75, 1.0), (0, 0.25, 0.5, 1.0, 1.25, 1.5), (0, 0.25, 0.75, 1.0, 1.25, 1.75), (0, 0.5, 0.75, 1.0, 1.5, 1.75)]
 
 
@@ -609,8 +611,16 @@ def keep_triplets(taps):
     return sorted(out)
 
 
+def _sixteenth_rests(c):
+    """Hits of a cell that the score writes after a sixteenth rest: on the e or a of a beat with
+    no hit just before (an a after the beat's own hit is a dotted eighth, no rest)."""
+    hs = set(c)
+    return sum(1 for t in c if not is_triplet(t) and abs(t % .5 - .25) < 1e-9 and t - .25 not in hs
+               and not (abs(t % 1 - .75) < 1e-9 and t - .75 in hs and t - .5 not in hs))
+
+
 def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, fill=False, max_hits=99, dotted=0., target=None,
-              groove=(), echo=0.):
+              groove=(), echo=0., rest16=0.):
     """Taps chosen two beats at a time from rhythm cells: each half-bar takes the cell whose hits
     best match the band's attacks `st` (a hit under `thr` of the bar's strongest attack costs),
     with a bonus for hits on the melody's taps and for off-beat hits (`offbeat`, for a bouncing
@@ -643,6 +653,8 @@ def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, f
                          + (dotted if t % 1 == .75 and t - .75 in c else 0.)  # dotted 8th + 16th: a bounce
                          + (.22 if round(h0 + t, 4) in grv else 0.)
                          for t in c) - (.6 if len(c) >= 7 else 0.)
+                if rest16:
+                    sc += rest16 * min(2, _sixteenth_rests(c))  # 16分休符: also inside phrases, not only at their start
                 if echo and chosen.get((b - 4, hi)) == c:
                     sc += echo  # the phrase before played this: grooves repeat
                 if any(is_triplet(t) for t in c):
@@ -672,7 +684,8 @@ def percussion_taps(starts, drums, ok, bpm, straight=True, triplets=True, groove
     off-beats, syncopations) that best matches where the band hits (see cell_taps)."""
     sixteenths = straight and 15 / bpm >= .075
     trip = TRIPLET_BEAT_CELLS if triplets and straight and 20 / bpm >= .1 else ()
-    return cell_taps(starts, drums, ok, _perc_cells(sixteenths, trip), .35, breath=True, fill=True, groove=groove, echo=echo)
+    return cell_taps(starts, drums, ok, _perc_cells(sixteenths, trip), .35, breath=True, fill=True, groove=groove, echo=echo,
+                     rest16=.3 if sixteenths else 0.)
 
 
 def dot_rhythms(taps, starts, strength, ok, sixteenths):
@@ -963,7 +976,7 @@ def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, s
             taps["normal"] = cell_taps(starts, drums, ok, eighth, .5, taps["normal"], offbeat=.1, max_hits=3, target=1.1,
                                        groove=gv, echo=echo)
             taps["hard"] = cell_taps(starts, drums, ok, cells, .45, taps["hard"], offbeat=.1, max_hits=5, dotted=.25,
-                                     target=2.4, groove=gv, echo=echo)
+                                     target=2.4, groove=gv, echo=echo, rest16=.3 if six else 0.)
             taps["perc"] = percussion_taps(starts, drums, ok, bpm, straight, triplets, groove=gv, echo=echo)
         groove = set()
         for k in ("easy", "normal", "hard", "perc"):
