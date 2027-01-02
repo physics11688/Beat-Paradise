@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE.parent / "jpop"))
 from game_song import onsets  # noqa: E402
 from abc_score import parse  # noqa: E402
 sys.path.insert(0, str(HERE))
-from game_ace import level_charts, audible_beats, lead_rest_bars, trim_audio, onset_curve, swing_ratio, curve_strength, audio_taps, drum_bands  # noqa: E402
+from game_ace import climax_bar, level_charts, audible_beats, lead_rest_bars, trim_audio, onset_curve, swing_ratio, curve_strength, audio_taps, drum_bands  # noqa: E402
 import os  # noqa: E402
 ONSETS = Path(os.environ.get("ACE_ONSETS", HERE / "onsets"))  # harmonic_onsets.py output
 
@@ -803,6 +803,69 @@ def play_ui(html):
         html = html.replace(a, b)
     return html
 
+CLIMAX_HTML = """<div id="feverLabel" hidden>✦ FEVER TIME ✦</div><div id="climaxChance" hidden aria-live="off"></div><div id="climaxFx" hidden aria-hidden="true"><i class="cxSky"></i><i class="cxFlash"></i><div class="cxWord"><b>CLIMAX!!</b><small>ノーミスで突入！</small></div></div><style>
+#climaxChance{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:7;pointer-events:none;white-space:nowrap;background:linear-gradient(90deg,#ff4f9a,#ff9a3c);color:#fff;border:2px solid var(--grape);border-radius:99px;padding:4px 14px;font-weight:800;font-size:clamp(13px,3.6vw,17px);box-shadow:0 3px 0 var(--grape)}
+#climaxChance.now{background:linear-gradient(90deg,#ffd400,#ff4f9a)}#climaxChance.fail{background:#8a8aa0}
+#climaxFx{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden;border-radius:inherit;display:grid;place-items:center}
+#climaxFx[hidden]{display:none}
+#climaxFx .cxSky{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:conic-gradient(#ff5fa8,#ffd400,#4fe3c1,#6f7bff,#ff5fa8);opacity:.38;animation:cxSpin 2.4s linear infinite;will-change:transform}
+#climaxFx .cxFlash{position:absolute;inset:0;background:radial-gradient(circle,#fff 0,#fff6b0 30%,rgba(255,95,168,.6) 55%,transparent 75%);opacity:0;will-change:opacity}
+#climaxFx .cxWord{position:relative;text-align:center;opacity:0;will-change:transform,opacity}
+#climaxFx b{display:block;font-size:clamp(40px,13vw,96px);line-height:1;font-weight:900;color:#fff;-webkit-text-stroke:3px var(--grape);paint-order:stroke;text-shadow:0 0 16px #ff3fa4,0 0 34px #ffd400;letter-spacing:.03em}
+#climaxFx small{display:inline-block;margin-top:6px;background:var(--grape);color:var(--lemon);border-radius:99px;padding:3px 12px;font-weight:800;font-size:clamp(14px,4vw,20px)}
+#climaxFx .cxBit{position:absolute;left:50%;top:50%;width:10px;height:16px;border-radius:3px;opacity:0;will-change:transform,opacity}
+#scene.climax{border-color:#ff4f9a;box-shadow:0 6px 0 var(--grape),0 0 0 4px #ffd400}
+@keyframes cxSpin{to{transform:rotate(1turn)}}
+@media (prefers-reduced-motion:reduce){#climaxFx .cxSky{animation:none}}
+</style>"""
+
+CLIMAX_JS = r"""function climaxNarrow(){if(run&&run.cxWin){run.window=run.cxWin;run.cxWin=0;run.cxWide=0}}
+function climaxLabel(text,cls){const l=$('climaxChance');if(text===null){l.hidden=true;return}l.textContent=text;l.className=cls||'';l.hidden=false}
+function climaxTick(b){const r=run,c=stages[stage]&&stages[stage].climax;if(!c||r.cxEnd)return;let x=r.cx;if(!x){const i=r.targets.findIndex(n=>n.beat>=c[1]-1e-6);if(i<0){r.cxEnd=1;return}x=r.cx={i,f:r.targets.findIndex(n=>n.beat>=c[0]-1e-6),ok:true,phase:'wait',left:-1,hideAt:0}}
+if(x.phase==='wait'&&b>=c[0]){x.phase='chance';r.cxWin=r.window;r.window*=1.1;r.cxWide=1.1}if(x.phase==='chance'){const left=Math.ceil((c[1]-b)/((c[1]-c[0])/4)-1e-9);if(left!==x.left){x.left=left;climaxLabel(left>0?'🔥 サビチャンス！ あと'+left+'小節 ノーミスで突入':'🔥 いまだ！',left>0?'':'now')}}
+else if(x.phase==='fail'&&b>=x.hideAt){climaxLabel(null);x.phase='end';r.cxEnd=1}
+else if(x.phase==='party'&&b>=c[2]){$('scene').classList.remove('climax');$('climaxFx').hidden=true;x.phase='end';r.cxEnd=1}}
+function climaxBreak(tb){const x=run&&run.cx,c=stages[stage]&&stages[stage].climax;if(!x||!c||(x.phase!=='chance'&&x.phase!=='wait'))return;if(tb>=c[0]-1e-6&&tb<=run.targets[x.i].timeBeat+1e-6){climaxNarrow();x.ok=false;x.phase='fail';x.hideAt=tb+2;climaxLabel('チャンス失敗… 次はノーミスで！','fail')}}
+function climaxHit(n){const r=run,x=r&&r.cx;if(!x||x.phase!=='chance'||n!==r.targets[x.i])return;for(let k=Math.max(0,x.f);k<x.i;k++)if(r.targets[k].state!==1){climaxBreak(n.timeBeat);return}climaxParty()}
+function climaxParty(){const x=run.cx;climaxNarrow();x.phase='party';climaxLabel(null);$('scene').classList.add('climax');const fx=$('climaxFx');fx.hidden=false;
+if($('accentEnabled').checked&&ac&&ac.state==='running'){const t=ac.currentTime+.01;[0,4,7,12,16,19,24].forEach((d,i)=>tone(t+i*.045,72+d,.09,i===6?.34:.13,'triangle'))}
+const word=fx.querySelector('.cxWord');if(reducedFx.matches){word.style.opacity='1';setTimeout(()=>{word.style.opacity='0'},1200);return}
+word.animate([{transform:'scale(.3) rotate(-8deg)',opacity:0},{transform:'scale(1.25) rotate(3deg)',opacity:1,offset:.25},{transform:'scale(1)',opacity:1,offset:.45},{transform:'scale(1)',opacity:1,offset:.8},{transform:'scale(1.4)',opacity:0}],{duration:1500,easing:'ease-out'});
+fx.querySelector('.cxFlash').animate([{opacity:0},{opacity:.95,offset:.15},{opacity:0}],{duration:650,easing:'ease-out'});
+let bits=fx._bits;if(!bits){bits=fx._bits=[];const cols=['#ff4f9a','#ffd400','#4fe3c1','#6f7bff','#fff','#ff9a3c'];for(let k=0;k<32;k++){const e=document.createElement('i');e.className='cxBit';e.style.background=cols[k%cols.length];fx.append(e);bits.push(e)}}
+bits.forEach((e,k)=>{const a=k/bits.length*Math.PI*2+Math.random()*.3,d=120+Math.random()*220,dx=Math.cos(a)*d,dy=Math.sin(a)*d-60,rot=Math.random()*720-360;e.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg) scale(1)',opacity:1,offset:.7},{transform:'translate('+dx+'px,'+(dy+90)+'px) rotate('+(rot*1.3)+'deg)',opacity:0}],{duration:1300+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'})})}
+"""
+
+CLIMAX_PATCHES = [
+    ('<div id="feverLabel" hidden>✦ FEVER TIME ✦</div>', CLIMAX_HTML),
+    ("n.state=2;run.done++;run.combo=0;mark(n);missed=true", "n.state=2;run.done++;run.combo=0;mark(n);missed=true;climaxBreak(n.timeBeat)"),
+    ("run.extra++;run.combo=0;", "run.extra++;run.combo=0;climaxBreak(beat);"),
+    ("run.maxCombo=Math.max(run.combo,run.maxCombo);", "run.maxCombo=Math.max(run.combo,run.maxCombo);climaxHit(n);"),
+    # the chance is meant to feel good: 10% more room either side, in the window and the grades
+    ("const e=Math.abs(n.error),p=e<=10?1000:e<=25?800:e<=45?500:200",
+     "const e=Math.abs(n.error)/(run.cxWide||1),p=e<=10?1000:e<=25?800:e<=45?500:200"),
+    ("n.state=1;n.error=0;r.done++", "n.state=1;n.error=0;r.done++;climaxHit(n)"),
+    ("if(run.demo)demoStep(b)", "climaxTick(b);if(run.demo)demoStep(b)"),
+    ("$('scene').classList.remove('good','fever');$('feverLabel').hidden=true;",
+     "$('scene').classList.remove('good','fever','climax');$('feverLabel').hidden=true;$('climaxFx').hidden=true;$('climaxChance').hidden=true;"),
+]
+
+
+def climax_fx(html):
+    """サビチャンス: from a few bars before the song's biggest lift (stage.climax = [from, at, end]
+    in beats), a banner counts the bars down; every note up to and including the first one of the
+    lift without a miss or a stray tap sets the screen off (flash, CLIMAX!!, confetti, a spinning
+    rainbow and a rising chime) until `end`. During the chance the timing window
+    and the grade limits are 10% wider. A miss on the way in shows the chance is gone."""
+    if "function climaxTick(" in html:
+        return html
+    for a, b in CLIMAX_PATCHES:
+        if html.count(a) != 1:
+            raise SystemExit(f"the game changed near {a!r}; update climax_fx")
+        html = html.replace(a, b)
+    i = html.index("function hit(")
+    return html[:i] + CLIMAX_JS + html[i:]
+
 
 def demo_play(html):
     """お手本: the demo plays every note the way a player would: the tap sound on time (scheduled
@@ -929,6 +992,7 @@ def main():
         p = 60 / bpm
         tail = tr["duration"] - zero - starts[-1] * p  # music the mp3 holds after its last bar
         end, fade_at, fade = song_end(score, b0, starts, first, lead, p, tail, half)
+        cx = climax_bar(folder / tr["file"], starts, p, zero, lead, end)  # where the song lifts most
         charts = {k: v[lead:end] for k, v in charts.items()}
         if title in KIHON_PLANS:  # designed practice charts, not the recording's
             charts = kihon_charts(end - lead, KIHON_PLANS[title])
@@ -946,6 +1010,7 @@ def main():
         stage = dict(title=title, genre=old.get("genre", pick["genre"]), icon=old.get("icon", pick["icon"]),
                      desc=pick["desc"].rsplit(" · ", 1)[0].replace("AI作曲（ACE Music）· ", "").replace("AI作曲（ACE Music）", ""), bpm=bpm, bars=pick["bars"],
                      levels=dict(auto=charts[level], **charts), **({"swing": swing} if swing > .5 else {}),
+                     **({"climax": [starts[cx - 4] - starts[lead], starts[cx] - starts[lead], starts[cx + 4] - starts[lead]]} if cx is not None else {}),
                      **({"isNew": 1} if meta["song"]["id"] > 100 else {"updated": 1}))
         if swing > .5 and stage["genre"] not in SWING_ALWAYS:
             sb = [j - lead for j in swing_bars(strength, starts, swing) if lead <= j < end]
@@ -989,7 +1054,7 @@ def main():
     html = new_song_filter(simple_settings(bar_swing(juicy_hits(clear_feedback(triplet_swing_label(readable_score(variable_meter(fade_out_ending(tap_on(drum_tap(round_tempo_labels(decoder_sync(linear_score(add_level_picker(html)), make_sync_reference(dest / "audio"))))))))))))))
     html_path.write_text(html, encoding="utf-8")
     album_perf(html_path)
-    html_path.write_text(play_ui(dotted_notes(demo_play(html_path.read_text(encoding="utf-8")))), encoding="utf-8")
+    html_path.write_text(climax_fx(play_ui(dotted_notes(demo_play(html_path.read_text(encoding="utf-8"))))), encoding="utf-8")
     man_path.write_text(json.dumps(man, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(dict(replaced=len(done), not_in_game=missing, other_meters=meters, songs=done), ensure_ascii=False,
                      indent=1))

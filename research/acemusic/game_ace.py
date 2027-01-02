@@ -1123,3 +1123,51 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def loudness_curve(audio, rate=11025, hop=512):
+    """Loudness (dB) and brightness (dB of the signal's slope, which weighs highs) per frame, and the
+    frame times. Kept in ACE_AUDIO_CACHE like drum_bands."""
+    st_ = Path(audio).stat()
+    key = hashlib.sha1(f"loud1 {Path(audio).resolve()} {st_.st_size} {st_.st_mtime} {rate} {hop}".encode()).hexdigest()
+    cache = Path(os.environ.get("ACE_AUDIO_CACHE", Path.home() / ".cache/beat-paradise-audio")) / f"{key}.npz"
+    if cache.exists():
+        z = np.load(cache)
+        return z["loud"], z["bright"], z["times"]
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    y = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    k = len(y) // hop
+    fr = y[:k * hop].reshape(k, hop)
+    loud = 10 * np.log10((fr ** 2).mean(1) + 1e-9)
+    d = np.diff(y[:k * hop + 1]).reshape(k, hop) if len(y) > k * hop else np.diff(np.append(y, 0.)).reshape(k, hop)
+    bright = 10 * np.log10((d ** 2).mean(1) + 1e-10)
+    times = (np.arange(k) + .5) * hop / rate
+    cache.parent.mkdir(parents=True, exist_ok=True)
+    np.savez(cache, loud=loud, bright=bright, times=times)
+    return loud, bright, times
+
+
+def climax_bar(audio, starts, p, zero, lead, end, before=4, span=4):
+    """The bar where the song's biggest lift starts: the next `span` bars are loud and bright, and
+    much more so than the `before` bars ahead of it. Returns a bar index in lead..end, at least
+    `before` bars after lead (there must be bars to play without a miss on the way in), or None."""
+    loud, bright, times = loudness_curve(audio)
+    def bar_mean(curve, j):
+        a, b = zero + starts[j] * p, zero + starts[j + 1] * p
+        sel = (times >= a) & (times < b)
+        return float(curve[sel].mean()) if sel.any() else -90.
+    bars = range(lead, end)
+    lo = np.array([bar_mean(loud, j) for j in bars])
+    br = np.array([bar_mean(bright, j) for j in bars])
+    def robust(x):  # silence and fade-outs would swamp a plain z-score
+        m = np.median(x)
+        return np.clip((x - m) / (1.4826 * np.median(np.abs(x - m)) + .5), -3, 3)
+    s = robust(lo) + robust(br)
+    best, at = None, None
+    for i in range(max(before, len(s) // 4), len(s) - span + 1):  # the opening's band entry is no climax
+        a, b = s[i:i + span].mean(), s[i - before:i].mean()
+        score = a + .7 * (a - b) + .3 * i / len(s)
+        if best is None or score > best:
+            best, at = score, i
+    return None if at is None else lead + at
