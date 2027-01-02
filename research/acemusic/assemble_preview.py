@@ -803,37 +803,56 @@ def play_ui(html):
         html = html.replace(a, b)
     return html
 
-CLIMAX_HTML = """<div id="feverLabel" hidden>✦ FEVER TIME ✦</div><div id="climaxChance" hidden aria-live="off"></div><div id="climaxFx" hidden aria-hidden="true"><i class="cxSky"></i><i class="cxFlash"></i><div class="cxWord"><b>CLIMAX!!</b><small>ノーミスで突入！</small></div></div><style>
+CLIMAX_HTML = """<div id="feverLabel" hidden>✦ FEVER TIME ✦</div><div id="climaxChance" hidden aria-live="off"></div><style>
 #climaxChance{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:7;pointer-events:none;white-space:nowrap;background:linear-gradient(90deg,#ff4f9a,#ff9a3c);color:#fff;border:2px solid var(--grape);border-radius:99px;padding:4px 14px;font-weight:800;font-size:clamp(13px,3.6vw,17px);box-shadow:0 3px 0 var(--grape)}
-#climaxChance.now{background:linear-gradient(90deg,#ffd400,#ff4f9a)}#climaxChance.fail{background:#8a8aa0}
-#climaxFx{position:absolute;inset:0;z-index:7;pointer-events:none;overflow:hidden;border-radius:inherit;display:grid;place-items:center}
-#climaxFx[hidden]{display:none}
-#climaxFx .cxSky{position:absolute;left:50%;top:50%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;background:conic-gradient(#ff5fa8,#ffd400,#4fe3c1,#6f7bff,#ff5fa8);opacity:.38;animation:cxSpin 2.4s linear infinite;will-change:transform}
-#climaxFx .cxFlash{position:absolute;inset:0;background:radial-gradient(circle,#fff 0,#fff6b0 30%,rgba(255,95,168,.6) 55%,transparent 75%);opacity:0;will-change:opacity}
-#climaxFx .cxWord{position:relative;text-align:center;opacity:0;will-change:transform,opacity}
-#climaxFx b{display:block;font-size:clamp(40px,13vw,96px);line-height:1;font-weight:900;color:#fff;-webkit-text-stroke:3px var(--grape);paint-order:stroke;text-shadow:0 0 16px #ff3fa4,0 0 34px #ffd400;letter-spacing:.03em}
-#climaxFx small{display:inline-block;margin-top:6px;background:var(--grape);color:var(--lemon);border-radius:99px;padding:3px 12px;font-weight:800;font-size:clamp(14px,4vw,20px)}
-#climaxFx .cxBit{position:absolute;left:50%;top:50%;width:10px;height:16px;border-radius:3px;opacity:0;will-change:transform,opacity}
-#scene.climax{border-color:#ff4f9a;box-shadow:0 6px 0 var(--grape),0 0 0 4px #ffd400}
+#climaxChance.l2{font-size:clamp(14px,3.9vw,18px)}#climaxChance.l1{font-size:clamp(15px,4.2vw,20px);background:linear-gradient(90deg,#ffd400,#ff4f9a)}#climaxChance.fail{background:#8a8aa0}
+#cxBuild[hidden],#cxBoom[hidden],#cxBall[hidden]{display:none}
+#cxBall{position:fixed;inset:0;pointer-events:none;z-index:39;overflow:hidden;background:rgba(30,10,60,.16)}
+#cxBall .cxOrb{position:absolute;left:50%;top:-14px;width:84px;height:84px;margin-left:-42px;border-radius:50%;border:3px solid var(--grape);background:radial-gradient(circle at 34% 30%,#fff 0 7%,rgba(255,255,255,0) 26%),repeating-linear-gradient(0deg,rgba(40,20,70,.35) 0 2px,transparent 2px 11px),repeating-linear-gradient(90deg,rgba(40,20,70,.35) 0 2px,transparent 2px 11px),radial-gradient(circle at 40% 35%,#f4f0ff,#a9a3c9 70%,#6d6690);box-shadow:0 0 24px 6px rgba(255,255,255,.7);animation:cxDrop .45s ease-out}
+#cxBall .cxOrb:after{content:'';position:absolute;left:50%;top:-40px;width:3px;height:40px;margin-left:-1.5px;background:var(--grape)}
+#cxBall .cxSpot{position:absolute;left:50%;top:28px;width:0;height:0;animation:cxSpin linear infinite;will-change:transform}
+#cxBall .cxSpot i{position:absolute;border-radius:50%;opacity:.9}
+#cxBuild{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity .5s}
+#cxBuild i{position:absolute;inset:0;transition:opacity .25s;box-shadow:inset 0 0 50px 14px #ff4f9a,inset 0 0 130px 36px rgba(255,200,0,.55);animation:cxBeat var(--beat,.5s) ease-out infinite;will-change:opacity}
+#scene.cxHot{animation:cxThrob var(--beat,.5s) ease-out infinite}
+#scene.climax{border-color:#ff4f9a;box-shadow:0 6px 0 var(--grape),0 0 0 4px #ffd400;animation:cxThrob var(--beat,.5s) ease-out infinite}
+#cxBoom{position:fixed;inset:0;pointer-events:none;z-index:41;overflow:hidden}
+#cxBoom .cxFlash{position:absolute;inset:0;background:#fff4c2;opacity:0;will-change:opacity}
+#cxBoom .cxWord{position:absolute;left:50%;top:30%;text-align:center;white-space:nowrap;opacity:0;transform:translate(-50%,-50%);will-change:transform,opacity}
+#cxBoom b{display:block;font-size:clamp(48px,15vw,130px);line-height:1;font-weight:900;color:#fff;-webkit-text-stroke:4px var(--grape);paint-order:stroke;text-shadow:0 0 20px #ff3fa4,0 0 44px #ffd400;letter-spacing:.03em}
+#cxBoom small{display:inline-block;margin-top:8px;background:var(--grape);color:var(--lemon);border-radius:99px;padding:4px 16px;font-weight:800;font-size:clamp(16px,4.6vw,26px)}
+#cxBoom .cxBit{position:absolute;left:50%;top:50%;width:12px;height:20px;border-radius:3px;opacity:0;will-change:transform,opacity}
 @keyframes cxSpin{to{transform:rotate(1turn)}}
-@media (prefers-reduced-motion:reduce){#climaxFx .cxSky{animation:none}}
+@keyframes cxDrop{from{transform:translateY(-110px)}}
+@keyframes cxBeat{0%{opacity:1}100%{opacity:.35}}
+@keyframes cxThrob{0%{transform:scale(1.018)}40%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#cxBall .cxSpot,#cxBuild i,#scene.cxHot,#scene.climax{animation:none}}
 </style>"""
 
 CLIMAX_JS = r"""function climaxNarrow(){if(run&&run.cxWin){run.window=run.cxWin;run.cxWin=0;run.cxWide=0}}
 function climaxLabel(text,cls){const l=$('climaxChance');if(text===null){l.hidden=true;return}l.textContent=text;l.className=cls||'';l.hidden=false}
+function climaxLayer(id,html){let e=$(id);if(!e){e=document.createElement('div');e.id=id;e.hidden=true;e.setAttribute('aria-hidden','true');e.innerHTML=html;document.body.append(e)}return e}
+function climaxBeat(b){const s=run.p+'s',d=-((((b%1)+1)%1)*run.p)+'s';[$('scene'),climaxLayer('cxBuild','<i></i>').firstChild].forEach(e=>{e.style.setProperty('--beat',s);e.style.animationDelay=d})}
+function climaxClear(){const sc=$('scene');sc.classList.remove('climax','cxHot');const a=$('cxBuild'),z=$('cxBoom');if(a){a.hidden=true;a.style.opacity='0';a.classList.remove('party')}if(z)z.hidden=true;const m=$('cxBall');if(m)m.hidden=true;$('climaxChance').hidden=true}
+function climaxBall(){let m=$('cxBall');if(m)return m;let h='<i class="cxOrb"></i>';const cols=['#fff','#fff','#ffe36e','#ff8fc8','#8ff0dc','#a9b1ff'];for(let k=0;k<36;k++){const r=(12+((k*37)%80))+'vmax',z=20+(k*7)%22,c=cols[k%cols.length];h+='<span class="cxSpot" style="animation-duration:'+(7+(k%5)*1.3)+'s;animation-delay:-'+(k*0.61)+'s'+(k%2?';animation-direction:reverse':'')+'"><i style="left:'+r+';top:0;width:'+z+'px;height:'+z+'px;margin:-'+z/2+'px;background:radial-gradient(circle,#fff 0 20%,'+c+' 45%,transparent 70%)"></i></span>'}m=document.createElement('div');m.id='cxBall';m.hidden=true;m.setAttribute('aria-hidden','true');m.innerHTML=h;document.body.append(m);return m}
+function climaxBoom(){let z=$('cxBoom');if(z)return z;z=climaxLayer('cxBoom','<i class="cxFlash"></i><div class="cxWord"><b>CLIMAX!!</b><small>ノーミスで突入！</small></div>');const bits=z._bits=[],cols=['#ff4f9a','#ffd400','#4fe3c1','#6f7bff','#fff','#ff9a3c'];for(let k=0;k<48;k++){const e=document.createElement('i');e.className='cxBit';e.style.background=cols[k%cols.length];z.append(e);bits.push(e)}return z}
 function climaxTick(b){const r=run,c=stages[stage]&&stages[stage].climax;if(!c||r.cxEnd)return;let x=r.cx;if(!x){const i=r.targets.findIndex(n=>n.beat>=c[1]-1e-6);if(i<0){r.cxEnd=1;return}x=r.cx={i,f:r.targets.findIndex(n=>n.beat>=c[0]-1e-6),ok:true,phase:'wait',left:-1,hideAt:0}}
-if(x.phase==='wait'&&b>=c[0]){x.phase='chance';r.cxWin=r.window;r.window*=1.1;r.cxWide=1.1}if(x.phase==='chance'){const left=Math.ceil((c[1]-b)/((c[1]-c[0])/4)-1e-9);if(left!==x.left){x.left=left;climaxLabel(left>0?'🔥 サビチャンス！ あと'+left+'小節 ノーミスで突入':'🔥 いまだ！',left>0?'':'now')}}
+if(x.phase==='wait'&&b>=c[0]){x.phase='chance';r.cxWin=r.window;r.window*=1.1;r.cxWide=1.1;climaxBeat(b);climaxLayer('cxBuild','<i></i>').hidden=false;climaxBall();climaxBoom()}/* made bars ahead of the lift */
+if(x.phase==='chance'){const left=Math.ceil((c[1]-b)/((c[1]-c[0])/4)-1e-9);if(left!==x.left){x.left=left;const lv=Math.max(1,Math.min(4,left));climaxLabel(left>1?'🔥 サビチャンス！ あと'+left+'小節 ノーミスで':left===1?'🔥 あと1小節！ ノーミスで突入！':'🔥 いまだ！','l'+lv);if(!reducedFx.matches)$('cxBuild').style.opacity=String([1,.9,.65,.42,.22][lv]);$('scene').classList.toggle('cxHot',left<=2)}}
 else if(x.phase==='fail'&&b>=x.hideAt){climaxLabel(null);x.phase='end';r.cxEnd=1}
-else if(x.phase==='party'&&b>=c[2]){$('scene').classList.remove('climax');$('climaxFx').hidden=true;x.phase='end';r.cxEnd=1}}
-function climaxBreak(tb){const x=run&&run.cx,c=stages[stage]&&stages[stage].climax;if(!x||!c||(x.phase!=='chance'&&x.phase!=='wait'))return;if(tb>=c[0]-1e-6&&tb<=run.targets[x.i].timeBeat+1e-6){climaxNarrow();x.ok=false;x.phase='fail';x.hideAt=tb+2;climaxLabel('チャンス失敗… 次はノーミスで！','fail')}}
+else if(x.phase==='party'&&b>=c[2]){climaxClear();x.phase='end';r.cxEnd=1}}
+function climaxBreak(tb){const x=run&&run.cx,c=stages[stage]&&stages[stage].climax;if(!x||!c||(x.phase!=='chance'&&x.phase!=='wait'))return;if(tb>=c[0]-1e-6&&tb<=run.targets[x.i].timeBeat+1e-6){climaxNarrow();x.ok=false;x.phase='fail';x.hideAt=tb+2;climaxClear();climaxLabel('チャンス失敗… 次はノーミスで！','fail')}}
 function climaxHit(n){const r=run,x=r&&r.cx;if(!x||x.phase!=='chance'||n!==r.targets[x.i])return;for(let k=Math.max(0,x.f);k<x.i;k++)if(r.targets[k].state!==1){climaxBreak(n.timeBeat);return}climaxParty()}
-function climaxParty(){const x=run.cx;climaxNarrow();x.phase='party';climaxLabel(null);$('scene').classList.add('climax');const fx=$('climaxFx');fx.hidden=false;
+function climaxParty(){const x=run.cx;climaxNarrow();x.phase='party';climaxLabel(null);const sc=$('scene');sc.classList.remove('cxHot');sc.classList.add('climax');climaxBall().hidden=false;const build=climaxLayer('cxBuild','<i></i>');build.classList.add('party');build.style.opacity='1';build.hidden=false;
 if($('accentEnabled').checked&&ac&&ac.state==='running'){const t=ac.currentTime+.01;[0,4,7,12,16,19,24].forEach((d,i)=>tone(t+i*.045,72+d,.09,i===6?.34:.13,'triangle'))}
-const word=fx.querySelector('.cxWord');if(reducedFx.matches){word.style.opacity='1';setTimeout(()=>{word.style.opacity='0'},1200);return}
-word.animate([{transform:'scale(.3) rotate(-8deg)',opacity:0},{transform:'scale(1.25) rotate(3deg)',opacity:1,offset:.25},{transform:'scale(1)',opacity:1,offset:.45},{transform:'scale(1)',opacity:1,offset:.8},{transform:'scale(1.4)',opacity:0}],{duration:1500,easing:'ease-out'});
-fx.querySelector('.cxFlash').animate([{opacity:0},{opacity:.95,offset:.15},{opacity:0}],{duration:650,easing:'ease-out'});
-let bits=fx._bits;if(!bits){bits=fx._bits=[];const cols=['#ff4f9a','#ffd400','#4fe3c1','#6f7bff','#fff','#ff9a3c'];for(let k=0;k<32;k++){const e=document.createElement('i');e.className='cxBit';e.style.background=cols[k%cols.length];fx.append(e);bits.push(e)}}
-bits.forEach((e,k)=>{const a=k/bits.length*Math.PI*2+Math.random()*.3,d=120+Math.random()*220,dx=Math.cos(a)*d,dy=Math.sin(a)*d-60,rot=Math.random()*720-360;e.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg) scale(1)',opacity:1,offset:.7},{transform:'translate('+dx+'px,'+(dy+90)+'px) rotate('+(rot*1.3)+'deg)',opacity:0}],{duration:1300+Math.random()*400,easing:'cubic-bezier(.2,.7,.3,1)'})})}
+const boom=climaxBoom();boom.hidden=false;const word=boom.querySelector('.cxWord'),box=sc.getBoundingClientRect();word.style.left=(box.left+box.width/2)+'px';word.style.top=(box.top+box.height/2)+'px';/* on the stage, never over the score */
+if(reducedFx.matches){word.style.opacity='1';setTimeout(()=>{word.style.opacity='0';boom.hidden=true},1200);return}
+const T='translate(-50%,-50%) ';word.animate([{transform:T+'scale(.25) rotate(-10deg)',opacity:0},{transform:T+'scale(1.2) rotate(3deg)',opacity:1,offset:.22},{transform:T+'scale(1)',opacity:1,offset:.4},{transform:T+'scale(1)',opacity:1,offset:.8},{transform:T+'scale(1.35)',opacity:0}],{duration:1600,easing:'ease-out'});
+boom.querySelector('.cxFlash').animate([{opacity:0},{opacity:1,offset:.12},{opacity:0}],{duration:700,easing:'ease-out'});
+document.body.animate([{transform:'translate(0,0)'},{transform:'translate(-7px,5px)'},{transform:'translate(6px,-6px)'},{transform:'translate(-4px,3px)'},{transform:'translate(0,0)'}],{duration:380,easing:'ease-out'});
+const bits=boom._bits;
+const far=Math.max(innerWidth,innerHeight)*.6;bits.forEach((e,k)=>{const a=k/bits.length*Math.PI*2+Math.random()*.3,d=far*(.35+Math.random()*.65),dx=Math.cos(a)*d,dy=Math.sin(a)*d-60,rot=Math.random()*720-360;e.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg) scale(1.1)',opacity:1,offset:.7},{transform:'translate('+dx+'px,'+(dy+120)+'px) rotate('+(rot*1.3)+'deg)',opacity:0}],{duration:1400+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'})});
+setTimeout(()=>{if(run&&run.cx===x)boom.hidden=true},2000)}
 """
 
 CLIMAX_PATCHES = [
@@ -847,7 +866,7 @@ CLIMAX_PATCHES = [
     ("n.state=1;n.error=0;r.done++", "n.state=1;n.error=0;r.done++;climaxHit(n)"),
     ("if(run.demo)demoStep(b)", "climaxTick(b);if(run.demo)demoStep(b)"),
     ("$('scene').classList.remove('good','fever');$('feverLabel').hidden=true;",
-     "$('scene').classList.remove('good','fever','climax');$('feverLabel').hidden=true;$('climaxFx').hidden=true;$('climaxChance').hidden=true;"),
+     "$('scene').classList.remove('good','fever');$('feverLabel').hidden=true;climaxClear();"),
 ]
 
 
