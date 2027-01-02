@@ -726,10 +726,24 @@ def percussion_taps(starts, drums, ok, bpm, straight=True, triplets=True, groove
                      rest16=.3 if sixteenths else 0.)
 
 
-def limit_sixteenths(taps, starts, st, most=3):
-    """Hard stays music first: at most `most` taps a bar on the e or a of a beat (16th positions).
-    A busier bar drops the ones where the music hits least, so 16ths stay where they matter and
-    bars of sixteenths alternate with calmer bars (緩急)."""
+def sixteenth_drive(starts, st):
+    """How much this song itself plays 16ths: the mean attack on the e and a of the beats over the
+    mean attack on the eighths (about .3 for a song in eighths, higher for funk-like 16th grooves)."""
+    e8 = [st(starts[0] + k * .5) for k in range(int((starts[-1] - starts[0]) * 2))]
+    e16 = [st(starts[0] + k * .5 + .25) for k in range(int((starts[-1] - starts[0]) * 2))]
+    return (sum(e16) / len(e16)) / ((sum(e8) / len(e8)) or 1.) if e8 else 0.
+
+
+def limit_sixteenths(taps, starts, st, most=None):
+    """Hard stays music first: at most `most` taps a bar on the e or a of a beat (16th positions),
+    3 for most songs and up to 6 where the song itself is a 16th groove (funk). A busier bar drops
+    the ones where the music hits least, so 16ths stay where they matter and bars of sixteenths
+    alternate with calmer bars (緩急)."""
+    if most is None:
+        d = sixteenth_drive(starts, st)
+        most = min(6, 3 + max(0, int((d - .5) * 10)))
+        if os.environ.get("ACE_SIX_LOG"):
+            print(f"sixteenth-drive {d:.3f} most {most}", flush=True)
     by = {}
     for t in taps:
         by.setdefault(bar_of(starts, t), []).append(t)
