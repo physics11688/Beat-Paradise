@@ -865,6 +865,8 @@ CLIMAX_PATCHES = [
      "const e=Math.abs(n.error)/(run.cxWide||1),p=e<=10?1000:e<=25?800:e<=45?500:200"),
     ("n.state=1;n.error=0;r.done++", "n.state=1;n.error=0;r.done++;climaxHit(n)"),
     ("if(run.demo)demoStep(b)", "climaxTick(b);if(run.demo)demoStep(b)"),
+    # FEVER TIME (on from 12 in a row, nearly always) is gone: the climax is the one big moment
+    ("const on=!!run&&!run.demo&&run.combo>=12", "const on=false"),
     ("$('scene').classList.remove('good','fever');$('feverLabel').hidden=true;",
      "$('scene').classList.remove('good','fever');$('feverLabel').hidden=true;climaxClear();"),
 ]
@@ -874,7 +876,7 @@ def climax_fx(html):
     """サビチャンス: from a few bars before the song's biggest lift (stage.climax = [from, at, end]
     in beats), a banner counts the bars down; every note up to and including the first one of the
     lift without a miss or a stray tap sets the screen off (flash, CLIMAX!!, confetti, a spinning
-    rainbow and a rising chime) until `end`. During the chance the timing window
+    rainbow and a rising chime) until `end`. FEVER TIME is switched off. During the chance the timing window
     and the grade limits are 10% wider. A miss on the way in shows the chance is gone."""
     if "function climaxTick(" in html:
         return html
