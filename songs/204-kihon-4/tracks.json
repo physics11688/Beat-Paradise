@@ -1,0 +1,29 @@
+[
+ {
+  "title": "Kihon 4 Easy",
+  "bpm": 106,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-kihon-4.mp3",
+  "peak": 0.82224,
+  "duration": 78.45279
+ },
+ {
+  "title": "Kihon 4 Normal",
+  "bpm": 106,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-kihon-4.mp3",
+  "peak": 0.82224,
+  "duration": 78.45279
+ },
+ {
+  "title": "Kihon 4",
+  "bpm": 106,
+  "bars": 32,
+  "swing": 0.5,
+  "file": "ai-ace-kihon-4.mp3",
+  "peak": 0.82224,
+  "duration": 78.45279
+ }
+]

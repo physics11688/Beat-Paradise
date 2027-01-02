@@ -1,0 +1,36 @@
+{
+ "song": {
+  "id": 204,
+  "title": "Kihon 4",
+  "genre": "funk",
+  "label": "ファンク",
+  "icon": "🎧",
+  "bpm": 76,
+  "key": "D minor",
+  "lead": "electric piano",
+  "seconds": 80,
+  "caption": "A slow, tight, groovy instrumental funk-pop groove at 76 BPM in D minor, 4/4, with perfectly straight, even sixteenth notes: no swing, no shuffle, no triplet feel, quantized and precise like a drum machine. Punchy drums: crisp snare on beats 2 and 4, a syncopated kick on straight sixteenths, even sixteenth-note closed hi-hats; a tight, syncopated slap-style bass line locked to the sixteenth grid; choppy muted funk guitar and stabbing electric piano chords. A catchy, rhythmic synth and brass riff as the melody, with a short intro, a verse and a big chorus. Slow tempo but full of rhythm, steady, straight and even, no tempo changes, no double-time. Instrumental, no vocals."
+ },
+ "seed": 20481,
+ "try_": 1,
+ "generate_seconds": 2666,
+ "report": {
+  "file": "ai-ace-kihon-4.mp3",
+  "bpm": 106,
+  "bars": 32,
+  "start_bar": 0,
+  "offset": 5.487,
+  "salience": 2.86,
+  "salience_median": 1.64,
+  "duration": 78.45279,
+  "peak": 0.82224,
+  "empty_bars": 0,
+  "charts": {
+   "Kihon 4 Easy": 94,
+   "Kihon 4 Normal": 141,
+   "Kihon 4": 231
+  },
+  "tempo_wander_ms": 1.12,
+  "pulse": 5.21
+ }
+}
