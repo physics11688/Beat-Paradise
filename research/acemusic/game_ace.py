@@ -726,32 +726,18 @@ def percussion_taps(starts, drums, ok, bpm, straight=True, triplets=True, groove
                      rest16=.3 if sixteenths else 0.)
 
 
-def sixteenth_drive(starts, st):
-    """How much this song itself plays 16ths: the mean attack on the e and a of the beats over the
-    mean attack on the eighths (about .3 for a song in eighths, higher for funk-like 16th grooves)."""
-    e8 = [st(starts[0] + k * .5) for k in range(int((starts[-1] - starts[0]) * 2))]
-    e16 = [st(starts[0] + k * .5 + .25) for k in range(int((starts[-1] - starts[0]) * 2))]
-    return (sum(e16) / len(e16)) / ((sum(e8) / len(e8)) or 1.) if e8 else 0.
-
-
-def limit_sixteenths(taps, starts, st, most=None):
-    """Hard stays music first: at most `most` taps a bar on the e or a of a beat (16th positions),
-    3 for most songs and up to 6 where the song itself is a 16th groove (funk). A busier bar drops
-    the ones where the music hits least, so 16ths stay where they matter and bars of sixteenths
-    alternate with calmer bars (緩急)."""
-    if most is None:
-        d = sixteenth_drive(starts, st)
-        most = min(6, 3 + max(0, int((d - .5) * 10)))
-        if os.environ.get("ACE_SIX_LOG"):
-            print(f"sixteenth-drive {d:.3f} most {most}", flush=True)
+def music_sixteenths(taps, starts, st, keep=.5):
+    """Hard follows the music, not a count: a tap on the e or a of a beat (16th position) stays
+    only where the song itself hits there, at least `keep` of the bar's strongest attack. A funk
+    groove keeps all its 16ths; a song in eighths does not get 16ths it never plays."""
     by = {}
     for t in taps:
         by.setdefault(bar_of(starts, t), []).append(t)
     out = []
     for b, ts in by.items():
-        six = [t for t in ts if not is_triplet(t) and abs(t % .5 - .25) < 1e-9]
-        drop = set(sorted(six, key=lambda t: st(t))[:max(0, len(six) - most)])
-        out += [t for t in ts if t not in drop]
+        s0, s1 = starts[b], starts[b + 1]
+        top = max((st(s0 + q * .25) for q in range(int(round((s1 - s0) * 4)))), default=0.) or 1.
+        out += [t for t in ts if is_triplet(t) or abs(t % .5 - .25) > 1e-9 or st(t) >= keep * top]
     return sorted(out)
 
 
@@ -1057,7 +1043,7 @@ def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, s
             if k in taps and k not in groove:
                 taps[k] = diversify(taps[k], starts, drums or strength, ok, grid)
         if "hard" in taps:
-            taps["hard"] = limit_sixteenths(taps["hard"], starts, drums or strength)
+            taps["hard"] = music_sixteenths(taps["hard"], starts, drums or strength)
     return {k: tap_bars(keep_triplets(v), starts, .25 if k in ("hard", "perc") else .5,
                         hold if k in ("hard", "perc") else None) for k, v in taps.items()}
 
