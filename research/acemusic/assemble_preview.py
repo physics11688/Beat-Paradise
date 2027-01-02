@@ -809,17 +809,38 @@ CLIMAX_HTML = """<div id="feverLabel" hidden>✦ FEVER TIME ✦</div><div id="cl
 #cxBuild[hidden],#cxBoom[hidden],#cxBall[hidden]{display:none}
 #cxBall{position:fixed;inset:0;pointer-events:none;z-index:39;overflow:hidden;background:rgba(30,10,60,.16)}
 #cxBall{--orb:clamp(130px,38vw,230px)}
-#cxBall .cxOrb{position:absolute;left:50%;top:calc(var(--orb)*-.28);width:var(--orb);height:var(--orb);margin-left:calc(var(--orb)/-2);border-radius:50%;border:3px solid var(--grape);background:radial-gradient(circle at 34% 30%,#fff 0 7%,rgba(255,255,255,0) 26%),repeating-linear-gradient(0deg,rgba(40,20,70,.35) 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,rgba(40,20,70,.35) 0 2px,transparent 2px 16px),radial-gradient(circle at 40% 35%,#f4f0ff,#a9a3c9 70%,#6d6690);box-shadow:0 0 40px 12px rgba(255,255,255,.75);animation:cxDrop .5s ease-out}
+#cxBall .cxOrb{position:absolute;left:50%;top:calc(var(--orb)*-.28);width:var(--orb);height:var(--orb);margin-left:calc(var(--orb)/-2);border-radius:50%;border:3px solid var(--grape);background:radial-gradient(circle at 34% 30%,#fff 0 7%,rgba(255,255,255,0) 26%),repeating-linear-gradient(0deg,rgba(40,20,70,.35) 0 2px,transparent 2px 16px),repeating-linear-gradient(90deg,rgba(40,20,70,.35) 0 2px,transparent 2px 16px),radial-gradient(circle at 40% 35%,#f4f0ff,#a9a3c9 70%,#6d6690);box-shadow:0 0 0 6px rgba(255,255,255,.55);animation:cxDrop .5s ease-out}
 #cxBall .cxOrb:after{content:'';position:absolute;left:50%;top:-40px;width:3px;height:40px;margin-left:-1.5px;background:var(--grape)}
 #cxBall .cxSpot{position:absolute;left:50%;top:calc(var(--orb)*.22);width:0;height:0;animation:cxSpin linear infinite;will-change:transform}
 #cxBall .cxSpot i{position:absolute;border-radius:50%;opacity:.9}
 #cxBuild{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;transition:opacity .5s}
 #cxBuild i{position:absolute;inset:0;transition:opacity .25s;box-shadow:inset 0 0 50px 14px #ff4f9a,inset 0 0 130px 36px rgba(255,200,0,.55);animation:cxBeat var(--beat,.5s) ease-out infinite;will-change:opacity}
-#scene.climax{border-color:#ff4f9a;box-shadow:0 6px 0 var(--grape),0 0 0 4px #ffd400}
+#cxFever[hidden]{display:none}
+#cxFever{position:fixed;inset:0;pointer-events:none;z-index:39;overflow:hidden}
+#cxFever.cxWait{visibility:hidden}#cxFever.cxWait *{animation-play-state:paused!important}
+#cxFever .cxBeam{position:absolute;bottom:-10vh;width:16vw;height:105vh;margin-left:-8vw;transform-origin:50% 100%;background:linear-gradient(0deg,rgba(255,255,255,.55),rgba(255,255,255,0) 85%);opacity:.75;animation:cxSweep 3.2s ease-in-out infinite alternate;will-change:transform}
+#cxFever .cxBeam:nth-child(1){left:6%;background:linear-gradient(0deg,rgba(255,79,154,.6),rgba(255,79,154,0) 85%)}
+#cxFever .cxBeam:nth-child(2){left:94%;animation-direction:alternate-reverse;background:linear-gradient(0deg,rgba(79,227,193,.6),rgba(79,227,193,0) 85%)}
+#cxFever .cxBeam:nth-child(3){left:32%;animation-duration:2.6s;background:linear-gradient(0deg,rgba(255,212,0,.55),rgba(255,212,0,0) 85%)}
+#cxFever .cxBeam:nth-child(4){left:68%;animation-duration:2.6s;animation-direction:alternate-reverse;background:linear-gradient(0deg,rgba(111,123,255,.6),rgba(111,123,255,0) 85%)}
+@keyframes cxSweep{0%{transform:rotate(-28deg)}100%{transform:rotate(28deg)}}
+#cxFever .cxFlashA{position:absolute;left:0;right:0;bottom:0;height:45%;opacity:0;animation:cxFl var(--beat,.5s) ease-out infinite;will-change:opacity}
+#cxFever .cxFlashA{background:linear-gradient(0deg,rgba(255,79,154,.45),transparent)}
+@keyframes cxFl{0%{opacity:1}100%{opacity:0}}
+#cxFever .cxUp{position:absolute;bottom:-20px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px rgba(255,212,0,.6);animation:cxRise linear infinite;will-change:transform,opacity}
+@keyframes cxRise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-105vh) scale(1.2);opacity:0}}
+#cxFever .cxHitFx{position:absolute;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;border:10px solid #ffd400;opacity:0;will-change:transform,opacity}
+#cxFever .cxShard{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;background:#fff;border-radius:2px;opacity:0;will-change:transform,opacity}
+@media (prefers-reduced-motion:reduce){#cxFever{display:none}}
+#cxBoom.cxWait,#cxBall.cxWait{visibility:hidden}#cxBall.cxWait .cxSpot{animation-play-state:paused}#cxBall.cxWait .cxOrb{animation:none}
 #cxBoom{position:fixed;inset:0;pointer-events:none;z-index:41;overflow:hidden}
-#cxBoom .cxFlash{position:absolute;inset:0;background:#fff4c2;opacity:0;will-change:opacity}
+#cxBoom .cxCut{position:absolute;left:-10%;width:120%;opacity:0;overflow:hidden;background:linear-gradient(90deg,rgba(38,12,66,0),rgba(38,12,66,.94) 14%,rgba(38,12,66,.94) 86%,rgba(38,12,66,0));border-top:3px solid #ffd400;border-bottom:3px solid #ff4f9a;will-change:transform,opacity}
+#cxBoom .cxPop,#cxBoom .cxRing{position:absolute;width:220px;height:220px;margin:-110px 0 0 -110px;border-radius:50%;opacity:0;will-change:transform,opacity}
+#cxBoom .cxPop{background:repeating-conic-gradient(rgba(255,255,255,.95) 0 5deg,transparent 5deg 15deg,rgba(255,212,0,.9) 15deg 19deg,transparent 19deg 30deg)}
+#cxBoom .cxRing{border:8px solid #ffd400;box-shadow:0 0 0 4px #ff4f9a}
+#cxBoom .cxLines{position:absolute;top:0;bottom:0;left:0;width:200%;background:repeating-linear-gradient(180deg,transparent 0 7px,rgba(255,255,255,.5) 7px 9px,transparent 9px 17px,rgba(255,212,0,.45) 17px 18px);will-change:transform}
 #cxBoom .cxWord{position:absolute;left:50%;top:30%;text-align:center;white-space:nowrap;opacity:0;transform:translate(-50%,-50%);will-change:transform,opacity}
-#cxBoom b{display:block;font-size:clamp(48px,15vw,130px);line-height:1;font-weight:900;color:#fff;-webkit-text-stroke:4px var(--grape);paint-order:stroke;text-shadow:0 0 20px #ff3fa4,0 0 44px #ffd400;letter-spacing:.03em}
+#cxBoom b{display:block;font-size:clamp(48px,15vw,130px);line-height:1;font-weight:900;color:#fff;-webkit-text-stroke:4px var(--grape);paint-order:stroke;text-shadow:4px 4px 0 #ff4f9a;letter-spacing:.03em}
 #cxBoom small{display:inline-block;margin-top:8px;background:var(--grape);color:var(--lemon);border-radius:99px;padding:4px 16px;font-weight:800;font-size:clamp(16px,4.6vw,26px)}
 #cxBoom .cxBit{position:absolute;left:50%;top:50%;width:12px;height:20px;border-radius:3px;opacity:0;will-change:transform,opacity}
 body.cxOn #score{z-index:42}
@@ -830,39 +851,51 @@ body.cxOn #score{z-index:42}
 </style>"""
 
 CLIMAX_JS = r"""function climaxNarrow(){if(run&&run.cxWin){run.window=run.cxWin;run.cxWin=0;run.cxWide=0}}
+function climaxNoise(){let nb=climaxWhoosh.nb;if(ac&&(!nb||nb.sampleRate!==ac.sampleRate)){nb=climaxWhoosh.nb=ac.createBuffer(1,Math.round(ac.sampleRate*.6),ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return nb}
+function climaxWhoosh(t){try{const nb=climaxNoise();
+const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();n.buffer=nb;f.type='bandpass';f.Q.value=1.2;f.frequency.setValueAtTime(500,t);f.frequency.exponentialRampToValueAtTime(5000,t+.24);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.5,t+.2);g.gain.exponentialRampToValueAtTime(.0001,t+.32);n.connect(f);f.connect(g);g.connect(master);n.start(t);n.stop(t+.34);add(n);
+const o=ac.createOscillator(),og=ac.createGain();o.type='sine';o.frequency.setValueAtTime(140,t+.24);o.frequency.exponentialRampToValueAtTime(38,t+.6);og.gain.setValueAtTime(.0001,t+.24);og.gain.exponentialRampToValueAtTime(.8,t+.25);og.gain.exponentialRampToValueAtTime(.0001,t+.62);o.connect(og);og.connect(master);o.start(t+.24);o.stop(t+.64);add(o);
+const c=ac.createBufferSource(),cf=ac.createBiquadFilter(),cg=ac.createGain();c.buffer=nb;cf.type='highpass';cf.frequency.value=2500;cg.gain.setValueAtTime(.35,t+.24);cg.gain.exponentialRampToValueAtTime(.0001,t+.5);c.connect(cf);cf.connect(cg);cg.connect(master);c.start(t+.24,.1);c.stop(t+.52);add(c)}catch(e){}}
 function climaxLabel(text,cls){const l=$('climaxChance');if(text===null){l.hidden=true;return}l.textContent=text;l.className=cls||'';l.hidden=false}
 function climaxLayer(id,html){let e=$(id);if(!e){e=document.createElement('div');e.id=id;e.hidden=true;e.setAttribute('aria-hidden','true');e.innerHTML=html;document.body.append(e)}return e}
 function climaxBeat(b){const s=run.p+'s',d=-((((b%1)+1)%1)*run.p)+'s';[climaxLayer('cxBuild','<i></i>').firstChild].forEach(e=>{e.style.setProperty('--beat',s);e.style.animationDelay=d})}
-function climaxClear(){document.body.classList.remove('cxOn');const sc=$('scene');sc.classList.remove('climax','cxHot');const a=$('cxBuild'),z=$('cxBoom');if(a){a.hidden=true;a.style.opacity='0';a.classList.remove('party')}if(z)z.hidden=true;const m=$('cxBall');if(m)m.hidden=true;$('climaxChance').hidden=true}
+function climaxClear(){document.body.classList.remove('cxOn');const a=$('cxBuild'),z=$('cxBoom');if(a){a.hidden=true;a.style.opacity='0';a.classList.remove('party')}if(z)z.hidden=true;const m=$('cxBall');if(m)m.hidden=true;const fv=$('cxFever');if(fv)fv.hidden=true;$('climaxChance').hidden=true}
 function climaxBall(){let m=$('cxBall');if(m)return m;let h='<i class="cxOrb"></i>';const cols=['#fff','#fff','#ffe36e','#ff8fc8','#8ff0dc','#a9b1ff'];for(let k=0;k<36;k++){const r=(12+((k*37)%80))+'vmax',z=20+(k*7)%22,c=cols[k%cols.length];h+='<span class="cxSpot" style="animation-duration:'+(7+(k%5)*1.3)+'s;animation-delay:-'+(k*0.61)+'s'+(k%2?';animation-direction:reverse':'')+'"><i style="left:'+r+';top:0;width:'+z+'px;height:'+z+'px;margin:-'+z/2+'px;background:radial-gradient(circle,#fff 0 20%,'+c+' 45%,transparent 70%)"></i></span>'}m=document.createElement('div');m.id='cxBall';m.hidden=true;m.setAttribute('aria-hidden','true');m.innerHTML=h;document.body.append(m);return m}
-function climaxBoom(){let z=$('cxBoom');if(z)return z;z=climaxLayer('cxBoom','<i class="cxFlash"></i><div class="cxWord"><b>CLIMAX!!</b><small>ノーミス！</small></div>');const bits=z._bits=[],cols=['#ff4f9a','#ffd400','#4fe3c1','#6f7bff','#fff','#ff9a3c'];for(let k=0;k<48;k++){const e=document.createElement('i');e.className='cxBit';e.style.background=cols[k%cols.length];z.append(e);bits.push(e)}return z}
+function climaxBoom(){let z=$('cxBoom');if(z)return z;z=climaxLayer('cxBoom','<div class="cxCut"><i class="cxLines"></i></div><i class="cxPop"></i><i class="cxRing"></i><div class="cxWord"><b>CLIMAX!!</b><small>ノーミス！</small></div>');const bits=z._bits=[],cols=['#ff4f9a','#ffd400','#4fe3c1','#6f7bff','#fff','#ff9a3c'];for(let k=0;k<28;k++){const e=document.createElement('i');e.className='cxBit';e.style.background=cols[k%cols.length];z.append(e);bits.push(e)}return z}
+function climaxFever(){let f=$('cxFever');if(f)return f;let h='<i class="cxBeam"></i><i class="cxBeam"></i><i class="cxBeam"></i><i class="cxBeam"></i><i class="cxFlashA"></i>';const cols=['#fff','#ffe36e','#ff8fc8','#8ff0dc'];for(let k=0;k<14;k++)h+='<i class="cxUp" style="left:'+((k*37+9)%100)+'%;background:'+cols[k%4]+';animation-duration:'+(2.4+(k%5)*.5)+'s;animation-delay:-'+(k*.37)+'s"></i>';for(let k=0;k<5;k++)h+='<i class="cxHitFx"></i>';for(let k=0;k<30;k++)h+='<i class="cxShard"></i>';f=climaxLayer('cxFever',h);f._fx=[...f.querySelectorAll('.cxHitFx')];f._sh=[...f.querySelectorAll('.cxShard')];f._k=0;return f}
+function climaxPulse(){const f=$('cxFever'),x=run.cx;if(!f||f.classList.contains('cxWait')||!x.box||reducedFx.matches)return;const k=f._k++,e=f._fx[k%f._fx.length],b=x.box,cs=['#ffd400','#ff4f9a','#4fe3c1','#6f7bff','#fff'],c=cs[k%5],L=b.left+b.width*(.25+Math.random()*.5),T=b.top+b.height*(.3+Math.random()*.4);e.style.left=L+'px';e.style.top=T+'px';e.style.borderColor=c;e.animate([{transform:'scale(.15)',opacity:1},{transform:'scale(.9)',opacity:1,offset:.35},{transform:'scale(1.5)',opacity:0}],{duration:380,easing:'ease-out'});
+const o=(k%5)*6,r0=Math.random()*1.05;for(let j=0;j<6;j++){const s=f._sh[o+j],a=r0+j*Math.PI/3,d=70+Math.random()*40;s.style.left=L+'px';s.style.top=T+'px';s.style.background=j%2?c:'#fff';s.animate([{transform:'translate(0,0) scale(1.4) rotate(45deg)',opacity:1},{transform:'translate('+(Math.cos(a)*d)+'px,'+(Math.sin(a)*d)+'px) scale(.3) rotate(225deg)',opacity:0}],{duration:420,easing:'cubic-bezier(.1,.7,.3,1)'})}
+if($('accentEnabled').checked&&ac&&ac.state==='running'){const P=[0,2,4,7,9,12,14,16],m=84+P[(x.hits=(x.hits||0)+1)%P.length];tone(ac.currentTime+.005,m,.07,.07,'sine')}}
+function climaxPrep(x){const boom=climaxBoom(),ball=climaxBall(),box=$('scene').getBoundingClientRect();x.box=box;const cx0=(box.left+box.width/2)+'px',cy0=(box.top+box.height/2)+'px',hb=Math.min(box.height*.62,180);const w=boom.querySelector('.cxWord');w.style.left=cx0;w.style.top=cy0;boom.querySelector('small').textContent=x.revived?'復活！':'ノーミス！';const cut=boom.querySelector('.cxCut');cut.style.top=(box.top+box.height/2-hb/2)+'px';cut.style.height=hb+'px';for(const e of boom.querySelectorAll('.cxPop,.cxRing,.cxBit')){e.style.left=cx0;e.style.top=cy0}boom.classList.add('cxWait');boom.hidden=false;setTimeout(()=>{if(run&&run.cx===x&&x.phase==='chance'){ball.classList.add('cxWait');ball.hidden=false}},400);setTimeout(()=>{if(run&&run.cx===x&&x.phase==='chance'){const f=climaxFever();f.style.setProperty('--beat',run.p+'s');f.classList.add('cxWait');f.hidden=false}},700)}
 function climaxTick(b){const r=run,c=stages[stage]&&stages[stage].climax;if(!c||r.cxEnd)return;let x=r.cx;if(!x){const i=r.targets.findIndex(n=>n.beat>=c[1]-1e-6);if(i<0){r.cxEnd=1;return}x=r.cx={i,f:r.targets.findIndex(n=>n.beat>=c[0]-1e-6),phase:'wait',left:-1,hideAt:0,rec:[],late:false,revived:false}}
-if(x.phase==='wait'&&b>=c[0]){x.phase='chance';r.cxWin=r.window;r.window*=1.1;r.cxWide=1.1;climaxBeat(b);climaxLayer('cxBuild','<i></i>').hidden=false;document.body.classList.add('cxOn');climaxBall();climaxBoom()}/* made bars ahead of the lift */
+if(x.phase==='wait'&&b>=c[0]){x.phase='chance';r.cxWin=r.window;r.window*=1.1;r.cxWide=1.1;climaxBeat(b);climaxLayer('cxBuild','<i></i>').hidden=false;document.body.classList.add('cxOn');requestAnimationFrame(()=>{if(run&&run.cx===x)climaxPrep(x)});setTimeout(()=>{try{climaxNoise()}catch(e){}},250)}/* made, placed and laid out bars ahead of the lift, one piece per frame */
 if(x.phase==='chance'){const left=climaxLeft(b);if(left!==x.left){x.left=left;climaxLabel(left>1?'🔥 サビまで '+left:left===1?'🔥 ラスト1小節！':'🔥 いまだ！','l'+Math.max(1,Math.min(4,left)));climaxGlow(left)}}
 else if(x.phase==='fail'&&x.late&&b>=x.hideAt){climaxLabel(null);climaxNarrow();x.phase='end';r.cxEnd=1;document.body.classList.remove('cxOn')}
 else if(x.phase==='party'&&b>=c[2]){climaxClear();x.phase='end';r.cxEnd=1}}
 function climaxLeft(b){const c=stages[stage].climax;return Math.ceil((c[1]-b)/((c[1]-c[0])/4)-1e-9)}
-function climaxGlow(left){const lv=Math.max(1,Math.min(4,left));if(!reducedFx.matches)$('cxBuild').style.opacity=String([1,.9,.65,.42,.22][lv]);$('scene').classList.toggle('cxHot',left<=2)}
+function climaxGlow(left){const lv=Math.max(1,Math.min(4,left));if(!reducedFx.matches)$('cxBuild').style.opacity=String([1,.9,.65,.42,.22][lv])}
 const CX_NEED=6,CX_AVG=800;/* a missed chance comes back after 6 taps averaging GREAT or better */
 function climaxBreak(tb){const r=run,x=r&&r.cx,c=stages[stage]&&stages[stage].climax;if(!x||!c)return;const nt=r.targets[x.i].timeBeat;if(tb<c[0]-1e-6||tb>nt+1e-6)return;const late=tb>=nt-1e-6;
 if(x.phase==='chance'||x.phase==='wait'){x.phase='fail';x.rec=[];x.late=late;x.hideAt=tb+2;climaxClear();document.body.classList.add('cxOn');climaxLabel(late?'チャンス失敗…':'ミス！ 復活まで '+CX_NEED,'fail')}
 else if(x.phase==='fail'&&!x.late){x.rec=[];if(late){x.late=true;x.hideAt=tb+2;climaxLabel('チャンス失敗…','fail')}else climaxLabel('ミス！ 復活まで '+CX_NEED,'fail')}}
-function climaxHit(n,p){const r=run,x=r&&r.cx;if(!x)return;const note=r.targets[x.i];
+function climaxHit(n,p){const r=run,x=r&&r.cx;if(!x)return;if(x.phase==='party'){climaxPulse();return}const note=r.targets[x.i];
 if(x.phase==='fail'&&!x.late){if(n===note){x.late=true;x.hideAt=n.timeBeat+2;climaxLabel('チャンス失敗…','fail');return}
 x.rec.push(p);const last=x.rec.slice(-CX_NEED),avg=last.reduce((a,v)=>a+v,0)/last.length;
-if(last.length>=CX_NEED&&avg>=CX_AVG){x.phase='chance';x.revived=true;x.f=r.targets.indexOf(n)+1;x.left=climaxLeft(n.beat);$('cxBuild').hidden=false;climaxGlow(x.left);climaxLabel('✨ 復活！','l1')}
+if(last.length>=CX_NEED&&avg>=CX_AVG){x.phase='chance';x.revived=true;x.f=r.targets.indexOf(n)+1;x.left=climaxLeft(n.beat);$('cxBuild').hidden=false;document.body.classList.add('cxOn');climaxPrep(x);climaxGlow(x.left);climaxLabel('✨ 復活！','l1')}
 else climaxLabel(last.length<CX_NEED?'復活まで '+(CX_NEED-last.length):'もっと正確に！','fail');return}
 if(x.phase!=='chance'||n!==note)return;for(let k=Math.max(0,x.f);k<x.i;k++)if(r.targets[k].state!==1){climaxBreak(n.timeBeat);return}climaxParty()}
-function climaxParty(){const x=run.cx;climaxNarrow();x.phase='party';climaxLabel(null);const sc=$('scene');sc.classList.remove('cxHot');sc.classList.add('climax');climaxBall().hidden=false;const build=climaxLayer('cxBuild','<i></i>');build.classList.add('party');build.style.opacity='1';build.hidden=false;
-if($('accentEnabled').checked&&ac&&ac.state==='running'){const t=ac.currentTime+.01;[0,4,7,12,16,19,24].forEach((d,i)=>tone(t+i*.045,72+d,.09,i===6?.34:.13,'triangle'))}
-const boom=climaxBoom();boom.hidden=false;boom.querySelector('small').textContent=x.revived?'復活！':'ノーミス！';const word=boom.querySelector('.cxWord'),box=sc.getBoundingClientRect();word.style.left=(box.left+box.width/2)+'px';word.style.top=(box.top+box.height/2)+'px';/* on the stage, never over the score */
-if(reducedFx.matches){word.style.opacity='1';setTimeout(()=>{word.style.opacity='0';boom.hidden=true},1200);return}
-const T='translate(-50%,-50%) ';word.animate([{transform:T+'scale(.25) rotate(-10deg)',opacity:0},{transform:T+'scale(1.2) rotate(3deg)',opacity:1,offset:.22},{transform:T+'scale(1)',opacity:1,offset:.4},{transform:T+'scale(1)',opacity:1,offset:.8},{transform:T+'scale(1.35)',opacity:0}],{duration:1600,easing:'ease-out'});
-boom.querySelector('.cxFlash').animate([{opacity:0},{opacity:1,offset:.12},{opacity:0}],{duration:700,easing:'ease-out'});
+function climaxParty(){const x=run.cx;climaxNarrow();x.phase='party';climaxLabel(null);setTimeout(()=>{if(run&&run.cx===x&&x.phase==='party')climaxBall().classList.remove('cxWait');const f=$('cxFever');if(f)f.classList.remove('cxWait')},900);const build=climaxLayer('cxBuild','<i></i>');build.classList.add('party');build.style.opacity='1';build.hidden=false;
+if($('accentEnabled').checked&&ac&&ac.state==='running'){const t=ac.currentTime+.01;climaxWhoosh(t);[0,4,7,12,16,19,24].forEach((d,i)=>tone(t+.26+i*.045,72+d,.09,i===6?.34:.13,'triangle'))}
+const boom=climaxBoom(),word=boom.querySelector('.cxWord'),box=x.box;boom.classList.remove('cxWait');
+if(reducedFx.matches||!box){word.style.opacity='1';setTimeout(()=>{word.style.opacity='0';boom.hidden=true},1200);return}
+const T='translate(-50%,-50%) ';word.animate([{transform:T+'translateX(110vw) skewX(-24deg)',opacity:1,easing:'cubic-bezier(.2,.8,.3,1)'},{transform:T+'translateX(-3vw) skewX(-10deg)',opacity:1,offset:.16},{transform:T+'translateX(0) skewX(-8deg) scale(1.08)',opacity:1,offset:.24},{transform:T+'skewX(-8deg)',opacity:1,offset:.84,easing:'cubic-bezier(.6,0,.9,.4)'},{transform:T+'translateX(-120vw) skewX(-24deg)',opacity:1}],{duration:1900,easing:'linear'});
+const cut=boom.querySelector('.cxCut');cut.animate([{transform:'skewY(-6deg) scaleY(0)',opacity:1,easing:'ease-out'},{transform:'skewY(-6deg) scaleY(1.15)',opacity:1,offset:.08},{transform:'skewY(-6deg) scaleY(1)',opacity:1,offset:.14},{transform:'skewY(-6deg) scaleY(1)',opacity:1,offset:.86},{transform:'skewY(-6deg) scaleY(0)',opacity:1}],{duration:1900,easing:'linear'});
+const land=300;
+boom.querySelector('.cxPop').animate([{transform:'scale(.2) rotate(0)',opacity:1},{transform:'scale(2.8) rotate(25deg)',opacity:0}],{duration:520,delay:land,easing:'cubic-bezier(.1,.8,.3,1)'});boom.querySelector('.cxRing').animate([{transform:'scale(.15)',opacity:1},{transform:'scale(3.2)',opacity:0}],{duration:600,delay:land,easing:'cubic-bezier(.1,.8,.3,1)'});
+cut.firstChild.animate([{transform:'translateX(0)'},{transform:'translateX(-50%)'}],{duration:260,iterations:8});
 
-const bits=boom._bits;
-const far=Math.max(innerWidth,innerHeight)*.6;bits.forEach((e,k)=>{const a=k/bits.length*Math.PI*2+Math.random()*.3,d=far*(.35+Math.random()*.65),dx=Math.cos(a)*d,dy=Math.sin(a)*d-60,rot=Math.random()*720-360;e.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg) scale(1.1)',opacity:1,offset:.7},{transform:'translate('+dx+'px,'+(dy+120)+'px) rotate('+(rot*1.3)+'deg)',opacity:0}],{duration:1400+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'})});
-setTimeout(()=>{if(run&&run.cx===x)boom.hidden=true},2000)}
+const bits=boom._bits,far=Math.max(innerWidth,innerHeight)*.6;requestAnimationFrame(()=>bits.forEach((e,k)=>{const a=k/bits.length*Math.PI*2+Math.random()*.3,d=far*(.35+Math.random()*.65),dx=Math.cos(a)*d,dy=Math.sin(a)*d-60,rot=Math.random()*720-360;e.animate([{transform:'translate(-50%,-50%) scale(.6)',opacity:1},{transform:'translate('+dx+'px,'+dy+'px) rotate('+rot+'deg) scale(1.1)',opacity:1,offset:.7},{transform:'translate('+dx+'px,'+(dy+120)+'px) rotate('+(rot*1.3)+'deg)',opacity:0}],{duration:1400+Math.random()*500,delay:land-16,easing:'cubic-bezier(.2,.7,.3,1)'})}));
+setTimeout(()=>{if(run&&run.cx===x)boom.hidden=true},2100)}
 """
 
 CLIMAX_PATCHES = [
