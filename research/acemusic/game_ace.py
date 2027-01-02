@@ -124,12 +124,14 @@ def bar_of(starts, t):
     return lo
 
 
-def tap_bars(taps, n, grid=.5):
+def tap_bars(taps, n, grid=.5, hold=None):
     """Chart bars from tap times (beats from the start, on the eighth-note grid, or the sixteenth
     grid with grid=.25). `n` is a bar count (4/4) or a list of bar starts. Each tap is written as a
     quarter note when it is on a beat and the next tap is at least a beat away, as an eighth when it
     is on the eighth grid and the next tap is at least an eighth away, otherwise as a sixteenth; the
-    rest of the time is rests. Only plain values, so the score reads at a glance."""
+    rest of the time is rests. Only plain values, so the score reads at a glance.
+    `hold(t, c, end)`: for an off-beat tap t with no tap on the next beat c, whether the music keeps
+    sounding past c; then the note is tied over the beat up to `end` (タイ), otherwise a rest follows."""
     starts = bar_starts(n)
     by_bar = [[] for _ in range(len(starts) - 1)]
     for t in sorted(set(taps)):
@@ -169,6 +171,13 @@ def tap_bars(taps, n, grid=.5):
                 row.append([.5, 1, 0, 0]); cur = size; carry = 1.  # held over the bar line
                 continue
             gap, to_beat = nxt - t, 1 - t % 1
+            c = t + to_beat
+            if hold and grid == .25 and t % 1 in (.5, .75) and gap > to_beat + .2 and c < size - 1e-9 \
+                    and int(c // 1 + 1e-9) not in trip:
+                tail = .5 if nxt - c >= .5 and (c % 1 == 0) else .25
+                if hold(starts[i] + t, starts[i] + c, starts[i] + c + tail):
+                    row += [[to_beat, 1, 0, 0], [tail, 1, 0, 1]]; cur = c + tail  # held over the beat: tie
+                    continue
             if t % 1 == 0 and gap >= 3 and t + 3 <= size and t <= 1:
                 v = 3                            # dotted half
             elif t % 2 == 0 and gap >= 2 and t + 2 <= size:
@@ -219,6 +228,31 @@ def onset_curve(audio, bpm, start=0., rate=22050, n_fft=1024, hop=128):
         sel = flux[(times >= t - .025) & (times <= t + .025)]
         return float(sel.max() / scale) if len(sel) else 0.
     return strength
+
+
+def sustain_test(audio, bpm, strength, start=0., rate=22050, hop=256):
+    """hold(t, c, end) for tap_bars: does the music keep sounding from an off-beat attack at t over
+    the next beat c (the mid band 200 Hz-4 kHz at the middle of c..end still has 70 % of its level
+    just after the attack) with no harder attack on c? Then the score ties the note over the beat
+    (ベース・マガジン 石村順 第65回: the same hits, short with 16th rests or held with ties)."""
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(audio), "-ac", "1", "-ar", str(rate), "-af",
+                          "highpass=f=200,lowpass=f=4000", "-f", "s16le", "-"], capture_output=True, check=True).stdout
+    y = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+    k = len(y) // hop
+    rms = np.sqrt((y[:k * hop].reshape(k, hop) ** 2).mean(1) + 1e-12)
+    p = 60 / bpm
+
+    def at(beat, lo, hi):
+        a, b = int((start + (beat + lo) * p) * rate / hop), int((start + (beat + hi) * p) * rate / hop) + 1
+        seg = rms[max(0, a):max(0, min(k, b))]
+        return seg
+    def hold(t, c, end):
+        att = at(t, 0., .2)
+        mid = at((c + end) / 2, -.04, .04)
+        if not len(att) or not len(mid):
+            return False
+        return float(mid.mean()) >= .7 * float(att.max()) and strength(c) < strength(t)
+    return hold
 
 
 def drum_bands(audio, bpm, start=0., rate=22050, n_fft=1024, hop=128):
@@ -568,7 +602,9 @@ def _densify_hard(taps, starts, drums, ok, bpm):
 # syncopations, ties over the beat). Hits in beats from the start of the cell.
 PERC_BEAT_CELLS = [(), (0,), (0.5,), (0, 0.5), (0, 0.75), (0.25, 0.75), (0.5, 0.75), (0, 0.25, 0.5), (0, 0.25, 0.75), (0, 0.5, 0.75), (0, 0.25, 0.5, 0.75),
                    # 16分休符で始まる形: 16分休符＋16分×3、16分休符＋16分＋8分、8分休符＋16分休符＋16分
-                   (0.25, 0.5, 0.75), (0.25, 0.5), (0.75,)]
+                   (0.25, 0.5, 0.75), (0.25, 0.5), (0.75,),
+                   # 16分2つ＋休み（1拍に2音の6形のうち、ここまでになかった形。ベース・マガジン 石村順 第65回）
+                   (0, 0.25)]
 PERC_TWO_BEAT_CELLS = [(0.0,), (0.0, 0.5), (0, 1), (0, 1.5), (0.5, 1.0), (0.5, 1.5), (1, 1.5), (1.5, 1.75), (0, 0.5, 1.0), (0, 0.5, 1.5), (0, 1, 1.5), (0, 1.5, 1.75), (0, 0.25, 0.5, 1.5), (0, 0.5, 1.0, 1.5), (0, 0.5, 1.5, 1.75), (0, 0.75, 1.0, 1.75), (0.25, 0.75, 1.25, 1.75), (0, 0.25, 0.5, 0.75, 1.0), (0, 0.25, 0.5, 1.0, 1.25, 1.5), (0, 0.25, 0.75, 1.0, 1.25, 1.75), (0, 0.5, 0.75, 1.0, 1.5, 1.75)]
 
 
@@ -615,8 +651,8 @@ def _sixteenth_rests(c):
     """Hits of a cell that the score writes after a sixteenth rest: on the e or a of a beat with
     no hit just before (an a after the beat's own hit is a dotted eighth, no rest)."""
     hs = set(c)
-    return sum(1 for t in c if not is_triplet(t) and abs(t % .5 - .25) < 1e-9 and t - .25 not in hs
-               and not (abs(t % 1 - .75) < 1e-9 and t - .75 in hs and t - .5 not in hs))
+    return [t for t in c if not is_triplet(t) and abs(t % .5 - .25) < 1e-9 and t - .25 not in hs
+               and not (abs(t % 1 - .75) < 1e-9 and t - .75 in hs and t - .5 not in hs)]
 
 
 def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, fill=False, max_hits=99, dotted=0., target=None,
@@ -653,8 +689,10 @@ def cell_taps(starts, st, ok, cells, thr, melody=(), offbeat=0., breath=False, f
                          + (dotted if t % 1 == .75 and t - .75 in c else 0.)  # dotted 8th + 16th: a bounce
                          + (.22 if round(h0 + t, 4) in grv else 0.)
                          for t in c) - (.6 if len(c) >= 7 else 0.)
-                if rest16:
-                    sc += rest16 * min(2, _sixteenth_rests(c))  # 16分休符: also inside phrases, not only at their start
+                if rest16:  # 16分休符 inside phrases too, but only where the music plays it: the band
+                    # hits hard on that sixteenth and the one before is quieter
+                    k = sum(1 for t in _sixteenth_rests(c) if st(h0 + t) >= .6 * top and st(h0 + t) > st(h0 + t - .25))
+                    sc += rest16 * min(2, k)
                 if echo and chosen.get((b - 4, hi)) == c:
                     sc += echo  # the phrase before played this: grooves repeat
                 if any(is_triplet(t) for t in c):
@@ -948,7 +986,7 @@ def groove_taps(starts, bands, ok, genre, level, strength, phrase=4, melody=()):
 
 
 def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, straight=True, triplets=True,
-                 bands=None, genre=None):
+                 bands=None, genre=None, hold=None):
     """Charts for the levels; `n` is a bar count (4/4) or a list of bar starts. With `drums` (the
     full-mix attacks) Hard is made denser and a パーカス (perc) chart is added."""
     starts = bar_starts(n)
@@ -989,7 +1027,8 @@ def level_charts(melody_taps, n, bpm, audible=None, strength=None, drums=None, s
         for k, grid in (("easy", 1), ("normal", .5)):
             if k in taps and k not in groove:
                 taps[k] = diversify(taps[k], starts, drums or strength, ok, grid)
-    return {k: tap_bars(keep_triplets(v), starts, .25 if k in ("hard", "perc") else .5) for k, v in taps.items()}
+    return {k: tap_bars(keep_triplets(v), starts, .25 if k in ("hard", "perc") else .5,
+                        hold if k in ("hard", "perc") else None) for k, v in taps.items()}
 
 
 ACE_TAIL = 6.  # seconds of the song kept after the last charted bar, for its own ending

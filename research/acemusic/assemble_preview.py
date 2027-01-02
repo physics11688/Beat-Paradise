@@ -22,7 +22,7 @@ sys.path.insert(0, str(HERE.parent / "jpop"))
 from game_song import onsets  # noqa: E402
 from abc_score import parse  # noqa: E402
 sys.path.insert(0, str(HERE))
-from game_ace import climax_bar, level_charts, audible_beats, lead_rest_bars, trim_audio, onset_curve, swing_ratio, curve_strength, audio_taps, drum_bands  # noqa: E402
+from game_ace import climax_bar, level_charts, audible_beats, lead_rest_bars, trim_audio, onset_curve, swing_ratio, curve_strength, audio_taps, drum_bands, sustain_test  # noqa: E402
 import os  # noqa: E402
 ONSETS = Path(os.environ.get("ACE_ONSETS", HERE / "onsets"))  # harmonic_onsets.py output
 
@@ -1161,7 +1161,8 @@ def main():
         charts = level_charts(taps, starts, bpm, audible_beats(folder / tr["file"], bpm, start=zero), harm,
                               drums=drums, straight=swing <= .5,
                               triplets=meta["song"]["genre"] not in ("samba", "latin", "bossa"),
-                              bands=drum_bands(folder / tr["file"], bpm, start=zero), genre=meta["song"]["genre"])
+                              bands=drum_bands(folder / tr["file"], bpm, start=zero), genre=meta["song"]["genre"],
+                              hold=sustain_test(folder / tr["file"], bpm, drums, start=zero))
         lead = lead_rest_bars(charts)  # whole bars of rest at the start are cut, with their audio
         p = 60 / bpm
         tail = tr["duration"] - zero - starts[-1] * p  # music the mp3 holds after its last bar
